@@ -1,0 +1,41 @@
+<svg class="credits-orbits" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="none">
+  <defs>
+    <pattern id="credits-engraving" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V8" stroke="#f1e9d8" stroke-width="2"/>
+    </pattern>
+    <clipPath id="credits-night"><path d="M480 0h720v320H480z"/></clipPath>
+    <path id="credits-spark" d="M0 -1Q0 0 1 0Q0 0 0 1Q0 0 -1 0Q0 0 0 -1Z"/>
+  </defs>
+  <path fill="#eee9dd" d="M0 0h1200v320H0z"/>
+  <g clip-path="url(#credits-night)">
+    <path fill="#192339" d="M480 0h720v320H480z"/>
+    <circle class="orbit-disc" cx="745" cy="289" r="311" fill="#344eae"/>
+    <path d="M480 320A320 320 0 0 1 800 0V320Z" fill="#536cdc"/>
+    <path d="M480 320A320 320 0 0 1 800 0A495 495 0 0 0 568 320Z" fill="url(#credits-engraving)"/>
+    <path class="orbit-star" d="M800 0h240v240H800z" fill="#f1b65e"/>
+    <g fill="#18253a">
+      <path d="M800 0h120A120 120 0 0 1 800 120Z"/>
+      <path d="M1040 0v120A120 120 0 0 1 920 0Z"/>
+      <path d="M1040 240H920a120 120 0 0 1 120-120Z"/>
+      <path d="M800 240V120a120 120 0 0 1 120 120Z"/>
+    </g>
+    <path d="M800 240h240v80H800z" fill="#222e49"/>
+    <path d="M1040 0h160v320h-160z" fill="#263452"/>
+    <path d="M1040 320A160 160 0 0 1 1200 160V320Z" fill="#be6051"/>
+    <path d="M1072 320a128 128 0 0 1 128-128v128z" fill="#18253a"/>
+    <g fill="none" stroke="#f1e9d8" stroke-opacity=".55">
+      <circle class="orbit-ring" pathLength="1" cx="920" cy="120" r="168"/>
+      <circle class="orbit-ring orbit-ring-outer" pathLength="1" cx="920" cy="120" r="174"/>
+      <path d="M545 288 787 24M1056 101l123-55"/>
+    </g>
+    <g fill="#f2eddd">
+      <use href="#credits-spark" transform="translate(629 196) scale(21)"/>
+      <use href="#credits-spark" transform="translate(747 68) scale(9)"/>
+      <use href="#credits-spark" transform="translate(1122 70) scale(16)"/>
+      <circle cx="1179" cy="46" r="3"/><circle cx="787" cy="24" r="3"/>
+    </g>
+    <circle class="orbit-satellite" cx="738" cy="254" r="13" fill="#e28a62"/>
+  </g>
+  <path d="M340 320A140 140 0 0 1 480 180v140z" fill="#d9d7d1"/>
+  <path d="M376 320a104 104 0 0 1 104-104" fill="none" stroke="#a8a7a2"/>
+</svg>

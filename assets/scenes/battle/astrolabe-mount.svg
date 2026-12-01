@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <path id="left" d="M60 74 Q269 72 430 298 L438 331 V778 L425 788 58 782 48 769 V86Z"/>
+    <path id="center" d="M457 313 C468 162 625 38 795 37 C975 31 1101 140 1140 304 L1151 317 V782 L1139 798 465 799 450 787 V324Z"/>
+    <path id="right" d="M1167 327 C1237 167 1403 85 1547 65 L1554 77 1548 769 1536 783 1174 790 1163 775Z"/>
+    <mask id="windows"><path fill="white" d="M0 0h1600v900H0z"/><g fill="black"><use href="#left"/><use href="#center"/><use href="#right"/></g></mask>
+    <pattern id="cut" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M-2 13L9 2M6 17l7-7" fill="none" stroke="#e9cba1" stroke-opacity=".046" stroke-width="1.7"/></pattern>
+    <linearGradient id="mat" x2=".3" y2="1"><stop stop-color="#22202b"/><stop offset=".62" stop-color="#121018"/><stop offset="1" stop-color="#0b0910"/></linearGradient>
+    <linearGradient id="ink" x2=".22" y2="1"><stop stop-color="#28232b"/><stop offset="1" stop-color="#15121b"/></linearGradient>
+    <path id="desk" d="M450 428 Q604 374 795 368 Q986 369 1150 423 V807 H450Z"/>
+    <clipPath id="deskClip"><use href="#center"/></clipPath>
+  </defs>
+  <g clip-path="url(#deskClip)"><use href="#desk" fill="url(#ink)" stroke="#c3a57c" stroke-width="5"/><use href="#desk" fill="url(#cut)"/></g>
+  <g mask="url(#windows)"><path fill="url(#mat)" d="M0 0h1600v900H0z"/><path fill="url(#cut)" d="M0 0h1600v900H0z"/></g>
+  <g fill="none" stroke-linejoin="round">
+    <g stroke="#56464a" stroke-width="13"><use href="#left"/><use href="#center"/><use href="#right"/></g>
+    <g stroke="#cfb487" stroke-width="5"><use href="#left"/><use href="#center"/><use href="#right"/></g>
+    <g stroke-width="1.8" transform="translate(2 2)"><use href="#left" stroke="#e88896"/><use href="#center" stroke="#cabeb1"/><use href="#right" stroke="#96a7c6"/></g>
+  </g>
+</svg>

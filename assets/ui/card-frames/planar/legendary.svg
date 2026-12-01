@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M23 55L55 44L158 39L211 52L218 63V158L198 181L169 195L105 205H51L23 186Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+    <radialGradient id="glow-0"><stop stop-color="#ffca59" stop-opacity=".64"/><stop offset="1" stop-color="#ffca59" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-1"><stop stop-color="#ffdb89" stop-opacity=".46"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-2"><stop stop-color="#ffd98c" stop-opacity=".37"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#bb8c48"/>
+    <!-- The dark bands leave room for the bright orbit to read as a continuous form. -->
+      <path d="M0 8L49 16Q118 36 184 13L218 0H240V42L214 60L154 46L59 58L0 83Z" fill="#5b412d"/>
+      <path d="M0 184L25 180L51 200Q130 220 204 182L240 154V215L200 241H40L0 222Z" fill="#68482d"/>
+      <path d="M0 0H240V9L219 14L184 13L154 8H53L25 20L0 17Z" fill="#e6be73"/>
+      <path d="M0 90L10 82V190L0 203ZM240 50L229 62V152L240 142Z" fill="#f2ce83"/>
+  </g>
+  <path d="M23 55L55 44L158 39L211 52L218 63V158L198 181L169 195L105 205H51L23 186Z" fill="none" stroke="#ffe2a0" stroke-width="1.15" opacity=".73"/>
+  <!-- Two broad ribbons lock into the upper and lower edges of the aperture. -->
+      <path d="M0 43Q66 56 137 39Q202 25 240 0V18Q199 42 138 49Q62 49 0 69Z" fill="#d9b16c"/>
+      <path d="M0 54Q80 47 134 42Q197 37 240 9V15Q199 45 137 47Q67 50 0 63Z" fill="#dce4eb"/>
+      <path d="M119 39Q187 33 240 0V7Q190 38 119 43Z" fill="#fff1c9"/>
+      <path d="M0 208Q54 225 114 204Q170 203 205 174L240 137V165Q215 201 165 212Q94 239 0 224Z" fill="#c79752"/>
+      <path d="M0 212Q58 230 116 207Q177 198 208 177L240 144V153Q214 191 175 203Q99 235 0 222Z" fill="#dce4f1"/>
+      <path d="M0 218Q49 233 92 218Q114 211 131 210Q83 231 55 232L0 228Z" fill="#fff0c6"/>
+      <!-- The gold folds meet at the star, offset to the right of the spell art. -->
+      <path d="M170 209L189 183L207 176L218 148L240 131V151L225 175L226 188L204 198L196 216L180 221Z" fill="#d4aa61"/>
+      <path d="M170 209L189 183L207 176L194 200L180 221Z" fill="#efcb83"/>
+      <path d="M207 176L218 148L240 131L229 152L220 172L226 188L214 185Z" fill="#fff0c8"/>
+      <path d="M207 176L214 185L226 188L204 198L196 216L182 216L194 200Z" fill="#b57a32"/>
+      <path d="M211 162L215 175L228 173L218 181L222 192L213 186L202 194L205 183L194 179L207 177Z" fill="#fff2c2"/>
+      <path d="M211 170L213 178L221 177L215 181L216 187L211 183L204 187L207 181L202 180L209 178Z" fill="#fff6d9"/>
+      <path d="M29 186Q43 198 61 201M51 205Q68 208 81 205M147 19Q166 17 186 10" fill="none" stroke="#f8e4ae" stroke-width=".85" opacity=".76"/>
+      <path d="M176 19L178 24L183 26L178 28L176 34L174 29L170 27L174 25ZM25 197L27 202L33 203L28 206L26 212L24 207L19 205L24 203Z" fill="#fff0c2"/>
+      <circle cx="192" cy="20" r="1.65" fill="#f9e4a8"/>
+      <path fill="none" stroke-width="1.7" stroke-linecap="round" d="M178 196Q196 187 207 178L224 159M180 31Q206 25 228 12" stroke="#ffe29b"/>
+      <path fill="none" stroke-width="1.7" stroke-linecap="round" d="M202 181L218 177M208 171L213 189" stroke="#fff8d7"/>
+      <circle cx="46" cy="213" r="1.8" fill="#ffebc3"/>
+  <ellipse mask="url(#outside-art)" cx="211" cy="180" rx="35" ry="32" fill="url(#glow-0)"/>
+  <ellipse mask="url(#outside-art)" cx="194" cy="23" rx="43" ry="11" fill="url(#glow-1)"/>
+  <ellipse mask="url(#outside-art)" cx="47" cy="219" rx="43" ry="12" fill="url(#glow-2)"/>
+  <path d="M0 224L18 236V327L47 360H0ZM240 218L223 233V324L193 360H240Z" fill="#705027"/>
+    <path d="M0 325L21 346L47 360H26L0 342ZM240 321L216 344L193 360H211L240 335Z" fill="#ffe2a0" opacity=".57"/>
+    <path d="M12 240L22 230H213L228 245V329L207 353H31L12 334Z" fill="#473322" opacity=".65"/>
+    <path d="M18 241L29 232H210L222 244V328L204 349H35L18 330Z" fill="#fbefd6"/>
+    <path d="M18 241L29 232H210L222 244V266H18Z" fill="#705027"/>
+    <path d="M18 241L29 232H51L44 236H30L23 244V265H18Z" fill="#ffe2a0" opacity=".83"/>
+    <path d="M18 266H165L174 262H222V268H175L167 272H18Z" fill="#ffe2a0" opacity=".74"/>
+    <path d="M32 331L43 340H162L169 336H205M224 332L211 347" fill="none" stroke="#705027" opacity=".43"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

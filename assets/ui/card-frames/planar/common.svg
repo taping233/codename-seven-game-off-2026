@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M24 61 43 42H216V180L196 200H24Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#40372d"/>
+    <path d="M0 0H182L168 16H20L0 36ZM240 59V360H59L71 347H223V76Z" fill="#997b51"/>
+      <path d="M0 76 12 62V238L0 252ZM240 286 228 301V342L240 328Z" fill="#cbb481"/>
+      <path d="M20 21H150M218 223V311M25 346H58" stroke="#cbb481" opacity=".7"/>
+  </g>
+  <path d="M0 205 39 183H90L72 209H29L0 224Z" fill="#997b51"/>
+      <path d="M41 194l17-7 19 8-10 13-21 5-13-8Z" fill="#cbb481"/>
+      <path d="m41 202 25-9m-18 13 22-8" stroke="#40372d" opacity=".55"/>
+  <path d="M18 232H214L222 240V349H18Z" fill="#ece2cb"/>
+    <path d="M18 232H214L222 240V266H18Z" fill="#765939"/>
+    <path d="M22 238H211L217 244V344H22Z" fill="none" stroke="#40372d" opacity=".28"/>
+    <path d="M28 337H97L103 343H137L143 337H212" fill="none" stroke="#765939" opacity=".56"/>
+    <path d="m116 343 4-4 4 4-4 4Z" fill="#765939"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

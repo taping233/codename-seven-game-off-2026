@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M24 46L92 39H174Q199 40 214 62V138Q206 166 179 177L157 183Q139 195 108 194L62 204Q37 197 24 177Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#203b61"/>
+    <path d="M0 0H240V42L218 70Q196 47 174 43H88L21 55L0 76Z" fill="#354f80"/>
+      <path d="M0 0H148L123 10H58L32 19L0 24Z" fill="#5478a0"/>
+      <path d="M0 25L18 20V167L0 196Z" fill="#42698e"/>
+      <path d="M240 82L225 111V166L208 198L220 226H240Z" fill="#315577"/>
+  </g>
+  <path d="M24 46L92 39H174Q199 40 214 62V138Q206 166 179 177L157 183Q139 195 108 194L62 204Q37 197 24 177Z" fill="none" stroke="#bdeae5" stroke-width="1.15" opacity=".73"/>
+  <!-- The crest and its shadow meet the picture along the same rising curve. -->
+      <path d="M0 177Q19 174 34 190Q48 202 68 196L102 190Q133 197 159 180Q180 174 197 162Q220 148 223 122Q232 111 240 112V177Q218 197 193 200Q169 223 138 218Q111 234 83 226Q56 239 35 223L0 208Z" fill="#338596"/>
+      <path d="M0 185Q19 180 37 196Q49 209 71 200L103 194Q135 203 161 185Q186 180 201 166Q218 154 223 135Q229 121 240 119V143Q228 155 226 169Q209 194 181 198Q153 218 126 211Q96 226 76 216Q53 230 33 215Q13 203 0 205Z" fill="#83bcbf"/>
+      <path d="M0 186Q16 181 31 192Q40 205 57 204Q67 195 83 198Q93 190 104 194Q124 199 139 191Q148 185 160 185Q177 179 186 172Q191 166 199 168Q214 156 218 141Q225 123 240 119V127Q226 135 226 150Q222 169 203 177Q197 177 194 181Q181 184 165 192Q141 208 118 203Q108 199 96 202Q83 208 73 206Q60 216 49 213Q36 213 27 202Q17 191 0 195Z" fill="#e9e5df"/>
+      <path d="M0 209Q15 206 33 218Q52 233 77 220Q101 228 127 214Q145 217 158 211Q143 225 121 225Q101 234 81 229Q53 240 32 228L0 219Z" fill="#6284a9"/>
+      <path d="M190 192Q213 189 231 165M102 207Q124 214 145 205" fill="none" stroke="#d7eeea" stroke-width="1.1" opacity=".75"/>
+      <!-- The large bubble shares an edge with the rising foam. -->
+      <path d="M220 123A19 19 0 1 1 237 108Q233 117 226 125Z" fill="#63adb9"/>
+      <path d="M220 90A15 15 0 0 0 210 116Q217 121 222 117Q213 114 214 107Q216 98 229 98Q226 92 220 90Z" fill="#bbcdd7"/>
+      <path d="M206 99Q209 92 217 91M226 94L229 97" fill="none" stroke="#f2eee8" stroke-linecap="round" stroke-width="2"/>
+      <path d="M4 155A11 11 0 1 1 20 167Q11 172 4 165Z" fill="#6bb2be"/>
+      <path d="M6 156Q10 152 15 155Q8 157 9 164Q5 161 6 156Z" fill="#e7e7e4"/>
+      <circle cx="222" cy="61" r="5" fill="#82cbd1"/>
+      <path d="M219 61q1-3 4-3" stroke="#eeede9" stroke-linecap="round" fill="none"/>
+  <path d="M0 224L18 236V327L47 360H0ZM240 218L223 233V324L193 360H240Z" fill="#245170"/>
+    <path d="M0 325L21 346L47 360H26L0 342ZM240 321L216 344L193 360H211L240 335Z" fill="#bdeae5" opacity=".57"/>
+    <path d="M12 240L22 230H213L228 245V329L207 353H31L12 334Z" fill="#172d46" opacity=".65"/>
+    <path d="M18 241L29 232H210L222 244V328L204 349H35L18 330Z" fill="#e6f0ee"/>
+    <path d="M18 241L29 232H210L222 244V266H18Z" fill="#245170"/>
+    <path d="M18 241L29 232H51L44 236H30L23 244V265H18Z" fill="#bdeae5" opacity=".83"/>
+    <path d="M18 266H165L174 262H222V268H175L167 272H18Z" fill="#bdeae5" opacity=".74"/>
+    <path d="M32 331L43 340H162L169 336H205M224 332L211 347" fill="none" stroke="#245170" opacity=".43"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

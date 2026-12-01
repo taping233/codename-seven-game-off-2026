@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M22 39H176L216 72V151L188 169L165 184H90L22 159Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#172036"/>
+    <path d="M0 0H159L177 15H37L13 41V161L0 179Z" fill="#394f80"/>
+      <path d="M0 0H86L73 7H26L7 28V117L0 130Z" fill="#779eae"/>
+      <path d="M240 57V360H185L219 336V82Z" fill="#394f80"/>
+      <path d="M240 288L229 300V338L207 360H218L240 345Z" fill="#769ba9"/>
+  </g>
+  <!-- The ribbon changes direction under the rose and defines the lower aperture. -->
+      <path d="M0 148L90 184H155L183 173L159 200H87L0 167Z" fill="#7197b8"/>
+      <path d="M0 157L86 194H151L170 184L151 205H83L0 175Z" fill="#45698e"/>
+      <path d="M148 190L189 193L213 208L192 207L199 219L169 203L149 204Z" fill="#7197b8"/>
+      <path d="M147 192L170 188L189 193L174 204L154 201Z" fill="#283954"/>
+      <path d="M152 171Q145 160 157 151L168 150Q173 137 185 140L193 146Q209 141 214 154L213 163Q224 173 214 185L207 187Q201 201 188 197L181 193Q169 199 158 188L157 180Z" fill="#141a2c"/>
+      <path d="M157 151L170 150Q178 151 183 160Q170 159 161 169L152 171Q145 160 157 151Z" fill="#485676"/>
+      <path d="M168 150Q173 137 185 140L193 146L193 157L183 160Q178 150 168 150Z" fill="#343d59"/>
+      <path d="M193 146Q209 141 214 154L213 163L199 172L193 157Z" fill="#596683"/>
+      <path d="M213 163Q224 173 214 185L207 187L192 183L199 172Z" fill="#353f5f"/>
+      <path d="M207 187Q201 201 188 197L181 193L180 181L192 183Z" fill="#475676"/>
+      <path d="M181 193Q169 199 158 188L157 180L161 169L171 174L180 181Z" fill="#28344f"/>
+      <path d="M161 169Q168 159 183 160L193 157L199 172L192 183L180 181L171 174Z" fill="#222b43"/>
+      <path d="M171 171Q177 161 189 163L194 170L188 178L180 177L183 173L190 171L185 167L177 170Z" fill="#879ab1"/>
+      <path d="M153 177Q155 185 165 188M200 149Q207 150 211 155M37 178l30 12" stroke="#a6cddd" opacity=".55" fill="none"/>
+  <path d="M18 232H214L222 240V349H18Z" fill="#e3e6e4"/>
+    <path d="M18 232H214L222 240V266H18Z" fill="#394f80"/>
+    <path d="M22 238H211L217 244V344H22Z" fill="none" stroke="#172036" opacity=".28"/>
+    <path d="M28 337H97L103 343H137L143 337H212" fill="none" stroke="#394f80" opacity=".56"/>
+    <path d="m116 343 4-4 4 4-4 4Z" fill="#394f80"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

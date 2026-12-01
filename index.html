@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-battle-presentation="storybook">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  (() => {
+    if (window.sdtDesktop?.isDesktop || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      if (localStorage.getItem('sdt-reduce-motion') === '1' ||
+          localStorage.getItem('sdt-home-opening') === '0') return;
+    } catch { /* The system setting still applies without local storage. */ }
+    const root = document.documentElement;
+    root.dataset.homeOpeningPending = 'true';
+    setTimeout(() => { delete root.dataset.homeOpeningPending; }, 12000);
+  })();
+</script>
+<link rel="icon" type="image/webp" sizes="350x350" href="./assets/game-favicon-CP0deUGx.webp" />
+<!-- 星印先于航图和雪原出现。 -->
+<link rel="preload" as="image" href="./assets/ui/planar-fables/home-paper-planet.webp" />
+<link rel="preload" as="font" type="font/ttf" href="./assets/HarmonyOS_Sans_SC_Regular-DdsgBYS9.ttf" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/cascadia-code-400-4hOIIkUE.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/oxanium-latin-700-normal-l0hKEjh4.woff2" crossorigin />
+<title>卡牌的冬日猜想</title>
+<!-- 09-24 美术排版流水线：各界面增量层（子代理产出，主代理统一挂载；须在 ui-scale.css 之后） -->
+<!-- EXP: <link rel="stylesheet" href="css/cover-remaining.css" /> -->
+<link rel="preload" as="image" href="./assets/scenes/transitions-1021/layer-passage.webp" fetchpriority="low" />
+<link rel="preload" as="image" href="./assets/scenes/transitions-1021/loading.webp" fetchpriority="low" />
+  <script type="module" crossorigin src="./assets/js/index-WdhXbM4l.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/js/vendor-runtime-Bplpvbef.js">
+  <link rel="modulepreload" crossorigin href="./assets/js/game-card-catalog-DQItyWti.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BFLxzxhq.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <section class="panel" id="statsPanel">
+      <canvas id="miniMap" width="560" height="112" aria-label="已探明区域简图"></canvas>
+      <div class="stat stat-duo"><label>行动 · 价值</label>
+        <b><span id="statTurn">0</span><em class="duo-sep">/</em><span id="statValue" class="gold">¥0</span></b>
+      </div>
+    </section>
+
+    <section class="panel" id="devPanel" hidden>
+      <div id="devTools" class="dev-tools" hidden>
+        <div class="dev-battle-row">
+          <button id="devBattle" type="button">强制遭遇战</button>
+          <button id="devBoss" type="button">强制BOSS战</button>
+        </div>
+      </div>
+    </section>
+
+  </aside>
+
+  <main id="viewport">
+    <canvas id="game"></canvas>
+    <div class="map-volumetric-light" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="map-edge-light" aria-hidden="true">
+      <i style="--x:24%;--y:28%;--t:7s;--delay:-2s"></i>
+      <i style="--x:31%;--y:63%;--t:9s;--delay:-6s"></i>
+      <i style="--x:43%;--y:47%;--t:8s;--delay:-7s"></i>
+      <i style="--x:48%;--y:76%;--t:12s;--delay:-3s"></i>
+      <i style="--x:61%;--y:57%;--t:7s;--delay:-5s"></i>
+      <i style="--x:68%;--y:22%;--t:10s;--delay:-8s"></i>
+      <i style="--x:74%;--y:71%;--t:13s;--delay:-4s"></i>
+    </div>
+    <div id="layerBanner" aria-hidden="true">
+      <div class="lb-zh" id="layerBannerZh">—</div>
+      <div class="lb-en" id="layerBannerEn"></div>
+    </div>
+    <!-- 09-24 留言 #8：「已知区域 G」按键移除（G 键镜头总览保留，见 input.js camOverview） -->
+    <div id="topBtns">
+      <button id="btnLocate" title="镜头回到当前位置（F）">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+          <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div id="tooltip" hidden></div>
+    <div id="title" class="home-composed" role="region" aria-label="卡牌的冬日猜想">
+      <div class="home-cover-depth" aria-hidden="true">
+        <div class="home-cover-facets">
+          <span class="home-cover-facet home-cover-facet-west"></span>
+          <span class="home-cover-facet home-cover-facet-east"></span>
+          <span class="home-cover-facet home-cover-facet-seam"></span>
+        </div>
+        <div class="home-cover-collage"></div>
+        <div class="home-cover-ribbon">
+          <span class="home-cover-disc">
+            <span class="home-cover-inlay home-cover-inlay-west"><span class="home-cover-inlay-disc"></span></span>
+            <span class="home-cover-inlay home-cover-inlay-east"><span class="home-cover-inlay-disc"></span></span>
+            <span class="home-cover-planet-fragment home-cover-planet-light"></span>
+            <span class="home-cover-planet-fragment home-cover-planet-blue"></span>
+            <span class="home-cover-planet-fragment home-cover-planet-ivory"></span>
+          </span>
+          <span class="home-cover-orbit"></span>
+          <span class="home-cover-planet-fragment home-cover-planet-ring"></span>
+          <span class="home-cover-planet-fragment home-cover-orbit-detail home-cover-orbit-detail-silver"></span>
+          <span class="home-cover-planet-fragment home-cover-orbit-detail home-cover-orbit-detail-paper"></span>
+          <span class="home-cover-foreground"></span>
+          <span class="home-cover-planet-fragment home-cover-orbit-detail home-cover-orbit-detail-gold"></span>
+          <span class="home-cover-planet-fragment home-cover-corner home-cover-corner-sw"></span>
+          <span class="home-cover-planet-fragment home-cover-corner home-cover-corner-se"></span>
+        </div>
+      </div>
+      <div class="title-inner">
+        <h1 class="home-cover-title">
+          <img src="./assets/ui/planar-fables/home-card-winter-wordmark.webp" alt="卡牌的冬日猜想" width="1440" height="804" />
+        </h1>
+        <section class="home-command" aria-label="主菜单">
+        <nav class="home-primary" aria-label="城市入口">
+          <button class="home-plate home-start" id="mStart" aria-labelledby="homeStartLabel" aria-describedby="homeStartHint">
+            <span class="home-entry-underlay" aria-hidden="true"></span>
+            <span class="home-print-mount" aria-hidden="true"></span>
+            <span class="home-door" aria-hidden="true"><span class="home-door-ring"><span class="home-door-ring-gold"></span></span></span>
+            <span class="home-button-copy">
+              <span class="home-button-cn" id="homeStartLabel">进入游戏</span>
+              <span class="home-button-hint" id="homeStartHint" hidden>继续对局，或开启新档</span>
+            </span>
+            <span class="home-start-next" aria-hidden="true">
+              <span class="home-arrow planar-forward-arrow"></span>
+            </span>
+          </button>
+        </nav>
+        </section>
+        <aside class="home-support" aria-label="指南与收藏">
+        <nav class="home-secondary home-collection" aria-label="指南与照相馆">
+          <button class="home-plate home-guide" id="mGuide" aria-labelledby="homeGuideLabel" aria-describedby="homeGuideHint" disabled>
+            <span class="home-print-mount" aria-hidden="true"></span>
+            <span class="home-destination-art" aria-hidden="true"></span>
+            <span class="home-button-copy">
+              <span class="home-button-cn" id="homeGuideLabel">生存指南</span>
+              <span class="home-button-hint" id="homeGuideHint">由于工期问题 此处暂未开放</span>
+            </span>
+            <span class="planar-forward-arrow" aria-hidden="true"></span>
+          </button>
+          <button class="home-plate home-library" id="btnCardLib" aria-labelledby="homeStudioLabel" aria-describedby="homeStudioHint">
+            <span class="home-print-mount" aria-hidden="true"></span>
+            <span class="home-destination-art" aria-hidden="true"></span>
+            <span class="home-button-copy">
+              <span class="home-button-cn" id="homeStudioLabel">照相馆</span>
+              <span class="home-button-hint" id="homeStudioHint" hidden>查阅卡牌图鉴与收藏</span>
+            </span>
+            <span class="planar-forward-arrow" aria-hidden="true"></span>
+          </button>
+        </nav>
+        </aside>
+        <nav class="home-secondary home-system" aria-label="系统工具">
+          <button class="home-plate home-settings" id="mSettings" title="设置">
+
+            <span class="home-button-copy"><span class="home-button-cn">设置</span></span>
+          </button>
+          <button class="home-plate home-makers" id="mCredits" title="制作名单" aria-haspopup="dialog" aria-controls="homeCredits">
+
+            <span class="home-button-copy"><span class="home-button-cn">制作名单</span></span>
+          </button>
+          <button class="home-plate home-exit" id="btnTitleExit" title="退出游戏" aria-label="退出游戏">
+
+            <span class="home-button-copy"><span class="home-button-cn">退出游戏</span></span>
+          </button>
+        </nav>
+        <footer class="home-footer">
+          <div class="home-tools">
+            <button class="home-tool" id="btnTitleMute" aria-label="静音" aria-pressed="false">
+              <svg class="home-microphone" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path fill="#ead4a2" d="M34 40 17 43 7 50l1 7 8 2 10-7-6 9-12 1-6-5v-8l11-9 27-7Z"/>
+                <path fill="#923f32" d="m32 29 9 7-19 21-7 1-1-5Z"/>
+                <path fill="#e4a551" d="m30 30 8 5-19 20-5 1 1-6Z"/>
+                <path fill="#f4d39b" d="m29 33 4 3-13 13-5 1Z"/>
+                <path fill="#2f2525" d="M31 10 42 4l12 4 4 10-5 12-13 12-11-1-8-8 1-11Z"/>
+                <path fill="#714234" d="M42 4 54 8l4 10-5 12-13 12-11-1 16-18 5-11Z"/>
+                <path fill="#e5a451" d="M31 10 42 4l8 4-11 5-9 10-9 10 1-11Z"/>
+                <path fill="#faecd0" d="m35 14 12 7-3 4-12-7Zm-5 7 12 7-4 4-12-7Zm-5 7 11 7-4 4-9-6Z"/>
+                <path class="home-microphone-waves" fill="#f4cf88" d="m57 6 3 1 3 6v7l-4 3 1-9Z"/>
+                <g class="home-microphone-slash">
+                  <path fill="#6d2d24" d="m15 13 7-5 35 41-7 6Z"/>
+                  <path fill="#e06845" d="m12 12 6-5 36 41-6 5Z"/>
+                  <path fill="#f4dbb1" d="m12 12 2-2 36 41-2 2Z"/>
+                </g>
+              </svg>
+              <span class="home-sound-state" aria-hidden="true">已静音</span>
+            </button>
+          </div>
+        </footer>
+        <dialog class="home-credits-dialog" id="homeCredits" aria-labelledby="homeCreditsTitle">
+          <form method="dialog"><button class="home-credits-back" aria-label="返回主页"><span aria-hidden="true">←</span> 返回主页</button></form>
+          <header class="credits-heading"><h2 id="homeCreditsTitle">制作名单</h2></header>
+          <h3 class="credits-section-title">制作团队 <span class="credits-team-progress" role="status"></span></h3>
+          <dl class="home-makers-list">
+            <div><dt>UI</dt><dd><button class="credit-member" type="button" aria-pressed="false">
+                <span class="credit-emblem-frame" aria-hidden="true">
+                  <svg class="credit-emblem credit-emblem-default" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#536bc3" d="m3 7 17 10 7-11 1 13 7 1-10 6-9 9 1-10-9-1z"/><path fill="#243450" d="m3 7 14 18 7-4z"/><path fill="#efbd68" d="m33 18 5 2-5 2z"/><circle cx="30" cy="18" r="1.8" fill="#243450"/>
+                  </svg>
+                  <svg class="credit-emblem credit-emblem-pressed" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#536bc3" d="M3 7 20 17 27 6l1 13 7 1-10 6-9 9 1-10-9-1z"/>
+                    <path fill="#7085d4" d="M20 17 12 2l15 4 1 13-4 3z"/>
+                    <path fill="#243450" d="M3 7 17 25l7-4L6 4z"/><path fill="#9dafe8" d="m6 4 18 17-4-4z"/>
+                    <path fill="#efbd68" d="m33 18 5 2-5 2z"/><circle cx="30" cy="18" r="1.8" fill="#243450"/>
+                  </svg>
+                </span>白鸽
+              </button></dd></div>
+            <div><dt>游戏设计师</dt><dd><button class="credit-member" type="button" aria-pressed="false">
+                <span class="credit-emblem-frame" aria-hidden="true">
+                  <svg class="credit-emblem credit-emblem-default" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#fff" stroke="#8793a6" stroke-width="1.2" stroke-linejoin="round" d="m20 3 16 9-16 10L4 12z"/>
+                    <path fill="#cad3df" d="m4 12 16 10v15L4 28z"/>
+                    <path fill="#e6ebef" d="m20 22 16-10v16l-16 9z"/>
+                    <g fill="#28354c"><ellipse cx="20" cy="12" rx="3.3" ry="2"/><circle cx="9" cy="20" r="2.1"/><circle cx="15" cy="29" r="2.1"/><circle cx="24" cy="29" r="1.9"/><circle cx="28" cy="24" r="1.9"/><circle cx="32" cy="19" r="1.9"/></g>
+                  </svg>
+                  <svg class="credit-emblem credit-emblem-pressed" viewBox="0 0 40 40" focusable="false">
+                    <g transform="rotate(15 20 20)">
+                      <path fill="#fff" stroke="#8793a6" stroke-width="1.2" stroke-linejoin="round" d="m20 3 16 9-16 10L4 12z"/>
+                      <path fill="#cad3df" d="m4 12 16 10v15L4 28z"/><path fill="#aebee7" d="m20 22 16-10v16l-16 9z"/>
+                      <g fill="#28354c"><ellipse cx="15" cy="10" rx="2.6" ry="1.5"/><ellipse cx="25" cy="14" rx="2.6" ry="1.5"/><circle cx="9" cy="20" r="2.1"/><circle cx="15" cy="29" r="2.1"/><circle cx="24" cy="29" r="1.9"/><circle cx="28" cy="24" r="1.9"/><circle cx="32" cy="19" r="1.9"/></g>
+                    </g>
+                    <path d="m3 32 4 3m-5 0 3 3" stroke="#536bc3" stroke-width="1.1" stroke-linecap="round"/>
+                  </svg>
+                </span>创
+              </button></dd></div>
+            <div><dt>美术</dt><dd><button class="credit-member" type="button" aria-pressed="false">
+                <span class="credit-emblem-frame" aria-hidden="true">
+                  <svg class="credit-emblem credit-emblem-default" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#536bc3" d="M4 27a14 14 0 0 0 24 5C17 35 10 27 11 18c-4 2-6 5-7 9Z"/>
+                    <path fill="#243450" d="M14 23 32 4q3-3 5-1t-1 5L21 28Z"/><path fill="#efbd68" d="m14 23 5-5 7 5-5 5z"/>
+                    <path fill="#c86d5a" d="M21 27c0 7-7 9-13 6 4-1 2-6 6-8 3-2 5 0 7 2Z"/>
+                  </svg>
+                  <svg class="credit-emblem credit-emblem-pressed" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#536bc3" d="M4 27a14 14 0 0 0 24 5C17 35 10 27 11 18c-4 2-6 5-7 9Z"/>
+                    <path fill="#7085d4" d="M5 29q8 11 22 5-7 5-17 4L3 34z"/>
+                    <g transform="rotate(21 17 27)">
+                      <path fill="#243450" d="M14 23 32 4q3-3 5-1t-1 5L21 28Z"/><path fill="#efbd68" d="m14 23 5-5 7 5-5 5z"/>
+                      <path fill="#c86d5a" d="M21 27c0 7-7 9-13 6 4-1 2-6 6-8 3-2 5 0 7 2Z"/>
+                    </g>
+                    <circle fill="#c86d5a" cx="4" cy="22" r="1.4"/><circle fill="#efbd68" cx="7" cy="17" r="1.8"/>
+                  </svg>
+                </span>好想睡觉困
+              </button></dd></div>
+            <div><dt>音乐音效</dt><dd><button class="credit-member" type="button" aria-pressed="false">
+                <span class="credit-emblem-frame" aria-hidden="true">
+                  <svg class="credit-emblem credit-emblem-default" viewBox="0 0 40 40" focusable="false">
+                    <path d="M4 23v-4a16 16 0 0 1 32 0v4" fill="none" stroke="#293858" stroke-width="3.5"/>
+                    <path fill="#edbe77" d="m9 12 8 5h7l7-5v13q-1 10-11 10T9 25z"/><path d="m13 23 4 2 3-2m2 0 3 2 3-2" fill="none" stroke="#293858" stroke-width="2"/>
+                    <g fill="#5266ad"><rect x="2" y="19" width="7" height="12" rx="3"/><rect x="31" y="19" width="7" height="12" rx="3"/></g>
+                  </svg>
+                  <svg class="credit-emblem credit-emblem-pressed" viewBox="0 0 40 40" focusable="false">
+                      <path d="M4 23v-4a16 16 0 0 1 32 0v4" fill="none" stroke="#293858" stroke-width="3.5"/>
+                    <path fill="#edbe77" d="m9 12 8 5h7l7-5v13q-1 10-11 10T9 25z"/><g fill="#293858"><ellipse cx="16" cy="24" rx="1.6" ry="2.2"/><ellipse cx="25" cy="24" rx="1.6" ry="2.2"/><path d="m18 29 2 2 2-2z"/></g>
+                    <g fill="#5266ad"><rect x="2" y="19" width="7" height="12" rx="3"/><rect x="31" y="19" width="7" height="12" rx="3"/></g>
+                    <path d="m3 12-2 4m34-4 2 4M10 5l2 2m19-2-2 2" fill="none" stroke="#536bc3" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                </span>冥想猫猫
+              </button></dd></div>
+            <div><dt>制作人</dt><dd><button class="credit-member" type="button" aria-pressed="false">
+                <span class="credit-emblem-frame" aria-hidden="true">
+                  <svg class="credit-emblem credit-emblem-default" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#aab4c9" d="M20 9C9-3 4 6 7 15c2 8-1 13-5 16 9 4 14-3 13-10z"/>
+                    <path fill="#e5e9f2" d="M17 8C9 0 7 7 9 15c3 8 1 12-3 16 8-3 8-10 7-16z"/>
+                    <path fill="#536bc3" d="m15 9-8-5 1 9 6-1-4 8 5-3 2-6 6-5z"/>
+                    <path fill="#28364e" d="M12 38q0-8 8-10h6q6 2 8 10l-8-2-4 3-6-3z"/>
+                    <path fill="#aab4c9" d="M10 23C8 13 17 7 25 9s12 9 9 19l-4 5-3-4-12 3z"/>
+                    <path fill="#f4d8bf" d="M14 20q2-6 10-7l8 6-1 7q-2 7-10 7-8-2-8-9z"/>
+                    <path fill="#f4f3ee" d="M10 26C7 14 14 8 23 9q12-1 12 13-7-2-9-9-2 7-12 9l-1 7z"/>
+                    <path fill="#324c80" d="M16 23q2-2 5 0l-1 4h-3zm10-1q2-2 5 0l-1 4h-3z"/>
+                    <path fill="#a35b52" d="M21 28q3 1 5-1-1 5-5 1Z"/>
+                    <path fill="#26334b" d="m15 11 14-1v2l-14 1z"/>
+                    <g fill="#28354a"><circle cx="18" cy="11" r="3.8"/><circle cx="27" cy="10" r="3.8"/></g>
+                    <path fill="#536076" d="m15 10 3-2 1 1-3 2zm9-1 3-2 1 1-3 2z"/>
+                  </svg>
+                  <svg class="credit-emblem credit-emblem-pressed" viewBox="0 0 40 40" focusable="false">
+                    <path fill="#aab4c9" d="M20 9C9-3 4 6 7 15c2 8-1 13-5 16 9 4 14-3 13-10z"/>
+                    <path fill="#e5e9f2" d="M17 8C9 0 7 7 9 15c3 8 1 12-3 16 8-3 8-10 7-16z"/>
+                    <path fill="#536bc3" d="m15 9-8-5 1 9 6-1-4 8 5-3 2-6 6-5z"/>
+                    <path fill="#28364e" d="M12 38q0-8 8-10h6l5 3 4-8 4 2-5 13-8-2-4 3-6-3z"/>
+                    <path fill="#aab4c9" d="M10 23C8 13 17 7 25 9s12 9 9 19l-4 5-3-4-12 3z"/>
+                    <path fill="#f4d8bf" d="M14 20q2-6 10-7l8 6-1 7q-2 7-10 7-8-2-8-9z"/>
+                    <path fill="#f4f3ee" d="M10 26C7 14 14 8 23 9q12-1 12 13-7-2-9-9-2 7-12 9l-1 7z"/>
+                    <path fill="#324c80" d="M16 23q2-2 5 0l-1 4h-3zm10-1q2-2 5 0l-1 4h-3z"/>
+                    <path fill="#a35b52" d="M21 28q3 1 5-1-1 5-5 1Z"/>
+                    <path fill="#26334b" d="m15 11 14-1v2l-14 1z"/>
+                    <g fill="#28354a"><circle cx="18" cy="11" r="3.8"/><circle cx="27" cy="10" r="3.8"/></g>
+                    <path fill="#a5d3f1" d="m14.5 11 4.3-3 2 1-4.1 3.7zm9-1 4.3-3 2 1-4.1 3.7z"/>
+                    <path fill="#f4d8bf" d="m34 24 1-5 2-2 2 1-1 7z"/><path fill="#efbd68" d="m35 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+                  </svg>
+                </span>太平
+              </button></dd></div>
+          </dl>
+          <section class="credits-models" aria-labelledby="creditsModelsTitle">
+          <h3 class="credits-section-title" id="creditsModelsTitle">额外感谢</h3>
+          <ul class="credits-extra-thanks" aria-labelledby="creditsModelsTitle">
+            <li>Gpt</li><li>Glm</li><li>Mimo</li><li>Claude</li><li>Deepseek</li>
+          </ul>
+          </section>
+        </dialog>
+        <div id="warmupTip" hidden aria-live="polite">
+          <div class="warmup-head"><span class="warmup-spark" aria-hidden="true">❄</span>首用资源准备中 <b id="warmupNum">0/0</b></div>
+          <div class="warmup-reason">正在准备通用卡框与常见场景</div>
+          <div class="warmup-track"><div id="warmupBar"></div></div>
+        </div>
+        <p class="title-ver" hidden>ASCENSION COUNCIL · <span id="gameVersion">v…</span></p>
+      </div>
+      <!-- 开发者节点测试面板：仅「设置 → 开发者模式」开启后可见，一键跳到各类节点
+           （隐藏 = 普通玩家看不到；测试局不占档位、不写存档） -->
+      <div id="titleDev" class="title-dev" hidden>
+        <div class="td-head"><span>[[icon:tools]] 节点测试</span></div>
+        <div class="td-grid">
+          <button type="button" data-dev-node="battle">遭遇战</button>
+          <button type="button" data-dev-node="boss">BOSS 战</button>
+          <button type="button" data-dev-node="shop">商店</button>
+          <button type="button" data-dev-node="event">事件</button>
+          <button type="button" data-dev-node="chest-small">小型物资箱</button>
+          <button type="button" data-dev-node="chest-medium">密封物资箱</button>
+          <button type="button" data-dev-node="chest-large">军用保险柜</button>
+          <button type="button" data-dev-node="fire">火堆</button>
+          <button type="button" data-dev-node="altar">祭坛</button>
+        </div>
+        <p class="td-tip">开发者模式专属 · 测试局不写入存档</p>
+      </div>
+    </div>
+    <div id="sugLayer" role="dialog" aria-modal="true" aria-labelledby="sugHead" aria-describedby="sugWhere" tabindex="-1" hidden>
+      <div class="sug-panel ui-dialog-panel">
+        <h3 class="sug-head" id="sugHead">记录试玩反馈</h3>
+        <p class="sug-where" id="sugWhere" role="status" aria-live="polite"></p>
+        <p class="sug-tip">只保存在当前浏览器，不会自动发送。保存后请到留言信箱点击「全部导出」或「导出此条」，再把 JSON 交给制作者。</p>
+        <label class="sug-label" for="sugText">反馈正文（必填）</label>
+        <textarea id="sugText" class="sug-textarea" rows="6" maxlength="2000"
+          placeholder="例如：这个按钮太小，容易误触……"></textarea>
+        <label class="sug-label" for="sugSteps">复现步骤（可选）</label><textarea id="sugSteps" class="sug-textarea sug-small" maxlength="1200"></textarea>
+        <label class="sug-label" for="sugExpected">期望结果（可选）</label><textarea id="sugExpected" class="sug-textarea sug-small" maxlength="800"></textarea>
+        <label class="sug-label" for="sugActual">实际结果（可选）</label><textarea id="sugActual" class="sug-textarea sug-small" maxlength="800"></textarea>
+        <div class="sug-btns">
+          <button type="button" class="ui-control" data-ui-action="secondary" id="sugCancelBtn"><span class="ui-control-label">返回</span> <i class="en">BACK</i></button>
+          <button type="button" class="ui-control" data-ui-action="primary" id="sugSaveBtn"><span class="ui-control-label">保存</span> <i class="en">SAVE</i></button>
+        </div>
+      </div>
+    </div>
+    <div id="exitScr" hidden>
+      <div class="title-inner">
+        <p class="exit-msg">信号已断开。</p>
+        <button class="menu-btn" id="mBack">重 新 进 入</button>
+      </div>
+    </div>
+    <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" tabindex="-1" hidden>
+      <div class="card">
+        <button id="ovCloseX" class="ov-x" aria-label="关闭" hidden>×</button>
+        <h2 id="ovTitle"></h2>
+        <div id="ovBody"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // 启动看护：3s 未就绪显示中性提示，12s 后提示耗时较长，继续等待晚就绪自愈。
+  // SDT 命名空间早于完整启动创建；标题控件已绑定且游戏离开 boot 才视为就绪。
+  // SCRIPT/LINK 的真实资源错误单独报告，不被慢启动提示或就绪检查抹掉。
+  (function () {
+    var bar = null;
+    var barTone = null;
+    var guardTimer = null;
+    var started = Date.now();
+    function removeBar() {
+      if (bar && bar.isConnected) bar.remove();
+      bar = null;
+    }
+    function stopTimer() {
+      if (guardTimer !== null) clearInterval(guardTimer);
+      guardTimer = null;
+    }
+    function stopGuard() {
+      stopTimer();
+      window.removeEventListener('error', onResourceError, true);
+      window.removeEventListener('pagehide', dismiss);
+    }
+    function dismiss() {
+      removeBar();
+      stopGuard();
+    }
+    function showBar(text, tone, closable) {
+      if (barTone === tone) return;         // 只在提示阶段改变时更新，不每 400ms 重建
+      removeBar();
+      barTone = tone;
+      var el = document.createElement('div');
+      el.textContent = text;
+      el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;'
+        + 'display:flex;align-items:center;gap:12px;width:max-content;max-width:min(92vw,680px);box-sizing:border-box;'
+        + 'padding:10px 14px;border-radius:0;'
+        + (tone === 'fail'
+            ? 'background:#502e34;color:#fff0dc;border:1px solid #b77a6d;border-left:5px solid #e4a58b;'
+            : tone === 'slow'
+              ? 'background:#ecdbb7;color:#3e2c25;border:1px solid #a58666;border-left:5px solid #9f623f;'
+              : 'background:#e9dec4;color:#2d3026;border:1px solid #a48b6c;border-left:5px solid #537262;')
+        + 'overflow-wrap:anywhere;font:600 14px/1.55 system-ui,sans-serif;box-shadow:4px 4px #80604a,8px 8px #21182087';
+      if (closable) {
+        var close = document.createElement('button');
+        close.textContent = '×';
+        close.setAttribute('aria-label', '收起启动提示');
+        close.style.cssText = 'flex:0 0 40px;min-height:40px;padding:0;background:transparent;border:1px solid currentColor;border-radius:0;color:inherit;font:inherit;cursor:pointer';
+        close.addEventListener('click', dismiss);
+        el.appendChild(close);
+      }
+      document.body.appendChild(el);
+      bar = el;
+    }
+    function onResourceError(e) {
+      if (e && e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+        stopTimer();                       // 已证实失败，不再用计时或就绪覆盖它
+        showBar('资源加载失败——请刷新页面重试', 'fail', true);
+      }
+    }
+    window.addEventListener('error', onResourceError, true);
+    window.addEventListener('pagehide', dismiss);
+    guardTimer = setInterval(function () {
+      var sdt = window.SDT;
+      var title = document.getElementById('title');
+      if (sdt && sdt.game && sdt.game.state && sdt.game.state !== 'boot'
+          && title && title.dataset.controlsBound === 'true') {
+        removeBar();                       // 晚就绪也撤条停表，真实资源错误仍可报告
+        stopTimer();
+        return;
+      }
+      var elapsed = Date.now() - started;
+      if (elapsed >= 12000) {
+        showBar('加载耗时较长——仍在等待启动完成；可继续稍候，或刷新页面重试', 'slow', true);
+      } else if (elapsed >= 3000) {
+        showBar('资源加载中……首次启动需要预热美术素材，请稍候', 'wait', false);
+      }
+    }, 400);
+  })();
+</script>
+<dialog id="homeOpening" class="home-opening" aria-label="首页开场">
+  <button class="home-opening-skip" type="button" aria-label="跳过开场"></button>
+</dialog>
+</body>
+</html>
