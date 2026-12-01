@@ -1,0 +1,47 @@
+/* 导航触碰反馈唯一来源，沿用成就陈列室返回键的石墨变色。
+   只改变反馈，不统一页面定位/尺寸，不覆盖危险操作和主行动按钮。 */
+:root {
+  --nav-touch-bg: #50544f;
+  --nav-touch-pressed: #353a38;
+  --nav-touch-text: #ffffff;
+  --nav-touch-in: var(--motion-hover-in, 220ms);
+  --nav-touch-out: var(--motion-hover-out, 320ms);
+  --nav-touch-down: var(--motion-press, 90ms);
+}
+:is(#overlay#overlay#overlay, #topBtns#topBtns#topBtns, #cardZoom#cardZoom#cardZoom, #homeCredits#homeCredits#homeCredits)
+:is(.archive-back, .battle-settings-back, .ak-back-tl, .ag-back, .bg-back, .hub-back, .pg-back, .sugin-exit, .studio-exit, .home-credits-back, .ag-detail-close, .bg-reader-close, .shop-detail-close, .cz-close, .ov-x, .pg-close, #btnHelp, #btnMute):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){
+& {
+  --nav-touch-time: var(--nav-touch-out);
+  transition-property: background-color, color, border-color, box-shadow !important;
+  transition-duration: var(--nav-touch-time) !important;
+  transition-timing-function: var(--motion-ease-enter, ease-out) !important;
+}
+&:is(:hover, :focus-visible) {
+  --nav-touch-time: var(--nav-touch-in);
+  background: var(--nav-touch-bg) !important;
+  color: var(--nav-touch-text) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+&:active {
+  --nav-touch-time: var(--nav-touch-down);
+  background: var(--nav-touch-pressed) !important;
+  color: var(--nav-touch-text) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}}
+body.reduce-motion {
+  --nav-touch-in: 0s;
+  --nav-touch-out: 0s;
+  --nav-touch-down: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nav-touch-in: 0s;
+    --nav-touch-out: 0s;
+    --nav-touch-down: 0s;
+  }
+}
+.navigation-exit-icon { display: block; flex: none; filter: drop-shadow(0 1px 1px #141820b3); }

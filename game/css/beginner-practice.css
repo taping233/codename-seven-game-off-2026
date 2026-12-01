@@ -1,0 +1,78 @@
+/* The spotlight follows the original control and lets clicks and drags pass through. */
+#viewport .run-guide-focus {
+  position: absolute;
+  z-index: 29;
+  box-sizing: border-box;
+  border: 3px solid #ffe293;
+  border-radius: 9px;
+  box-shadow: 0 0 0 250vmax #08111d88, 0 0 16px 4px #f9c955b3;
+  pointer-events: none;
+}
+#viewport .run-guide-focus[data-shape='node'] { border-radius: 50%; }
+.run-guide-focus::after {
+  --arrow-angle: 0deg;
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 44px;
+  background: #ffe293;
+  clip-path: polygon(32% 0, 68% 0, 68% 53%, 100% 53%, 50% 100%, 0 53%, 32% 53%);
+  rotate: var(--arrow-angle);
+}
+.run-guide-focus[data-arrow='above']::after { bottom: calc(100% + 5px); left: calc(50% - 20px); }
+.run-guide-focus[data-arrow='below']::after { top: calc(100% + 5px); left: calc(50% - 20px); --arrow-angle: 180deg; }
+.run-guide-focus[data-arrow='left']::after { right: calc(100% + 5px); top: calc(50% - 22px); --arrow-angle: -90deg; }
+.run-guide-focus[data-arrow='right']::after { left: calc(100% + 5px); top: calc(50% - 22px); --arrow-angle: 90deg; }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) .run-guide-focus::after { animation: runGuideArrowNudge 1.25s ease-in-out infinite; }
+}
+@keyframes runGuideArrowNudge { 50% { transform: translateY(-7px); } }
+
+#viewport .run-guide {
+  --guide-mark: url('../assets/ui/planar-fables/base-layer-planet.webp');
+  --guide-edge: #edcc7c;
+  position: absolute;
+  top: 12%;
+  left: 24px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  width: min(460px, 35%);
+  padding: 10px 16px 10px 8px;
+  column-gap: 10px;
+  color: #f3edda;
+  background: linear-gradient(115deg, #2c4767 0 16%, #1a2c40 16% 100%);
+  border-left: 4px solid var(--guide-edge);
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 14px, 100% 100%, 0 100%);
+  text-align: left;
+  line-height: 1.35;
+  pointer-events: none;
+}
+#viewport .run-guide[data-placement='right'] { right: 24px; left: auto; }
+#viewport .run-guide[data-topic='battle'] { top: 16%; --guide-mark: url('../assets/ui/planar-fables/base-layer-beacon.webp'); }
+#viewport .run-guide[data-dock='bottom'] { top: auto; bottom: 8%; }
+#viewport .run-guide:is([data-topic='loot'],[data-topic='entry']) { --guide-mark: url('../assets/ui/planar-fables/base-layer-moon.webp'); }
+#viewport .run-guide:is([data-topic='exit'],[data-topic='extract']) { --guide-mark: url('../assets/ui/planar-fables/base-layer-beacon.webp'); }
+.run-guide-art {
+  grid-row: 1 / -1;
+  min-height: 60px;
+  background: url('../assets/ui/planar-fables/base-layer-orbit.webp') center 56% / 98% auto no-repeat,
+    var(--guide-mark) center 42% / 76% auto no-repeat;
+}
+.run-guide-text small { display: block; color: #edcc7c; font-size: 17px; letter-spacing: .09em; }
+.run-guide-text strong { display: block; margin-block: 3px; font: 750 28px/1.26 var(--planar-serif, serif); }
+.run-guide-text p { margin: 4px 0; font: 500 24px/1.4 var(--font-ui); color: #f4f0e4; }
+#viewport .run-guide-hide {
+  grid-column: 2;
+  justify-self: end;
+  padding: 4px 15px 4px 10px;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  background: #d6dddc;
+  color: #25384b;
+  font: 650 18px/1.4 var(--font-ui);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#viewport .run-guide-hide:is(:hover,:focus-visible) { background: #f5d681; color: #101e2f; }

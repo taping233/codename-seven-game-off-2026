@@ -1,0 +1,423 @@
+/* 职责拆分自 base.css；保持原始级联顺序。 */
+/* ---------------- 场景演出（落脚触发：不同格子不同场景 + 对话） ---------------- */
+#overlay .card.scene{
+  & { width: min(680px, 92%); padding: 0; overflow: hidden; }
+  &::before,
+& > h2 { display: none; }}
+  .scene { position: relative; text-align: center; padding: 44px 38px 26px; overflow: hidden;
+    background: linear-gradient(180deg, #1d1d1d, #121212); }
+.scene-ops{
+  & { position: relative; margin-top: 17px; min-height: 40px; }
+  & .ov-btn { padding: 10px 38px; font-size: 14px; letter-spacing: 3px; }}
+  /* 场景内容级联浮现：innerHTML 重建后自动重播，从上到下依次入场 */
+.scene{
+  & .scene-ops {
+    animation: sceneItemIn .42s cubic-bezier(.22,1,.36,1) backwards; }
+  & .scene-ops { animation-delay: .32s; }}
+  @keyframes sceneItemIn { from { opacity: 0; transform: translateY(12px); } }
+  /* 节点抵达 / 战斗胜利短过场：复用场景背景，共用场景壳与背景。 */
+.flow-transition{
+  & { min-height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; isolation: isolate; cursor: pointer; letter-spacing: .08em; }
+  &::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(12,12,12,.2), rgba(7,7,7,.82) 78%); }
+  & > * { z-index: 2; }}
+  /* 卡背绘图由现有 hb-* 编号选择，收藏解锁和各场景尺寸沿用原机制。 */
+.hs-back{
+  & { position: absolute; inset: 0; border-radius:0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(237,237,237,.14), inset 0 0 12px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.45); }
+  &::before { content: none; position: absolute; inset: 3px; border: 1px solid rgba(237,237,237,.28);
+    border-radius:0; pointer-events: none; z-index: 2; }
+  & .hsb-emblem { display: none; position: relative; z-index: 3; font-family: var(--serif); font-weight: 800;
+    line-height: 1; opacity: .95; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+  & .hsb-shine { display: none; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(244,244,244,.15) 46%, transparent 60%); }
+  /* 七款完整手绘卡背；图片包含主题纹章与边框。 */
+  &.hb-classic { background: url("../assets/card-backs/classic.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }
+  &.hb-wolf { background: url("../assets/card-backs/wolf.webp?v=cardbacks-planar-fox-20261126") center / 100% 100% no-repeat; }
+  &.hb-coin { background: url("../assets/card-backs/coin.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }
+  &.hb-vault { background: url("../assets/card-backs/vault.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }
+  &.hb-boss { background: url("../assets/card-backs/boss.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }
+  &.hb-altar { background: url("../assets/card-backs/altar.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }
+  &.hb-pet { background: url("../assets/card-backs/pet.webp?v=cardbacks-planar-20261126") center / 100% 100% no-repeat; }}
+
+  /* ============ 背包卡牌 3D：翻面（双击看卡背）+ 拖拽 ============ */
+.bag-slot{
+  & .mini-btn { flex: 0 0 auto; }   /* 格内按钮不随纵向 flex 拉伸 */
+  &.dragging { opacity: .32; border-style: dashed; }
+  &.drop-here { border-color: #c4c4c4 !important;
+    box-shadow: 0 0 0 2px rgba(196,196,196,.55), 0 0 16px rgba(196,196,196,.4); }}
+  /* 拖拽浮影：真实卡面 + 跟随速度的 3D 姿态 */
+  .bag-ghost { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; perspective: 760px; }
+  .bag-ghost-3d { transform: translate(-50%, -62%); will-change: transform;
+    filter: drop-shadow(0 22px 26px rgba(0,0,0,.6)); }
+  .bag-ghost .hs-card { font-size: 13px; }
+
+  /* ============ 战斗牌库/弃牌堆的实体卡背 ============ */
+.bt-pilecard{
+  & { position: relative; display: inline-block; width: 24px; height: 34px; margin-right: 7px;
+    vertical-align: -11px; }
+  & .hs-back { border-radius:0; box-shadow: inset 0 0 0 1px rgba(237,237,237,.14), 0 2px 5px rgba(0,0,0,.5); }
+  & .hs-back::before { inset: 2px; }
+  & .hsb-emblem { font-size: 12px; }
+  &.down { transform: rotate(-8deg); opacity: .9; }}
+
+  /* ============ 基地成就页 · 卡背图鉴 ============ */
+
+  /* ============ v0.25 开搜刮点动画 ============ */
+  @keyframes chestFlyIn { 0% { transform: translateY(70px) translateX(14px) rotate(-10deg) scale(.5); opacity: 0; }
+    60% { transform: translateY(-8px) rotate(2deg) scale(1.06); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  /* 搜刮点卡描述与币值角标（2026-09-25 审计 P0-1）：desc 限高防溢出卡底；
+     币值角标收进卡内（cards.css 负偏移挂在卡外，压住描述末行） */
+  /* 开出行提示图标与数字间距（2026-09-25 审计 P1-4）：币图标贴数字被读成「0 1 币」 */
+
+  /* ============ v0.25 事件卡揭晓（杀戮尖塔式：标题 + 叙事 + 左立绘 + 右选项条） ============ */
+.evt-opt{
+  & { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left;
+    position: relative; padding: 15px 40px 15px 22px; border-radius:0; border: 1.5px solid rgba(170,174,177,.3); color: inherit;
+    background: linear-gradient(180deg, rgba(46,46,46,.92), rgba(30,30,30,.92));
+    cursor: pointer; transition: background-color .16s, border-color .16s, box-shadow .16s, transform .16s; font-family: inherit;
+    animation: sceneItemIn .45s cubic-bezier(.22,1,.36,1) backwards; }
+  /* 右侧常驻方向箭头：静止态就能看出「这是可点选项」（09-20 P1-2） */
+  &::after { content: '▸'; position: absolute; right: 15px; top: 50%;
+    transform: translateY(-50%); font-size: 15px; color: #ead28299; transition: color .16s, transform .16s; }
+  &:nth-child(1) { animation-delay: .12s; }
+  &:nth-child(2) { animation-delay: .22s; }
+  &:nth-child(3) { animation-delay: .32s; }
+  & b { font-size: 16px; color: #e6e6e6; letter-spacing: 2px; font-family: var(--serif); }
+  & span { font-size: 12px; color: #9a9a9a; line-height: 1.6; }
+  &:hover::after { color: #ffffff; transform: translateY(-50%) translateX(3px); }
+  &:hover { border-color: #ead282;
+    background: #2d3134; }
+  &:hover b { color: #ffffff; }
+  &:active { transform: translateX(5px) scale(.985); }
+  &.ok b { color: #d9d9d9; }}
+.evt-opt.danger:hover{
+  & { border-color: #b98a8a; box-shadow: 0 0 22px rgba(185,138,138,.25), 0 8px 20px rgba(0,0,0,.45); }
+  & b { color: #e8c8c8; }}
+  /* 禁用态选项（如祭坛碎片不足）：可见但明确不可点，不再直接隐藏（2026-09-10 撤离测试反馈） */
+  .evt-opt:disabled, .evt-opt:disabled:hover, #overlay .node-pg .evt-opt:disabled:hover {
+    opacity: .45; filter: grayscale(.6); cursor: default; transform: none;
+    border-color: #989da044; background: #1f2123b0;
+    box-shadow: none; }
+.evt-opt{
+  &:disabled b { color: #9a9a9a; }
+  /* 窄窗口：立绘收进上方，选项条保持整宽 */
+  /* 选项条带立绘变体（BOSS 选择等） */}
+
+  /* ============ 全屏节点页（火堆/门/祭坛/撤离点/结算 统一外壳）：杀戮尖塔式整屏背景 + 右侧直接排版 ============ */
+  /* 节点页卡片通铺整个视口，背景图直接全屏铺开 */
+#overlay .card.page:has(.node-pg){
+  & { width: 100%; height: 100%; max-width: none; max-height: none;
+    border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  &::before { display: none; }}
+.node-pg{
+  & { padding: 0; position: relative; overflow: hidden; }
+  &[data-asset-key] { background-color: #101010; background-size: cover; background-position: center; }}
+  /* U1（2026-09-19 走查）：整页背景大图首载期间的「正在进入…」微提示——
+     bg-loading 类由 ui.js showOverlay 的背景就绪检测挂/摘，图到齐即消失。 */
+  .node-pg.bg-loading::after, .scene.bg-loading::after {
+    content: "正在进入…"; position: absolute; right: 22px; bottom: 18px; z-index: 2;
+    color: #aaafb2; font: 12px/1 var(--font-ui, sans-serif); letter-spacing: 3px;
+    padding: 8px 14px; border: 1px solid rgba(170,175,178,.25); border-radius: 999px;
+    background: rgba(15,16,17,.55); pointer-events: none;
+    animation: bgWaitPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes bgWaitPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  /* 只把画面右侧压暗保可读（杀戮尖塔式暗角），不加面板 */
+.node-pg{
+  &::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(9,9,9,.12) 42%, rgba(9,9,9,.55) 66%, rgba(9,9,9,.82)); }
+  & > * { z-index: 1; }}
+  /* 右栏：无底板，标题/描述居中在上，选项条居中排布（模仿杀戮尖塔事件页） */
+  .node-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 46%); /* 宽度对齐真源 expedition-rewards.css（560px/46%） */
+    display: flex; flex-direction: column; gap: 18px; padding: calc(var(--game-layout-height, 100vh) * 0.08) 44px 30px 8px;
+    background: none; border: 0; box-shadow: none; }
+  /* 2026-09-15 老板令：事件页排版统一为左对齐体系（与 expedition-rewards 生效值一致，本段为同源基准） */
+  #overlay .card.page .node-pg:not(.shop-pg) .pg-head,
+  .pg.node-pg:not(.shop-pg) .pg-head { display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+    padding: 0; border: 0; background: none; text-align: left; flex-shrink: 0; }
+#overlay .card.page .node-pg:not(.shop-pg) .pg-head{
+  & h2 { display: block; font-size: 32px; font-weight: 400;
+    letter-spacing: 4px; color: #ebecec; font-family: 'SimSun', serif; text-shadow: none; }
+  & .sub { padding: 0; border: 0; white-space: normal;
+    overflow: visible; text-overflow: clip; font-size: 13px; line-height: 1.6; color: #b1b5b8;
+    letter-spacing: .5px; text-shadow: none; }}
+  .node-main { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+    justify-content: center; gap: 16px; padding: 12px 0; text-align: left; }
+.node-pg.sc-safe .blank-safe-gain{
+  & { align-items: flex-start; gap: 16px; padding: 24px 28px; }
+  & .gain-big { font-size: 32px; }
+  & .ov-note { margin: 0; color: #e2e7e8; font-size: 17px; line-height: 1.7; }}
+  /* 拾取页大字收益 */
+  .node-pg .gain-big { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 3px;
+    color: #fcebb1; text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 0 30px rgba(0,0,0,.55);
+    animation: sceneItemIn .5s cubic-bezier(.22,1,.36,1) .05s backwards; }
+  /* 搜索物资演出（2026-09-09 老板 #3）：提灯左右扫过 + 进度条填充，随后才揭晓收获。
+     拾取页（.node-pg）与开箱浮层（.card.chest）共用，选择器不绑容器 */
+.pick-search{
+  & { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 12px 0 4px; }
+  & .ps-lantern { font-size: 42px; line-height: 1;
+    filter: drop-shadow(0 0 20px rgba(255,228,140,.8));
+    animation: psSweep 1s ease-in-out backwards; }
+  & .ps-ground { position: relative; display: block; width: min(340px, 78%); height: 6px;
+    border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+  & .ps-ground i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,228,140,.45), #fcebb1);
+    animation: psFill .95s cubic-bezier(.3,.9,.4,1) forwards; }
+  & .ps-tip { margin: 0; font-size: 14px; letter-spacing: 4px; color: #d6d6d6;
+    text-shadow: 0 1px 8px rgba(0,0,0,.95); animation: psBlink 1.3s ease-in-out infinite; }}
+  @keyframes psSweep {
+    0% { transform: translateX(-76px) rotate(-8deg); opacity: .3; }
+    55% { transform: translateX(0) rotate(5deg); opacity: 1; }
+    100% { transform: translateX(76px) rotate(-5deg); opacity: .75; }
+  }
+  @keyframes psFill { to { width: 100%; } }
+  @keyframes psBlink { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+  /* 搜刮点立绘（2026-09-20 老板令：奖励界面搜刮点专门放图片和动画）——
+     搜索态=大图居中轻晃（被翻检的手感，替换旧提灯图标替身）；
+     揭晓态=缩到卡牌上方，出场爆闪一次 + 盖缝金光呼吸（::before 径向光斑）。
+     动画只走 transform/opacity 合成器通道（性能三铁律） */
+  .chest-prop { display:block; width:clamp(240px,calc(var(--game-layout-width, 100vw) * 0.32),360px); height:auto; pointer-events:none;
+    user-select:none; filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)); }
+  .pick-search .chest-prop { animation: chestRummage 1.5s ease-in-out infinite; }
+  @keyframes chestRummage {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    22% { transform: rotate(-1.7deg) translateY(-2px); }
+    38% { transform: rotate(1.8deg) translateY(0); }
+    54% { transform: rotate(-1.3deg) translateY(-3px); }
+    70% { transform: rotate(1.5deg) translateY(-1px); }
+    86% { transform: rotate(0deg) translateY(0); }
+  }
+  @keyframes chestGlowPulse { 0%, 100% { opacity:.5; } 50% { opacity:1; } }
+  /* 选项条：深色半透明圆角条 + 细亮描边，文字居中（杀戮尖塔式） */
+  /* 选项条：深色半透明圆角条 + 细亮描边（2026-09-15 与 expedition-rewards 生效值对齐，单源化） */
+#overlay .node-pg .evt-opt{
+  & { align-items: flex-start; text-align: left; gap: 6px;
+    padding: 16px 20px; border-radius:0; border: 1px solid rgba(170,174,177,.3);
+    background: #1f2123b0; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none; }
+  & b { text-shadow: none; }
+  & span { color: #b3b8bb; text-shadow: none; }
+  &:hover { background: #2d3134; border-color: #ead282; }}
+  /* 过渡动画：整页淡入，标题/选项依次上浮入场（关闭走 overlay 淡出） */
+  .node-pg { animation: nodeFadeIn .32s ease-out backwards; }
+  @keyframes nodeFadeIn { from { opacity: 0; } }
+  #overlay .card.page .node-pg .pg-head { animation: sceneItemIn .45s cubic-bezier(.22,1,.36,1) .05s backwards; }
+#overlay .node-pg .evt-opt{
+  &:nth-child(1) { animation-delay: .14s; }
+  &:nth-child(2) { animation-delay: .22s; }
+  &:nth-child(3) { animation-delay: .3s; }
+  &:nth-child(4) { animation-delay: .38s; }}
+  .node-foot { flex-shrink: 0; display: flex; gap: 12px; justify-content: center; padding-top: 14px; }
+  /* 火堆/祭坛的消耗区复原（2026-09-09 重做）：真卡面网格点卡即复原，替代原文字行
+     （原 pk-row 文字是面板主题色，落在整屏场景壳的暗背景上不可读） */
+  .node-pg .fire-restore-hand { flex: 0 0 auto; width: 100%; padding: 4px 0 0; justify-content: flex-start; }
+.node-pg .fire-restore-card{
+  & { cursor: pointer; transition: transform .14s, box-shadow .14s, filter .14s; }
+  &.off { opacity: .5; filter: grayscale(.6); cursor: default; }
+  &.off:hover { transform: none; }}
+  .node-pg .ov-empty { color: #c9c9c9; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+  /* 火堆空态（2026-09-25 审计 P3-22）：单行灰字缩在中部空洞 → 虚线占位框居中，
+     min-height 对齐 sm 卡面区（14em×12px=168px），有卡/无卡切换不跳版 */
+.node-pg .fire-restore-hand{
+  &:has(.ov-empty) { justify-content: center; align-items: center;
+    min-height: 168px; border: 1px dashed rgba(170,174,177,.35); background: none; }
+  & .ov-empty { margin: 0; }}
+  /* 商店（2026-09-09 对齐参考图：墨绿货摊纸板 + 卡下价签 + 左缘离开绶带 + 右下卖牌处金币） */
+.shop-pg{
+  & { display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    padding: 18px clamp(20px, calc(var(--game-layout-width, 100vw) * 0.04), 64px); overflow: auto; }
+  &::before { background: rgba(9,9,9,.5); }}
+  .shop-board { position: relative; margin: 0 auto; padding: 26px 34px 30px;
+    border-radius: 30px 22px 34px 24px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 55%),
+      linear-gradient(158deg, #585f66 0%, #4b5156 46%, #3f4348 74%, #373b40 100%);
+    border: 2px solid rgba(222,220,214,.28);
+    box-shadow: 0 22px 60px rgba(0,0,0,.6), inset 0 0 70px rgba(15,16,17,.35); }
+  .shop-board-grid { display: grid; grid-template-columns: repeat(6, max-content);
+    justify-content: center; align-items: start; gap: 24px 20px; }
+.shop-slot{
+  & { display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: transform .15s ease; }}
+  .shop-board .shop-empty { border-color: rgba(229,230,230,.35); color: rgba(235,236,237,.55);
+    background: rgba(20,22,24,.22); }
+  /* 卖牌处：货板右下的鎏金圆牌（对齐参考图右下角服务位），点进收购台二级界面 */
+  .shop-sellpost { grid-column: 6; justify-self: center; align-self: center; margin-top: 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: none; border: 0; cursor: pointer; }
+  .sellpost-name { font-family: var(--cal); font-size: 16px; font-weight: 700; letter-spacing: 3px;
+    color: #e2dfd5; text-shadow: 0 2px 8px rgba(9,10,10,.85); }
+  .sellpost-hint { font-size: 11.5px; color: rgba(236,237,238,.8); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  /* 左缘离开绶带（对齐参考图左缘返回箭头） */
+.shop-back{
+  & { position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    display: flex; align-items: center; gap: 8px; padding: 14px 18px 14px 14px;
+    font-family: var(--cal); font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #efece8;
+    background: linear-gradient(180deg, #b03a2e, #7e241b);
+    border: 1px solid rgba(228,222,217,.35); border-left: 0; border-radius: 0 12px 12px 0;
+    box-shadow: 4px 6px 18px rgba(0,0,0,.45); cursor: pointer;
+    transition: filter .14s ease, transform .14s ease; }
+  & .ic { width: 20px; height: 20px; transform: scaleX(-1); }
+  &:hover { filter: brightness(1.12); }}
+  /* 卖牌处收购台（二级界面）：整板收购，可卖的亮着、其余置灰 */
+  .sell-board { min-width: min(880px, calc(var(--game-layout-width, 100vw) * 0.88)); max-width: calc(var(--game-layout-width, 100vw) * 0.94); }
+  .sell-board .shop-sell { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 16px 10px; max-height: min(calc(var(--game-layout-height, 100vh) * 0.58), 600px); overflow-y: auto; padding: 6px; }
+
+  /* 系统开启「减弱动态效果」时：场景过渡只保留快速淡入淡出 */
+  @media (prefers-reduced-motion: reduce) {
+    #overlay.closing,
+    .scene .scene-ops {
+      animation-duration: .01s !important;
+      animation-delay: 0s !important; }
+  }
+
+
+  /* ========== 微动画补充：层次感 ========== */
+
+  /* 侧栏面板：进入对局时逐块浮现 */
+#sidebar .panel{
+  & { animation: panelIn .5s cubic-bezier(.22,1,.36,1) backwards; }
+  &:nth-child(1) { animation-delay: .05s; }
+  &:nth-child(2) { animation-delay: .14s; }
+  &:nth-child(3) { animation-delay: .23s; }
+  &:nth-child(4) { animation-delay: .32s; }
+  &:nth-child(5) { animation-delay: .41s; }}
+  @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } }
+
+  /* 面板 hover 时顶部饰线微微提亮 */
+.panel{
+  &::before { opacity: .7; transition: opacity .25s ease; }
+  &:hover::before { opacity: 1; }}
+
+  /* 左上角按钮与生命 HUD：从左滑入 */
+#topBtns{
+  & button, & #hpHud { animation: hudInL .5s .2s cubic-bezier(.22,1,.36,1) backwards; }
+  & #btnMute { animation-delay: .3s; }}
+  @keyframes hudInL { from { opacity: 0; transform: translateX(-14px); } }
+
+  /* 右上角资源芯片：从右滑入 + hover 轻浮 */
+#resHud .chip-mini{
+  & { animation: hudInR .5s cubic-bezier(.22,1,.36,1) backwards;
+    transition: transform .16s ease, box-shadow .16s ease; }
+  &:nth-child(2) { animation-delay: .1s; }
+  &:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,.45); }}
+  @keyframes hudInR { from { opacity: 0; transform: translateX(14px); } }
+
+  /* 金币图标 hover 轻晃 */
+  #resHud .res-gold:hover .res-ic { animation: coinWiggle .55s ease; }
+  @keyframes coinWiggle {
+    25% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); }
+    75% { transform: rotate(-5deg); } 100% { transform: rotate(0deg); } }
+
+  /* 按钮按压反馈：轻微下沉 */
+  #sidebar button:active, #topBtns button:active, .mini-btn:active { transform: translateY(1px) scale(.985); }
+
+  /* tooltip：淡入 + 轻微上浮缩放 */
+  #tooltip { animation: tipIn .14s ease; }
+  @keyframes tipIn { from { opacity: 0; transform: translateY(3px) scale(.97); } }
+
+  /* 层名横幅：标题微光呼吸 */
+  #layerBanner .lb-zh { text-shadow: 0 0 12px rgba(255,255,255,.24), 0 2px 8px rgba(0,0,0,.6); animation: lbBreath 4.5s ease-in-out infinite alternate; }
+  @keyframes lbBreath {
+    from { opacity: .82; }
+    to   { opacity: 1; } }
+
+  /* 减弱动态效果：本节动画一并降级 */
+  @media (prefers-reduced-motion: reduce) {
+    #sidebar .panel, #topBtns button, #topBtns #hpHud, #resHud .chip-mini,
+    #tooltip, #layerBanner .lb-zh,
+    #resHud .res-gold:hover .res-ic {
+      animation: none !important; }
+  }
+
+
+  /* ============ 场景贴图映射（data-asset-key → 背景图） ============
+     2026-09-06 自 theme-classical.css 迁移：冬季主题换皮时该映射层整体丢失，
+     导致事件/战斗/商店等弹层只剩渐变兜底无贴图。与主题无关，归属资产层。 */
+#overlay .scene[data-asset-key]{
+  & { min-height:340px; background-color:#101010; background-size:cover; background-position:center; }
+  &::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,rgba(9,9,9,.94),rgba(9,9,9,.72) 46%,rgba(9,9,9,.34)); }
+  & > * { z-index:1; }}
+
+  /* 预战遭遇页与实际战场共用简约轨道站三层。 */
+  #overlay { --battle-winter-bg:url('../assets/scenes/battle/platform-minimal-1016/foreground.webp'),url('../assets/scenes/battle/platform-minimal-1016/ground.webp'),url('../assets/scenes/battle/platform-minimal-1016/far.webp'); }
+#overlay .scene{
+  &[data-asset-key="scene-battle-bg"] { background-image:var(--battle-winter-bg); }
+  &[data-asset-key="scene-shop-bg"] { background-image:url('../assets/scenes/scene-shop-anime-v2.webp'); }
+  &[data-asset-key="scene-fire-bg"] { background-image:url('../assets/scenes/fire-rest-1021/city-campfire.webp'); }
+  &[data-asset-key="scene-chest-bg"] { background-image:url('../assets/scenes/scene-chest-anime-v2.webp'); }
+  &[data-asset-key="scene-door-bg"] { background-image:url('../assets/scenes/scene-door-anime-v2.webp'); }
+  &[data-asset-key="scene-altar-bg"] { background-image:url('../assets/scenes/scene-altar-anime-v2.webp'); }
+  &[data-asset-key="scene-extract-bg"] { background-image:url('../assets/scenes/scene-extract-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-coin"] { background-image:url('../assets/scenes/scene-pickup-coin-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-wood"] { background-image:url('../assets/scenes/scene-pickup-wood-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-rations"] { background-image:url('../assets/scenes/scene-pickup-rations-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-key"] { background-image:url('../assets/scenes/scene-pickup-key-anime-v2.webp'); }
+}
+#overlay .node-pg{
+
+  &[data-asset-key="scene-battle-bg"] { background-image:var(--battle-winter-bg); }
+  &[data-asset-key="scene-safe-bg"] { background-image:url('../assets/scenes/winter-expedition/outskirts.webp'); }
+  &[data-asset-key="scene-chest-bg"] { background-image:url('../assets/scenes/scene-chest-anime-v2.webp'); }
+  &[data-asset-key="scene-door-bg"] { background-image:url('../assets/scenes/scene-door-anime-v2.webp'); }
+  &[data-asset-key="scene-altar-bg"] { background-image:url('../assets/scenes/scene-altar-anime-v2.webp'); }
+  &[data-asset-key="scene-fire-bg"] { background-image:url('../assets/scenes/fire-rest-1021/city-campfire.webp'); }
+  &[data-asset-key="scene-extract-bg"] { background-image:url('../assets/scenes/scene-extract-anime-v2.webp'); }
+  &[data-asset-key="scene-shop-bg"] { background-image:url('../assets/scenes/scene-shop-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-coin"] { background-image:url('../assets/scenes/scene-pickup-coin-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-wood"] { background-image:url('../assets/scenes/scene-pickup-wood-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-rations"] { background-image:url('../assets/scenes/scene-pickup-rations-anime-v2.webp'); }
+  &[data-asset-key="scene-pickup-key"] { background-image:url('../assets/scenes/scene-pickup-key-anime-v2.webp'); }
+}
+
+  /* 2026-09-10 留言 #18：没有专属图的事件改为 3 张事件场景轮换（a=补给柜 / b=空投 / c=救济台），
+     每次 triggerEventCard 随机取一键（scene-event-custom-a/b/c），不再与祭坛共用一张图 */
+#overlay{
+  /* R6 环境故事复用无人雪街氛围图；这是场景背景，不是专属剧情插画。 */
+  & .scene[data-asset-key="story-last-lamp"], & .node-pg[data-asset-key="story-last-lamp"] { background-image:url('../assets/scenes/event-last-lamp-1013-v1.webp?v=event-nai45-1025'); }}
+
+/* The scene backdrop and the event storyboard share the same illustration source. */
+#overlay :is(.scene,.node-pg)[data-asset-key^="scene-event-"] {
+  background-image: var(--event-scene-image);
+  &[data-asset-key="scene-event-ev26-recode-upgrade"] { --event-scene-image: url('../assets/scenes/events/ev26-recode-upgrade.webp'); }
+  &[data-asset-key="scene-event-ev26-traveling-merchant"] { --event-scene-image: url('../assets/scenes/events/ev26-traveling-merchant.webp'); }
+  &[data-asset-key="scene-event-ev26-hero-path"] { --event-scene-image: url('../assets/scenes/events/ev26-hero-path.webp'); }
+  &[data-asset-key="scene-event-ev26-gunslinger"] { --event-scene-image: url('../assets/scenes/events/ev26-gunslinger.webp'); }
+  &[data-asset-key="scene-event-ev26-blood-box"] { --event-scene-image: url('../assets/scenes/events/ev26-blood-box.webp'); }
+  &[data-asset-key="scene-event-ev26-face-old-god"] { --event-scene-image: url('../assets/scenes/events/ev26-face-old-god.webp'); }
+  &[data-asset-key="scene-event-bg"] { --event-scene-image: url('../assets/scenes/event-tt6-mystery.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-timeskip"] { --event-scene-image: url('../assets/scenes/event-tt6-mystery.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-demondeal"] { --event-scene-image: url('../assets/ui/planar-fables/event-biting-chest-nai5.webp'); }
+  &[data-asset-key="scene-event-bandits"] { --event-scene-image: url('../assets/scenes/event-bandits-anime-v2.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-mystery"] { --event-scene-image: url('../assets/scenes/event-tt6-mystery.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-goldmine"] { --event-scene-image: url('../assets/scenes/events/encounter-goldmine-imagegen.webp'); }
+  &[data-asset-key="scene-event-goldhammer"] { --event-scene-image: url('../assets/scenes/events/encounter-goldhammer-imagegen.webp'); }
+  &[data-asset-key="scene-event-relief"] { --event-scene-image: url('../assets/scenes/event-tt6-relief.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-airdrop"] { --event-scene-image: url('../assets/scenes/events/encounter-airdrop-imagegen.webp'); }
+  &[data-asset-key="scene-event-chestdraw"] { --event-scene-image: url('../assets/scenes/events/encounter-chestdraw-imagegen.webp'); }
+  &[data-asset-key="scene-event-systemsupply"] { --event-scene-image: url('../assets/scenes/events/encounter-systemsupply-imagegen.webp'); }
+  &[data-asset-key="scene-event-custom-a"] { --event-scene-image: url('../assets/scenes/event-tt6-mystery.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-custom-b"] { --event-scene-image: url('../assets/scenes/event-tt6-airdrop.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-custom-c"] { --event-scene-image: url('../assets/scenes/event-tt6-relief.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-vital"] { --event-scene-image: url('../assets/scenes/events/encounter-vital-imagegen.webp'); }
+  &[data-asset-key="scene-event-pearlbox"] { --event-scene-image: url('../assets/scenes/events/encounter-pearlbox-imagegen.webp'); }
+  &[data-asset-key="scene-event-fireballs"] { --event-scene-image: url('../assets/scenes/event-ev19-fireballs.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-classchest"] { --event-scene-image: url('../assets/scenes/events/encounter-classchest-imagegen.webp'); }
+  &[data-asset-key="scene-event-recode"] { --event-scene-image: url('../assets/scenes/event-ev19-recode.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-potions"] { --event-scene-image: url('../assets/scenes/event-ev19-potions.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-arrows"] { --event-scene-image: url('../assets/scenes/events/encounter-arrows-imagegen.webp'); }
+  &[data-asset-key="scene-event-gamble"] { --event-scene-image: url('../assets/scenes/events/encounter-gamble-imagegen.webp'); }
+  &[data-asset-key="scene-event-quartermaster"] { --event-scene-image: url('../assets/scenes/event-ev19-quartermaster.webp?v=event-nai45-1025'); }
+  &[data-asset-key="scene-event-cobbler"] { --event-scene-image: url('../assets/scenes/events/encounter-cobbler-imagegen.webp'); }
+}
+
+button.event-choice-card{
+  & { appearance:none; -webkit-appearance:none; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; position:relative; }
+  &:hover,
+  &:focus-visible { filter:brightness(1.08); outline:2px solid rgba(126,212,255,.88); outline-offset:3px; }
+  &:active { transform:translateY(-3px); }}

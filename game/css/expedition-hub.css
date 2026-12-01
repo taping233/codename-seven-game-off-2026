@@ -1,0 +1,34 @@
+/* 远征基地出发页：简报优先，所有数值来自 game.hub.js 的真实基地状态。 */
+/* 2026-09-25 对齐修复：与 .hub-classes/.hub-ach 页签统一 max-width + 居中，避免页签内容对齐行为不一致 */
+#overlay{
+& .hub-deploy .hub-page { max-width:1420px; margin:0 auto; width:100%; }
+& #hubMain .hub-head h2 { display:block; font-size:clamp(16px,calc(var(--game-layout-width, 100vw) * 0.016),21px); }}
+/* 二波 C 组：hero 统一暗角（径向渐晕）+底部渐变融入底色；banner 中心左已留白，渐晕只压四缘 */
+/* 长文案折行收口（研究所锁定态键）：极窄容器下允许换行并收紧行距 */
+#btnNest { white-space:normal; line-height:1.35; }
+/* 龙巢（09-20 高级感改造批1）：未解锁态不再内联暗紫底+金底深字（深字压暗底不可读），
+   改 class 双态。二波 C 组语义收敛：出发整备=primary 金实心；
+   龙巢=secondary 深蓝描边金 hover（不再与主行动抢金）。
+   （W2-02 起 #btnNest 仅在解锁后渲染，nest-locked 锁态样式已随重设计删除） */
+/* 金底上的位图图标压成深色剪影（09-20 批1）：exit/lock 原图为青蓝调，直接放金底显脏 */
+
+/* 人物档案与收藏档案：与基地的深青金属骨架共用视觉语言。 */
+#overlay .hub-classes .hub-page,
+#overlay .hub-ach .hub-page { max-width:1420px; margin:0 auto; width:100%; }
+#overlay .hub-ach .ach-row{
+& { border-color:rgba(183,188,192,.16); border-radius:0; background:rgba(11,12,13,.42); }
+&.done { border-color:rgba(224,197,106,.36); background:rgba(57,48,28,.35); }}
+
+/* 基地商店（09-20 P1-6）→ 2026-09-25 无害化：货板 DOM 已切到 .shelf-item 体系，
+   .pk-row.stash-row 簇为幽灵选择器；按走查要求保留规则块，块内可见属性
+   （background/border/color/opacity/filter）全部置初始/透明，防该类名未来
+   复用时旧金描边整段复活 */
+
+/* 2026-10-03 A6：认可白底横幅完整坐入相纸窗；档案信息独立流式排版。
+   当前窗口样板采用宽卡，后续人物沿原容器滚动；不修改原图或皮肤行为。 */
+
+/* W2-02（0926 W2 R1）：锁态深层内容收敛行——原主列锁钮+页底宝藏大门横条（锁态）不渲染，
+   钥匙进度聚合到右栏 MISSION BRIEF 末行；降透明+可点（gateInfo），与 01-04 行同构 */
+
+/* W4-04（0926 W4 R1）：双语 eyebrow 制式归一——.section-kicker 为唯一页面/节级制式。
+   存量色 #e3c871 归并主金 token（W4-01 体系）；整备页头 kicker 在 flex 头内独占一行 */

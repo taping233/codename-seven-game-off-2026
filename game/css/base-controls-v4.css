@@ -1,0 +1,44 @@
+/* 基地操作控件沿现行玻璃材质；状态反馈不移动命中区域。 */
+#overlay #hubMain.pg.hub.base-camp button.base-command[data-act]{
+& {
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:28px;
+  min-height:54px; padding:14px 22px; border:1px solid var(--camp-line); border-radius:10px;
+  background:var(--base-v12-glass-soft); color:var(--camp-ink); font:500 21px/1.35 var(--font-ui);
+  box-shadow:none; cursor:pointer; clip-path:none;
+  transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;
+}
+&.base-command-primary {
+  border-color:transparent; background:var(--camp-action); color:var(--base-v12-on-accent);
+}
+&:hover:not(:disabled) {
+  border-color:var(--camp-accent); background:#9edce724;
+}
+&.base-command-primary:hover:not(:disabled) { background:var(--camp-action-hover); color:var(--base-v12-on-accent); }
+&:focus-visible { outline:0; box-shadow:inset 0 0 0 3px var(--camp-accent); }
+&.base-command-primary:focus-visible { box-shadow:inset 0 0 0 3px #e0c98e; }
+&:disabled {
+  box-shadow:none; cursor:not-allowed;
+}}
+#overlay #hubMain.pg.hub.base-camp{
+& .base-command-label { min-width:0; text-align:left; }
+& .base-command-arrow { opacity:.65; font:25px/1 var(--font-ui); }
+& .base-link { padding:8px 0; border:0; background:none; color:var(--camp-muted); font:19px/1.4 var(--font-ui); cursor:pointer; }
+& .base-link:hover { color:var(--camp-accent); }
+& .warehouse-capacity { display:flex; align-items:center; gap:24px; }
+& .person-level { font:500 38px/1.3 var(--font-num); color:var(--camp-ink); }
+& .person-growth-summary h4 { margin-top:28px; }
+& .person-growth-progress { padding-top:8px; }
+& .facility-details > .base-command { width:100%; margin-top:32px; }
+& :is(.person-face,.facility-tile,.av3-back,.av3-medal > button) {
+  transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease;
+}
+& :is(.person-face,.facility-tile,.av3-back):hover:not(.on) { background:#ffffff14; }
+& :is(.base-link,.facility-tile,.person-face,.warehouse-more-filters summary):focus-visible {
+  outline:2px solid var(--camp-accent); outline-offset:4px;
+}}
+@media (prefers-reduced-motion:reduce) {
+  #overlay #hubMain.pg.hub.base-camp :is(button,summary),
+  #overlay #hubMain.pg.hub.base-camp button::after { transition:none!important; }
+}
+.reduce-motion #overlay #hubMain.pg.hub.base-camp :is(button,summary),
+.reduce-motion #overlay #hubMain.pg.hub.base-camp button::after { transition:none!important; }

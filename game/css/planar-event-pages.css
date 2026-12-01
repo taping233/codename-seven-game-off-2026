@@ -1,0 +1,466 @@
+/* The event family uses the settings paper and typography with blue controls. */
+body #overlay#overlay .card.page :is(.event-storyboard,.event-reward-scene,.event-branch-source,.event-branch-reward),
+body:has(#overlay:not([hidden]) > .card.page > #ovBody > :is(.event-reward-scene,.event-branch-source,.event-branch-reward,.event-storyboard.sc-entry)) #cardZoom.expedition-card-zoom {
+  --event-night: #0e1d3c;
+  --event-blue: var(--planar-control);
+  --event-accent: #214185;
+  --event-orbit-blue: #3661a9;
+  --event-highlight: #b8cce0;
+  --event-paper: var(--planar-cream-paper);
+  --event-pale: var(--planar-light);
+  --event-ink: var(--planar-ink);
+  --event-reading: var(--planar-muted);
+  --event-line: var(--planar-paper-line);
+  --event-selected: #e1edf5;
+  --event-orbital-art: url('../assets/ui/planar-fables/home-completed-joins.webp');
+  --event-reading-font: var(--font-ui);
+  --event-heading-font: var(--planar-serif, var(--font-ui));
+}
+
+/* Encounters share a fixed illustration and story above a scrollable decision area. */
+body #overlay#overlay .card.page .illustrated-node.event-storyboard {
+  --event-frame: var(--event-scene-image, url('../assets/scenes/event-tt6-mystery.webp?v=event-nai45-1025'));
+  --node-ink: var(--event-ink);
+  --node-muted: var(--event-pale);
+
+  &[data-asset-key="scene-event-ev26-face-old-god"] { --event-frame-position: 50% 68%; }
+  &.sc-altar { --event-frame: url('../assets/scenes/events/fixed-altar-imagegen.webp'); }
+  &.sc-entry { --event-frame: url('../assets/scenes/entry/modern-winter-entry-1011-v2.webp'); }
+  &:has(.event-dice-panel) { --event-frame: var(--event-scene-image, url('../assets/ui/planar-fables/event-s01.webp')); }
+  &:has(.recode-result) { --event-frame: var(--event-scene-image, url('../assets/ui/planar-fables/event-b02.webp')); }
+  &::before { background: #192639ed; }
+
+  & > .node-panel {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    grid-template-rows: minmax(0, 49fr) minmax(0, 51fr);
+    gap: 12px 0;
+    padding: clamp(60px, 8vh, 94px) clamp(26px, 4vw, 76px) clamp(18px, 3vh, 38px);
+  }
+
+  &.sc-entry > .node-panel { grid-template-rows: minmax(0, 38fr) minmax(0, 62fr); }
+  & > .node-panel::before { content: none; }
+
+  & .event-storyboard-art {
+    grid-area: 1 / 1;
+    min-height: 0;
+    background: linear-gradient(135deg, transparent 0 84%, var(--event-orbit-blue) 84% 93%, var(--event-accent) 93%),
+      linear-gradient(102deg, #18354d38, #385a7438), var(--event-frame) var(--event-frame-position, 50% 48%) / cover no-repeat var(--event-blue);
+    border-block-start: 4px solid #8aabc3;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 3.5% 100%, 0 88%);
+  }
+
+  & .event-story {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    justify-content: safe center;
+    width: auto;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(18px, 3vh, 38px) clamp(22px, 3vw, 55px);
+    border: 0;
+    background: linear-gradient(134deg, var(--event-highlight) 0 7%, transparent 7%),
+      linear-gradient(134deg, transparent 0 88%, #e3ebedc9 88% 96%, #b8ccdb 96%),
+      var(--planar-cream-stock);
+    border-block-start: 4px solid var(--event-accent);
+  }
+
+  & .event-emblem { display: none; }
+  & .entry-eyebrow { color: var(--event-accent); }
+  & .event-story > .pg-head h2 {
+    color: var(--event-ink);
+    font: 700 var(--interface-text-page)/1.3 var(--event-heading-font);
+    text-shadow: none;
+    overflow-wrap: anywhere;
+  }
+
+  & .event-narrative {
+    flex: 0 1 auto;
+    color: var(--event-reading);
+    font: 400 var(--interface-text-body)/1.6 var(--event-reading-font);
+    text-shadow: none;
+    scrollbar-color: var(--event-accent) transparent;
+  }
+
+  & .event-decisions {
+    position: relative;
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: stretch;
+    isolation: isolate;
+    justify-content: flex-start;
+    min-height: 0;
+    max-height: none;
+    gap: 8px;
+    padding: 13px 16px 10px;
+    border-top: 4px solid var(--event-accent);
+    background: linear-gradient(150deg, var(--event-night) 0 74%, #1c3763 74% 89%, #294b77 89%);
+    color: var(--event-paper);
+  }
+
+  & .event-decisions::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0 auto;
+    width: min(46%, 780px);
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(#11284a44, #11284a44),
+      var(--event-orbital-art) left bottom / 240% auto no-repeat;
+    clip-path: polygon(100% 24%, 100% 100%, 0 100%);
+  }
+
+  & .node-main { overflow: auto; margin: 0; padding: 3px; scrollbar-color: var(--event-highlight) transparent; }
+  & .node-summary,
+  & .ui-decision-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-content: start;
+    align-items: start;
+    gap: 10px 16px;
+  }
+
+  &[data-event-choice-count="2"] .node-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  & .node-summary > :not(.illustrated-choice-unit) { grid-column: 1 / -1; }
+  & .illustrated-choice {
+    min-height: 78px;
+    padding: 0;
+    border: 1px solid var(--event-line);
+    border-inline-start: 4px solid #a5bac9;
+    background: var(--planar-cream-stock);
+    color: var(--event-ink);
+    box-shadow: none;
+  }
+
+  & .illustrated-choice::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: linear-gradient(135deg, transparent calc(100% - 34px), #8aa6b433 calc(100% - 34px) calc(100% - 13px), #7998af60 calc(100% - 13px));
+    opacity: 1;
+  }
+  & .illustrated-choice:hover:not(:disabled) {
+    border-color: #8aa8bd;
+    background: #f0f4f5;
+    transform: none;
+  }
+  & .illustrated-choice.is-selected,
+  & .illustrated-choice.is-selected:hover:not(:disabled) {
+    border-color: var(--event-accent);
+    background: var(--event-selected);
+  }
+  & .illustrated-choice:disabled { border-color: #a3a79f; background: #e9e6de; }
+  & .illustrated-choice > b {
+    top: auto;
+    min-height: 34px;
+    padding: 9px 16px 3px 20px;
+    color: var(--event-ink);
+    font: 650 var(--interface-text-body)/1.5 var(--event-reading-font);
+    text-shadow: none;
+  }
+  & .illustrated-choice:is(.is-selected,:hover:not(:disabled)) > b,
+  &.is-resolved .evt-opt.is-selected > b { color: var(--event-ink); }
+  & .illustrated-choice > .choice-detail { min-height: 0; padding: 0 16px 10px 20px; color: var(--event-reading); font: 400 var(--interface-text-label)/1.55 var(--event-reading-font); }
+  & .choice-detail strong { color: var(--event-ink); font: inherit; font-weight: 650; }
+  & .choice-detail em,
+  & .illustrated-choice[data-option-state] > .choice-detail > .evt-opt-state { color: #7b443c; font: inherit; }
+  & .illustrated-choice:disabled > :is(b,.choice-detail) { color: #565c60; }
+  & .illustrated-choice.danger:not(.is-selected) { border-inline-start-color: #a66c5e; }
+  & .choice-ghost { display: none; }
+
+  & .altar-memory-copy {
+    margin: 0;
+    padding: 14px 20px;
+    border-inline-start: 4px solid var(--event-accent);
+    background: var(--planar-cream-stock);
+    color: var(--event-ink);
+    font: 400 var(--interface-text-body)/1.65 var(--event-reading-font);
+    white-space: pre-line;
+  }
+  & .altar-memory-copy p { margin: 0; }
+  & .altar-memory-copy p + p { margin-block-start: 12px; }
+  & .altar-memory-notice { color: var(--event-paper); }
+  & .altar-memory-notice:empty { display: none; }
+
+  & .illustrated-choice-unit > .event-choice-state {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: min(100%, 360px);
+    height: auto;
+    min-height: 0;
+    margin: 6px 0 0 auto;
+    gap: 8px;
+  }
+
+  & .illustrated-choice-unit .event-choice-state :is(.event-choice-clear,.event-inline-confirm) {
+    position: static;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 52px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #96b5ce;
+    border-radius: 0;
+    font: 600 var(--interface-text-control)/1.4 var(--event-reading-font);
+    text-align: center;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  & .illustrated-choice-unit .event-inline-confirm {
+    background: var(--event-blue);
+    color: var(--event-paper);
+  }
+
+  & .illustrated-choice-unit .event-inline-confirm > small { color: inherit; font: inherit; text-shadow: none; }
+  & .illustrated-choice-unit .event-inline-confirm > span { display: none; }
+
+  & .illustrated-choice-unit .event-choice-clear {
+    background: var(--event-night);
+    color: var(--event-pale);
+  }
+
+  & .illustrated-choice-unit .event-inline-confirm:hover:not(:disabled) { background: var(--planar-control-hover); }
+  & .illustrated-choice-unit .event-choice-clear:hover:not(:disabled) { background: var(--event-blue); }
+
+  & :is(.illustrated-choice,.event-inline-confirm,.event-choice-clear):focus-visible { outline: 2px solid var(--event-highlight); outline-offset: 2px; }
+  & .node-foot:not(:has(> :not(.event-choice-state))) { display: none; }
+  & .node-foot { padding-top: 8px; }
+  & .ui-node-decision {
+    --ui-ink: var(--event-paper);
+    --ui-muted: var(--event-pale);
+    --ui-line: #b4c4d455;
+  }
+  & .ui-node-decision :is(dt,dd,summary,.ui-disclosure-body,.ui-risk) { color: var(--event-paper); }
+
+  &:has(.entry-supply-strips) .node-summary { display: flex; }
+  & .entry-supply-strips { flex: 1; height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+  & .entry-supply-strips .reward-head { display: none; }
+  & .entry-supply-strips .reward-main { grid-row: 1; }
+  & .entry-supply-strips .reward-foot {
+    grid-row: 2;
+    border-top: 1px solid #819eb4;
+    background: #22364d;
+  }
+  & .entry-supply-strips :is(.reward-claim,.reward-exit,.reward-secondary),
+  & .node-foot .ov-btn,
+  & .event-dice-panel > .ov-btn {
+    border: 1px solid #9cbbcf;
+    border-radius: 0;
+    font-family: var(--event-reading-font);
+    background: var(--event-paper);
+    color: var(--event-ink);
+  }
+  & .entry-supply-strips .reward-claim:disabled { color: #545e67; background: #e8e7e0; }
+  & .entry-supply-strips :is(.reward-notice,.reward-bag,.entry-supply-status,.reward-unit-state) { color: var(--event-pale); }
+  & .entry-supply-status b { color: var(--event-highlight); }
+  & .event-dice-panel > .ov-btn.ok { color: var(--event-paper); background: var(--event-accent); }
+}
+
+/* Keep the planet image outside the text column, matching the paper cut. */
+body #overlay#overlay .card.page :is(
+  .event-storyboard .event-story,
+  :is(.event-reward-scene,.event-branch-source,.event-branch-reward) > .reward-head > div
+) {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0 auto;
+    width: min(33%, 180px);
+    height: min(32%, 112px);
+    pointer-events: none;
+    background: var(--event-orbital-art) right bottom / 430% auto no-repeat;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    opacity: .48;
+  }
+}
+
+/* Recode, gambling and event grants share the reward component's card scrollport. */
+body #overlay#overlay .card.page .room-reward.reward-replica:is(.event-reward-scene,.event-branch-source,.event-branch-reward) {
+  --event-sheet: var(--event-paper);
+  --event-picker-accent: var(--event-blue);
+  --event-picker-art: url('../assets/ui/photo-studio/planar-architecture.webp');
+  background: var(--event-night);
+
+  &.event-gamble-scene {
+    --event-picker-accent: var(--event-accent);
+    --event-picker-art: url('../assets/ui/planar-fables/event-s01.webp');
+  }
+  &.event-recode-scene {
+    --event-picker-accent: var(--event-blue);
+    --event-picker-art: url('../assets/ui/planar-fables/event-b02.webp');
+  }
+
+  & > .reward-head {
+    display: grid;
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    min-height: clamp(112px, 22vh, 210px);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+
+  & > .reward-head::before {
+    content: '';
+    border-block-start: 4px solid #8aabc3;
+    background: linear-gradient(135deg, transparent 0 84%, var(--event-orbit-blue) 84% 93%, var(--event-accent) 93%),
+      linear-gradient(102deg, #18354d38, #385a7438), var(--event-picker-art) center / cover no-repeat var(--event-blue);
+  }
+
+  & > .reward-head > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    max-width: none;
+    max-height: clamp(112px, 22vh, 210px);
+    overflow: auto;
+    padding: 12px 24px;
+    border-inline-start: 4px solid var(--event-picker-accent);
+    background: linear-gradient(134deg, transparent 0 88%, #e3ebedc9 88% 96%, #b8ccdb 96%),
+      var(--planar-cream-stock);
+  }
+
+  & .reward-head h3 {
+    color: var(--event-ink);
+    font: 700 var(--interface-text-page)/1.3 var(--event-heading-font);
+    letter-spacing: 0;
+    text-shadow: none;
+  }
+
+  & .reward-source { color: var(--event-accent); font-weight: 650; }
+  & .reward-rule { color: var(--event-reading); max-width: 94ch; }
+  & :is(.reward-source,.reward-rule) { font: 400 var(--interface-text-label)/1.55 var(--event-reading-font); }
+  & :is(.reward-claim,.reward-exit,.ov-btn) { font-family: var(--event-reading-font); }
+  & .reward-stage { scrollbar-color: var(--event-highlight) transparent; }
+  & .reward-stage > .reward-notice { padding: 8px 12px; background: #263c53; color: var(--event-paper); overflow-wrap: anywhere; }
+  & .reward-stage > .reward-notice.danger { border-left: 4px solid #a66c5e; color: #f6ddd3; }
+
+  & > .reward-foot.room-footer {
+    padding: 12px 18px;
+    border-top: 4px solid var(--event-picker-accent);
+    background: linear-gradient(130deg, #dfe9ed 0 28%, var(--event-sheet) 28%);
+  }
+
+  & .reward-footer-info,
+  & .reward-footer-info :is(.reward-notice,.reward-capacity) { color: var(--event-ink); }
+
+  & .reward-foot :is(.reward-bag,.reward-exit,.ov-btn),
+  & .reward-claim {
+    border: 1px solid #859eaf;
+    border-radius: 0;
+    background: var(--event-paper);
+    color: var(--event-ink);
+    box-shadow: none;
+  }
+
+  & .reward-foot .ov-btn.ok,
+  & .reward-claim[aria-pressed="true"] { color: var(--event-paper); background: var(--event-accent); border-color: #9cbbcf; }
+  & .reward-foot .ov-btn:disabled,
+  & .reward-claim:disabled { opacity: 1; color: #565c60; background: #e8e7e0; border-color: #a3a79f; }
+  & .reward-stage button:focus-visible { outline: 2px solid var(--event-highlight); outline-offset: 3px; }
+  & .reward-foot button:focus-visible { outline: 2px solid var(--event-accent); outline-offset: 2px; }
+}
+
+/* Event pickers open an expedition reader, outside the picker itself. */
+body:has(#overlay:not([hidden]) > .card.page > #ovBody > :is(.event-reward-scene,.event-branch-source,.event-branch-reward,.event-storyboard.sc-entry)) #cardZoom.expedition-card-zoom:not(.cz-photo) {
+  & :is(.cz-close,.cz-reference-back) { border: 1px solid #a6bfce; border-radius: 0; background: var(--event-blue); color: var(--event-paper); }
+  & .cz-foot {
+    padding: 10px 14px;
+    border: 1px solid #8daabd;
+    border-top: 4px solid var(--event-accent);
+    border-radius: 0;
+    background: var(--planar-paper);
+    color: var(--planar-ink);
+  }
+  & .cz-foot .reward-choice-warning { margin: 0 0 8px; color: #7b443c; overflow-wrap: anywhere; }
+  & .cz-foot :is([data-act="eventBranchPick"],[data-act="eventBranchSource"],[data-act="eventCardPick"]) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 1px solid #a6bfce;
+    border-radius: 0;
+    background: var(--event-blue);
+    color: var(--event-paper);
+    clip-path: none;
+  }
+  & .cz-foot .ov-btn:disabled { opacity: 1; filter: none; background: #e8e7e0; color: #565c60; border-color: #a3a79f; }
+  & :is(.cz-close,.cz-reference-back):focus-visible { outline: 2px solid var(--event-highlight); outline-offset: 3px; }
+  & .cz-foot button:focus-visible { outline: 2px solid var(--event-accent); outline-offset: 2px; }
+}
+
+/* S01: the cup sits below the story; its tiled plane leads into the odds ledger.
+   B02: the open book frames source cards and their replacement. */
+body #overlay#overlay .card.page .illustrated-node.sc-event.event-themed:has(.event-dice-panel, .recode-result) {
+  & .event-dice-panel {
+    max-width: none;
+    padding: 12px;
+    gap: 12px;
+    border-top: 4px solid var(--event-highlight);
+    background: linear-gradient(135deg, #293e55 0 74%, #4d7090 74% 76%, #24364b 76%);
+  }
+  & .event-dice-stage {
+    min-height: 210px;
+    background: linear-gradient(145deg, #2b4660 0 36%, #395c78 36% 67%, #2e465b 67%);
+    border-color: #91aec3;
+  }
+  & .event-dice-result { background: var(--event-night); border-left-color: var(--event-highlight); }
+  & .event-dice-rules { border-top-color: var(--event-accent); }
+  & .event-dice-rules p { border-bottom: 1px solid #9bb3c455; }
+  & .event-dice-rules b { color: #2d506c; }
+  & .event-dice-panel > [data-act="eventDiceLeave"] { grid-column: 2; }
+  &:has([data-act="eventDiceContinue"]:not([hidden])) .event-dice-result {
+    color: var(--event-ink);
+    background: #e3edf2;
+    border-left-color: var(--event-accent);
+  }
+  & .recode-result {
+    padding: 18px;
+    gap: 18px;
+    border: 1px solid #9fb8ca;
+    background: linear-gradient(135deg, #29465e 0 72%, #6587a3 72% 74%, #23364c 74%);
+  }
+  & .recode-result-item {
+    border-top-color: var(--event-highlight);
+    background: #263a51;
+  }
+  & .recode-result-source {
+    color: var(--event-paper);
+    background: #35546c;
+    border-bottom: 2px solid #a7c0d1;
+  }
+  & .recode-result-source span { color: #dce9ef; }
+}
+body #overlay#overlay .card.page .room-reward.reward-replica:is(.event-gamble-scene, .event-recode-scene) {
+  & .reward-rule { padding-left: 12px; border-left: 2px solid var(--event-picker-accent); }
+  & .reward-stage { background: #28496540; }
+  & .reward-claim[aria-pressed="true"] {
+    border-inline-start: 6px solid var(--event-highlight);
+    box-shadow: inset 0 -3px #24374b;
+  }
+}
+/* Result feedback is local to the ledger. The existing die owns its physical roll. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay#overlay .event-dice-panel:has([data-act="eventDiceContinue"]:not([hidden])) .event-dice-result {
+    animation: event-ledger-stamp var(--motion-change, 180ms) ease-out;
+  }
+  body:not(.reduce-motion) #overlay#overlay .event-recode-scene .reward-claim {
+    transition: border-color var(--motion-change, 180ms), background-color var(--motion-change, 180ms);
+  }
+}
+@keyframes event-ledger-stamp {
+  from { opacity: .35; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}

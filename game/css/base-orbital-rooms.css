@@ -1,0 +1,120 @@
+/* Rooms seen beyond the home cutaway. The cutaway and room contents share the
+   window curve, hull seam and work-surface edge, each drawn where it has a job. */
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7.base-subpage {
+  --orbital-room-edge: #d79ab6;
+  --orbital-room-trim: #586580;
+  --orbital-room-wall: #272b43;
+
+  &[data-page="classes"] { --orbital-room-edge: #afc5e9; --orbital-room-trim: #687995; }
+  &[data-page="stash"] { --orbital-room-edge: #e0cda2; --orbital-room-trim: #716858; }
+  &[data-page="shop"] { --orbital-room-edge: #e2a4b9; --orbital-room-trim: #83546c; }
+  &[data-page="ach"] { --orbital-room-edge: #d1b6e7; --orbital-room-trim: #705985; }
+  &[data-page="upgrade"] { --orbital-room-edge: #a8c7cf; --orbital-room-trim: #557984; }
+  &[data-page="courtyard"] { --orbital-room-edge: #b5c7b2; --orbital-room-trim: #526d6a; }
+
+  & .hub-page {
+    background:
+      linear-gradient(144deg, #fff7e60a 0 11%, transparent 11%) left top / 70% 100% no-repeat,
+      linear-gradient(150deg, transparent 0 83%, #151b2d32 83%) right bottom / 66% 100% no-repeat,
+      var(--orbital-room-wall);
+    scrollbar-color: var(--orbital-room-trim) var(--orbital-room-wall);
+  }
+
+  & .camp-brand h2,
+  & :is(.warehouse-rack-head h3, .trade-v5-desk-heading h3, .facility-details h3, .pv12-identity h3, .partner-detail-copy h3, .av12-record-detail h3, .av3-back-detail h3) {
+    font-family: var(--base-folio-serif);
+    font-weight: 700;
+    line-height: 1.28;
+  }
+
+  & :is(.warehouse-custody, .trade-v12-index, .facility-map, .av12-directory, .pv12-agent-strip, .partner-stage .person-roster) {
+    border-block-start: 2px solid var(--orbital-room-edge);
+  }
+
+  & :is(.warehouse-v3 > .collection-body, .trade-v5-desk, .facility-spread, .pv12-agent-data, .partner-details, .av12-record-detail, .av3-back-detail) {
+    border-block-start: 3px solid var(--orbital-room-trim);
+  }
+
+  /* The window curves sit behind portraits and preserve their full silhouette. */
+  &[data-page="classes"] :is(.pv12-agent-art, .partner-display) {
+    background:
+      radial-gradient(ellipse at 35% 72%, #9aadc182 0 34%, transparent 34.4%),
+      radial-gradient(ellipse at 88% 22%, #f0dcc9ab 0 10%, transparent 10.5%),
+      linear-gradient(151deg, #3f4d6c 0 49%, #585c78 49% 69%, #28314b 69%);
+  }
+
+  &[data-page="classes"] .pv12-agent-art::before {
+    inset: 4% 9% 14%;
+    border: 1px solid #dedfe988;
+    border-radius: 48% 48% 3% 3% / 32% 32% 3% 3%;
+    background: linear-gradient(156deg, transparent 56%, #ecdcd43d 56% 60%, transparent 60%);
+  }
+
+  /* Storage uses cabinet rails and keeps the card art against a neutral shelf. */
+  &[data-page="stash"] .warehouse-rack-head {
+    border-block-end: 3px double #776446;
+  }
+
+  &[data-page="stash"] .collection-list > .collection-item {
+    border-block-end: 1px solid #77644638;
+  }
+
+  /* The counter edge supports one selected object; the ledger remains flat. */
+  &[data-page="shop"] .trade-v5-art {
+    background:
+      linear-gradient(0deg, #674762 0 8px, #bb84a0 8px 11px, transparent 11px),
+      radial-gradient(ellipse at 49% 100%, #765571 0 44%, transparent 45%),
+      linear-gradient(135deg, #43435b 0 61%, #33354d 61%);
+  }
+
+  &[data-page="shop"] .trade-v5-settlement {
+    border-inline-start: 1px solid #86587055;
+    padding-inline-start: clamp(10px, 1.45vw, 24px);
+  }
+
+  /* Display case and catalogue use the same bevel, with a dark mount for cards. */
+  &[data-page="ach"] .av12-back-stage {
+    background:
+      linear-gradient(0deg, #615173 0 7px, #ad98c0 7px 9px, transparent 9px),
+      linear-gradient(132deg, #2d2a46 0 65%, #463b60 65%);
+  }
+
+  /* The workbench grid stays behind the facility render, away from the costs. */
+  &[data-page="upgrade"] .facility-v12-stage {
+    background:
+      linear-gradient(0deg, #262c42 0 15%, transparent 15%),
+      linear-gradient(90deg, #bdd2d422 1px, transparent 1px) center / 24px 24px,
+      linear-gradient(0deg, #bdd2d422 1px, transparent 1px) center / 24px 24px,
+      linear-gradient(146deg, #424f66 0 55%, #334254 55%);
+  }
+
+  &[data-page="courtyard"] .courtyard-v3-scene {
+    border: 2px solid var(--orbital-room-edge);
+    border-radius: clamp(22px, 6vh, 76px) clamp(22px, 6vh, 76px) 0 0;
+  }
+
+  &[data-page="courtyard"] .courtyard-v3-controls {
+    border-block-start: 3px solid var(--orbital-room-trim);
+  }
+
+  /* Movement reveals the layer the player is entering. The shared housing and
+     destination list stay anchored, and no control moves when focused. */
+  & .hub-page.page-in :is(.pv12-agent-data, .warehouse-v3 > .collection-body, .trade-v5-desk, .facility-spread, .av12-workspace, .courtyard-v3-controls) {
+    animation: base-orbital-room-enter 260ms cubic-bezier(.22,.72,.29,1) both;
+  }
+}
+
+@keyframes base-orbital-room-enter {
+  from { opacity: .75; translate: 0 5px; }
+  to { opacity: 1; translate: none; }
+}
+
+body.reduce-motion #overlay#overlay#overlay#overlay #hubMain.base-frame-v7.base-subpage .hub-page.page-in :is(.pv12-agent-data, .warehouse-v3 > .collection-body, .trade-v5-desk, .facility-spread, .av12-workspace, .courtyard-v3-controls) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7.base-subpage .hub-page.page-in :is(.pv12-agent-data, .warehouse-v3 > .collection-body, .trade-v5-desk, .facility-spread, .av12-workspace, .courtyard-v3-controls) {
+    animation: none;
+  }
+}

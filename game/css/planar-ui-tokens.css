@@ -1,0 +1,51 @@
+/* Materials shared by explicitly styled planar game screens. */
+:root {
+  --planar-ground: #242331;
+  --planar-night: #252635;
+  --planar-indigo: #454757;
+  --planar-ink: #2c2a2b;
+  --planar-muted: #55545a;
+  --planar-light: #fff7e6;
+  --planar-paper: var(--planar-cream-paper);
+  --planar-accent: #b73d50;
+  --planar-accent-light: #f58ab7;
+  --planar-control: #304760;
+  --planar-control-hover: #1d324e;
+  --planar-enabled: #3f6c68;
+  --planar-cream-paper: #fffbf2;
+  --planar-cream-grain: url('../assets/ui/settings/orbital-city-paper.webp');
+  --planar-cream-stock:
+    linear-gradient(#fffbf2b8, #fffbf2b8),
+    var(--planar-cream-grain) center / 240px,
+    var(--planar-cream-paper);
+  --planar-paper-edge: #aa797d;
+  --planar-line: #fff7e653;
+  --planar-paper-line: #625e5744;
+  --planar-rust: #8b4032;
+  --planar-teal: #337163;
+  --planar-focus: #b65d86;
+  --planar-serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --planar-grain: repeating-linear-gradient(105deg, transparent 0 6px, #61493710 6px 7px, transparent 7px 11px);
+}
+
+:where([data-feedback-state="waiting"]) {
+  --planar-feedback-fill: #e8dab7;
+  --planar-feedback-ink: #5b482c;
+  --planar-feedback-edge: #a47749;
+}
+:where([data-feedback-state="success"]) {
+  --planar-feedback-fill: #dce4c7;
+  --planar-feedback-ink: #355447;
+  --planar-feedback-edge: #54755e;
+}
+:where([data-feedback-state="failure"]) {
+  --planar-feedback-fill: #efd2c8;
+  --planar-feedback-ink: #723630;
+  --planar-feedback-edge: #a36253;
+}
+
+@supports (background-image: -webkit-cross-fade(url('paper-grain.webp'), linear-gradient(transparent, transparent), 84%)) {
+  :root {
+    --planar-grain: -webkit-cross-fade(url('../assets/ui/photo-studio/paper-grain.webp'), linear-gradient(transparent, transparent), 84%);
+  }
+}

@@ -1,0 +1,87 @@
+body #overlay .battle-stage.battle-sts .bt-thought-bubble { border-radius:4px;background:#e8e3d0;color:#2a3030; }
+body #overlay .battle-stage.battle-sts .bt-fpreview{
+& {
+  width:max-content;max-width:min(300px,40vw);padding:9px 11px;
+  background:rgba(12,29,37,.96);border:1px solid rgba(178,207,211,.68);
+  border-left:3px solid #e0c98e;color:#ecf1ed;box-shadow:0 10px 22px rgba(0,0,0,.38);
+  white-space:normal;text-align:left;
+}
+& > b { color:#f1dda9;font-size:14px;line-height:1.35; }
+& span { color:#d5e1e3;font-size:12px;line-height:1.4; }
+& .bt-fpreview-tip { color:#afcdd1;font-size:11px; }}
+
+/* 发现、抉择、牌堆沿用同一阅读面，动作停在固定页脚。 */
+body #overlay{
+& .battle-decision {
+  background:#10232b;color:#e5eeee;border:1px solid rgba(170,196,201,.62);
+}
+& .battle-decision-head { background:#213d49;border-bottom:1px solid rgba(171,195,201,.4); }
+& .battle-decision-head h3 { color:#f0e0b8; }
+& .battle-decision-content { background:#10232b; }
+& .battle-decision-summary { background:#1a343e; }}
+body #overlay .battle-decision-actions{
+& { background:#152b34;border-top:1px solid rgba(171,195,201,.38); }
+& .ov-btn.ok { background:#dec78c;color:#17262e;border-color:#eddbaf;font-weight:800; }
+& .ov-btn:not(.ok) { background:#27424d;color:#dce9e9;border:1px solid #7a9ca6; }}
+body #overlay .battle-decision{
+& .choice-opt { background:#203b46;border:1px solid #7897a0;border-left:3px solid #d9c58e;color:#e8eff0; }
+& .choice-opt:hover,
+& .choice-opt:focus-visible { background:#36515a;outline:2px solid #e7d39d;outline-offset:2px; }
+& .battle-pile-card { cursor:pointer;border:1px solid transparent;background:rgba(26,46,55,.5);padding:6px; }
+& .battle-pile-card.is-inspected { border-color:#e2d19b;background:rgba(226,209,155,.12); }
+& .battle-pile-card:focus-visible { outline:3px solid #ead99f;outline-offset:3px; }}
+/* 牌库与消耗牌共用阅读尺寸；长规则留在中部阅读区，不挤走返回动作。 */
+body #overlay .card:has(.battle-decision[data-decision-kind="pile"]){
+& {
+  box-sizing:border-box;display:flex;width:min(1680px,94%);height:94%;min-width:0;min-height:0;max-width:94%;max-height:94%;
+}
+& > #ovBody { min-width:0;max-width:none; }}
+body #overlay .battle-decision[data-decision-kind="pile"]{
+& { flex:1 1 auto;height:100%;max-height:none; }
+& .battle-decision-head { flex-wrap:wrap; }
+& .battle-decision-head h3 { font-size:34px;line-height:1.35;overflow-wrap:anywhere; }
+& .battle-decision-head > span { font-size:22px;white-space:normal; }
+& .battle-decision-summary .ov-stats { font-size:var(--card-copy-size,24px);overflow-wrap:anywhere; }
+& .battle-decision-content {
+  flex:1 1 auto;min-width:0;overflow:auto;scrollbar-gutter:stable;scroll-padding:16px;
+}
+& .battle-pile-card {
+  box-sizing:border-box;width:320px;max-width:100%;min-width:0;padding:0;scroll-margin:16px;
+}
+& .battle-pile-card .hs-card { width:100%;max-width:100%;margin:0;font-size:32px; }
+& .bt-count { font-size:22px;padding:4px 8px; }
+& .battle-decision-content .ov-note,
+& .ov-empty { font-size:var(--card-copy-size,24px);line-height:var(--card-copy-leading,1.55);overflow-wrap:anywhere; }
+& .battle-decision-actions .ov-btn { min-height:64px;min-width:240px;max-width:100%;font-size:24px; }}
+@media (max-width:900px) {
+body #overlay .battle-decision{
+  &[data-decision-kind="pile"] .battle-decision-actions .ov-btn { min-width:0;width:100%; }}
+}
+
+/* 首脑编组先看对手与进度，再选择卡牌；抽牌细则按需展开。 */
+body #overlay{
+& .battle-decision[data-decision-kind="formation"] .boss-formation-summary { display:flex;justify-content:space-between;align-items:center;gap:32px;margin:0; }
+& .boss-formation-summary > div { display:flex;flex-direction:column;gap:8px; }
+& .boss-formation-kicker { font-size:14px;letter-spacing:.14em;color:#9dbfc8; }}
+body #overlay .boss-formation-summary{
+& b { font-size:30px;line-height:1.35;color:#f2e4c3; }
+& span { color:#bfd2d7; }}
+body #overlay .boss-formation-progress{
+& { min-width:150px;text-align:right; }
+& strong { font-size:42px;color:#c6e8e2;line-height:1; }
+& small { font-size:24px;color:#8bacb7; }}
+body #overlay .boss-formation-affix{
+& { display:flex;gap:18px;margin:0 0 18px;padding:12px 16px;border-left:2px solid #cfb875;background:#27434b;color:#c7d9dc;line-height:1.5; }
+& b { flex-shrink:0;color:#ead9b0; }}
+body #overlay .boss-formation-instruction { font-size:18px;color:#edf2e9;line-height:1.5;margin:0 0 12px; }
+body #overlay .boss-formation-rules{
+& { color:#abc5ce;font-size:15px;line-height:1.6;margin-bottom:20px; }
+& summary { cursor:pointer;width:max-content;border-bottom:1px solid #678a95;padding-bottom:4px; }
+& p { max-width:70ch;margin:10px 0; }}
+body #overlay .battle-decision[data-decision-kind="formation"]{
+& .set-h { display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:20px; }
+& .bs-count { font-size:15px;color:#a8c4cb; }
+& .bt-hand { gap:18px;padding:18px 0 24px;align-items:start; }
+& .bt-card { position:relative;transition:transform .16s,border-color .16s; }}
+
+/* 独立操作固定在牌面可见顶部；不随沉底牌面掉出窗口。 */

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M30 106Q45 54 101 44H155L195 61L215 91V147L178 177L136 185L108 205H64L36 175L24 143Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#322742"/>
+    <path d="M0 0H149L118 33L81 43L42 80L18 122L0 136Z" fill="#72598a"/>
+      <path d="M0 0H110L96 15H45L0 52Z" fill="#9b82ae"/>
+      <path d="M149 0H240V97L215 91L195 61L155 44L117 44Z" fill="#57436f"/>
+      <!-- An open dial runs into the left rail. Its cut faces become the picture edge. -->
+      <path d="M0 138L15 90Q35 53 73 40L106 30L117 44H101Q45 54 30 106L24 143L36 175L23 189L12 172Z" fill="#cbc3d8"/>
+      <path d="M0 138L18 123L24 143L36 175L23 189L12 172Z" fill="#756e9a"/>
+      <path d="M60 47L73 40L106 30L117 44H101Q83 47 70 54Z" fill="#e8e0ea"/>
+      <path d="M155 44L168 32L209 50L234 85L240 118L215 108V91L195 61Z" fill="#9691b5"/>
+      <path d="M195 61L209 50L234 85L215 91Z" fill="#a9bbc7"/>
+      <path d="M81 35L77 24L87 13L103 11L113 20L109 31L96 35Z" fill="#b4a6c9"/>
+      <path d="M77 24L87 13L103 11L113 20L101 24Z" fill="#e3d9e9"/>
+  </g>
+  <path d="M30 106Q45 54 101 44H155L195 61L215 91V147L178 177L136 185L108 205H64L36 175L24 143Z" fill="none" stroke="#ded4eb" stroke-width="1.15" opacity=".73"/>
+  <path d="M29 92L37 96M37 75L44 81M48 60L54 66M64 49L69 55M24 107L31 109" stroke="#66567f" stroke-width="1.75"/>
+      <path d="M6 148L21 141L26 155L14 166Z" fill="#ad94c0"/>
+      <!-- The hinge and open lid share the slanted lower edge of the aperture. -->
+      <path d="M0 184L26 173L48 188L64 205H108L136 185L178 177L215 147L240 141V179L206 199L161 209L140 226H36L0 204Z" fill="#685582"/>
+      <path d="M0 184L26 173L48 188L64 205L43 214L26 207L0 205Z" fill="#9b87af"/>
+      <path d="M62 205H108L136 185L178 177L215 147L240 141V154L212 168L187 191L142 202L114 220H44Z" fill="#d9cddd"/>
+      <path d="M92 213L123 199L143 184L178 177L215 147L240 141L228 153L208 162L183 187L145 194L116 213Z" fill="#899caf"/>
+      <path d="M114 220L142 202L187 191L212 168L240 154V167L213 183L188 201L147 212L130 223Z" fill="#8c73a1"/>
+      <path d="M94 202L105 197L120 199L111 209H99Z" fill="#4b3a61"/>
+      <path d="M143 185L166 181M163 209L184 203L196 195M15 192L26 188" fill="none" stroke="#e9e0ed" stroke-width="1.2" opacity=".76"/>
+  <path d="M0 224L18 236V327L47 360H0ZM240 218L223 233V324L193 360H240Z" fill="#563f70"/>
+    <path d="M0 325L21 346L47 360H26L0 342ZM240 321L216 344L193 360H211L240 335Z" fill="#ded4eb" opacity=".57"/>
+    <path d="M12 240L22 230H213L228 245V329L207 353H31L12 334Z" fill="#282039" opacity=".65"/>
+    <path d="M18 241L29 232H210L222 244V328L204 349H35L18 330Z" fill="#eae7ef"/>
+    <path d="M18 241L29 232H210L222 244V266H18Z" fill="#563f70"/>
+    <path d="M18 241L29 232H51L44 236H30L23 244V265H18Z" fill="#ded4eb" opacity=".83"/>
+    <path d="M18 266H165L174 262H222V268H175L167 272H18Z" fill="#ded4eb" opacity=".74"/>
+    <path d="M32 331L43 340H162L169 336H205M224 332L211 347" fill="none" stroke="#563f70" opacity=".43"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

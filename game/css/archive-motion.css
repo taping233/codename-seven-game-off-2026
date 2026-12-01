@@ -1,0 +1,54 @@
+/* The black cover reveals the desk, then each complete record settles on its rail. */
+/* Cold and warm entries hold the same first pose until resource readiness releases the cover. */
+body:has(.page-loading:not(.leaving)) #overlay#overlay#overlay#overlay#overlay[data-archive-motion] .slot-page:not(.camp-entry-ghost) {
+  &, & *, &::before, &::after, & *::before, & *::after { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #title#title.home-composed[data-home-pick="mStart"] {
+    --dive: 1; --dim: 1; --blur: 0px; --flash-op: 0;
+  }
+body:not(.reduce-motion) #title#title#title.home-composed[data-home-phase="out"][data-home-pick="mStart"]
+  :is(.home-plate,.home-brand,.home-footer)[data-surface-block] { animation: none !important; }
+body:has(#overlay:not([hidden]) .slot-page):not(.reduce-motion)
+  #title#title#title.home-composed[data-home-phase="out"][data-home-pick="mStart"]
+  :is(.home-plate,.home-brand,.home-footer) { opacity: 0; }
+body:not(.reduce-motion) #overlay#overlay#overlay#overlay#overlay[data-archive-motion]{
+  &:not([data-surface-phase="out"]) {
+    animation: none !important;
+    background: transparent; backdrop-filter: none;
+  }
+  & > .card {
+    animation: none !important; background: transparent;
+  }
+  & .slot-page:not(.camp-entry-ghost) {
+    isolation: isolate;
+  }}
+body:not(.reduce-motion) #overlay#overlay#overlay#overlay#overlay[data-archive-motion]{
+  & .slot-page-head[data-surface-role] {
+    animation: archiveHeading .24s var(--motion-ease-enter, ease-out) backwards !important;
+  }
+  & .slot-page:not([data-slot-switched]) .slot-card[data-surface-role] {
+    animation: archiveDeal .27s var(--motion-ease-enter, ease-out) var(--archive-delay, 80ms) backwards !important;
+  }}
+body:not(.reduce-motion) #overlay[data-archive-motion] .slot-card:is(:hover,:focus-within) .slot-ico { transform: scale(1.035); }
+body:not(.reduce-motion) #overlay#overlay#overlay#overlay#overlay[data-archive-motion][data-surface-phase="out"]{
+  & .slot-folio:not([hidden]),
+  & .slot-deck > .slot-card[data-surface-role] {
+    animation: archiveFold .16s ease-in both !important;
+  }
+  & .slot-folio .slot-card[data-surface-role] { animation: none !important; }
+  & .slot-page-head[data-surface-role] {
+    animation: archiveHeadingOut .16s ease-in both !important;
+  }
+  &[data-home-return] :is(.slot-folio:not([hidden]), .slot-deck > .slot-card[data-surface-role], .slot-page-head[data-surface-role]) {
+    animation-duration: var(--page-out) !important;
+    animation-timing-function: var(--motion-ease-surface-exit) !important;
+  }}
+}
+@keyframes archiveHeading { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes archiveDeal {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes archiveFold { to { opacity: 0; transform: translateX(var(--surface-return-x, -10px)); } }
+@keyframes archiveHeadingOut { to { opacity: 0; } }

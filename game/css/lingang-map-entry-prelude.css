@@ -1,0 +1,27 @@
+.lingang-map-entry-prelude {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  pointer-events: auto;
+  background: #000;
+  opacity: 0;
+  transition: opacity var(--lg-entry-phase-duration, 0ms) cubic-bezier(.32,.04,.72,1);
+}
+
+.lingang-map-entry-prelude[data-phase="black"] { opacity: 1; }
+.lingang-map-entry-prelude[data-phase="paper"] {
+  opacity: 1;
+  background: var(--lg-entry-paper);
+  transition: background-color var(--lg-entry-phase-duration) cubic-bezier(.36,.04,.29,1);
+}
+.lingang-map-entry-prelude[data-phase="passing"] {
+  background: var(--lg-entry-paper);
+  opacity: 0;
+  transition: opacity var(--lg-entry-phase-duration) cubic-bezier(.22,1,.36,1);
+}
+
+.reduce-motion .lingang-map-entry-prelude,
+.lingang-map-entry-prelude[data-skip] { transition-duration: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .lingang-map-entry-prelude { transition-duration: 0s; }
+}

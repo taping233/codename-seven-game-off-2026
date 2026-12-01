@@ -1,0 +1,5 @@
+node_modules/
+desktop-app/
+.env
+.env.*
+*.log

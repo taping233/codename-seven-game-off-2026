@@ -1,0 +1,63 @@
+/* Map tools float directly over the scenery without a surrounding frame. */
+body{
+&:not(.lobby):not(.page-opaque):not(.scene-battle-3d) #sidebar[data-expedition-layout="map"] {
+  position:absolute; z-index:30; left:32px; right:32px; bottom:18px;
+  display:block; width:auto; height:88px; min-height:0; padding:0; margin:0;
+  overflow:visible; background:none; border:0; box-shadow:none; pointer-events:none;
+}
+& #sidebar[data-expedition-layout="map"]::before { content:none; }
+&:not(.lobby):not(.page-opaque):not(.scene-battle-3d) #sidebar[data-expedition-layout="map"][hidden] { display:none; }}
+body #sidebar[data-expedition-layout="map"]{
+& .expedition-nav-summary { display:block; height:100%; padding:0; min-width:0; }
+& .expedition-toolbar {
+  display:flex; justify-content:space-between; align-items:flex-end; gap:32px; height:100%;
+  background:none; border-radius:0;
+  box-shadow:none;
+}
+& .expedition-tool-group {
+  display:flex; align-items:center; gap:4px; padding:6px;
+  background:none; border:0;
+  border-radius:0; pointer-events:auto; box-shadow:none;
+}
+& .expedition-toolbar button {
+  position:relative; display:flex; align-items:center; gap:4px; flex:none;
+  min-width:148px; min-height:72px; padding:0 16px 0 4px;
+  color:#c5d0cf; background:transparent; border:1px solid transparent; border-radius:8px;
+  box-shadow:none; clip-path:none; text-align:left; cursor:pointer;
+  transition:background 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out;
+}
+& .expedition-tool-art {
+  display:block; width:64px; height:64px; flex:none; object-fit:contain; opacity:.90;
+}
+& .expedition-tool-copy {
+  display:flex; flex-direction:column; gap:5px; font:500 20px/1.2 var(--font-ui); white-space:nowrap;
+}
+& .expedition-toolbar strong { color:#e3e9e4; font:500 23px/1 var(--font-num); white-space:nowrap; }
+& .expedition-toolbar strong small { color:#91a3a7; font:400 18px/1 var(--font-num); }
+& .expedition-bag-capacity {
+  display:block; width:84px; height:4px; overflow:hidden; border-radius:2px;
+  background:#8ca6ae24; color:#a3c4c5;
+}
+& .expedition-bag-capacity i { display:block; height:100%; background:currentColor; }
+& [data-capacity-state="tight"] .expedition-bag-capacity { color:#d9c996; }
+& [data-capacity-state="full"] .expedition-bag-capacity { color:#e7a18b; }}
+body #sidebar[data-expedition-layout="map"] .expedition-toolbar{
+& kbd {
+  position:absolute; right:6px; bottom:7px; padding:0; border:0; background:none; box-shadow:none;
+  color:#73858b; font:400 12px/1 var(--font-num);
+}
+& .map-view-tool { min-width:146px; padding-right:20px; }
+& button:hover:not(:disabled),
+& button[aria-expanded="true"] {
+  color:#edf3ed; background:#8fc2c00c; border-color:#8fc2c036;
+}
+& button:focus-visible { outline:2px solid #99cbc8; outline-offset:2px; }
+& button:disabled { opacity:.42; cursor:default; }
+& [data-capacity-state="tight"] strong { color:#d9c996; }
+& [data-capacity-state="full"] strong { color:#e7a18b; }
+& [data-capacity-state="full"] { background:#9a4c3712; }}
+body #sidebar[data-expedition-layout="map"] .expedition-map-preview { pointer-events:auto; }
+body.reduce-motion #sidebar[data-expedition-layout="map"] .expedition-toolbar button { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+  body #sidebar[data-expedition-layout="map"] .expedition-toolbar button { transition:none; }
+}

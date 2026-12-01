@@ -1,0 +1,155 @@
+/* ═══════════════════════════════════════════════════════════════════
+   基地·成就·收藏室页签美术升级（2026-09-24）——对标 page-hub.css /
+   page-upgrade.css / page-slot-select.css 定稿语言：
+     ① 冷青统一调色（面板分级/暗色档案底）② var(--gold-main) 暖金装饰
+        （封条顶线/金短线/端点光点/角标编号/金量槽）③ 成就条目三态层级：
+        未解锁（暗）→ 已领取（沉淀暖金）→ 可领取（最亮召唤金晕+呼吸）
+     ④ 进度表达：金量槽流光 + 里程碑表格数字 ⑤ 交互三档节奏：
+        hover 反馈 / :active 快按慢弹（lift 过冲曲线）/ :focus-visible
+        金线焦点环 + 页签切入分区错峰上浮与条目跟进入场 ⑥ 光标自查
+   作用域：全部规则限定成就·收藏室页签内容区——根选择器
+     #overlay #hubMain.hub-ach（#hubMain 在 ach 页签挂 .hub-ach，
+     game.hub.js renderHub 拼接 hub-${hubTab}）。页头/页签栏/资源章归
+     page-hub.css，本文件不碰。标题页成就总览弹层（game.menu.js
+     openTitleAchievements）复用 .ach-list/.ach-row 等 class 但挂在
+     #overlay .card 下、不带 #hubMain.hub-ach——本文件全部规则带根作用域
+     前缀，不外溢弹层。
+   约束：只新建本文件，不改任何现有样式；新增动画仅 transform/opacity
+     （reduced-motion 由 winter.css 全局兜底）；奖杯/徽章图标与卡牌/卡背
+     本体一律不动，只做包裹层（tile 边线/光晕）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── T0 统一节奏变量：fast=色彩/光晕/小位移，lift=抬升+过冲回弹（快按慢弹
+   的"慢弹"），press=按下快进 ── */
+#overlay #hubMain.hub-ach{
+& {
+  --ach-fast: .18s cubic-bezier(.33, 1, .68, 1);
+  --ach-press: .09s ease-out;
+}
+
+}
+
+/* ═════════ W5 成就条目三态层级：未解锁（暗）→ 已领取（沉淀暖金）→ 可领取（最亮召唤） ═════════ */
+#overlay #hubMain.hub-ach .ach-row{
+& {
+  position: relative; overflow: hidden;
+  padding: 10px 14px; border-color: rgba(170,174,177,.14); border-radius:0;
+  background: linear-gradient(180deg, rgba(18,19,20,.66), rgba(13,14,15,.72));
+  transition: border-color var(--ach-fast), background var(--ach-fast), box-shadow var(--ach-fast);
+}
+/* W5a 已领取（.done 且无领取钮）：沉淀暖金——金界线 + 图标金晕 + 暖色题名 */
+&.done {
+  border-color: rgba(230,203,118,.3);
+  background: linear-gradient(180deg, rgba(38,33,22,.5), rgba(17,18,20,.78));
+}
+/* W5b 可领取（.done 且含领取钮）：最亮召唤——金边 + 左缘金标 + 呼吸金晕 */
+&.done:has(.mini-btn.ok) {
+  border-color: rgba(230,203,118,.62);
+  background: linear-gradient(90deg, rgba(230,203,118,.12), rgba(230,203,118,.028) 46%, rgba(16,18,19,.6));
+  box-shadow: inset 2px 0 0 var(--gold-main), 0 0 16px rgba(230,203,118,.12);
+}
+&.done:has(.mini-btn.ok)::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: 0 0 22px rgba(230,203,118,.16), inset 0 0 26px rgba(230,203,118,.05);
+  animation: achSummon 2.6s ease-in-out infinite alternate;
+}}
+@keyframes achSummon { from { opacity: .35; } to { opacity: 1; } }
+#overlay #hubMain.hub-ach .ach-row.done:has(.mini-btn.ok):hover {
+  border-color: rgba(230,203,118,.8);
+  box-shadow: inset 2px 0 0 var(--gold-main), 0 0 20px rgba(230,203,118,.18);
+}
+/* W5c 未解锁：保持暗档（比已领取更暗一级）；题名降灰青 */
+/* W5d 图标 tile：包裹层边线 retint（图标本体不动）；2026-09-25 补冷青底，
+   压掉 hub.css:148 的灰阶瓦片底（done 态金描边由 W5a/W5b 更高特异性接管） */
+
+/* W5e 领取钮（成就/里程碑共用 mini-btn.ok）：暖金收口 + 快按慢弹 */
+#overlay #hubMain.hub-ach .mini-btn.ok{
+&:not(:disabled) {
+  background: linear-gradient(180deg, #ebd488, #d8bc60);
+  border-color: #f1dd9b; color: #1c1608;
+  box-shadow: inset 0 1px 0 rgba(235,233,227,.4), 0 0 12px rgba(230,203,118,.22);
+  transition: filter var(--ach-fast), box-shadow var(--ach-fast),
+    transform var(--ach-fast), border-color var(--ach-fast);
+}
+&:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(241,239,234,.5), 0 0 16px rgba(230,203,118,.38);
+}
+&:active:not(:disabled) {
+  transform: translateY(1px) scale(.94);
+  filter: brightness(1.14);
+  transition: transform var(--ach-press), filter var(--ach-press), box-shadow var(--ach-press);
+}}
+
+/* ═════════ W6 职业收藏室：金量槽流光 + 里程碑三态 + 收藏格金线 ═════════ */
+
+
+/* W6b 里程碑行：普通=暗档；reach=最亮召唤（金晕呼吸）；done=沉淀暖金 */
+/* 已领取：沉淀暖金（弱于可领取一档） */
+/* 可领取（reach）：金边 + 左缘金标 + 呼吸金晕——收藏室最亮元素 */
+
+/* W6c 分组题行：金短线引导（人物名仪式）+ 计数小字 */
+
+/* 五份人物档案各有身份与真实收藏计数，空槽仍只表示未知卡牌。 */
+
+/* W6d 已收藏格：hover 金线点亮 + 金晕（卡牌本体不动；位移/按压沿用 page-hub W5c） */
+
+/* ═════════ W7 卡背图鉴：装备中金晕 + hover 金线（锁定暗档语义不动） ═════════ */
+/* 装备中：金边 + 常亮金晕（页内第二亮，仅次于可领取） */
+
+/* 卡背本体优先：宽窗四枚一排，第二排自然居中，不改变解锁与装备语义。 */
+
+/* ═════════ T2 焦点态：键盘导航金线焦点环（与 page-hub.css T2 同语言，
+   双保险写死在本作用域内） ═════════ */
+#overlay #hubMain.hub-ach :is(button, [role="button"]):focus-visible {
+  outline: 1px solid #e6cb76cc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--bg-deep), 0 0 12px rgba(230,203,118,.35);
+}
+
+/* ═════════ T4 页签切入入场编排：仅 .page-in 首帧播放（页内操作重绘不重播，
+   backwards 结束即释放 transform 给交互态）——四分区错峰上浮 → 条目跟进 ═════════ */
+#overlay #hubMain.hub-ach .hub-page.page-in > *{
+& {
+  animation: achSecIn .5s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+&:nth-child(2) { animation-delay: .06s; }
+&:nth-child(3) { animation-delay: .12s; }
+&:nth-child(4) { animation-delay: .18s; }}
+@keyframes achSecIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+/* 条目跟进入场：成就行前 6 / 里程碑 5 / 卡背前 8（密度克制，避免长列表全量编舞） */
+@keyframes achRowIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ═════════ T6 光标自查：button 默认 cursor 补 pointer（禁用态除外） ═════════ */
+#overlay #hubMain.hub-ach{
+& button:not(:disabled) { cursor: pointer; }
+
+/* ═════════ 交互收尾备注（无需新规则，核查记录）：
+   · 焦点环：本页可聚焦元素均为 button（collection-tabs / claimAch / claimColl /
+     selBack / collZoom），本文件 T2 与 page-hub.css T2 双保险覆盖。
+   · 光标：封条线 / 角标编号 / 呼吸金晕 / 金量槽流光均 pointer-events:none，
+     不遮挡点击；ach-row / coll-ms 行体不可点（热区在领取钮），
+     hover 只做 border/晕显性，不做整行抬升误导；coll-slot.off 不可点保持默认。
+   · 三态亮度排序（可领取 > 已领取 > 未解锁）：可领取=金边+左缘金标+呼吸金晕
+     +金字奖励文案；已领取=弱金界线+暖题名；未解锁=灰青暗档。
+   · 三档节奏：fast（hover 色彩/光晕）→ lift（回弹过冲 .3,1.4,.45,1）→
+     press（.09s 快进）；:active 覆盖 transition 为 press 快进。
+   · 标题页 mAch 弹层复用 .ach-row/.ach-list：本文件全部规则带
+     #overlay #hubMain.hub-ach 前缀，弹层（#overlay .card 直下）不受影响。 ═════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   W9 第二波补件（2026-09-25 A 组·审查计划项6）
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* W9a 见闻纪念档案条：并入收藏档案室标题卡的一行（JS 收成 .story-strip），
+   金短线引导 + 主辅层级（标签金、正文冷青灰） */
+
+/* W9b 0/26 空态「剪影陈列」：深色铭牌卡阵（悬停见名与条件），
+   网格自适应流式排布，页面高度随内容收敛（不再铺 26 行灰名单） */}
+/* 铭牌内暗纹：中央剪影位 + 底部姓名条压痕（纯渐变） */

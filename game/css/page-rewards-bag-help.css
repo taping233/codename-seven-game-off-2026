@@ -1,0 +1,343 @@
+/* ═══════════════════════════════════════════════════════════════════
+   奖励结算弹层 + 远征背包 + 帮助手册 美术升级（2026-09-24）
+   ——对标 page-slot-select / page-expedition-hud / page-stash 定稿语言：
+     ① 冷青统一调色 + 暗角视线归属 ② #e6cb76 暖金装饰（封条顶线/金短线/
+        端点光点/发丝分隔）③ 信息排版仪式感（档案编号行/数值暖米金表格数字）
+     ④ 交互三档节奏 + 按压快按慢弹 + :focus-visible 金线焦点环
+     ⑤ 出入场只走 transform/opacity ⑥ 光标自查
+   域划分（三域互不外溢；不碰 page-expedition-hud.css 已占用的 HUD 选择器）：
+     域一 奖励结算弹层 ……… 根 #overlay .card.chest（mode 'chest' 专属类，
+                                战斗胜利搜刮 / 搜刮点开箱共用；收获时刻——
+                                可领取卡与「全部收下」用最亮的金）
+     域二 远征中背包 ………… 根 #overlay .card.bag-page（mode 'bagpage' 专属类；
+                                B 键远征背包。基地仓库页签走 page-stash.css
+                                的 .hub-page 域）
+     域三 帮助手册/快速参考 … 根 #title .ak-quickref（标题页胶囊键）+
+                                #overlay .card:has(.expedition-manual)（远征手册，
+                                标题页 mGuide 与对局 btnHelp 共用）
+   约束：只覆盖不删除；不改 DOM/文案；拖拽热区（.bag-slot 点击/拖动、
+   drop-here !important 高亮、dragging 变暗）零接触——格子不挂 transform
+   过渡与 ：active 位移，翻卡 3D（flip-inner 内联 transform）不碰；
+   新增动画仅 transform/opacity（reduced-motion 由 winter.css 全局兜底）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── T0 统一节奏变量：fast=色彩/光晕/小位移，lift=回弹过冲（快按慢弹），press=按下快进 ──
+   （09-29 合并：两段声明逐字相同，分组选择器级联恒等） */
+#overlay .card.chest,
+#overlay .card.bag-page,
+#title .ak-quickref {
+  --rbh-fast: .18s cubic-bezier(.33, 1, .68, 1);
+  --rbh-lift: .32s cubic-bezier(.3, 1.4, .45, 1);
+  --rbh-press: .09s ease-out;
+}
+
+/* ═══════════════════ 域一 · 战斗/事件奖励结算弹层（.card.chest） ═══════════════════ */
+
+/* W1 壳：磨砂玻璃档案匣 retint（winter 末尾把壳清成透明悬浮，这里按定稿语言
+   收回冷青玻璃 + 金封条顶线；!important 同特异性更晚加载压过透明化） */
+#overlay .card.chest{
+& {
+  background: linear-gradient(180deg, rgba(19,20,22,.88), rgba(10,11,11,.93)) !important;
+  border: 1px solid rgba(218,220,222,.15) !important;
+  border-radius:0; /* 09-25 P2：壳层圆角统一 2px（原 18px） */
+  box-shadow: 0 34px 110px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06),
+    0 0 46px rgba(230,203,118,.06) !important;
+  backdrop-filter: blur(16px) saturate(1.05);
+  padding: 24px 40px 30px;
+}
+/* W1b 顶缘金封条：重新点亮被隐藏的 ::before，两端渐隐（档案匣封条） */
+&::before {
+  display: block;
+  top: 0; left: 18%; right: 18%; height: 1px;
+  background: linear-gradient(90deg, transparent, #e6cb76a1 24%, #e6cb76d9 50%, #e6cb76a1 76%, transparent);
+  box-shadow: 0 0 8px #e6cb7640;
+  opacity: .85;
+}
+
+/* W2 标题：冷白提字距 + 金发丝分隔（压过旧 #e3cd83 灰金） */
+& > h2 {
+  color: #f4f4f4;
+  letter-spacing: 4px;
+  text-shadow: 0 0 16px rgba(230,203,118,.14), 0 2px 6px rgba(6,6,7,.6);
+  border-bottom-color: rgba(230,203,118,.3);
+}}
+
+/* W3 战利品清点行：档案编号语言——FIELD SUPPLY 金字编号 + 容量暖金表格数字 */
+
+/* W4 战报/说明行：本战击败走"战报条"（左缘金标 + 暗金渐变），普通行冷青 */
+
+#overlay .card.chest{
+& .chest-prop {
+  filter: drop-shadow(0 10px 22px rgba(7,7,8,.6)) drop-shadow(0 0 18px rgba(230,203,118,.18));
+}
+
+/* W6 战利品卡（可领取=最亮的金）：hover 抬升 + 金晕；按下快缩；已收暗淡不抢戏 */
+& .bt-card {
+  transition: transform var(--rbh-lift), filter var(--rbh-lift), opacity var(--rbh-fast);
+}
+& .bt-card:hover {
+  filter: drop-shadow(0 16px 18px rgba(7,7,8,.5)) drop-shadow(0 0 16px rgba(230,203,118,.3));
+}
+& .bt-card:active {
+  transform: translateY(-4px) scale(.97);
+  transition: transform var(--rbh-press), filter var(--rbh-press);
+}
+& .bt-card.got { filter: grayscale(.7); }
+& .bt-card.got:hover { transform: none; filter: grayscale(.7); }
+& button.bt-card:focus-visible {
+  outline: 1px solid #e6cb76cc;
+  outline-offset: 5px;
+  border-radius:0; /* 09-25 P2：焦点环圆角随壳层统一 2px（原 10px） */
+  box-shadow: 0 0 0 1px #101112, 0 0 14px rgba(230,203,118,.4);
+}
+
+/* W7 页脚注 + 操作区：发丝分隔后接双钮（跳过=冷青幽灵，收下=最亮金） */
+& .loot-footer-note {
+  color: #9a9fa2; letter-spacing: .14em;
+}
+/* 「全部收下」：收获时刻的最亮金（#e6cb76 族提亮 + 金晕），warn 态保留橙警示边 */
+
+/* W8 出入场：首次揭晓（未收过卡=无 .no-anim）时清点行→战报→搜刮点→页脚→按钮错峰上浮；
+   单卡拾取重渲染（.no-anim）不再重播。战斗胜利 1.4s fx-victory 入场不受影响。 */
+&:has(.bt-hand:not(.no-anim)) .loot-footer-note { animation: rbhRiseIn .45s cubic-bezier(.22, 1, .36, 1) .18s backwards; }}
+@keyframes rbhRiseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 域一焦点环（跳过/收下钮） */
+
+/* ═══════════════════ 域二 · 远征中背包（.card.bag-page，B 键） ═══════════════════ */
+
+/* W1 整屏底：冷青纵深 + 暗角收视线（#bag-full 仅 bagpage 置位，不溅到 settings 等 opaque 页） */
+#overlay.bag-full {
+  background:
+    radial-gradient(120% 90% at 50% 24%, rgba(49,53,56,.5), transparent 62%),
+    radial-gradient(130% 100% at 50% 46%, transparent 46%, rgba(9,9,10,.55) 92%),
+    linear-gradient(125deg, #202325, #181a1c);
+}
+/* W1b 壳：半透明冷青（透出地图）+ 顶缘金封条（沿 winter .card::before 重绘） */
+#overlay .card.bag-page{
+& {
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(61,66,71,.3), transparent 58%),
+    linear-gradient(125deg, rgba(36,39,41,.88), rgba(23,25,27,.9));
+  border-color: rgba(218,220,222,.16);
+  box-shadow: 0 30px 90px rgba(7,7,8,.6), inset 0 1px 0 rgba(223,224,226,.05);
+}
+&::before {
+  left: 26px; right: 26px; height: 1px;
+  background: linear-gradient(90deg, transparent, #e6cb76a1 22%, #e6cb76c4 50%, #e6cb76a1 78%, transparent);
+  opacity: .6;
+}
+
+/* W2 页头：标题仪式感 + 档案章片（fc-chip 与对局 HUD 资源章同族）+ 关闭键三态 */
+& .bag-head h2 {
+  color: #f4f4f4; letter-spacing: .22em;
+  text-shadow: 0 0 14px rgba(230,203,118,.12), 0 2px 6px rgba(6,6,7,.6);
+}
+
+/* W3 分节标题（背包格/消耗区/安全格）：前置金短线 + 暖米金（对标 stash 卡题） */
+& .set-h {
+  color: #f4e2a5; letter-spacing: .14em;
+  text-shadow: 0 0 10px rgba(230,203,118,.14);
+  border-bottom-color: rgba(230,203,118,.28);
+}
+& .set-h::before {
+  content: ''; display: inline-block; width: 14px; height: 1px; margin-right: 8px;
+  vertical-align: .32em;
+  background: linear-gradient(90deg, transparent, #e6cb76b3);
+  box-shadow: 0 0 4px #e6cb7655;
+}
+
+/* W4 背包格网格与格子：档案面 + hover 金线（不挂 transform/：active——拖拽热区零接触） */
+& .bag-grid {
+  border-color: rgba(170,174,177,.16);
+  background: rgba(11,12,13,.32);
+  border-radius:0;
+  scrollbar-color: #4f545a #111214; /* 09-25 P3：与 expedition-inventory.css 滚动条统一 */
+}
+/* S 级物资格：暖金族边（旧 #ffd54d retint） */
+& .bag-slot.tier-bd-S { border-color: rgba(230,203,118,.68); }
+/* 珍珠盒扩格：金虚线界 + 中心微光（原 #c8af5f retint 到定稿金） */
+/* 安全格：宠物看守语义——金描边暗面 + lock 金微光；空格金虚线 */
+/* 堆叠角标 ×N：暖金数字（同 page-stash 语言） */
+& .bag-slot .stack-count {
+  background: rgba(15,16,17,.92);
+  border-color: rgba(230,203,118,.55);
+  color: #f4e2a5;
+  box-shadow: 0 0 6px rgba(230,203,118,.16);
+}
+
+/* W5 消耗区卡：红色「无法使用」标签保留警示语义，纸面 retint 冷青 */
+
+/* W6 侧栏卡（口袋/安全格容器）：冷青档案卡 + 极淡封条顶线 */
+
+/* W7 排序按钮：幽灵键三态（hover 金线 / 按压快缩 / 焦点金环） */
+
+}
+
+/* ═══════════════════ 域三 · 帮助手册 / 快速参考 ═══════════════════ */
+
+/* W1 标题页「快速参考」胶囊：hover 金线下划展开 + 焦点金环 + 按压下沉
+   （hover 白青辉光沿用 expedition.css 定稿；金线是装饰语言不与相邻键冲突） */
+#title .ak-quickref{
+& { position: absolute; }
+&::after {
+  content: ''; position: absolute; left: 16px; right: 21px; bottom: 11px; height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #e6cb76e0, #e1ddd4, #e6cb76e0);
+  box-shadow: 0 0 6px #e6cb7680;
+  opacity: 0; transform: scaleX(.4);
+  transform-origin: 50% 50%;
+  transition: opacity var(--rbh-fast), transform var(--rbh-lift);
+}
+&:hover::after { opacity: .95; transform: scaleX(1); }
+&:active { transform: translateY(1px); transition: transform var(--rbh-press); }
+&:focus-visible {
+  outline: 1px solid #e6cb76cc;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 1px #101112, 0 0 14px rgba(230,203,118,.4);
+}}
+
+/* ── W2 远征手册弹层（标题页 mGuide 与对局 btnHelp 共用 .expedition-manual） ── */
+/* 步骤卡：冷青档案卡 + 封条顶线 hover 点亮（可读性优先，不做大动效） */
+/* 编号 = 档案章：暖米金表格数字 + 金晕；步骤题冷白提字距 */
+/* 导语：两侧金短线 retint + 引言冷青（winter 的 ── 字符线压色即可） */
+/* 键位表：与步骤区发丝分隔；键帽冷青暗面 + 底缘金线（工具区克制） */
+/* 出入场：导语→四步错峰→键位→注记（每次打开重播一次） */
+/* 返回键：冷青幽灵 → hover 金线（手册工具键，不与 chest ok 金冲突） */
+
+/* ═════════ 交互收尾备注（核查记录，无需新规则）：
+   · 光标：域内可点元素（chest 卡钮/双钮、bag-close/排序键、quickref、
+     手册返回钮）均为 button，cursor-art 的 button 白名单已给互动光标；
+     bag 格子拖拽光标由既有 touch-action/crosshair 体系承担，不另设。
+   · 拖拽热区：封条线/光池/金短线均 pointer-events:none；.drop-here
+     （scenes.css !important 金边）与 .dragging（opacity .32）未被覆盖。
+   · 矮视口：expedition-rewards.css 的 max-height:760px 压缩块带 !important，
+     本文件壳层 padding 无 !important，压缩逻辑照常生效。 ═════════ */
+
+/* ═══ W2-05（2026-09-27 R2）：搜刮点三档档位色带 ═══
+   类钩子 .tier-{kind} 由 chests.js markChestTier 挂（small/medium/large，弹层卡
+   节点跨次复用故先清后挂）；色语义沿用既有稀有度制式：古朴灰→稀有蓝→传说金。
+   三维度：标题底边线、标题字色、卡片描边（本文件的壳描边 !important 在后加载，
+   同权后赢，档位描边须同样 !important 才能压过）。boss/职业箱不挂类保持原制式。 */
+#overlay .card.chest{
+&.tier-small > h2 { border-bottom-color:#9a9ea066 !important; color:#c0c3c5 !important; }
+&.tier-medium > h2 { border-bottom-color:#5bacd499 !important; color:#9ecfe8 !important; }
+&.tier-large > h2 { border-bottom-color:#e6cb76cc !important; color:#f4e2a5 !important; }
+&.tier-small { border-color:#9a9ea040 !important; }
+&.tier-medium { border-color:#5bacd455 !important; }
+&.tier-large { border-color:#e6cb7699 !important; }}
+
+/* ═══ W3-01（2026-09-27 R2，death.js 定向解冻批件）：终局 XP 行 ═══
+   口径对齐人物页签金条（hub.css .xp-bar 制式）：细条+百分比宽内条；
+   数据=Meta.classSummary 现读 − token.xpBefore 快照，零新增统计口径。 */
+.doom-xp { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(230,203,118,.28);
+  background: rgba(14,15,16,.55); border-radius:0; text-align: left; }
+.doom-xp-up { border-color: rgba(230,203,118,.55); box-shadow: 0 0 14px rgba(230,203,118,.12); }
+.doom-xp .doom-xp-h { margin: 0 0 8px; font-size: 12.5px; letter-spacing: .1em; color: #f4e2a5; }
+.doom-xp .doom-xp-bar{
+& { height: 8px; border-radius: 999px; background: #101112; overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+& i { display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #dab84a, #f4e2a5); }}
+.doom-xp .doom-xp-note{
+& { margin: 7px 0 0; font-size: 11.5px; color: #bec1c3; line-height: 1.7; }
+& b,
+& .gold { color: #f4e2a5; }}
+
+/* ═══ W3-01/W3 预案（2026-09-27 R2）：结算页阶梯序列（A6×C1） ═══
+   面 B 终局页：.doom-panel 子元素按 --i/固定 delay 错峰（rise+fade）；
+   面 A 胜利搜刮页：.card.chest:has(.battle-banner) 作用域（LEG-6b 横幅=战斗胜利标记），
+   普通搜刮点零影响。全部 transform/opacity 合成器通道；reduced-motion 直出终值；
+   动画纯呈现不阻塞点击（A6 可打断铁律）。 */
+@keyframes w3-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes w3-band { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* —— 面 B：终局页 —— */
+#overlay .doom-panel{
+& .doom-sub { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .08s both; }
+& .doom-stats { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .16s both; }
+& .doom-stat { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(300ms + var(--i, 0) * 90ms); }
+& .doom-xp { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .56s both; }
+& .doom-xp-bar i { transform-origin: left; animation: w3-band .5s cubic-bezier(.22,1,.36,1) .72s both; }
+& .doom-loot { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .64s both; }
+& .doom-card { animation: w3-rise .34s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(720ms + var(--i, 0) * 70ms); }
+& .doom-btns { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .82s both; }}
+
+/* —— 面 A：战斗胜利搜刮页（作用域=带横幅的战斗胜利页；阶梯参数见 w3-r2-plan §1） —— */
+#overlay .card.chest:has(.battle-banner) .loot-footer-note { animation: w3-rise .38s cubic-bezier(.22,1,.36,1) .66s both; }
+/* .chest-warn 无 delay=直出（风险不娱乐化，预案 §1） */
+
+@media (prefers-reduced-motion: reduce) {
+  #overlay .doom-panel .doom-sub, #overlay .doom-panel .doom-stats, #overlay .doom-panel .doom-stat, #overlay .doom-panel .doom-xp, #overlay .doom-panel .doom-xp-bar i, #overlay .doom-panel .doom-loot, #overlay .doom-panel .doom-card, #overlay .doom-panel .doom-btns, #overlay .card.chest:has(.battle-banner) .loot-footer-note { animation: none; }
+}
+
+/* ═══ ART-005（2026-09-28 04:4x，美术 UI 线）：标题页装饰层拦截 CTA 点击修复 ═══
+   全页清扫发现：expedition.css:184 给 #title .ak-start 内的装饰行 .st-row 设了 position:relative;
+   z-index:1 且可接收指针，z 序高于按钮本体（z:auto）——星星动画行经过 CTA 区域时间歇性
+   拦截「进入远征档案」点击（Playwright actionability 超时复现）。装饰无交互内容，
+   pointer-events:none 一行修复，视觉不变。 */
+#title .ak-start .st-row,
+#title .ak-start .st-en { pointer-events: none; }
+
+/* ═══ ART-006（2026-09-28 04:5x，美术 UI 线）：弹层双关闭治理 + 排版归一 ═══
+   老板 04:5x 反馈：多余的关闭键 / 关闭键位置奇怪 / 文字行间距字体不统一。
+   ①双关闭治理：左上返回键（.ak-back-tl）为 09-25 老板定版（主页退出键同款同位），
+     含它的弹层隐藏右上全局 ×（二者功能完全重复）。覆盖 成就总览 / 离开对局 等页。
+     用 :has 于根级（非嵌套，合法）；特异性 (1,2,0)+:has ≥ overlays.css 同名规则，且本文件后加载。 */
+#overlay{
+& .card:has(.ak-back-tl) .ov-x { display: none; }
+
+/* ②成就弹层视觉重做：档案章行卡（原 winter .ach-row 平行四边扁平）＋状态语义色 */
+& .ach-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 14px 10px;
+  background: linear-gradient(180deg, rgba(17,18,20,.82), rgba(13,14,15,.88));
+  border: 1px solid rgba(170,174,177,.22);
+  border-radius:0;
+  box-shadow: inset 0 1px 0 rgba(223,224,226,.05), 0 2px 8px rgba(7,7,8,.3);
+}
+& .ach-row.done {
+  border-color: rgba(230,203,118,.4);
+  box-shadow: inset 2px 0 0 rgba(230,203,118,.55),
+              inset 0 1px 0 rgba(223,224,226,.05), 0 2px 8px rgba(7,7,8,.3);
+}
+
+/* ③弹层排版归一：说明/统计/空态三件套同一字号同一行距（原 11.5/13.5/13px 与 1.8/默认 混杂） */
+& .card .ov-note,
+& .card .ov-stats,
+& .card .ov-empty { font-size: 12.5px; line-height: 1.75; letter-spacing: .03em; }
+& .card .ov-stats b { font-variant-numeric: tabular-nums; }
+
+/* ═══ ART-003（2026-09-28 01:2x，美术 UI 线）：撤离打包屏「完成整理」竖排文字修复 ═══
+   体验线 bug 报告：长文本「完成整理（N 张将丢失）」在 winter.css 的 letter-spacing:5px +
+   padding:18px 42px 下被挤成竖排。仅以 [data-act="exFinish"] 限定祭坛结束键，
+   整备页「确认出发」短文本按钮不受影响。纯布局修复零逻辑。 */
+& .dep-foot #btnDeploy[data-act="exFinish"] {
+  white-space: nowrap;
+  letter-spacing: 2px;
+  padding: 14px 30px;
+  max-width: 100%;
+}
+/* 残留同款（体验线 01:5x 复核发现）：「智能整理（优先价值最高 · 上限仓库空格）」长文本键 */
+& .ov-btn[data-act="exSmart"] {
+  white-space: nowrap;
+  letter-spacing: 1px;
+  padding: 10px 14px;
+}
+
+
+/* ═══ ART-008（2026-09-28 05:0x，美术 UI 线）：排版归一 batch1（审计 #14/#7/#8/#1/#12 安全项）═══
+   依据=排版审计代理 19 条清单中零布局风险的纯文字项；按钮/标题字号等布局敏感项留 batch2。
+   数值批量 tabular-nums（#14）：动态数字宽度不再跳动 */
+/* 商店英文小字提亮升号（#7：9px/#717476 深底不达标 → 10.5px/#979b9e） */}
+/* 基地模式角标与经验文字提亮升号（#8） */
+/* 弹层说明基准类 .ov-note 全局升档（#1：11.5px/无行距/#797979 → 12.5/1.75/#9a9fa2） */
+.ov-note { font-size: 12.5px; line-height: 1.75; letter-spacing: .03em; color: #9a9fa2; }
+/* 卡内说明行距补齐（#12：尺寸不动，只并行距防竖挤） */
+/* 馆藏索引英文眉题 9px→10px（#6 部分，装饰性 mono 行） */
+.node-kicker { font-size: 10px; }

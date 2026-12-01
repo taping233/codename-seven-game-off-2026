@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="196 59 44 70">
+  <!-- Cropped from ../planar/rare.svg -->
+  <path xmlns="http://www.w3.org/2000/svg" d="M220 123A19 19 0 1 1 237 108Q233 117 226 125Z" fill="#63adb9"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M220 90A15 15 0 0 0 210 116Q217 121 222 117Q213 114 214 107Q216 98 229 98Q226 92 220 90Z" fill="#bbcdd7"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M206 99Q209 92 217 91M226 94L229 97" fill="none" stroke="#f2eee8" stroke-linecap="round" stroke-width="2"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cx="222" cy="61" r="5" fill="#82cbd1"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M219 61q1-3 4-3" stroke="#eeede9" stroke-linecap="round" fill="none"/>
+</svg>

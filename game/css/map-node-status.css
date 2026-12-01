@@ -1,0 +1,38 @@
+/* Content state is separate from the current-position and reachable-location labels. */
+body #sidebar[data-expedition-layout="map"]{
+& .expedition-map-preview .expedition-node-status {
+  --node-status-ink:#c7d0d0;
+  --node-status-bg:#263238;
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:9px;
+  flex:none;
+  padding:8px 13px;
+  border:1px solid currentColor;
+  border-radius:3px;
+  color:var(--node-status-ink);
+  background:var(--node-status-bg);
+  font:600 18px/1.25 var(--font-ui,sans-serif);
+  letter-spacing:.04em;
+}
+& .expedition-node-status[data-content-state="pending"] {
+  --node-status-ink:#f0ce89;
+  --node-status-bg:#3d3120;
+}
+& .expedition-node-status[data-content-state="shop-open"] {
+  --node-status-ink:#a8d7bf;
+  --node-status-bg:#203a30;
+}
+& .expedition-node-status[data-content-state="completed"],
+& .expedition-node-status[data-content-state="shop-closed"] {
+  --node-status-ink:#acbcb8;
+  --node-status-bg:#283332;
+}
+& .expedition-node-status-dot {
+  width:6px;
+  height:6px;
+  flex:none;
+  border-radius:50%;
+  background:currentColor;
+}}

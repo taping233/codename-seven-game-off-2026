@@ -1,0 +1,98 @@
+html body:not(.card-cosmic-preview, .rarity-archive) .hs-card[data-card-layout="split"]:is([data-frame="legendary"], [data-frame="prism"]) {
+  &[data-frame="legendary"] {
+    --foil-halo: #eebd6680;
+    --foil-star: #fff6cf;
+    --foil-star-fade: #ffcc659c;
+    --foil-sheen: linear-gradient(90deg, transparent, #dcb45f26 26%, #fff5d095 49%, #ffe4a459 62%, transparent 90%);
+  }
+
+  &[data-frame="prism"] {
+    --foil-halo: #d0deef54;
+    --foil-star: #f7ffffa6;
+    --foil-star-fade: #d1c1eb52;
+    --foil-sheen: linear-gradient(90deg, transparent 14%, #d4e7ef24 34%, #e9f6ff41 45%,
+      #f9ffff9c 50%, #e4f9ff5a 52%, transparent 56%, #dfc9ee38 60%,
+      #efe2f451 61%, #f1dcea1c 65%, transparent 79%);
+  }
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: 1.4%;
+    z-index: -1;
+    border-radius: 3cqw;
+    box-shadow: 0 0 4.7cqw .8cqw var(--foil-halo);
+    opacity: .55;
+  }
+
+  &::after {
+    inset: 0;
+    z-index: 8;
+    clip-path: var(--frame-shape);
+    background:
+      radial-gradient(circle at 14% 21%, var(--foil-star) 0 .27cqw, var(--foil-star-fade) .4cqw, transparent 1.3cqw),
+      radial-gradient(circle at 70% 34%, var(--foil-star) 0 .33cqw, var(--foil-star-fade) .5cqw, transparent 1.5cqw),
+      radial-gradient(circle at 42% 48%, var(--foil-star) 0 .23cqw, var(--foil-star-fade) .38cqw, transparent 1.1cqw),
+      radial-gradient(circle at 21% 62%, var(--foil-star) 0 .28cqw, var(--foil-star-fade) .48cqw, transparent 1.4cqw),
+      radial-gradient(circle at 85% 68%, var(--foil-star) 0 .26cqw, var(--foil-star-fade) .44cqw, transparent 1.25cqw),
+      radial-gradient(circle at 75% 93%, var(--foil-star) 0 .25cqw, var(--foil-star-fade) .42cqw, transparent 1.25cqw);
+    animation: cardFoilTwinkle 2.3s ease-in-out infinite alternate-reverse;
+  }
+
+  & :is(.hsc-gold-beam, .rv-beam) {
+    display: block;
+    z-index: 5;
+  }
+
+  & :is(.hsc-gold-beam, .rv-beam)::before {
+    inset: -15% auto auto -110%;
+    width: 70%;
+    background: var(--foil-sheen);
+    animation: cardFoilSweep 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes cardFoilSweep {
+  from { transform: translateX(0) skewX(-22deg); }
+  55%, to { transform: translateX(380%) skewX(-22deg); }
+}
+
+@keyframes cardFoilTwinkle {
+  from { opacity: .25; }
+  to { opacity: .95; }
+}
+
+html body.reduce-motion:not(.card-cosmic-preview, .rarity-archive) .hs-card[data-card-layout="split"]:is([data-frame="legendary"], [data-frame="prism"]) {
+  &::after { animation: none; opacity: .55; }
+  & :is(.hsc-gold-beam, .rv-beam) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body:not(.card-cosmic-preview, .rarity-archive) .hs-card[data-card-layout="split"]:is([data-frame="legendary"], [data-frame="prism"]) {
+    &::after { animation: none; opacity: .55; }
+    & :is(.hsc-gold-beam, .rv-beam) { display: none; }
+  }
+}
+
+html body:not(.card-cosmic-preview) .hs-card[data-card-layout="split"][data-frame] .hsc-val {
+  --preview-coin-width: calc(5.8cqw * var(--preview-coin-scale, 5.1));
+  inset: var(--preview-coin-top, -6%) var(--preview-coin-right, 1.25%) auto auto;
+  padding: .6cqw 1.5cqw;
+  gap: .7cqw;
+  font-size: 6.25cqw;
+  text-shadow: 0 1px 2px #201607;
+}
+
+html body:not(.card-cosmic-preview) .hs-card[data-card-layout="split"][data-frame] .hsc-val::before {
+  inset: calc(50% - 4.4cqw) .25cqw calc(50% - 4.4cqw) calc(var(--preview-coin-width) * .6);
+}
+
+html body:not(.card-cosmic-preview) .hs-card[data-card-layout="split"][data-frame] .hsc-val .ic {
+  width: var(--preview-coin-width);
+  height: var(--preview-coin-width);
+  transform: none;
+}

@@ -1,0 +1,24 @@
+body:not(.lobby) #game[data-map-art="lingang"] {
+  touch-action: none;
+}
+
+#game[data-lingang-entrance] {
+  transform: var(--lg-entry-camera);
+  transform-origin: var(--lg-entry-origin, 50% 50%);
+}
+
+body:not(.lobby) #viewport:has(#game[data-map-art="lingang"])::before,
+body:not(.lobby) #viewport:has(#game[data-map-art="lingang"])::after {
+  visibility: hidden;
+  animation: none;
+}
+
+body #viewport:has(#game[data-map-art="lingang"]) :is(.map-edge-light, .map-volumetric-light) {
+  display: none;
+}
+
+body.lingang-map-active.lobby .lingang-game-ui,
+body.lingang-map-active:has(#overlay:not([hidden])) .lingang-game-ui,
+body.lingang-map-active:has(#title:not([hidden])) .lingang-game-ui {
+  display: none;
+}

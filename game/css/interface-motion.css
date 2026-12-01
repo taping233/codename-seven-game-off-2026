@@ -1,0 +1,104 @@
+/* One visual language for all UI surfaces; only opacity/transform animate. */
+body.interface-motion{
+& {
+  --ui-in-ease: var(--motion-ease-enter,cubic-bezier(.22,1,.36,1));
+  --ui-out-ease: var(--motion-ease-exit,cubic-bezier(.4,0,.7,1));
+}
+}
+body.interface-motion #overlay{
+&[data-ui-motion] {
+  --ui-in: var(--motion-page-enter,260ms); --ui-out: var(--motion-exit,180ms); --ui-rise: 10px; --ui-return: 6px; --ui-scale: 1;
+}
+&[data-ui-motion="panel"] { --ui-in: var(--motion-detail-enter,220ms); --ui-rise: 10px; --ui-scale: 1; }
+&[data-ui-motion="confirm"] { --ui-in: var(--motion-detail-enter,220ms); --ui-out: var(--motion-exit,180ms); --ui-rise: 6px; --ui-return: 5px; --ui-scale: 1; }
+&[data-ui-motion="fast"] { --ui-in: var(--motion-fast-enter,180ms); --ui-out: var(--motion-fast-exit,110ms); --ui-rise: 4px; --ui-return: 4px; --ui-scale: 1; }}
+body.interface-motion #overlay[data-ui-motion]{
+&[data-ui-instant-close] { --ui-out: var(--motion-fast-exit,110ms); --ui-return: 4px; --ui-scale: 1; }
+
+&[data-ui-enter]:not([data-ui-shell="content"]):not([hidden]) {
+  animation: uiVeilInA var(--ui-in) var(--ui-in-ease) both !important;
+}
+&[data-ui-enter="b"]:not([data-ui-shell="content"]):not([hidden]) {
+  animation-name: uiVeilInB !important;
+}
+&[data-ui-enter]:not([data-ui-shell="content"]):not([hidden]) > .card {
+  animation: uiPanelInA var(--ui-in) var(--ui-in-ease) both !important;
+}
+&[data-ui-enter="b"]:not([data-ui-shell="content"]):not([hidden]) > .card {
+  animation-name: uiPanelInB !important;
+}
+/* Eliminate competing whole-page animations; object-level effects keep their identity. */
+& #ovBody > .pg { animation: none !important; }
+& #hubMain .hub-page.page-in { animation: none !important; }
+&[data-ui-enter][data-ui-closing]:not([hidden]) {
+  animation: uiVeilOut var(--page-out,var(--ui-out)) var(--surface-out-ease,var(--ui-out-ease)) both !important; pointer-events: none;
+}
+&[data-ui-enter][data-ui-closing]:not([hidden]) > .card {
+  animation: uiPanelOut var(--page-out,var(--ui-out)) var(--surface-out-ease,var(--ui-out-ease)) both !important;
+}}
+@keyframes uiVeilInA { from { opacity: 0; } to { opacity: 1; } }
+@keyframes uiVeilInB { from { opacity: 0; } to { opacity: 1; } }
+@keyframes uiVeilOut { to { opacity: 0; } }
+@keyframes uiPanelInA { from { opacity: 1; transform: translateY(var(--ui-rise)); } to { opacity: 1; transform: none; } }
+@keyframes uiPanelInB { from { opacity: 1; transform: translateY(var(--ui-rise)); } to { opacity: 1; transform: none; } }
+@keyframes uiPanelOut { from { opacity: 1; } to { opacity: 1; transform: translateY(var(--ui-return)); } }
+body.interface-motion{
+
+& :is(#exitScr, #sugLayer)[data-ui-motion-screen="a"] {
+  animation: uiScreenInA var(--motion-page-enter,500ms) var(--ui-in-ease) both !important;
+}
+& #sugLayer:not([hidden]):not(.scr-out) {
+  animation: uiScreenInA var(--motion-page-enter,500ms) var(--ui-in-ease) both !important;
+}
+& :is(#exitScr, #sugLayer)[data-ui-motion-screen="b"] {
+  animation: uiScreenInB var(--motion-page-enter,500ms) var(--ui-in-ease) both !important;
+}
+& :is(#exitScr, #sugLayer)[data-ui-motion-screen="close"].scr-out,
+& #title.home-composed[data-ui-motion-screen="close"].scr-out {
+  animation: uiScreenOut var(--motion-exit,180ms) var(--ui-out-ease) both !important;
+}}
+@keyframes uiScreenInA { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes uiScreenInB { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes uiScreenOut { to { opacity: 0; transform: translateY(6px); } }
+
+/* Small details that toggle hidden retain their own focus/close handlers. */
+body.interface-motion #overlay .ag-detail{
+& {
+  transition: opacity .2s var(--ui-out-ease), transform .2s var(--ui-out-ease), display .2s allow-discrete;
+}
+&[hidden] { opacity: 0; transform: translateY(6px); pointer-events: none; }}
+@starting-style {
+  body.interface-motion #overlay .ag-detail:not([hidden]) { opacity: 0; transform: translateY(8px); }
+}
+/* 特写只调前景动效，全屏模糊层直接显示。 */
+body.interface-motion #cardZoom{
+& .cz-card,
+& .cz-photo-paper { transition-timing-function: var(--ui-in-ease) !important; }
+&.cz-out .cz-card,
+&.cz-photo-closing .cz-photo-paper { transition-timing-function: var(--ui-out-ease) !important; }}
+
+body.reduce-motion.interface-motion #overlay[data-ui-motion][data-ui-enter]:not([hidden]),
+body.reduce-motion.interface-motion #overlay[data-ui-motion][data-ui-enter]:not([hidden]) > .card,
+body.reduce-motion.interface-motion #overlay[data-ui-motion][data-ui-enter][data-ui-closing]:not([hidden]),
+body.reduce-motion.interface-motion #overlay[data-ui-motion][data-ui-enter][data-ui-closing]:not([hidden]) > .card,
+body.reduce-motion.interface-motion :is(#exitScr, #sugLayer)[data-ui-motion-screen],
+body.reduce-motion.interface-motion #sugLayer:not([hidden]):not(.scr-out),
+body.reduce-motion.interface-motion #title.home-composed[data-ui-motion-screen].scr-out,
+body.reduce-motion.interface-motion #overlay .ag-detail,
+body.reduce-motion.interface-motion #cardZoom,
+body.reduce-motion.interface-motion #cardZoom.cz-out {
+  animation: none !important; transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.interface-motion #overlay[data-ui-motion][data-ui-enter]:not([hidden]),
+  body.interface-motion #overlay[data-ui-motion][data-ui-enter]:not([hidden]) > .card,
+  body.interface-motion #overlay[data-ui-motion][data-ui-enter][data-ui-closing]:not([hidden]),
+  body.interface-motion #overlay[data-ui-motion][data-ui-enter][data-ui-closing]:not([hidden]) > .card,
+  body.interface-motion :is(#exitScr, #sugLayer)[data-ui-motion-screen],
+  body.interface-motion #sugLayer:not([hidden]):not(.scr-out),
+  body.interface-motion :is(#exitScr, #sugLayer)[data-ui-motion-screen="close"].scr-out,
+  body.interface-motion #title.home-composed[data-ui-motion-screen="close"].scr-out,
+  body.interface-motion #overlay .ag-detail,
+  body.interface-motion #cardZoom,
+  body.interface-motion #cardZoom.cz-out { animation: none !important; transition: none !important; }
+}

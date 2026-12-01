@@ -1,0 +1,71 @@
+@import url('./base-glass-tokens.css');
+/* 绝区零暂停菜单：同一套资源玻璃顶栏与底部目的地贯穿全部基地大页。 */
+#overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7 { --base-v7-ink:#f2f5f0; --base-v7-accent:#9edce7;
+  --base-type-label:20px; --base-type-body:22px; --base-type-title:32px;
+  --base-font-title:'Noto Sans SC Sub','Microsoft YaHei',sans-serif;
+  position:relative; display:flex; flex-direction:column; width:100%; height:100%; overflow:hidden;
+  background:var(--base-v12-backdrop);
+}
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7{
+& .hub-head {
+  position:relative; inset:auto; z-index:8; min-height:84px; flex:none; display:flex; align-items:center;
+  gap:24px; padding:12px 52px 12px 102px; border:0; border-bottom:1px solid var(--base-v12-line);
+  background:linear-gradient(110deg,#d8edf01f,#15232b70 48%,#304d5940);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25); backdrop-filter:blur(18px) saturate(1.25);
+  box-shadow:inset 0 1px #ffffff24,inset 0 -1px #d5f1f21a,0 6px 20px #07151b1a;
+}
+& .hub-back { --archive-back-color:#f2f5f0; }
+& .camp-brand { display:block; }
+& .camp-brand h2 { margin:0; padding:0; border:0; color:#fff; font-size:var(--base-type-title); font-weight:900; line-height:1; letter-spacing:-.025em; transform:skewX(-6deg); }
+& :is(.camp-brand h2,.camp-section-head h2,.av3-header h2,.trade-v5-heading h2) { font-family:var(--base-font-title)!important; text-shadow:none; }
+& .hub-slot-label { display:block; margin:0; padding:0; border:0; color:#d8e3e2; font:600 var(--base-type-label)/1.2 var(--font-ui); }
+& .hub-res { margin-left:auto; padding:0; color:var(--base-v7-ink); background:none; }
+& .base-resource-strip { display:flex; align-items:center; flex-wrap:nowrap; gap:18px; }
+& .base-resource-value { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px; min-width:132px; min-height:54px; padding:5px 8px 5px 22px; border:2px solid #727d8280; border-radius:30px; background:linear-gradient(155deg,#b6d9e626,#10273280 65%,#081820a8); color:#f2f5f0; box-shadow:inset 0 0 0 2px #030608a0,inset 0 2px #ffffff18; font:600 17px/1.3 var(--font-ui); }
+& .base-resource-value b { color:#fff; font:900 28px/1.2 var(--font-num); font-variant-numeric:tabular-nums; }
+& .base-resource-label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+& .base-resource-value .base-painted-icon { width:46px; height:46px; flex:none; }
+& .base-painted-icon { display:block; width:34px; height:34px; object-fit:contain; }
+& button.base-resource-value { padding:5px 8px 5px 22px; border:2px solid #727d8280; background:linear-gradient(155deg,#b6d9e626,#10273280 65%,#081820a8); cursor:pointer; }
+& .base-resource-value:hover { background:#9edce724; border-color:#9edce7; }
+& .hub-body { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) 104px; flex:1; height:auto; min-height:0; overflow:hidden; background:none; }
+& .hub-page { grid-column:1; grid-row:1; min-height:0; min-width:0; padding:24px 48px; overflow:auto; background:transparent; }
+&.base-subpage .hub-page .base-command { min-height:56px; box-sizing:border-box; padding:12px 18px; border-radius:10px; font-size:var(--base-type-body); line-height:1.4; }
+&.base-subpage .hub-page :is(.pv12-data-actions,.trade-v5-checkout) { gap:10px; padding-top:16px; border-top:1px solid var(--base-v12-line); }
+&.base-subpage .hub-page :is(.warehouse-v3 > .camp-section-head,.personnel-v12[data-section="companions"] > .pv12-page-head) { display:flex; align-items:center; gap:16px; min-height:64px; box-sizing:border-box; margin:0 0 18px; padding:12px 18px; border:1px solid var(--base-v12-line); border-radius:12px; background:var(--base-v12-glass); backdrop-filter:var(--base-v12-filter); -webkit-backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+& .base-navigation-v7 {
+  position:relative; inset:auto; grid-column:1; grid-row:2; z-index:9; display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+  align-items:stretch; justify-content:center; gap:5px; width:100%; height:104px; margin:0; padding:0 40px; box-sizing:border-box;
+  border:0; border-top:1px solid #f2f5f03d; background:var(--base-v12-glass);
+  backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); overflow-x:auto; scrollbar-width:none; -webkit-backdrop-filter:var(--base-v12-filter);
+}
+& .base-navigation-v7 .hub-tab {
+  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px;
+  width:100%; min-height:0; min-width:0; padding:8px 8px 27px; border:0; border-radius:9px 9px 0 0;
+  color:#f2f5f0; background:none; box-shadow:none; clip-path:none; font:800 var(--base-type-body)/1.2 var(--font-ui); white-space:nowrap;
+  cursor:pointer; transition:background 160ms,color 160ms,transform 160ms;
+}
+& .hub-tab::before,
+& .hub-tab::after { content:none; }
+& .hub-tab .base-home-icon { width:32px; height:32px; }
+& .hub-tab:is(:hover,:focus-visible) { color:#fff; background:#ffffff14; transform:none; }
+& .hub-tab.on { color:#f2f5f0; background:#9edce71c; box-shadow:inset 0 3px #9edce7; }
+& .hub-tab em { position:absolute; top:8px; right:20px; padding:2px 5px; min-width:22px; border-radius:5px; color:#14242d; background:#9edce7; font:700 var(--base-type-label)/1.2 var(--font-num); font-style:normal; }
+&.base-home .hub-page { padding:0; overflow:hidden; }
+& :is(.hub-tab,.base-home-launch button,.base-home-services button,.base-home-mode button):focus-visible { outline:2px solid #9edce7; outline-offset:-3px; }}
+@media (prefers-reduced-motion:reduce) { #overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .hub-tab { transition:none; } }
+body.reduce-motion #overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .hub-tab { transition:none; }
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .base-resource-value{
+
+& { cursor:default; }
+&:not(.hub-head *)::after { content:attr(data-resource-name); position:absolute; z-index:20; left:50%; top:calc(100% + 9px); transform:translate(-50%,-4px); padding:8px 14px; border:1px solid #ffffff35; border-radius:8px; background:#11191ff5; color:#fff; font:700 var(--base-type-label)/1.3 var(--font-ui); white-space:nowrap; pointer-events:none; opacity:0; transition:opacity 110ms,transform 110ms; }
+&:not(.hub-head *):is(:hover,:focus-visible)::after { opacity:1; transform:translate(-50%,0); }
+&:focus-visible { outline:2px solid #9edce7; outline-offset:3px; }}
+
+/* 基地所有房间共用静止外壳；区域滑入由公共编排接管，不叠加旧 page-in。 */
+body #overlay#overlay#overlay#overlay > .card.page:has(#hubMain.base-frame-v7),
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .hub-page.page-in { animation:none!important; }
+/* 全局顶栏已标明房间；内容区不重复整条标题。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7.base-subpage .hub-page :is(.trade-v5-heading,.archive-v12 > .av3-header,.facilities-v12 > .camp-section-head) { display:none; }
+/* 设施名称与材料状态以目录、右侧详情及具体缺料提示为准。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .facilities-v12 .facility-v12-caption > :is(h3,span) { display:none; }

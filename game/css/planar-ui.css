@@ -1,0 +1,33 @@
+/* Non-map page themes in cascade order. Base rooms attach when their runtime opens. */
+@import url('./planar-ui-tokens.css');
+@import url('./planar-title-entry.css');
+@import url('./planar-system-pages.css');
+@import url('./planar-event-pages.css');
+@import url('./planar-roster-departure.css');
+@import url('./planar-battle.css');
+@import url('./planar-inventory.css');
+@import url('./planar-expedition-scenes.css');
+@import url('./planar-endings-lab.css');
+@import url('./planar-card-reading.css');
+@import url('./planar-entry-motion.css');
+@import url('./planar-menu-controls.css');
+
+.planar-forward-arrow {
+  --planar-arrow-width: 28px;
+  --planar-arrow-height: 18px;
+
+  display: inline-block;
+  flex: none;
+  width: var(--planar-arrow-width);
+  height: var(--planar-arrow-height);
+  vertical-align: middle;
+  background: currentcolor;
+  clip-path: polygon(0 28%, 55% 28%, 55% 0, 72% 0, 100% 39%, 100% 61%, 72% 100%, 55% 100%, 55% 72%, 0 72%);
+}
+
+#title #mStart .home-arrow.planar-forward-arrow,
+.base-home-launch .base-command-arrow.planar-forward-arrow {
+  --planar-arrow-width: 36px;
+  --planar-arrow-height: 24px;
+  opacity: 1;
+}

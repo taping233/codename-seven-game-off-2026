@@ -1,0 +1,1210 @@
+{
+  "title": "现代临港城市",
+  "camera": {
+    "x": 1280,
+    "y": 720,
+    "halfHeight": 842.4
+  },
+  "bounds": {
+    "left": -786.482708108836,
+    "top": -454.344827586207,
+    "right": 3368,
+    "bottom": 1925.7933054956898
+  },
+  "sprites": [
+    {
+      "id": "map-nov14-f6ea50acbd-0",
+      "editorName": "底图 · 月相下方",
+      "path": "UserPSD/底图 · 月相下方",
+      "url": "assets/map-nov14-f6ea50acbd-0-2e65f8324a85.png",
+      "x": 1280,
+      "y": 720,
+      "width": 5760,
+      "height": 3240,
+      "scaleX": 0.7349999999999994,
+      "scaleY": 0.7349999999999994,
+      "rotation": 0,
+      "order": 0,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-0",
+      "editorLocked": false,
+      "role": "background",
+      "psdSource": {
+        "kind": "background",
+        "left": 0,
+        "top": 0,
+        "width": 5760,
+        "height": 3240
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-1",
+      "editorName": "月i相",
+      "path": "UserPSD/月i相",
+      "url": "assets/moon-657227ce13-1-05de255e9b13.png",
+      "x": 1924.121418518805,
+      "y": 1297.5,
+      "width": 5646,
+      "height": 5678,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 1,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-1",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "moon",
+        "left": 1345,
+        "top": -64,
+        "width": 5646,
+        "height": 5678
+      },
+      "motion": "rotate-ccw",
+      "rotationPeriod": 90,
+      "rotationPivot": {
+        "x": 1924,
+        "y": 1297.5,
+        "sourcePixelX": 4168,
+        "sourcePixelY": 2775
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-2",
+      "editorName": "塔罗环",
+      "path": "UserPSD/塔罗环",
+      "url": "assets/map-nov14-f6ea50acbd-2-4a7f0fc6234e.png",
+      "x": 2040.25,
+      "y": 757.25,
+      "width": 2453,
+      "height": 2433,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 2,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-2",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 3174,
+        "top": 478,
+        "width": 2453,
+        "height": 2433
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-3",
+      "editorName": "月球",
+      "path": "UserPSD/月球",
+      "url": "assets/map-nov14-f6ea50acbd-3-c378aa797e8a.png",
+      "x": 1906.75,
+      "y": 807,
+      "width": 3253,
+      "height": 2892,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 3,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-3",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 2507,
+        "top": 348,
+        "width": 3253,
+        "height": 2892
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-4",
+      "editorName": "笔触素材",
+      "path": "UserPSD/笔触素材",
+      "url": "assets/map-nov14-f6ea50acbd-4-9797ea27cd79.png",
+      "x": -134.5,
+      "y": 531.25,
+      "width": 102,
+      "height": 85,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 4,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-4",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 0,
+        "top": 1200,
+        "width": 102,
+        "height": 85
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-5",
+      "editorName": "山",
+      "path": "UserPSD/山",
+      "url": "assets/map-nov14-f6ea50acbd-5-27354fdb3493.png",
+      "x": -143,
+      "y": 782.25,
+      "width": 68,
+      "height": 1029,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 5,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-5",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 0,
+        "top": 1230,
+        "width": 68,
+        "height": 1029
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-6",
+      "editorName": "飞鸟",
+      "path": "UserPSD/飞鸟",
+      "url": "assets/map-nov14-f6ea50acbd-6-312220dae7d9.png",
+      "x": 232.25,
+      "y": 1287,
+      "width": 1569,
+      "height": 684,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 6,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "subtract",
+      "editorGroupId": "map-nov14-f6ea50acbd-6",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 0,
+        "top": 2412,
+        "width": 1569,
+        "height": 684
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-7",
+      "editorName": "特效",
+      "path": "UserPSD/特效",
+      "url": "assets/map-nov14-f6ea50acbd-7-5dd7855cadd5.png",
+      "x": 1778.25,
+      "y": 903.75,
+      "width": 149,
+      "height": 321,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 7,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "exclusion",
+      "editorGroupId": "map-nov14-f6ea50acbd-7",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 3802,
+        "top": 1827,
+        "width": 149,
+        "height": 321
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-8",
+      "editorName": "特效",
+      "path": "UserPSD/特效",
+      "url": "assets/map-nov14-f6ea50acbd-8-5a5439dd4ae9.png",
+      "x": 2313.5,
+      "y": 269.5,
+      "width": 340,
+      "height": 736,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 8,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "exclusion",
+      "editorGroupId": "map-nov14-f6ea50acbd-8",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 4777,
+        "top": 351,
+        "width": 340,
+        "height": 736
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-9",
+      "editorName": "特效",
+      "path": "UserPSD/特效",
+      "url": "assets/map-nov14-f6ea50acbd-9-b2a1d38e2d83.png",
+      "x": 135,
+      "y": 1011.75,
+      "width": 220,
+      "height": 439,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 9,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-9",
+      "editorLocked": true,
+      "role": "background",
+      "psdSource": {
+        "kind": "background-effect",
+        "left": 480,
+        "top": 1984,
+        "width": 220,
+        "height": 439
+      },
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-10",
+      "editorName": "建筑1",
+      "path": "UserPSD/建筑1",
+      "url": "assets/map-nov14-f6ea50acbd-10-b7f411663389.png",
+      "x": 1778.25,
+      "y": 293.25,
+      "width": 673,
+      "height": 641,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 10,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-10",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 3540,
+        "top": 446,
+        "width": 673,
+        "height": 641
+      },
+      "nodePin": {
+        "u": 0.899702823179792,
+        "v": 0.9602184087363494
+      },
+      "editorLocationId": 1,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-11",
+      "editorName": "建筑2",
+      "path": "UserPSD/建筑2",
+      "url": "assets/map-nov14-f6ea50acbd-11-f82d39358043.png",
+      "x": 2364.25,
+      "y": 490.5,
+      "width": 1203,
+      "height": 650,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 11,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-11",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 4447,
+        "top": 836,
+        "width": 1203,
+        "height": 650
+      },
+      "nodePin": {
+        "u": 0.415211970074813,
+        "v": 0.9776923076923076
+      },
+      "editorLocationId": 2,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-12",
+      "editorName": "建筑3",
+      "path": "UserPSD/建筑3",
+      "url": "assets/map-nov14-f6ea50acbd-12-d57fb552107a.png",
+      "x": 1926.5,
+      "y": 842.5,
+      "width": 592,
+      "height": 374,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 12,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-12",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 3877,
+        "top": 1678,
+        "width": 592,
+        "height": 374
+      },
+      "nodePin": {
+        "u": 0.8353040540540541,
+        "v": 0.9799465240641712
+      },
+      "editorLocationId": 3,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-13",
+      "editorName": "建筑4",
+      "path": "UserPSD/建筑4",
+      "url": "assets/map-nov14-f6ea50acbd-13-84d6c76dee05.png",
+      "x": 449.75,
+      "y": 1011.75,
+      "width": 869,
+      "height": 541,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 13,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-13",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 785,
+        "top": 1933,
+        "width": 869,
+        "height": 541
+      },
+      "nodePin": {
+        "u": 0.2773302646720368,
+        "v": 0.9639556377079482
+      },
+      "editorLocationId": 4,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-14",
+      "editorName": "建筑5",
+      "path": "UserPSD/建筑5",
+      "url": "assets/map-nov14-f6ea50acbd-14-27761c2d1a07.png",
+      "x": 432.75,
+      "y": 245,
+      "width": 871,
+      "height": 638,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 14,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-14",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 750,
+        "top": 351,
+        "width": 871,
+        "height": 638
+      },
+      "nodePin": {
+        "u": 0.7611940298507462,
+        "v": 0.8926332288401254
+      },
+      "editorLocationId": 5,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-15",
+      "editorName": "建筑6",
+      "path": "UserPSD/建筑6",
+      "url": "assets/map-nov14-f6ea50acbd-15-8d0fb63af9cf.png",
+      "x": 1367.5,
+      "y": 578.5,
+      "width": 810,
+      "height": 590,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 15,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-15",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 2650,
+        "top": 1042,
+        "width": 810,
+        "height": 590
+      },
+      "nodePin": {
+        "u": 0.7067901234567902,
+        "v": 0.8872881355932203
+      },
+      "editorLocationId": 6,
+      "editorOwnVisible": true
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-16",
+      "editorName": "建筑7",
+      "path": "UserPSD/建筑7",
+      "url": "assets/map-nov14-f6ea50acbd-16-412035c96c7a.png",
+      "x": 2438.5,
+      "y": 1015.5,
+      "width": 702,
+      "height": 572,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 16,
+      "visible": true,
+      "cloud": false,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blendMode": "normal",
+      "editorGroupId": "map-nov14-f6ea50acbd-16",
+      "editorLocked": true,
+      "role": "architecture",
+      "psdSource": {
+        "kind": "building",
+        "left": 4846,
+        "top": 1925,
+        "width": 702,
+        "height": 572
+      },
+      "nodePin": {
+        "u": 0.7343304843304843,
+        "v": 0.9938811188811189
+      },
+      "editorLocationId": 7,
+      "editorOwnVisible": true
+    }
+  ],
+  "regions": [
+    {
+      "id": 1,
+      "name": "建筑1",
+      "x": 1912.75,
+      "y": 440.75,
+      "sector": 0,
+      "description": "文字提示",
+      "zoom": 1.8,
+      "art": {
+        "x": 1778.25,
+        "y": 293.25
+      },
+      "psdGroup": "城市1",
+      "routePending": false,
+      "floorEntrance": true
+    },
+    {
+      "id": 2,
+      "name": "建筑2",
+      "x": 2313.25,
+      "y": 645.75,
+      "sector": 0,
+      "description": "文字提示",
+      "zoom": 1.8,
+      "art": {
+        "x": 2364.25,
+        "y": 490.5
+      },
+      "psdGroup": "城市2",
+      "routePending": false
+    },
+    {
+      "id": 3,
+      "name": "建筑3",
+      "x": 2025.75,
+      "y": 932.25,
+      "sector": 2,
+      "art": {
+        "x": 1926.5,
+        "y": 842.5
+      },
+      "routePending": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 4,
+      "name": "建筑4",
+      "x": 353,
+      "y": 1137.25,
+      "sector": 1,
+      "description": "文字提示",
+      "zoom": 1.8,
+      "art": {
+        "x": 449.75,
+        "y": 1011.75
+      },
+      "psdGroup": "建筑9",
+      "routePending": false
+    },
+    {
+      "id": 5,
+      "name": "建筑5",
+      "x": 546.5,
+      "y": 370.25,
+      "sector": 3,
+      "art": {
+        "x": 432.75,
+        "y": 245
+      },
+      "routePending": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 6,
+      "name": "建筑6",
+      "x": 1451.25,
+      "y": 692.75,
+      "sector": 0,
+      "description": "文字提示",
+      "zoom": 1.8,
+      "art": {
+        "x": 1367.5,
+        "y": 578.5
+      },
+      "psdGroup": "建筑7",
+      "routePending": false
+    },
+    {
+      "id": 7,
+      "name": "建筑7",
+      "x": 2520.75,
+      "y": 1156.75,
+      "sector": 2,
+      "description": "文字提示",
+      "zoom": 1.8,
+      "art": {
+        "x": 2438.5,
+        "y": 1015.5
+      },
+      "psdGroup": "建筑13",
+      "routePending": false
+    }
+  ],
+  "road": {
+    "junctions": [
+      {
+        "x": 1912.75,
+        "y": 440.75
+      },
+      {
+        "x": 2313.25,
+        "y": 645.75
+      },
+      {
+        "x": 2025.75,
+        "y": 932.25
+      },
+      {
+        "x": 353,
+        "y": 1137.25
+      },
+      {
+        "x": 546.5,
+        "y": 370.25
+      },
+      {
+        "x": 1451.25,
+        "y": 692.75
+      },
+      {
+        "x": 2520.75,
+        "y": 1156.75
+      }
+    ],
+    "parents": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "curves": [],
+    "surface": {
+      "width": 19,
+      "curbWidth": 21,
+      "order": 51
+    },
+    "editorRegionNodes": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 5,
+      "7": 6
+    },
+    "editorPassageNodes": [],
+    "pendingPlanning": false
+  },
+  "cloudsSpeed": 0,
+  "style": {
+    "id": "continuous-source-layer-atlas",
+    "continuousColor": true,
+    "tile": {
+      "width": 1280,
+      "height": 720
+    },
+    "artStatus": "not finally accepted",
+    "description": "Prior source layers; one shared river, coastline and connecting streets; distinct vertical, diagonal, horizontal and dispersed compositions",
+    "inspiration": "User-provided paper/dark survey graphics: ultramarine, cyan, lavender and sparse acid yellow",
+    "palette": {
+      "paper": "#f5f5f0",
+      "dark": "#0b0e19",
+      "ultramarine": "#2524e9",
+      "cyan": "#00bdb9",
+      "lavender": "#dfd8f0",
+      "signal": "#e7ed24"
+    }
+  },
+  "passages": [
+    {
+      "id": "north-causeway",
+      "name": "北岸高架",
+      "a": 3,
+      "b": 0,
+      "x": 1280,
+      "y": 415,
+      "width": 620
+    },
+    {
+      "id": "west-approach",
+      "name": "西岸引桥",
+      "a": 3,
+      "b": 1,
+      "x": 640,
+      "y": 720,
+      "width": 510
+    },
+    {
+      "id": "east-viaduct",
+      "name": "东岸高架",
+      "a": 0,
+      "b": 2,
+      "x": 1920,
+      "y": 720,
+      "width": 560
+    },
+    {
+      "id": "port-bridge",
+      "name": "临港大桥",
+      "a": 1,
+      "b": 2,
+      "x": 1280,
+      "y": 1120,
+      "width": 720
+    }
+  ],
+  "overview": "assets/map-nov14-f6ea50acbd-overview-cfcf3692ea6b.png",
+  "areaThumbnails": [
+    {
+      "sector": 0,
+      "url": "assets/1002c4cf9d718893.png"
+    },
+    {
+      "sector": 1,
+      "url": "assets/31fddeef4a2bbd37.png"
+    },
+    {
+      "sector": 2,
+      "url": "assets/bec6acf92ab3a5e0.png"
+    },
+    {
+      "sector": 3,
+      "url": "assets/d25d8838542ba393.png"
+    }
+  ],
+  "source": {
+    "layers": 39,
+    "regions": 18,
+    "layout": "tools/source-scene.json",
+    "originalTransformsPreservedInSource": true,
+    "rejectedArtReferenced": false
+  },
+  "editorArtboard": {
+    "left": -786.482708108836,
+    "top": -454.344827586207,
+    "width": 4154.482708108836,
+    "height": 2380.1381330818967,
+    "backgroundExtended": false
+  },
+  "editorGroups": [
+    {
+      "id": "map-nov14-f6ea50acbd-0",
+      "name": "底图 · 月相下方",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1280,
+        "y": 720
+      },
+      "scale": 1.47,
+      "rotation": 0
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-1",
+      "name": "月i相",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1924.121418518805,
+        "y": 1297.5
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-2",
+      "name": "塔罗环",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 2040.25,
+        "y": 757.25
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-3",
+      "name": "月球",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 1906.75,
+        "y": 807
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-4",
+      "name": "笔触素材",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": -134.5,
+        "y": 531.25
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-5",
+      "name": "山",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": -143,
+        "y": 782.25
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-6",
+      "name": "飞鸟",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 232.25,
+        "y": 1287
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-7",
+      "name": "特效",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 1778.25,
+        "y": 903.75
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-8",
+      "name": "特效",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 2313.5,
+        "y": 269.5
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-9",
+      "name": "特效",
+      "visible": true,
+      "locked": true,
+      "pivot": {
+        "x": 135,
+        "y": 1011.75
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-10",
+      "name": "建筑1",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1778.25,
+        "y": 293.25
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-11",
+      "name": "建筑2",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 2364.25,
+        "y": 490.5
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-12",
+      "name": "建筑3",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1926.5,
+        "y": 842.5
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-13",
+      "name": "建筑4",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 449.75,
+        "y": 1011.75
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-14",
+      "name": "建筑5",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 432.75,
+        "y": 245
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-15",
+      "name": "建筑6",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1367.5,
+        "y": 578.5
+      }
+    },
+    {
+      "id": "map-nov14-f6ea50acbd-16",
+      "name": "建筑7",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 2438.5,
+        "y": 1015.5
+      }
+    }
+  ],
+  "editorOverview": {
+    "x": 1290.758645945582,
+    "y": 735.7242389547414,
+    "halfHeight": 1237.6718292025864
+  },
+  "psdImport": {
+    "source": "D:\\One drive\\OneDrive\\Desktop\\地图\\四区地图  分层.psd",
+    "sourceSha256": "f6ea50acbdd72ead5330e407d44b33143de2ac79a3d9039c27dc00b4aa9da9fa",
+    "pixelScale": 2,
+    "canvas": {
+      "width": 5760,
+      "height": 3240
+    },
+    "origin": {
+      "left": -160,
+      "top": -90
+    },
+    "replaceAll": true,
+    "routePending": false,
+    "buildingNodeGroups": [
+      {
+        "id": 1,
+        "name": "建筑1"
+      },
+      {
+        "id": 2,
+        "name": "建筑2"
+      },
+      {
+        "id": 3,
+        "name": "建筑3"
+      },
+      {
+        "id": 4,
+        "name": "建筑4"
+      },
+      {
+        "id": 5,
+        "name": "建筑5"
+      },
+      {
+        "id": 6,
+        "name": "建筑6"
+      },
+      {
+        "id": 7,
+        "name": "建筑7"
+      }
+    ],
+    "importedAt": "2026-11-05T17:56:02.439Z",
+    "backgroundBlendModesBaked": true,
+    "moonUpdate": {
+      "source": "D:\\One drive\\OneDrive\\Desktop\\地图\\四区地图  分层.psd",
+      "sourceSha256": "f6ea50acbdd72ead5330e407d44b33143de2ac79a3d9039c27dc00b4aa9da9fa",
+      "bounds": [
+        1345,
+        -64,
+        6991,
+        5614
+      ],
+      "center": [
+        4168,
+        2775
+      ],
+      "rotation": "counterclockwise",
+      "periodSeconds": 90,
+      "unclipped": true
+    }
+  },
+  "routeStyle": {
+    "kind": "klein-dots",
+    "revision": "map-nov14-f6ea50acbd",
+    "color": "#002FA7",
+    "dotRadius": 1.5,
+    "spacing": 7,
+    "fadeSeconds": 1.2,
+    "hiddenSeconds": 0.35,
+    "revealSeconds": 0.45,
+    "pulseSeconds": 1.8
+  },
+  "panoramaFrame": {
+    "width": 2995.2000000000003,
+    "height": 1684.8
+  },
+  "floor": 1,
+  "nodePanel": {
+    "url": "assets/psd-hover-panel.png",
+    "placeholder": "文字提示",
+    "design": {
+      "width": 800,
+      "height": 186,
+      "textX": 302,
+      "textY": 52,
+      "fontSize": 65,
+      "worldUnitsPerPixel": 0.5,
+      "color": "#ffd306"
+    }
+  },
+  "arrivalNotice": {
+    "x": 49.1,
+    "y": 24.9,
+    "width": 32.1,
+    "height": 14.6
+  }
+}

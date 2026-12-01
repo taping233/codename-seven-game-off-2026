@@ -1,0 +1,49 @@
+{
+  "name": "codename7-soudache-game",
+  "private": true,
+  "version": "0.8.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "\u641c\u6253\u64a4 \u00b7 \u4ee3\u53f77 \u6e38\u620f\u6e90\u7801\uff08Vite + Vitest\uff09",
+  "scripts": {
+    "narrative:compile": "node scripts/compile-narrative.mjs",
+    "predev": "npm run narrative:compile",
+    "dev": "vite",
+    "prebuild": "npm run narrative:compile && node scripts/validate-data.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate:data": "node scripts/validate-data.mjs",
+    "perf:budget": "node scripts/perf-budget.cjs"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.0.0",
+    "@stryker-mutator/vitest-runner": "10.0.0",
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.4",
+    "axe-core": "4.14.0",
+    "eslint": "^10.11.0",
+    "fast-check": "4.10.2",
+    "jscpd": "5.4.1",
+    "jsdom": "^25.0.1",
+    "jsfxr": "^1.4.1",
+    "knip": "6.42.0",
+    "postcss": "8.5.28",
+    "stylelint": "17.16.0",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.5",
+    "vitest": "4.1.12",
+    "postcss-selector-parser": "7.1.6"
+  },
+  "dependencies": {
+    "howler": "^2.2.4",
+    "inkjs": "^2.4.0",
+    "motion": "^13.2.0",
+    "pixi.js": "^7.4.3",
+    "pixi.js-legacy": "7.4.3"
+  },
+  "overrides": {
+    "@stryker-mutator/core": {
+      "typed-rest-client": "2.3.0"
+    }
+  }
+}

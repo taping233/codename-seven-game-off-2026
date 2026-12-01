@@ -1,0 +1,235 @@
+
+/* 远征选角：人物预览优先，确认按钮只负责提交当前选择。 */
+#overlay{
+& .card.page:has(.cls2-page) { background:#101112; border:0; }
+& .cls2-page { isolation:isolate; background:#101112; color:#ebecec; }
+& .cls2-stage { min-height:0; }}
+/* ── 左侧信息面板 2.0（2026-09-19 老板令重设计）：主题色注入 + 分层留白 + 数据感排版 ── */
+#overlay .cls2-panel{
+& { box-sizing:border-box; padding:clamp(40px,calc(var(--game-layout-height, 100vh) * 0.07),84px) clamp(30px,calc(var(--game-layout-width, 100vw) * 0.04),64px) 170px clamp(32px,calc(var(--game-layout-width, 100vw) * 0.04),64px); }
+&::after { position:absolute; z-index:0; left:14px; bottom:150px; font:800 clamp(40px,calc(var(--game-layout-width, 100vw) * 0.04),62px)/1 ui-monospace,monospace; letter-spacing:.08em; color:rgba(174,183,190,.07); text-transform:uppercase; pointer-events:none; }
+& > * { position:relative; z-index:1; }}
+#overlay .cls2-name{
+& { color:#f5f5f5 !important; font-size:clamp(42px,calc(var(--game-layout-width, 100vw) * 0.05),74px) !important; letter-spacing:clamp(8px,calc(var(--game-layout-width, 100vw) * 0.011000000000000001),16px) !important; line-height:1.15; }
+&::after { content:''; display:block; width:clamp(44px,calc(var(--game-layout-width, 100vw) * 0.04),72px); height:3px; margin-top:12px; background:var(--cls-color,var(--cyan-soft)); box-shadow:0 0 12px color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 60%,transparent); }}
+#overlay{
+& .cls2-level { display:flex; align-items:center; gap:20px; margin:30px 0 0; padding:18px 0 16px; border-top:1px solid rgba(173,179,184,.16); }
+& .cls2-level-num { font:800 clamp(34px,calc(var(--game-layout-width, 100vw) * 0.03),46px)/1 ui-monospace,monospace; color:#f5f5f5; }
+& .cls2-level-num i { display:block; font:700 10px ui-monospace,monospace; font-style:normal; letter-spacing:.3em; color:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 85%,white); margin-bottom:4px; }
+& .cls2-level-meta { flex:1; min-width:0; }
+& .cls2-xpbar { height:4px; border-radius:0; background:rgba(173,179,184,.18); overflow:hidden; }
+& .cls2-xpbar span { display:block; height:100%; border-radius:0; background:linear-gradient(90deg,var(--cls-color,var(--cyan-soft)),color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 55%,white)); box-shadow:0 0 10px color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 55%,transparent); }
+& .cls2-xptext { margin-top:7px; color:#9ea4a9; font:600 10px ui-monospace,monospace; letter-spacing:.14em; }
+& .cls2-perk { margin-top:4px; color:#d1d2d3; font-size:11px; letter-spacing:.08em; }}
+#overlay .cls2-stats{
+& { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0 0; }
+& > div { padding:12px 16px; background:rgba(19,21,22,.55); border:1px solid rgba(173,179,184,.18); border-left:2px solid var(--cls-color,var(--cyan-soft)); }
+& dt { color:#9ea4a9; font:600 10px ui-monospace,monospace; letter-spacing:.22em; }
+& dd { margin:6px 0 0; color:#f5f5f5; font:800 22px/1 ui-monospace,monospace; }
+& dd i { margin-left:4px; font:600 10px ui-monospace,monospace; font-style:normal; color:#9ea4a9; letter-spacing:.14em; }}
+#overlay{
+& .cls2-story { max-width:390px; margin-top:18px; padding-left:14px; border-left:2px solid color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 55%,transparent); color:#d1d2d3; font-size:12.5px; line-height:2; }
+& .cls2-skins-wrap { margin-top:20px; }
+& .cls2-sub { color:#9ea4a9; font:600 10px ui-monospace,monospace; letter-spacing:.3em; }
+& .cls2-sub i { font-style:normal; color:rgba(174,183,190,.5); }
+& .cls2-skins { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }}
+#overlay .cls2-skin-btn{
+& { padding:7px 14px; border:1px solid rgba(173,179,184,.32); border-radius:0; background:rgba(19,21,22,.5); color:#babec1; font:600 12px ui-monospace,monospace; letter-spacing:.1em; cursor:pointer; transition:border-color .15s,color .15s,background .15s; }
+&:hover { border-color:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 70%,transparent); color:#edeeee; }
+&.sel { border-color:var(--cls-color,var(--cyan-soft)); background:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 22%,transparent); color:#f5f5f5; }}
+#overlay .cls2-pool-btn{
+& { margin-top:22px; border-radius:0; }
+&:disabled { opacity:.5; cursor:not-allowed; }}
+#overlay{
+& .cls2-face:focus-visible { outline:2px solid #9caab4; outline-offset:3px; }
+& .cls2-nameline { display:flex; align-items:center; }}
+#overlay .cls2-confirm{
+& { right:clamp(18px,calc(var(--game-layout-width, 100vw) * 0.03),42px); bottom:22px; width:clamp(190px,calc(var(--game-layout-width, 100vw) * 0.19),280px); height:58px; gap:14px; padding:0 20px; background:linear-gradient(115deg,#dfdcd5,var(--gold-main) 58%,#d7ba5c); box-shadow:0 8px 26px rgba(0,0,0,.42); } /* 09-25 P2：主确认金钮渐变统一定版配方 #dfdcd5→var(--gold-main)→#d7ba5c */
+& span { font-size:clamp(14px,calc(var(--game-layout-width, 100vw) * 0.0125),18px); font-weight:800; letter-spacing:.1em; white-space:nowrap; }
+&:disabled { color:#9a9d96; background:#282b2e; border-color:#4c5258; box-shadow:none; }}
+/* W1-03：返回件统一——cls2-back 从左下迁到左上，与全站 .ak-sq.ak-exit.ak-back-tl 同位同形（64×58@16,18，
+   发丝内框由 hub.css .cls2-back::after 提供）；面板顶部加让位，眉题不被钮压住 */
+#overlay .cls2-panel { padding-top:calc(clamp(40px,calc(var(--game-layout-height, 100vh) * 0.07),84px) + 52px); }
+@media (prefers-reduced-motion:reduce) {
+  #overlay .cls2-face:hover, #overlay .cls2-confirm:hover { transform:none; }
+}
+
+/* 角色卡池：2026-09-20 深色化重写（老板拍板方向 A + 授权废弃旧规则）。pool-* 专用类体系
+   彻底脱离卡牌库 clib/lib 样式（winter.css 的浅色 !important 与 :has(.clib-main) 压底不再命中）；
+   对齐标题页/基地页「冬日猜想」深蓝金体系，主题色随角色 --cls-color 贯穿（altar.js 挂载）；
+   5×2 网格带间距、竖直居中；首屏卡面黑窗由 altar.js 侧 decodeIn 显式解码处理。
+   注意：pool-card-button 上保留 lib-cardwrap 类名——card-v3.css 的卡面尺寸链依赖它。 */
+#overlay .card.page:has(.cls-pool-page) { max-width:none; max-height:none; }
+/* 批二氛围层 A（2026-09-20 老板拍板）：页面级主题色光斑 —— --cls-color 随角色渗入背景 */
+#overlay .pg.cls-pool-page{
+& { flex-direction:column; }
+& .pg-head { position:relative; flex:0 0 auto; align-items:center; gap:24px; }
+& .pg-head::after { content:''; position:absolute; left:0; right:0; bottom:-1px; }
+& .pool-archive-title { flex:0 0 auto; }}
+#overlay .card.page .pg.cls-pool-page .pool-archive-title h2 { display:block; margin:0; font:400 clamp(21px,calc(var(--game-layout-width, 100vw) * 0.02),30px)/1.1 var(--font-display); }
+#overlay .pg.cls-pool-page .pg-head .pool-head-badge{
+& { margin-left:auto; border:1px solid color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 55%,transparent); color:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 78%,white); font:700 11px "Cascadia Code",monospace; letter-spacing:.2em; }
+& b { margin-right:6px; font-size:15px; color:#e9e9e7; }}
+
+#overlay .pg.cls-pool-page .pool-main { position:relative; align-items:stretch; background:transparent; }
+#overlay .pg.cls-pool-page .pool-side{
+& { position:relative; z-index:1; flex-direction:column; }
+&::before { content:none; }
+/* 批三：预览栏档案卡化——pv-head 角色小节垫顶，获取规则 pv-rule 沉底，pv-body 是选中卡预览区
+   P1-D2（2026-09-20 老板反馈"太挤"）：三段留白节奏拉开——头部下距/规则行上距/属性行间距 */
+& .pv-head { flex:0 0 auto; }
+& .pv-empty { color:#9ea3a7; }
+& .pv-meta { display:flex; flex-direction:column; }
+& .pv-hint { margin-top:10px; line-height:1.65; }}
+
+/* 2026-09-20 P0：裸 center 在内容超高时上下双向溢出且顶部滚不到（720p 首行裁半、滚到底露白），
+   safe center 让溢出时自动退化顶对齐可滚动；前置裸 center 声明作旧内核回退。
+   2026-09-20 P1-D3：grid 改 flex wrap + 居中——grid 的尾行永远靠左（5+2 时右侧成片空白），
+   flex 逐行居中让不满行两侧均衡留白，空区让位水印立绘。
+   2026-09-20 P2+：老板令取消本页上下滚动设计——overflow 收敛为 hidden，
+   一屏式弹层；尺寸适配靠 cell 弹性 + 分页控制每页张数，不再提供滚动逃生口 */
+/* P3（09-25）：align-content/justify-content 各双写——前一对裸 center 为不支持 safe 关键字的
+   旧内核回退，后一对 safe center 在新内核生效（声明后者覆盖前者） */
+#overlay .pg.cls-pool-page .pool-grid { position:relative; z-index:1; flex-wrap:wrap; }
+#overlay .pg.cls-pool-page .pool-cell{
+& { position:relative; flex:1 0 236px; }
+/* 卡底座主题色光晕（批二）：椭圆柔光垫在卡下，缓和绿框卡与深蓝底的冲突 */
+&::before { position:absolute; left:10%; right:10%; bottom:-4px; height:16px; border-radius:50%; background:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 38%,transparent); filter:blur(12px); z-index:0; pointer-events:none; }
+& .hs-card { position:relative; z-index:1; }
+/* P1-C1 稀有度角标（2026-09-20 走查）：框色=职业、角标=稀有度，两套语义分道；
+   棱彩走全息渐变边呼应卡面 rv-prism */
+& .pool-rarity-tag { position:absolute; z-index:2; box-shadow:0 2px 8px rgba(7,8,8,.5); pointer-events:none; }
+& .pool-rarity-tag.prism { border:1px solid transparent; }}
+/* P1-C2 卡面渐晕（2026-09-20 走查）：黑底特效图与米白亮底卡同屏明度跳变明显，
+   卡面画窗统一内衬暗角把明度差压平，画风混装的割裂感收敛 */
+#overlay .pg.cls-pool-page .pool-card-button{
+& { position:relative; z-index:1; color:inherit; font:inherit; cursor:zoom-in; transition:transform .16s,border-color .16s,box-shadow .16s; } /* 09-25 P2：壳层圆角统一 2px（原 10px） */
+/* 卡牌库影廊的 hover 放大旋转（cards.css scale 1.17）在此页过激，收敛为浮起+主题色描边 */
+&.lib-cardwrap:hover,
+&.lib-cardwrap:focus-visible { transform:none; filter:none; }}
+#overlay .pg.cls-pool-page .cls-foot{
+
+& { flex-wrap:wrap; }
+& .pool-pager { font-size:13px; }
+/* 批三：分页钮与 ov-btn 同族制式（透明深底+主题色 hover），替代 hs-btn 深灰小钮 */
+& .pool-pager .hs-btn { letter-spacing:1px; transition:border-color .15s,color .15s; }
+& .pool-pageinfo .pool-page-now { font-weight:700; }
+& .ov-btn.ok:hover { border-color:color-mix(in srgb,#f1e0a6 86%,#44494e); }}
+
+/* 批三：滚动条主题化（深色细轨+主题色 hover），替换系统默认浅色条 */
+#overlay .pg.cls-pool-page{
+& ::-webkit-scrollbar { width:9px; height:9px; }
+& ::-webkit-scrollbar-track { background:rgba(16,17,18,.5); }
+& ::-webkit-scrollbar-thumb { background:rgba(117,122,126,.42); border-radius: var(--radius-panel); }
+& ::-webkit-scrollbar-thumb:hover { background:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 55%,#6e7478); }}
+/* 批三：右上关闭钮融入主题（hover 主题色） */
+#overlay{
+& .card.page:has(.cls-pool-page) .ov-x:hover { color:var(--cls-color,var(--cyan-soft)); border-color:color-mix(in srgb,var(--cls-color,var(--cyan-soft)) 60%,transparent); }
+/* P2-R2（2026-09-20 走查）：基地出发整备后进卡池页，hub 的背包浮钮仍悬浮在网格右下角
+   遮挡卡格且与本页功能无关，弹层在场时隐藏（同 winter.css #sidebar 的 :has 先例） */
+/* P0 走查（2026-09-20）：720p 矮视口下侧栏总高约超一屏 62px，沉底的获取规则行
+   （pv-rule，本页唯一教学信息）被挤出首屏视野。预览卡是高度大头（lg=24px em 制
+   10em×14em），矮视口下整体缩至 19.6px 等比降高约 62px，属性行与规则行行距微收，
+   规则行回到可视区。pool-side 自带 overflow 滚动兜底，此处只解"默认不可见"。 */
+
+/* 2026-09-28 选角与角色卡池整理：纯色舞台让角色立绘和可选项成为视觉焦点。 */
+& .cls2-stage { background:#8f9295; }}
+#overlay .cls2-fullart{
+& { width:72%; background:none; mix-blend-mode:multiply; }
+& img.art-figure-back { display:none; }
+& img.art-figure { filter:brightness(1.12); }}
+#overlay .cls2-panel{
+& { width:min(46%,580px); }
+&::after { content:none; }}
+#overlay .cls2-strip { left:clamp(130px,calc(var(--game-layout-width, 100vw) * 0.12),190px); right:clamp(300px,calc(var(--game-layout-width, 100vw) * 0.23),360px); bottom:18px; justify-content:flex-start; gap:12px; padding:0; }
+#overlay .cls2-face{
+& { position:relative; flex:0 0 clamp(76px,calc(var(--game-layout-width, 100vw) * 0.07),104px); width:clamp(76px,calc(var(--game-layout-width, 100vw) * 0.07),104px); height:clamp(108px,calc(var(--game-layout-width, 100vw) * 0.1),146px); overflow:hidden; border:1px solid rgba(170,176,180,.28); border-radius:0; background:#191b1d; box-shadow:0 8px 22px rgba(0,0,0,.3); transition:transform .18s,border-color .18s,box-shadow .18s; }
+&:hover { border-color:rgba(192,198,202,.72); }
+&.sel { border-color:#edd483; box-shadow:0 0 0 2px rgba(237,212,131,.17),0 12px 28px rgba(0,0,0,.5); }
+& img { inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; opacity:.88; }
+&::after { content:''; position:absolute; inset:35% 0 0; background:linear-gradient(180deg,transparent,rgba(9,10,11,.94)); pointer-events:none; }
+& b { z-index:1; padding:0 4px 10px; color:#f2f2f3; font-size:12px; letter-spacing:.08em; text-shadow:0 2px 8px #000000; }}
+#overlay .card.page:has(.cls-pool-page) { overflow:hidden; }
+#overlay .pg.cls-pool-page{
+& .pool-archive-title h2 { letter-spacing:2px; }
+& .pg-head .pool-head-badge { padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.035); }
+& .pool-side { flex-basis:270px; }
+& .pool-grid { overflow-y:auto; }
+& .pool-cell::before { opacity:.22; }
+& .cls-foot { border-color:rgba(170,176,180,.14); }}
+
+/* 冬日档案室：角色卡池重排（只命中 cls-pool-page，不影响选角舞台）。 */
+#overlay .card.page:has(.cls-pool-page) { width:min(1460px,calc(var(--game-layout-width, 100vw) * 0.98)); height:min(940px,calc(var(--game-layout-height, 100vh) * 0.96)); border:1px solid rgba(216,218,219,.32); border-radius:0; background:#e0e1e2; box-shadow:0 32px 100px rgba(7,7,8,.62); }
+#overlay .pg.cls-pool-page{
+& { display:flex; min-width:0; color:#ececed; background:radial-gradient(ellipse at 85% 2%,rgba(134,142,147,.17),transparent 35%),linear-gradient(145deg,#1f2124,#141617 70%,#17191a); }
+& .pg-head { display:flex; min-width:0; min-height:92px; padding:18px 34px 17px; border:0; border-bottom:1px solid rgba(193,196,198,.18); border-radius:0; background:linear-gradient(105deg,rgba(41,44,47,.96),rgba(26,28,30,.9)); }
+& .pg-head::after { height:2px; opacity:.85; background:linear-gradient(90deg,var(--cls-color,#b5b9bc),#e0ca83 52%,transparent 88%); }}
+#overlay .card.page .pg.cls-pool-page .pool-archive-title h2 { color:#ececea; font-size:clamp(22px,calc(var(--game-layout-width, 100vw) * 0.02),30px); line-height:1.15; letter-spacing:.1em; }
+#overlay .pg.cls-pool-page{
+& .pool-head-stats { display:flex; align-items:center; gap:16px; margin-left:auto; }
+& .pool-head-badge { display:flex; align-items:baseline; gap:8px; margin:0; padding:8px 14px; border:1px solid rgba(210,211,212,.28); border-radius:0; background:rgba(234,235,235,.06); color:#f7e6ae; font:700 11px/1 "Cascadia Code",monospace; letter-spacing:.12em; }
+& .pool-head-badge b { margin:0; color:#e4e3df; font-size:20px; }
+& .pool-head-badge small { color:#b2b5b7; font-size:9px; }
+& .pool-head-caption { color:#a6aaac; font:600 10px/1.4 "Cascadia Code",monospace; letter-spacing:.13em; }
+& .pool-main { display:flex; flex:1 1 auto; min-width:0; min-height:0; gap:22px; padding:22px 30px 20px; }}
+#overlay .pg.cls-pool-page .pool-side{
+& { display:flex; flex:0 0 284px; width:284px; min-width:0; min-height:0; align-self:stretch; padding:20px 18px 16px; overflow:auto; border:1px solid rgba(200,202,203,.22); border-radius:0; background:linear-gradient(160deg,rgba(42,45,48,.94),rgba(27,29,31,.97)); box-shadow:inset 3px 0 0 color-mix(in srgb,var(--cls-color,#b5b9bc) 65%,transparent); }
+& .pv-head { margin:0 0 16px; padding:0 0 13px; border-bottom:1px solid rgba(200,202,203,.19); }
+& .pv-name { color:#ececea; font:500 25px/1.25 var(--font-display); letter-spacing:.08em; text-shadow:none; }
+& .pv-body { flex:0 0 auto; min-height:0; }
+& .pv-body .hs-card { margin:0 auto; }
+& .pv-meta { gap:7px; margin-top:13px; }
+& .pv-hint { color:#a5a9ac; font-size:11px; }}
+#overlay .pg.cls-pool-page{
+& .pool-catalog { display:flex; flex:1 1 auto; flex-direction:column; min-width:0; min-height:0; overflow:hidden; border:1px solid rgba(200,202,203,.16); border-radius:0; background:rgba(18,19,20,.35); }
+& .pool-catalog-head { display:flex; flex:0 0 auto; align-items:center; justify-content:space-between; min-height:58px; padding:10px 18px; border-bottom:1px solid rgba(200,202,203,.14); background:rgba(231,232,232,.035); }
+& .pool-catalog-head > div:first-child { display:flex; align-items:center; gap:12px; }
+& .pool-catalog-head b { color:#e8e9e9; font:500 16px/1.2 var(--font-display); letter-spacing:.08em; }
+& .pool-result-summary { color:#a4a7a9; font-size:12px; }
+& .pool-result-summary strong { display:inline-grid; place-items:center; min-width:26px; height:26px; margin:0 4px; border:1px solid rgba(227,205,135,.38); border-radius:50%; color:#f1e2b1; font:700 12px/1 "Cascadia Code",monospace; }
+& .pool-filters { display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center; gap:7px; padding:11px 16px; border-bottom:1px solid rgba(200,202,203,.13); }
+& .pool-filter { display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:0 11px; border:1px solid rgba(182,186,189,.2); border-radius:0; background:rgba(231,232,232,.035); color:#b1b4b7; font-family:inherit; font-size:12px; font-weight:600; line-height:1.2; cursor:pointer; transition:background .16s,border-color .16s,color .16s; }
+& .pool-filter b { color:#989c9f; font:600 10px/1 "Cascadia Code",monospace; }
+& .pool-filter:hover { border-color:rgba(212,213,214,.5); color:#ebebeb; }
+& .pool-filter.active { border-color:color-mix(in srgb,var(--cls-color,#b5b9bc) 68%,#e4ce86); background:linear-gradient(180deg,rgba(173,177,180,.2),rgba(173,177,180,.08)); color:#e6e5e2; box-shadow:inset 0 -2px 0 #e2cc83; }
+& .pool-filter.active b { color:#ebdaa1; }
+& .pool-grid { display:grid; flex:1 1 auto; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:max-content; align-content:start; justify-content:stretch; gap:20px 15px; min-width:0; min-height:0; padding:19px 18px 24px; overflow:auto; }
+& .pool-grid-empty { display:grid; place-items:center; color:#9a9ea1; font-size:13px; }
+& .pool-grid-empty p { margin:0; }}
+#overlay .pg.cls-pool-page .pool-cell{
+& { min-width:0; width:100%; max-width:none; }
+&::before { content:none; }
+& .hs-card { width:100%; font-size:14px; }
+& .pool-rarity-tag { top:-7px; right:8px; min-height:20px; padding:4px 9px; border:1px solid rgba(206,208,209,.35); border-radius:0; background:#212326; color:#d9dadb; font:700 9px/1 "Cascadia Code",monospace; letter-spacing:.12em; }
+& .pool-rarity-tag.prism { border-color:transparent; background:linear-gradient(#212326,#212326) padding-box,linear-gradient(100deg,#e8b6a6,#f9e8b1,#cfd1d3,#cdb9e8,#e8b6a6) border-box; color:#e4e2de; }}
+#overlay .pg.cls-pool-page .pool-card-button{
+& { display:block; width:100%; padding:0; overflow:visible; border:1px solid rgba(193,196,198,.2); border-radius:0; background:rgba(11,12,13,.35); box-shadow:0 5px 14px rgba(5,5,6,.27); }
+& .hs-card { width:100%; }
+&:hover,
+&:focus-visible { outline:2px solid color-mix(in srgb,var(--cls-color,#b5b9bc) 75%,white); outline-offset:2px; border-color:transparent; box-shadow:0 12px 24px rgba(5,5,6,.48); }
+&.selected { outline:2px solid #ead386; outline-offset:2px; border-color:transparent; box-shadow:0 0 0 5px rgba(234,211,134,.09),0 10px 22px rgba(5,5,6,.4); }}
+#overlay .pg.cls-pool-page .cls-foot{
+& { display:flex; flex:0 0 auto; align-items:center; gap:14px; min-height:70px; padding:12px 30px; border-top:1px solid rgba(200,202,203,.16); background:linear-gradient(180deg,#1e2022,#191b1d); }
+& .pool-pager { display:flex; flex:1 1 auto; align-items:center; gap:10px; min-width:0; margin:0; }
+& .pool-pager .hs-btn { min-height:38px; padding:0 14px; border:1px solid rgba(182,186,189,.22); border-radius:0; background:rgba(13,14,15,.58); color:#cdcecf; font-size:12px; }
+& .pool-pager .hs-btn:hover:not(:disabled) { border-color:#cbccce; color:#e6e5e2; }
+& .pool-pager .hs-btn:disabled { opacity:.35; }
+& .pool-pageinfo { min-width:190px; text-align:center; color:#b0b3b5; font-size:12px; letter-spacing:.04em; }
+& .pool-pageinfo .pool-page-now { color:#f3dfa0; }
+& .ov-btn { min-width:142px; min-height:44px; border:1px solid rgba(203,204,205,.26); border-radius:0; letter-spacing:.09em; }
+& .ov-btn.ok { min-width:160px; border-color:#e4cc7f; background:linear-gradient(180deg,#e9d79e,#d6be6f); color:#222427; font-weight:700; letter-spacing:.24em; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+& .ov-btn.ok:hover { background:linear-gradient(180deg,#f5e6b5,#e4cc7f); }}
+
+/* 角色卡池：玻璃门头；名称与描述各自占固定高度，长描述缩字保留全文。 */
+body #overlay{
+&:has(.cls-pool-page),
+& .card.page:has(.cls-pool-page),
+& .card.page .pg.cls-pool-page { background:transparent !important; }
+& .card.page .pg.cls-pool-page .pg-head {
+  background:linear-gradient(110deg,#e4f4fa24,#a8c8db0d) !important;
+  backdrop-filter:blur(16px) saturate(115%);
+  -webkit-backdrop-filter:blur(16px) saturate(115%);
+  border-bottom:1px solid #e3f2f34d !important;
+  box-shadow:inset 0 1px 0 #ffffff40,0 5px 18px #0b182b12;
+}
+& .card.page .pg.cls-pool-page .pool-head-badge { background:#e6f4fa14 !important; border-color:#e3f2f34d !important; }}

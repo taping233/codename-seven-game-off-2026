@@ -1,0 +1,1027 @@
+/* 基地共用的资源栏与目的地；各设施页面保留自己的布局和操作状态。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7 {
+  --base-v12-backdrop: linear-gradient(127deg, #3d4c41 0 13%, #2b2530 13% 84%, #603d3b 84%);
+  --base-print-deep: #29252d;
+  --base-print-paper: linear-gradient(133deg, transparent 0 85%, #9b65452b 85% 94%, #9b65454d 94%),
+    var(--planar-cream-grain) center / 240px, var(--planar-cream-paper);
+  --base-print-panel: linear-gradient(132deg, #e6b5871b 0 14%, transparent 14% 89%, #95594130 89%), #302833;
+  --base-print-shadow: 3px 3px 0 #916451, 7px 7px 0 #211b23;
+  --base-print-muted: #ddccb5;
+
+  & > .hub-head {
+    background: linear-gradient(124deg, #414e43 0 31%, #2d2630 31% 89%, #67463e 89%);
+    border-bottom: 1px solid var(--planar-paper-edge);
+    backdrop-filter: none;
+    box-shadow: 0 4px 0 #252023a6;
+  }
+  & > .hub-head .hub-back { --archive-back-color: var(--planar-light); }
+  & > .hub-head .camp-brand h2 {
+    color: var(--planar-light);
+    font-family: var(--planar-serif) !important;
+    letter-spacing: .04em;
+    transform: none;
+  }
+  & > .hub-head .hub-slot-label { color: var(--base-print-muted); }
+  & :is(.hub-head, .trade-v12) .base-resource-value {
+    color: var(--planar-light);
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    background: linear-gradient(132deg, #523a3a 0 12%, #302730 12% 84%, #573b37 84%);
+    box-shadow: inset 0 -2px #ac776647;
+  }
+  & :is(.hub-head, .trade-v12) .base-resource-value b { color: var(--planar-light); }
+  & :is(.hub-head, .trade-v12) .base-resource-value:hover { border-color: var(--planar-focus); }
+  & .hub-head .base-resource-value::after {
+    background: var(--base-print-deep);
+    border-color: var(--planar-paper-edge);
+    border-radius: 0;
+    color: var(--planar-light);
+  }
+  & .base-navigation-v7 {
+    border-top: 1px solid var(--planar-paper-edge);
+    background: linear-gradient(123deg, #542f39 0 8%, #312732 8% 89%, #3e4d44 89%);
+    box-shadow: 0 -4px 0 #1612186b;
+    backdrop-filter: none;
+  }
+  & .base-navigation-v7 .hub-tab {
+    color: var(--planar-light);
+    border-radius: 0;
+    border-right: 1px solid #fff1d819;
+  }
+  & .base-navigation-v7 .hub-tab:is(:hover, :focus-visible) { background: #f8d4ac25; }
+  & .base-navigation-v7 .hub-tab.on {
+    color: var(--planar-ink);
+    background: linear-gradient(134deg, #f3e7ce 0 85%, #d6aa88 85%);
+    box-shadow: inset 0 4px var(--planar-rust), inset 0 -4px var(--planar-paper-edge);
+  }
+  & .base-navigation-v7 .hub-tab em { border-radius: 0; background: var(--planar-rust); color: var(--planar-light); }
+  & :is(.hub-tab, .archive-back, .base-resource-value):focus-visible { outline-color: var(--planar-focus); }
+
+  &[data-page="deploy"] {
+    background: var(--planar-ground);
+  }
+  &.base-subpage:is([data-page="stash"], [data-page="shop"], [data-page="upgrade"], [data-page="courtyard"]) {
+    background: repeating-linear-gradient(127deg, transparent 0 23px, #f6d9a619 23px 24px, transparent 24px 34px),
+      linear-gradient(127deg, #4b5950 0 14%, #2c252d 14% 79%, #643e3d 79% 94%, #945d47 94%);
+  }
+  & .camp-notice {
+    background: var(--base-print-deep);
+    color: var(--planar-light);
+    border-left-color: var(--planar-paper-edge);
+    border-radius: 0;
+  }
+  & .camp-notice.warning { border-left-color: #d6937d; }
+}
+
+/* 基地首页用插画、人物与携带事实、行动选择、事务入口组成可操作的平面。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7[data-page="deploy"] .base-home-v7 {
+  --home-accent: #c7d2b2;
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(268px, 1fr);
+  align-items: stretch;
+  gap: clamp(14px, 1.9vw, 28px);
+  padding: clamp(20px, 3vw, 52px);
+  min-height: 0;
+  overflow: auto;
+  color: var(--planar-light);
+  background: linear-gradient(122deg, #302c36 0 62%, #454d3b 62% 81%, #4f3635 81%);
+
+  &[data-mode="elite"] { --home-accent: #e4a185; }
+  & .base-home-preparation {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-rows: minmax(290px, 1fr) auto;
+    gap: 0;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid #b29270;
+    border-radius: 0;
+    background: #302834;
+    backdrop-filter: none;
+    box-shadow: 5px 5px #17141c;
+  }
+  & .base-home-feature {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(148px, 1fr);
+  }
+  & .base-home-illustration {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(132deg, #454e42 0 22%, #282834 22% 72%, #49333c 72%);
+  }
+  & .base-home-illustration::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(146deg, #ad8a55, #776743 64%, #44665b 64%);
+    clip-path: polygon(18% 0, 70% 0, 91% 100%, 0 100%);
+  }
+  & .base-home-illustration img {
+    display: block;
+    width: 98%;
+    max-height: calc(100% - 14px);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  & .base-home-ready-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0;
+    min-width: 0;
+    padding: clamp(14px, 2vw, 30px);
+    border: 0;
+    border-left: 3px solid var(--planar-paper-edge);
+    background: var(--base-print-paper);
+    background-blend-mode: normal, soft-light, normal;
+  }
+  & .base-home-ready-facts > div { min-width: 0; padding: 13px 0; }
+  & .base-home-ready-facts > div + div { border-top: 1px solid var(--planar-paper-line); }
+  & .base-home-ready-facts dt { color: #62483b; }
+  & .base-home-ready-facts dd { color: var(--planar-ink); font: 800 clamp(22px, 2.1vw, 33px)/1.3 var(--planar-serif); overflow-wrap: anywhere; }
+  & .base-home-operations {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 13px;
+    padding: clamp(11px, 1.7vw, 23px);
+    border-top: 2px solid #a88864;
+    background: #29232b;
+  }
+  & .base-home-mode { min-width: 0; background: #302933; border-color: #ad8b6966; border-radius: 0; }
+  & :is(.base-mode-indicator, .base-home-mode button, .base-home-services button) { border-radius: 0; }
+  & .base-home-mode button { min-width: 0; padding-inline: 5px; overflow-wrap: anywhere; }
+  & .base-home-mode button.on { color: #232620; }
+  & .base-home-mode p { margin: 7px 6px 2px; }
+  & #btnDeploy {
+    min-height: 75px;
+    padding: 12px;
+    gap: 10px;
+    color: var(--planar-light);
+    border: 1px solid var(--planar-paper-edge);
+    border-left: 5px solid #ddab83;
+    border-radius: 0;
+    background: linear-gradient(137deg, #3c5a4a 0 78%, #4d6852 78% 89%, #8e7a51 89%);
+    box-shadow: 3px 3px #1e1922;
+  }
+  &[data-mode="elite"] #btnDeploy { background: linear-gradient(137deg, #804638 0 78%, #9c5c42 78% 89%, #aa6a4d 89%); }
+  & #btnDeploy b { font-family: var(--planar-serif) !important; white-space: normal; }
+  & #btnDeploy > :is(.base-home-icon, span),
+  & #btnDeploy:hover > :is(.base-home-icon, span) { color: var(--planar-light); }
+  & #btnDeploy:is(:hover, :focus-visible) { color: var(--planar-light); filter: brightness(1.12); }
+
+  & .base-home-side {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+    border: 1px solid #b39372;
+    border-top: 5px solid #aa765d;
+    background: var(--base-print-paper);
+    background-blend-mode: normal, soft-light, normal;
+    color: var(--planar-ink);
+    box-shadow: 5px 5px #211921;
+  }
+  & :is(.base-home-affairs, .base-home-affairs:has(.base-home-affairs-empty)) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-height: none;
+    padding: 16px;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--planar-ink);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  & .base-home-affairs h3 {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--planar-paper-line);
+    color: var(--planar-ink);
+    font: 800 clamp(23px, 2.3vw, 34px)/1.3 var(--planar-serif);
+  }
+  & :is(.base-home-affairs-empty, .base-home-affair-copy small) { color: #5c493d; }
+  & .base-home-affair {
+    border-radius: 0;
+    border: 1px solid #ad8d705e;
+    border-left: 3px solid #967a60;
+    background: #fff0d14a;
+  }
+  & .base-home-affair:is(:hover, :focus-visible) { border-color: #744438; background: #fff0d1ae; }
+  & :is(.base-home-affair-icon, .base-home-affair-copy em, .base-home-affair-arrow, .base-home-pending b) { color: #754539; }
+  & .base-home-affair-copy b > i { border-radius: 0; background: #8e513f; transform: rotate(45deg); }
+  & .base-home-utility { padding: 12px 16px; border-top: 1px solid #ad8b6b; background: #d6bd99; }
+  & .base-home-services { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  & .base-home-services button { background: #f6e6cc; color: #4e362d; border-color: #82594b83; text-align: left; overflow-wrap: anywhere; }
+  & .base-home-services button:hover { color: var(--planar-rust); border-color: var(--planar-rust); }
+  & :is(.base-home-affair, .base-home-services button):focus-visible { outline: 2px solid #794636; outline-offset: 2px; }
+  & :is(.base-home-launch button, .base-home-mode button):focus-visible { outline: 2px solid var(--planar-focus); outline-offset: 2px; }
+}
+
+/* P33 保管钥匙：左侧长柄登记签与齿形用途目录，右侧库位承托正式卡牌。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage[data-page="stash"] .warehouse-v3 {
+  --camp-ink: var(--planar-light);
+  --camp-muted: var(--base-print-muted);
+  --camp-line: var(--planar-line);
+  --base-v7-accent: var(--planar-focus);
+  display: grid;
+  grid-template-columns: clamp(250px, 23%, 330px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 22px;
+  position: relative;
+  isolation: isolate;
+
+  & .warehouse-custody {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 16px 18px;
+    color: #e5dfc7;
+    background: linear-gradient(105deg, #456251 0 7px, #182e27 7px 14px, #343c30 14px);
+    border-bottom: 5px solid #8f8664;
+    scrollbar-color: #b8a780 #343c30;
+  }
+  & .warehouse-custody-head {
+    position: relative;
+    isolation: isolate;
+    min-height: 138px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 14px 5px;
+    border-bottom: 3px solid #b1ac8c;
+  }
+  & .warehouse-custody-head::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -16px 0 22%;
+    background: url('../assets/ui/planar-fables/warehouse-custody-p33.webp') center 39% / cover;
+    clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
+    opacity: .68;
+    pointer-events: none;
+  }
+  & .warehouse-custody-head small { color: #ded7b4; font-size: 17px; }
+  & .warehouse-custody-head h2 { margin: 5px 0 0; font: 650 32px/1.3 var(--planar-serif); color: #fff2d7; }
+  & .warehouse-custody-facts { margin: 16px 0; padding: 12px 14px; color: #3e4333; background: #e2ddc0; border-left: 4px solid #91a17a; }
+  & .warehouse-custody-facts > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 0; border-bottom: 1px solid #9b9f7a80; }
+  & .warehouse-custody-facts > div:last-child { border-bottom: 0; }
+  & .warehouse-custody-facts dt { font-size: 18px; }
+  & .warehouse-custody-facts dd { margin: 0; font-size: 18px; }
+  & .warehouse-custody-facts b { color: #315344; font: 700 29px/1.2 var(--font-num); }
+  & .warehouse-controls-v12 { gap: 12px; }
+  & .warehouse-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; border: 0; }
+  & .warehouse-toolbar :is(input, select) { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; margin: 0; padding: 8px 10px; font-size: 18px; }
+  & .warehouse-rack-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding: 15px 20px; border-bottom: 3px solid #a7ac86; background: linear-gradient(108deg, #4b5745 0 72%, #6f7151 72% 73%, #303c31 73%); }
+  & .warehouse-rack-head h3 { margin: 0 auto 0 0; color: #f5eace; font: 600 27px/1.3 var(--planar-serif); }
+  & .warehouse-rack-head [data-warehouse-count] { margin: 0; color: #ecdfb8; }
+  & .warehouse-custody-note { margin: 18px 0 0; color: #d3d5b7; font-size: 17px; line-height: 1.6; }
+  & .warehouse-restore-route { display: grid; gap: 12px; margin: 0; padding: 0 0 0 25px; color: #eee0bc; font-size: 19px; line-height: 1.5; }
+  & .warehouse-restore-route li::marker { color: #cdb38a; font-variant-numeric: tabular-nums; }
+  &[data-pocket="true"] .warehouse-rack-head { border-bottom-color: #bd9d70; background: #4e4938; }
+  & > .collection-body { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; padding: 0; min-width: 0; overflow: hidden; }
+
+  & > .camp-section-head,
+  & .warehouse-categories-v7,
+  & > .collection-body {
+    color: var(--planar-light);
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    background: var(--base-print-panel);
+    box-shadow: var(--base-print-shadow);
+    backdrop-filter: none;
+  }
+  & > .camp-section-head { border-left: 4px solid var(--planar-paper-edge); }
+  & > .camp-section-head h2 { color: var(--planar-light); font-family: var(--planar-serif) !important; }
+  & .card-browser { flex: 1; height: auto; background: none; backdrop-filter: none; box-shadow: none; }
+  & .card-browser-track { scrollbar-color: var(--planar-paper-edge) transparent; }
+  & .stash-cell { border-radius: 0; }
+  & .stash-cell.selected { border-color: var(--planar-paper-edge); background: #ddaf7a1c; }
+  & .stash-cell :is(.stack-count, .warehouse-protected) {
+    color: var(--planar-light);
+    background: #332633;
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+  }
+  & .stash-cell .warehouse-protected { color: #e3e7c4; background: #3f5547; }
+  & .warehouse-categories-v7 button {
+    background: #211c2559;
+    color: var(--planar-light);
+    border-radius: 0;
+    border-bottom: 2px solid var(--planar-line);
+    justify-content: start;
+    text-align: left;
+    padding: 11px 14px;
+    min-height: 48px;
+  }
+  & .warehouse-categories-v7 { flex-direction: column; width: 100%; box-sizing: border-box; gap: 5px; padding: 5px 5px 5px 0; border: 0; box-shadow: none; background: none; }
+  & .warehouse-categories-v7 button:is(.on, [aria-pressed="true"]) {
+    background: linear-gradient(125deg, #e3dfbf 0 88%, transparent 88%);
+    color: var(--planar-ink);
+    border-bottom-color: var(--planar-rust);
+  }
+  & .warehouse-toolbar :is(input, select) {
+    color: var(--planar-light);
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    background: var(--base-print-deep);
+  }
+  & .warehouse-toolbar input::placeholder,
+  & :is(.warehouse-rules, [data-warehouse-count]) { color: var(--base-print-muted); }
+  & .warehouse-rules summary { color: var(--planar-light); }
+  & .warehouse-purpose {
+    background: #302833;
+    color: var(--planar-light);
+    border-color: var(--planar-line);
+    border-radius: 0;
+  }
+  & .base-link.warehouse-pocket-entry {
+    background: #684337;
+    color: var(--planar-light);
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 18px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  & .warehouse-no-results {
+    color: var(--planar-light);
+    border: 1px solid var(--planar-line);
+    background: var(--base-print-panel);
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    max-width: 80%;
+    box-sizing: border-box;
+  }
+  & :is(input, select, button, summary, .card-browser-track):focus-visible { outline-color: var(--planar-focus); }
+}
+
+/* 只给基地仓储的特写资料页换纸面与操作键，保留卡面和局内容器外观。 */
+body:has(#hubMain.base-frame-v7[data-page="stash"]) #cardZoom.inventory-zoom .warehouse-restore-order {
+  & > header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 3px double #9d8b62; }
+  & > header > b { font: 600 27px/1.3 var(--planar-serif); }
+  & .warehouse-restore-costs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+  & .warehouse-restore-costs > div { padding: 12px; background: #d2d5b4; border-left: 3px solid #607758; }
+  & .warehouse-restore-costs dt { color: #4e533a; font-size: 18px; }
+  & .warehouse-restore-costs dd { margin: 8px 0 0; color: #344730; font-size: 20px; }
+  & .warehouse-restore-costs b { font-size: 30px; font-variant-numeric: tabular-nums; }
+  & .warehouse-restore-costs small { display: block; color: #585942; font-size: 17px; }
+  & .warehouse-restore-costs .missing { background: #e2c4a6; border-left-color: #9c593e; }
+  & .warehouse-restore-costs .missing :is(dt,dd,small) { color: #783c28; }
+  & > button[data-act="restoreCard"] { width: 100%; min-height: 56px; font: 650 22px/1.35 var(--font-ui); }
+}
+body:has(#overlay:not([hidden]) #hubMain.base-frame-v7[data-page="stash"]) #cardZoom.inventory-zoom:has(:is(.camp-card-actions, .pocket-zoom-actions)) {
+  & .inventory-zoom-info {
+    color: var(--planar-light);
+    background: linear-gradient(133deg, #55413f 0 12%, #302833 12% 88%, #583a3d 88%);
+    border: 1px solid var(--planar-paper-edge);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 #916451, 7px 7px 0 #211b23;
+  }
+  & .inventory-zoom-info h2 { color: var(--planar-light); font-family: var(--planar-serif); }
+  & .inventory-zoom-info header small { color: var(--planar-focus); }
+  & :is(.inspect-collection-hint, .inspect-count, .inventory-zoom-effect h3) { color: #e1ceb3; }
+  & .inspect-collection-state { color: #e4ebca; background: #405648; border-radius: 0; }
+  & .pocket-zoom-actions { display: grid; gap: 12px; }
+  & .pocket-zoom-actions > p { margin: 0; color: #ffd0af; }
+  & .cz-foot :is(.camp-card-actions .ov-btn, .pocket-zoom-actions .mini-btn) {
+    border: 1px solid var(--planar-paper-edge);
+    border-radius: 0;
+    color: var(--planar-light);
+    background: #423142;
+  }
+  & .cz-foot :is(.camp-card-actions .ov-btn, .pocket-zoom-actions .mini-btn).ok {
+    color: var(--planar-ink);
+    background: var(--planar-paper);
+  }
+  & .cz-foot :is(.camp-card-actions .ov-btn, .pocket-zoom-actions .mini-btn).ok:disabled {
+    color: #e3c8b9;
+    background: #55373e;
+  }
+  & :is(.cz-close, .cz-foot button):focus-visible { outline-color: var(--planar-focus); }
+}
+
+/* P27 的托盘与金色折面：买卖索引、逐行对价目录、切角交易凭单。 */
+body #overlay#overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage[data-page="shop"] .trade-v5.trade-v12 {
+  --camp-ink: var(--planar-light);
+  --camp-muted: var(--base-print-muted);
+  --camp-line: var(--planar-line);
+  --camp-accent: var(--planar-focus);
+  --trade-copy: #574237;
+  --trade-metal: #c5a25d;
+
+  & .trade-v12-layout {
+    grid-template-columns: clamp(138px, 12%, 180px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 18px;
+  }
+  & .trade-v5-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, .96fr);
+    gap: 20px;
+  }
+  & :is(.trade-v5-modes, .trade-v12-categories, .trade-v12-shelf-heading) {
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    color: var(--planar-light);
+    background: var(--base-print-panel);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  & .trade-v5-modes {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 8px;
+    margin: 0;
+    background:
+      url('../assets/ui/planar-fables/base-logistics-p27.webp') center 72% / 190% auto no-repeat,
+      #30291f;
+    border-top: 5px solid var(--trade-metal);
+    border-bottom: 5px solid #6e542e;
+    overflow: auto;
+  }
+  & .trade-v5-modes .base-link {
+    width: auto;
+    min-width: 0;
+    min-height: 68px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 0;
+    border-bottom: 2px solid #cdb18b5c;
+    background: #2b291fed;
+  }
+  & .trade-v5-modes .base-link.trade-v12-stash-link { margin-top: auto; }
+  & :is(.trade-v5-modes .base-link, .trade-v12-categories button) {
+    min-width: 0;
+    color: var(--planar-light);
+    border-radius: 0;
+    overflow-wrap: anywhere;
+  }
+  & :is(.trade-v5-modes .base-link.is-selected, .trade-v12-categories button.on) {
+    color: var(--planar-ink);
+    background: linear-gradient(134deg, #eddfc3 0 86%, #cb9e7d 86%);
+    box-shadow: inset 0 -2px var(--planar-rust);
+  }
+  & .trade-v5-rail {
+    padding: 12px;
+    border: 1px solid var(--planar-line);
+    background: linear-gradient(164deg, #8c713520 0 13%, transparent 13%), #292f29;
+    border-bottom: 4px solid #8c7135;
+  }
+  & .trade-v12-shelf-heading {
+    margin: 8px 0 0;
+    border-inline: 0;
+    background: transparent;
+  }
+  & .trade-v5-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 9px 7px 10px 3px;
+    overscroll-behavior: contain;
+    scrollbar-color: #b57d60 #302833;
+  }
+  & .trade-v5-item {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) minmax(72px, auto);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 7px 10px;
+    min-height: 0;
+    max-width: none;
+    padding: 9px 11px 9px 8px;
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    color: var(--planar-light);
+    background: linear-gradient(116deg, #65705a29 0 20%, transparent 20%), #32372f;
+    box-shadow: none;
+    text-align: left;
+  }
+  & .trade-v5-item.is-selected {
+    border-color: #d3b465;
+    background: linear-gradient(116deg, #b29a5d3d 0 20%, transparent 20%), #4b4b35;
+    box-shadow: inset 4px 0 #d3b465;
+  }
+  & .trade-v5-item.is-protected { border-right: 3px solid #b3927a; }
+  & .trade-v5-item.is-protected .trade-v5-item-label > span { color: #edc4aa; }
+  & .trade-v5-thumb {
+    grid-area: 1 / 1;
+    height: auto;
+    min-height: 0;
+    padding-block: 3px;
+  }
+  & .trade-v5-thumb .hs-card { width: min(100%, 108px); }
+  & .trade-v5-item-label {
+    grid-area: 1 / 2;
+    align-self: center;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  & .trade-v5-item-label b { display: block; font-size: 20px; font-weight: 700; color: var(--planar-light); }
+  & .trade-v5-item-label > span { font-size: 17px; }
+  & .trade-v5-item-price {
+    grid-area: 1 / 3;
+    justify-content: end;
+    margin: 0;
+    padding: 8px 0 8px 10px;
+    color: #f4d58a;
+    border-top: 0;
+    border-left: 1px solid #b6985966;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .trade-v5-desk {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    gap: 10px;
+    padding: 20px 22px 23px;
+    overflow: auto;
+    color: var(--planar-ink);
+    background: var(--base-print-paper);
+    background-blend-mode: normal, soft-light, normal;
+    border: 1px solid #86644f;
+    border-top: 5px solid var(--trade-metal);
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: inset 0 -4px #ac796545;
+    scrollbar-color: #a46e55 #eadbbd;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  & .trade-v5-desk-heading {
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--planar-paper-line);
+  }
+  & .trade-v5-desk-heading > span { color: var(--trade-copy); font-size: 18px; }
+  & .trade-v5-desk-heading h3 {
+    margin-top: 3px;
+    color: var(--planar-ink);
+    font: 750 32px/1.2 var(--planar-serif);
+  }
+  & .trade-v5-reading {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: start;
+    align-items: start;
+    gap: 8px 13px;
+    padding: 2px 3px 4px 0;
+    scrollbar-color: #a46e55 transparent;
+  }
+  & .trade-v5-art {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #ad816d;
+    background: linear-gradient(136deg, #644641 0 14%, #302833 14% 90%, #674541 90%);
+    cursor: default;
+  }
+  & .trade-v5-art .hs-card { width: min(100%, 220px); }
+  & .trade-v5-description,
+  & .trade-v5-owned {
+    grid-column: 2;
+    margin: 0;
+    color: var(--planar-ink);
+    font-size: 20px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  & .trade-v5-owned { color: var(--trade-copy); }
+  & .trade-v5-settlement {
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 3px double #9d735a;
+    background: #f1e5c980;
+  }
+  & .trade-v5-balance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 10px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  & .trade-v5-balance > div {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    padding: 5px 7px;
+    border-bottom: 1px solid #a98765;
+    background: #fff1d879;
+  }
+  & .trade-v5-balance dt { color: var(--trade-copy); }
+  & .trade-v5-balance dd { margin-left: auto; color: var(--planar-ink); }
+  & .trade-v5-balance > .trade-v5-total {
+    background: #d4bb7d;
+    border-left: 3px solid #8c6a2b;
+    font-weight: 750;
+  }
+  & :is(.trade-v5-shortfall, .trade-v5-protection) {
+    padding: 5px 9px;
+    background: #f2c9b8;
+    color: #722d35;
+    border-left-color: #a24b48;
+    font-size: 18px;
+  }
+  & .trade-v5-checkout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 213px), 1fr));
+    gap: 8px;
+  }
+  & .trade-v5-checkout button.base-command[data-act] {
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px 11px;
+    border: 1px solid #745746;
+    border-radius: 0;
+    background: #ede1c3;
+    color: var(--planar-ink);
+    font-size: 18px;
+  }
+  & .trade-v5-checkout .base-command-label { white-space: normal; overflow-wrap: anywhere; }
+  & .trade-v5-checkout button.base-command[data-act].base-command-primary {
+    color: var(--planar-light);
+    background: #3d5748;
+    border-color: #385343;
+  }
+  & .trade-v5-checkout button.base-command[data-act].is-confirming {
+    color: var(--planar-light);
+    background: var(--planar-rust);
+    border-color: #642e25;
+  }
+  & .trade-v5-checkout button.base-command[data-act]:disabled {
+    color: #594c44;
+    background: #d2bfa8;
+    border-color: #9a7968;
+    filter: none;
+    opacity: 1;
+  }
+  & .trade-v5-desk.trade-v5-empty {
+    display: flex;
+    padding: 24px;
+    background: url('../assets/ui/planar-fables/base-logistics-p27.webp') center 15% / min(44%, 240px) auto no-repeat,
+      var(--base-print-paper);
+    background-blend-mode: normal, normal, soft-light, normal;
+  }
+  & .trade-v5-desk.trade-v5-empty h3 { color: var(--planar-ink); }
+  & .trade-v5-desk .trade-v5-capacity button,
+  & .trade-v5-desk.trade-v5-empty button.base-link {
+    color: #66372d;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & button:focus-visible { outline: 2px solid var(--planar-focus); outline-offset: 2px; }
+  & .trade-v5-desk button:focus-visible { outline-color: #7b3b2d; }
+}
+
+/* 建设按设施目录 → 容量规划板 → 材料与提交组织；规划不代表已保存。 */
+body #overlay#overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage[data-page="upgrade"] .facilities-v12 {
+  --camp-ink: var(--planar-light);
+  --camp-muted: var(--base-print-muted);
+  --camp-line: var(--planar-line);
+  --camp-accent: var(--planar-focus);
+
+  & .facility-layout {
+    grid-template-columns: minmax(200px, .65fr) minmax(0, 1fr) minmax(340px, 1.25fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(11px, 1.35vw, 23px);
+    padding: 0 7px 7px 0;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(163deg, transparent 0 61%, #a5916654 61% 62%, transparent 62%), #342921;
+  }
+  /* P23 的透明板搭接与金色交叉接点成为目录、插画、账单的连接。 */
+  & .facility-layout::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(164deg, transparent 0 58%, #c6b274 58% 58.6%, transparent 58.6%),
+      linear-gradient(74deg, transparent 0 22%, #c9d0b34d 22% 22.9%, transparent 22.9%);
+    clip-path: polygon(0 36%, 66% 36%, 66% 100%, 0 100%);
+  }
+  & :is(.facility-map, .facility-v12-stage, .facility-details) {
+    border: 1px solid var(--planar-line);
+    border-radius: 0;
+    background: var(--base-print-panel);
+    backdrop-filter: none;
+    box-shadow: var(--base-print-shadow);
+  }
+  & .facility-map {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 10px;
+    background: linear-gradient(165deg, #6a47362e 0 41%, #bac3ad30 41% 64%, transparent 64%), #302a25;
+    border-width: 0 0 2px 2px;
+    border-color: #b6bba2;
+    box-shadow: none;
+  }
+  & .facility-tile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    padding: 17px 13px;
+    border-radius: 0;
+    border: 1px solid var(--planar-line);
+    text-align: left;
+    background: linear-gradient(168deg, #80765a30 0 73%, #ced1b51c 73%), #38352c;
+  }
+  & .facility-tile > small { grid-column: 1; grid-row: 1; color: #c8a17f; }
+  & .facility-tile h3 { grid-column: 1; grid-row: 2; margin: 0; font-family: var(--planar-serif); }
+  & .facility-tile > b { grid-column: 1 / -1; grid-row: 3; white-space: normal; overflow-wrap: anywhere; }
+  & .facility-tile > span { grid-column: 2; grid-row: 1 / 3; }
+  & .facility-tile:is(.on, [aria-pressed="true"]) {
+    color: var(--planar-ink);
+    background: linear-gradient(134deg, #eddfc3 0 86%, #c69776 86%);
+    box-shadow: inset 3px 0 var(--planar-rust);
+  }
+  & .facility-tile:is(.on, [aria-pressed="true"]) > b small { color: #4f3a30; }
+  & .facility-tile:is(.on, [aria-pressed="true"]) > small { color: #79513b; }
+  & .facility-v12-stage {
+    display: grid;
+    grid-template-rows: minmax(135px, 1fr) auto;
+    justify-content: stretch;
+    padding: 0;
+    background: linear-gradient(164deg, #b9c4ab2b 0 40%, transparent 40% 72%, #c5b27424 72%), #2d332b;
+    border: 0;
+    box-shadow: none;
+  }
+  & .facility-v12-object {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding: 12px;
+    overflow: hidden;
+  }
+  & .facility-v12-object::before {
+    content: '';
+    position: absolute;
+    inset: 7% 6%;
+    z-index: -1;
+    background: url('../assets/ui/planar-fables/base-construction-p23.webp') center / contain no-repeat;
+    opacity: .42;
+    clip-path: polygon(7% 14%, 86% 0, 100% 78%, 0 100%);
+    pointer-events: none;
+  }
+  & .facility-v12-object .facility-art {
+    align-self: center;
+    width: min(66%, 280px);
+    height: auto;
+    aspect-ratio: 1;
+    padding: 9px;
+    background: #29352ee8;
+    color: #f5dfb8;
+    border: 1px solid #d4aa85b3;
+  }
+  & .facility-v12-caption {
+    padding: clamp(12px, 1.4vw, 22px);
+    background: linear-gradient(164deg, #302a24f5 0 78%, #8b8153e6 78%);
+    border-top-color: var(--planar-paper-edge);
+  }
+  & .facility-v12-caption p { margin-top: 0; color: var(--planar-light); }
+  & .facility-track { background: #f8e4bd40; }
+  & .facility-track i { background: #d9ae82; }
+  & .facility-track[data-capacity-preview] { position: relative; height: 12px; margin-block: 14px 8px; overflow: hidden; }
+  & .facility-track .facility-plan-segment {
+    position: absolute;
+    inset-block: 0;
+    background: repeating-linear-gradient(125deg, #d8e3b1 0 4px, #536c5a 4px 7px);
+    border-inline-start: 2px solid #fff3d0;
+    box-sizing: border-box;
+  }
+  & .facility-plan-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #f3e4c6; font-size: 17px; line-height: 1.45; }
+  & .facility-plan-legend b { color: #e1e8bc; font-weight: 600; }
+  & .facility-build-state { display: inline-block; padding: 5px 9px; background: #2b493b; color: #e0edcd; border-left: 3px solid #b9ce9e; font-size: 18px; }
+  &[data-build-state="blocked"] .facility-build-state { background: #5e3d2e; color: #ffe0bf; border-left-color: #d6a36f; }
+  &[data-build-state="maxed"] .facility-build-state { background: #485243; color: #e3e8d2; border-left-color: #a7b29b; }
+  &[data-build-state="blocked"] .facility-plan-segment { opacity: .45; }
+  &[data-build-state="maxed"] .facility-plan-segment { display: none; }
+  & .facility-details {
+    --camp-ink: var(--planar-ink);
+    --camp-muted: #5e4a3f;
+    --camp-line: var(--planar-paper-line);
+    color: var(--planar-ink);
+    background: var(--base-print-paper);
+    background-blend-mode: normal, soft-light, normal;
+    border-top: 4px solid var(--planar-rust);
+    border-top-color: #c3b078;
+    border-left: 3px solid #a3ad99;
+    box-shadow: -8px 8px #b7c0a72b, -16px 16px #b7c0a714;
+  }
+  & .facility-details > header { padding-bottom: 12px; border-bottom: 2px solid #977b4f; }
+  & .facility-details > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  & .facility-details > header .facility-build-state { font-family: var(--font-ui); }
+  & .facility-v12-confirm .facility-return { min-height: 44px; padding: 8px 0; color: #40523d; text-align: left; }
+  & .facility-benefit { background: #a8af8d2b; padding: 16px 10px; border-bottom: 1px solid #9d8660; }
+  & .facility-details h3 { color: var(--planar-ink); font-family: var(--planar-serif); }
+  & .facility-benefit b { color: #3d584b; }
+  & .camp-costs .missing,
+  & .facility-v12-confirm .hint { color: #773838; }
+  & .source-link { color: #38574a; }
+  & button.base-command[data-act] {
+    color: var(--planar-light);
+    background: #3d584b;
+    border-color: #32483c;
+    border-radius: 0;
+  }
+  & button.base-command[data-act]:disabled { color: #483c33; background: #c1ad94; border-color: #86745f; opacity: .84; }
+  & .facility-details button:focus-visible { outline-color: var(--planar-rust); }
+  & .facility-tile:focus-visible { outline-color: var(--planar-focus); }
+}
+
+/* page-in 仅由现有 tabChanged 赋予；切设施、扩建后的重绘不重播。 */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay#overlay#overlay#overlay #hubMain.base-frame-v7[data-page="upgrade"] .hub-page.page-in > .facilities-v12 {
+    & .facility-layout::before { animation: constructionBraceJoin 620ms cubic-bezier(.16, 1, .3, 1) 70ms backwards; }
+    & .facility-map { animation: constructionIndexJoin 420ms cubic-bezier(.16, 1, .3, 1) backwards !important; }
+    & .facility-details { animation: constructionBillJoin 580ms cubic-bezier(.16, 1, .3, 1) 100ms backwards !important; }
+  }
+}
+@keyframes constructionBraceJoin {
+  from { opacity: 0; transform: translate(-90px, 30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes constructionIndexJoin {
+  from { opacity: .3; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes constructionBillJoin {
+  from { opacity: .2; transform: translate(46px, -15px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 水面是主画幅。右侧纸栏容纳进度、投喂与展开的环境设置。 */
+body #overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage[data-page="courtyard"] .courtyard-zzz {
+  --courtyard-copy: #584a3e;
+  --courtyard-edge: #947966;
+  --courtyard-selected: #3d5749;
+
+  & .courtyard-zzz-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(37%, 380px));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 15px;
+    padding: 0 7px 7px 0;
+  }
+  & :is(.courtyard-v3-scene, .courtyard-v3-controls) {
+    border: 1px solid var(--planar-paper-edge);
+    border-radius: 0;
+    box-shadow: var(--base-print-shadow);
+  }
+  & .courtyard-v3-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    align-items: stretch;
+    min-height: 0;
+    gap: 10px;
+    padding: 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #a97c62 #eadcbf;
+    color: var(--planar-ink);
+    background: var(--base-print-paper);
+    background-blend-mode: normal, soft-light, normal;
+    backdrop-filter: none;
+  }
+  & .courtyard-v3-controls::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: clamp(76px, 10vh, 124px);
+    border-bottom: 3px solid #8c6955;
+    background:
+      url('../assets/ui/planar-fables/s04.webp') right 7px 47% / 70% auto no-repeat,
+      linear-gradient(132deg, #697564 0 27%, #34493f 27% 80%, #69514a 80%);
+  }
+  & .courtyard-v3-info {
+    grid-column: 1 / -1;
+    display: grid;
+    min-width: 0;
+    gap: 9px;
+  }
+  & .courtyard-v3-hint { color: var(--courtyard-copy); }
+  & .courtyard-v3-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    color: var(--planar-ink);
+  }
+  & .courtyard-v3-progress span {
+    padding: 7px 8px;
+    background: #fff0d6a6;
+    border-bottom: 1px solid #ac8e71;
+    border-left: 3px solid #626c51;
+    overflow-wrap: anywhere;
+  }
+  & .courtyard-v3-controls :is(button, summary) {
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 9px;
+    color: var(--planar-ink);
+    border: 1px solid var(--courtyard-edge);
+    border-radius: 0;
+    background: #f3e6cb;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+  & .courtyard-v3-controls .courtyard-v3-feed {
+    color: var(--planar-light);
+    background: #8b4638;
+    border-color: #70382e;
+  }
+  & .courtyard-v3-controls :is(button[aria-pressed="true"], .courtyard-v3-settings[open] > summary) {
+    color: var(--planar-light);
+    background: var(--courtyard-selected);
+    border-color: #30473b;
+  }
+  & .courtyard-v3-controls :is(button:hover:not(:disabled), summary:hover) {
+    box-shadow: inset 0 -3px #b58969;
+    border-color: #664b3b;
+  }
+  & .courtyard-v3-controls button:disabled {
+    color: #59493f;
+    background: #d0bea2;
+    border-color: #9a8068;
+    filter: none;
+    opacity: 1;
+  }
+  & .courtyard-v3-settings { grid-column: 1 / -1; }
+  & .courtyard-v3-settings[open] summary::before { color: var(--planar-light); }
+  & .courtyard-v3-settings summary::before { color: #774432; }
+  & .courtyard-v3-settings-content {
+    position: static;
+    width: auto;
+    max-height: none;
+    padding: 10px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  & .courtyard-v3-settings h3 {
+    margin: 0 0 8px;
+    color: var(--planar-ink);
+    font: 700 20px/1.4 var(--planar-serif);
+  }
+  & .courtyard-v3-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding-top: 10px;
+  }
+  & .courtyard-v3-swatches button::before {
+    content: '';
+    display: block;
+    height: 8px;
+    margin-bottom: 5px;
+    border: 1px solid currentColor;
+    background: var(--courtyard-swatch);
+  }
+  & [data-palette="slate"] { --courtyard-swatch: #7f928b; }
+  & [data-palette="moss"] { --courtyard-swatch: #879475; }
+  & [data-palette="clay"] { --courtyard-swatch: #b58b79; }
+  & .courtyard-v3-status {
+    left: 15px;
+    bottom: 15px;
+    max-width: min(83%, 550px);
+    transform: none;
+    border-radius: 0;
+    border-color: var(--planar-paper-edge);
+    color: var(--planar-light);
+    background: #2c342deb;
+    overflow-wrap: anywhere;
+  }
+  & .courtyard-v3-canvas:focus-visible { outline: 3px solid var(--planar-focus); outline-offset: -5px; }
+  & .courtyard-v3-controls :is(button, summary):focus-visible { outline: 2px solid #713c2b; outline-offset: 2px; }
+}

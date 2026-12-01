@@ -1,0 +1,52 @@
+/* Local outcome cues; settlement and scene ownership stay in the controller. */
+.outcome-feedback {
+  --outcome-light:#c6d0bc;
+  position:absolute;inset:auto 24px 72px auto;z-index:120;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  width:min(340px,calc(100% - 32px));height:auto;min-height:96px;
+  box-sizing:border-box;padding:14px 18px;isolation:isolate;overflow:hidden;
+  color:#d8d3c7;background:#090b0de6;border:1px solid #b8b1a12b;border-radius:3px;
+  pointer-events:none;animation:fire-rest-feedback var(--fire-rest-duration) linear both;
+}
+.outcome-feedback.is-heal,.outcome-feedback.is-activate { flex-direction:row;gap:12px; }
+.outcome-feedback.is-restore,.outcome-feedback.is-activate { --outcome-light:#d5c7a7; }
+.outcome-feedback.is-sacrifice { --outcome-light:#ba8f7e; }
+.outcome-feedback .outcome-art { width:64px;height:64px;flex:0 0 64px;pointer-events:none; }
+.outcome-art img { display:block;width:100%;height:100%;object-fit:contain;animation:outcome-fragment 700ms ease-out both; }
+.outcome-feedback.is-restore .outcome-art,.outcome-feedback.is-sacrifice .outcome-art {
+  position:absolute;right:6px;top:6px;width:48px;height:48px;opacity:.3;z-index:-1;
+}
+.fire-rest-feedback .fire-feedback-copy { display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0; }
+.fire-rest-feedback .fire-feedback-copy p { margin:0;font-size:16px;letter-spacing:.12em; }
+.fire-rest-feedback .fire-feedback-copy strong { font-size:28px;font-weight:500;line-height:1.1;color:var(--outcome-light); }
+.fire-rest-feedback .fire-feedback-copy small { font-size:12px;color:#bcb9af; }
+.fire-rest-feedback .fire-heal-meter { width:144px;height:3px;overflow:hidden;background:#8bafa12e; }
+.fire-rest-feedback .fire-heal-meter span {
+  display:block;width:100%;height:100%;background:#b6c4af;transform-origin:left;
+  animation:fire-heal-fill 550ms 40ms cubic-bezier(.22,1,.36,1) both;
+}
+.fire-rest-feedback .fire-rest-reveal { display:flex;justify-content:center;gap:12px;perspective:900px; }
+.fire-rest-feedback .fire-rest-reveal-card {
+  position:relative;width:64px;text-align:center;
+  animation:fire-card-reform 480ms calc(var(--i)*75ms) cubic-bezier(.22,1,.36,1) both;
+}
+.fire-rest-feedback .fire-rest-reveal-card .hs-card { width:64px;margin:0;pointer-events:none;font-size:9px; }
+.fire-rest-feedback .fire-rest-reveal-card > span { display:block;margin-top:5px;font-size:11px; }
+.outcome-feedback .outcome-cost { color:var(--outcome-light);font-size:12px; }
+.outcome-feedback .outcome-source { color:#c3c5c2;font-size:11px; }
+.outcome-feedback .outcome-source-payment {
+  position:absolute;left:6px;top:6px;width:32px;pointer-events:none;
+  animation:outcome-item-spent 460ms ease-in both;
+}
+.outcome-feedback .outcome-source-payment .hs-card { width:32px;margin:0;font-size:6px; }
+.outcome-feedback.is-sacrifice .fire-rest-reveal-card {
+  animation:outcome-sacrifice 560ms calc(var(--i)*75ms) ease-in both;
+}
+@keyframes fire-rest-feedback { 0%{opacity:0} 12%,80%{opacity:1} 100%{opacity:0} }
+@keyframes fire-heal-fill { from{transform:scaleX(var(--fire-hp-before))} to{transform:scaleX(var(--fire-hp-after))} }
+@keyframes fire-card-reform { from{opacity:0;transform:translateY(10px) rotateY(-12deg) scale(.96)} to{opacity:1;transform:none} }
+@keyframes outcome-fragment { from{opacity:0;transform:translateY(7px) scale(.9)} 30%{opacity:1} to{opacity:0;transform:translateY(-7px) scale(1)} }
+@keyframes outcome-sacrifice { from{opacity:1;transform:none} to{opacity:0;transform:translateY(18px) scale(.5)} }
+@keyframes outcome-item-spent { from{opacity:.8;transform:none} to{opacity:0;transform:translateY(-12px) scale(.5)} }
+@media (prefers-reduced-motion:reduce) { .fire-rest-feedback,.fire-rest-feedback * { animation:none!important; } }
+.reduce-motion .fire-rest-feedback,.reduce-motion .fire-rest-feedback * { animation:none!important; }

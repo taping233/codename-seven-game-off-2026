@@ -1,0 +1,38 @@
+/* 普通页面的区域编排由 surface-motion 管理，时长来自 motion-presets。
+   本文件仅保留 page 容器参数与独立制作名单的内容入场，避免重复编排。 */
+body.interface-motion #overlay[data-ui-motion="page"][data-ui-motion] {
+  --ui-in: var(--motion-page-enter,260ms);
+  --ui-rise: 10px;
+  --ui-scale: 1;
+}
+
+/* 独立 dialog 沿公共时长入场。 */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 制作名单位于 #title 子树。 */
+  body.interface-motion:not(.reduce-motion) {
+    --pt-in: var(--motion-region-enter,260ms) var(--motion-ease-enter,cubic-bezier(.22, 1, .36, 1)) backwards;
+  }
+
+  /* 成就页由 surface-motion 与 achievement-motion 编排，避免整栏重复入场。 */
+
+  /* 生存指南：页头 → 章节导航 → 正文页（翻页 outerHTML 重建时同款级联重播） */
+  /* 生存指南的信息区由 surface-motion 统一编排，翻页不再叠加第二套入场。 */
+
+  /* 照相馆：退出锚/页头 → 馆藏目录 → 右侧选片检查台 */
+
+  /* 制作名单（独立 dialog）：返回钮 → 标题 → 名单 → 来源附注 */
+body.interface-motion:not(.reduce-motion)
+    #title.home-composed .home-credits-dialog[open][data-home-motion="in"]{
+  & > * {
+    animation: ptBlockIn var(--pt-in);
+  }
+  & > :nth-child(2) { animation-delay: .05s; }
+  & > :nth-child(3) { animation-delay: .1s; }
+  & > :nth-child(n+4) { animation-delay: .15s; }}
+}
+
+@keyframes ptBlockIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

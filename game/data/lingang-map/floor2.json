@@ -1,0 +1,1173 @@
+{
+  "title": "现代临港城市",
+  "camera": {
+    "x": 1280,
+    "y": 720,
+    "halfHeight": 842.4
+  },
+  "bounds": {
+    "left": -1272.1277518028571,
+    "top": -889.2011693663067,
+    "right": 4012.6273029889107,
+    "bottom": 2388.5249033301766
+  },
+  "sprites": [
+    {
+      "id": "floor2-0",
+      "url": "assets/floor2-background-extended.webp",
+      "x": 1280,
+      "y": 720,
+      "width": 4480,
+      "height": 2520,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 0,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "纸张底色",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background"
+      }
+    },
+    {
+      "id": "floor2-1",
+      "url": "assets/floor2-1.png",
+      "x": 1396.9693345553087,
+      "y": 721.3101440114301,
+      "width": 4034,
+      "height": 1938,
+      "scaleX": 1.33,
+      "scaleY": 1.33,
+      "rotation": 0,
+      "order": 1,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "贴图",
+      "editorLocked": false,
+      "role": "background",
+      "blendMode": "lighten",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-2",
+      "url": "assets/floor2-2.png",
+      "x": 888.7654933068914,
+      "y": 543.9712444224095,
+      "width": 890,
+      "height": 548,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 2,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触素材",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-3",
+      "url": "assets/floor2-3.png",
+      "x": 1520.2379771938524,
+      "y": 1150.0991571641052,
+      "width": 713,
+      "height": 416,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 3,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑10",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 10,
+      "nodePin": {
+        "u": 0.9053295932678822,
+        "v": 0.9915865384615384
+      },
+      "editorGroupId": "floor2-3",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-4",
+      "url": "assets/floor2-4.png",
+      "x": 549.6479920674269,
+      "y": 477.2186415468518,
+      "width": 442,
+      "height": 501,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 4,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-5",
+      "url": "assets/floor2-5.png",
+      "x": 677.7987109568667,
+      "y": 1313.5894893406048,
+      "width": 587,
+      "height": 592,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 5,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 11",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-6",
+      "url": "assets/floor2-6.png",
+      "x": 1649.8165592464056,
+      "y": 1213.2821021318791,
+      "width": 856,
+      "height": 217,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 6,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "骆驼",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-7",
+      "url": "assets/floor2-7.png",
+      "x": 4721.150223103619,
+      "y": 468.29449677739217,
+      "width": 340,
+      "height": 736,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 7,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "特效",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "exclusion",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-8",
+      "url": "assets/floor2-8.png",
+      "x": 1004.0654437283094,
+      "y": 194.14476945959348,
+      "width": 7095,
+      "height": 2816,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 8,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "水面底图",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "linear dodge",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-9",
+      "url": "assets/floor2-9.png",
+      "x": 543.9365394149728,
+      "y": 297.3078829945464,
+      "width": 1998,
+      "height": 1679,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 9,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "山",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-10",
+      "url": "assets/floor2-10.png",
+      "x": 1510.2429350520576,
+      "y": 1310.733763014378,
+      "width": 3387,
+      "height": 856,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 10,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "底山",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-11",
+      "url": "assets/floor2-11.png",
+      "x": 1075.1016360932078,
+      "y": 1310.733763014378,
+      "width": 4100,
+      "height": 754,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 11,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 9",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-12",
+      "url": "assets/floor2-12.png",
+      "x": 302.9846306395637,
+      "y": 150.23797719385226,
+      "width": 471,
+      "height": 419,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 12,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "日",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "pin light",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-13",
+      "url": "assets/floor2-13.png",
+      "x": 543.9365394149728,
+      "y": 304.44719881011406,
+      "width": 1998,
+      "height": 1679,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 13,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "山",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "linear dodge",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-14",
+      "url": "assets/floor2-14.png",
+      "x": 1918.9687654933068,
+      "y": 598.9439762022806,
+      "width": 464,
+      "height": 442,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 14,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑1",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 1,
+      "nodePin": {
+        "u": 0.8922413793103449,
+        "v": 0.9604072398190046
+      },
+      "editorGroupId": "floor2-14",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-15",
+      "url": "assets/floor2-building2.png",
+      "x": 768.8249876053544,
+      "y": 441.16509667823505,
+      "width": 810,
+      "height": 710,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 15,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑2",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 2,
+      "nodePin": {
+        "u": 0.09135802469135802,
+        "v": 0.9612676056338029
+      },
+      "editorGroupId": "floor2-15",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-16",
+      "url": "assets/floor2-16.png",
+      "x": 340.46603867129403,
+      "y": 864.5265245413982,
+      "width": 870,
+      "height": 382,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 16,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑3",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 3,
+      "nodePin": {
+        "u": 0.6879310344827586,
+        "v": 0.9803664921465969
+      },
+      "editorGroupId": "floor2-16",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-17",
+      "url": "assets/floor2-17.png",
+      "x": 790.599900842836,
+      "y": 1311.0907288051562,
+      "width": 565,
+      "height": 343,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 17,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑4",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 4,
+      "nodePin": {
+        "u": 0.41238938053097346,
+        "v": 0.9110787172011662
+      },
+      "editorGroupId": "floor2-17",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-18",
+      "url": "assets/floor2-18.png",
+      "x": 2308.0614774417454,
+      "y": 974.4719881011404,
+      "width": 1154,
+      "height": 844,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 18,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑5",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 5,
+      "nodePin": {
+        "u": 0.41464471403812825,
+        "v": 0.8998815165876777
+      },
+      "editorGroupId": "floor2-18",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-19",
+      "url": "assets/floor2-19.png",
+      "x": 1626.2568170550323,
+      "y": 86.34110064452156,
+      "width": 424,
+      "height": 284,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 19,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑6",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 6,
+      "nodePin": {
+        "u": 0.19103773584905662,
+        "v": 0.9947183098591549
+      },
+      "editorGroupId": "floor2-19",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-20",
+      "url": "assets/floor2-20.png",
+      "x": 2269.50917203768,
+      "y": 259.82647496281606,
+      "width": 700,
+      "height": 476,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 20,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑7",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 7,
+      "nodePin": {
+        "u": 0.07714285714285714,
+        "v": 0.9947478991596639
+      },
+      "editorGroupId": "floor2-20",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-21",
+      "url": "assets/floor2-21.png",
+      "x": 225.16608824987605,
+      "y": 1172.2310361923649,
+      "width": 689,
+      "height": 468,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 21,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑8",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 8,
+      "nodePin": {
+        "u": 0.8548621190130624,
+        "v": 0.875
+      },
+      "editorGroupId": "floor2-21",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-22",
+      "url": "assets/floor2-22.png",
+      "x": 161.62617749132374,
+      "y": 445.0917203767973,
+      "width": 421,
+      "height": 239,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 22,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑9",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 9,
+      "nodePin": {
+        "u": 0.47743467933491684,
+        "v": 0.9811715481171548
+      },
+      "editorGroupId": "floor2-22",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "floor2-23",
+      "url": "assets/floor2-light-extended.webp",
+      "x": 1280,
+      "y": 720,
+      "width": 4480,
+      "height": 2520,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 23,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "发光",
+      "editorLocked": false,
+      "role": "background",
+      "blendMode": "color",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-24",
+      "url": "assets/floor2-24.png",
+      "x": 1770.8279623202777,
+      "y": 230.19831432821024,
+      "width": 1099,
+      "height": 603,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 24,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "飞鸟",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "subtract",
+      "editorLocationId": null
+    },
+    {
+      "id": "floor2-building11",
+      "url": "assets/floor2-building11.png",
+      "x": 1209.32077342588,
+      "y": 302.3054040654438,
+      "width": 378,
+      "height": 281,
+      "scaleX": 0.7139315815567675,
+      "scaleY": 0.7139315815567675,
+      "rotation": 0,
+      "order": 15.01,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "建筑11",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "normal",
+      "editorLocationId": 11,
+      "nodePin": {
+        "u": 0.753968253968254,
+        "v": 1
+      },
+      "editorGroupId": "floor2-building11",
+      "editorOwnVisible": true
+    }
+  ],
+  "regions": [
+    {
+      "id": 10,
+      "name": "建筑10",
+      "x": 1726.564204263758,
+      "y": 1296.098165592464,
+      "sector": 2,
+      "art": {
+        "x": 1520.2379771938524,
+        "y": 1150.0991571641052
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 1,
+      "name": "建筑1",
+      "x": 2048.9043133366386,
+      "y": 744.2290530490828,
+      "sector": 2,
+      "art": {
+        "x": 1918.9687654933068,
+        "y": 598.9439762022806
+      },
+      "floorEntrance": true,
+      "description": "文字提示"
+    },
+    {
+      "id": 2,
+      "name": "建筑2",
+      "x": 532.5136341100645,
+      "y": 674.9776896380764,
+      "sector": 3,
+      "art": {
+        "x": 911.9682697074863,
+        "y": 441.16509667823505
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 3,
+      "name": "建筑3",
+      "x": 457.1938522558255,
+      "y": 995.5329697570651,
+      "sector": 1,
+      "art": {
+        "x": 340.46603867129403,
+        "y": 864.5265245413982
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 4,
+      "name": "建筑4",
+      "x": 755.2602875557759,
+      "y": 1411.7550818046604,
+      "sector": 1,
+      "art": {
+        "x": 790.599900842836,
+        "y": 1311.0907288051562
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 5,
+      "name": "建筑5",
+      "x": 2237.7392166584036,
+      "y": 1215.4238968765494,
+      "sector": 2,
+      "art": {
+        "x": 2308.0614774417454,
+        "y": 974.4719881011404
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 6,
+      "name": "建筑6",
+      "x": 1532.7317798710958,
+      "y": 186.6484878532474,
+      "sector": 0,
+      "art": {
+        "x": 1626.2568170550323,
+        "y": 86.34110064452156
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 7,
+      "name": "建筑7",
+      "x": 2058.1854238968767,
+      "y": 427.95736241943484,
+      "sector": 0,
+      "art": {
+        "x": 2269.50917203768,
+        "y": 259.82647496281606
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 8,
+      "name": "建筑8",
+      "x": 399.7223599405057,
+      "y": 1297.5260287555777,
+      "sector": 1,
+      "art": {
+        "x": 225.16608824987605,
+        "y": 1172.2310361923649
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 9,
+      "name": "建筑9",
+      "x": 154.8438274665345,
+      "y": 527.1938522558255,
+      "sector": 3,
+      "art": {
+        "x": 161.62617749132374,
+        "y": 445.0917203767973
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 11,
+      "name": "建筑11",
+      "description": "文字提示",
+      "floorEntrance": false,
+      "art": {
+        "x": 1209.32077342588,
+        "y": 302.3054040654438
+      },
+      "x": 1277.8582052553295,
+      "y": 402.6127912741696,
+      "sector": 3
+    }
+  ],
+  "road": {
+    "surface": {
+      "width": 19,
+      "curbWidth": 21,
+      "order": 51
+    },
+    "junctions": [
+      {
+        "x": 1726.564204263758,
+        "y": 1296.098165592464
+      },
+      {
+        "x": 2048.9043133366386,
+        "y": 744.2290530490828
+      },
+      {
+        "x": 532.5136341100645,
+        "y": 674.9776896380764
+      },
+      {
+        "x": 457.1938522558255,
+        "y": 995.5329697570651
+      },
+      {
+        "x": 755.2602875557759,
+        "y": 1411.7550818046604
+      },
+      {
+        "x": 2237.7392166584036,
+        "y": 1215.4238968765494
+      },
+      {
+        "x": 1532.7317798710958,
+        "y": 186.6484878532474
+      },
+      {
+        "x": 2058.1854238968767,
+        "y": 427.95736241943484
+      },
+      {
+        "x": 399.7223599405057,
+        "y": 1297.5260287555777
+      },
+      {
+        "x": 154.8438274665345,
+        "y": 527.1938522558255
+      },
+      {
+        "x": 1277.8582052553295,
+        "y": 402.6127912741696
+      }
+    ],
+    "parents": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "links": [],
+    "curves": [],
+    "editorRegionNodes": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 0,
+      "11": 10
+    },
+    "editorPassageNodes": []
+  },
+  "cloudsSpeed": 0,
+  "style": {
+    "id": "continuous-source-layer-atlas",
+    "continuousColor": true,
+    "tile": {
+      "width": 1280,
+      "height": 720
+    },
+    "artStatus": "not finally accepted",
+    "description": "Prior source layers; one shared river, coastline and connecting streets; distinct vertical, diagonal, horizontal and dispersed compositions",
+    "inspiration": "User-provided paper/dark survey graphics: ultramarine, cyan, lavender and sparse acid yellow",
+    "palette": {
+      "paper": "#f5f5f0",
+      "dark": "#0b0e19",
+      "ultramarine": "#2524e9",
+      "cyan": "#00bdb9",
+      "lavender": "#dfd8f0",
+      "signal": "#e7ed24"
+    }
+  },
+  "passages": [
+    {
+      "id": "north-causeway",
+      "name": "北岸高架",
+      "a": 3,
+      "b": 0,
+      "x": 1280,
+      "y": 415,
+      "width": 620
+    },
+    {
+      "id": "west-approach",
+      "name": "西岸引桥",
+      "a": 3,
+      "b": 1,
+      "x": 640,
+      "y": 720,
+      "width": 510
+    },
+    {
+      "id": "east-viaduct",
+      "name": "东岸高架",
+      "a": 0,
+      "b": 2,
+      "x": 1920,
+      "y": 720,
+      "width": 560
+    },
+    {
+      "id": "port-bridge",
+      "name": "临港大桥",
+      "a": 1,
+      "b": 2,
+      "x": 1280,
+      "y": 1120,
+      "width": 720
+    }
+  ],
+  "areaThumbnails": [
+    {
+      "sector": 0,
+      "url": "assets/1002c4cf9d718893.png"
+    },
+    {
+      "sector": 1,
+      "url": "assets/31fddeef4a2bbd37.png"
+    },
+    {
+      "sector": 2,
+      "url": "assets/bec6acf92ab3a5e0.png"
+    },
+    {
+      "sector": 3,
+      "url": "assets/d25d8838542ba393.png"
+    }
+  ],
+  "source": {
+    "layers": 39,
+    "regions": 18,
+    "layout": "tools/source-scene.json",
+    "originalTransformsPreservedInSource": true,
+    "rejectedArtReferenced": false
+  },
+  "editorArtboard": {
+    "left": -1272.1277518028571,
+    "top": -889.2011693663067,
+    "width": 5284.755054791768,
+    "height": 3277.7260726964832
+  },
+  "editorGroups": [
+    {
+      "id": "floor2-3",
+      "name": "建筑10",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1520.2379771938524,
+        "y": 1150.0991571641052
+      }
+    },
+    {
+      "id": "floor2-14",
+      "name": "建筑1",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1918.9687654933068,
+        "y": 598.9439762022806
+      }
+    },
+    {
+      "id": "floor2-15",
+      "name": "建筑2",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 911.9682697074863,
+        "y": 441.16509667823505
+      }
+    },
+    {
+      "id": "floor2-16",
+      "name": "建筑3",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 340.46603867129403,
+        "y": 864.5265245413982
+      }
+    },
+    {
+      "id": "floor2-17",
+      "name": "建筑4",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 790.599900842836,
+        "y": 1311.0907288051562
+      }
+    },
+    {
+      "id": "floor2-18",
+      "name": "建筑5",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 2308.0614774417454,
+        "y": 974.4719881011404
+      }
+    },
+    {
+      "id": "floor2-19",
+      "name": "建筑6",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 1626.2568170550323,
+        "y": 86.34110064452156
+      }
+    },
+    {
+      "id": "floor2-20",
+      "name": "建筑7",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 2269.50917203768,
+        "y": 259.82647496281606
+      }
+    },
+    {
+      "id": "floor2-21",
+      "name": "建筑8",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 225.16608824987605,
+        "y": 1172.2310361923649
+      }
+    },
+    {
+      "id": "floor2-22",
+      "name": "建筑9",
+      "visible": true,
+      "locked": false,
+      "pivot": {
+        "x": 161.62617749132374,
+        "y": 445.0917203767973
+      }
+    },
+    {
+      "id": "floor2-building11",
+      "name": "建筑11",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "editorOverview": {
+    "x": 1370.249775593027,
+    "y": 749.661866981935,
+    "halfHeight": 1704.4175578021714
+  },
+  "psdImport": {
+    "source": "四区地图 - 分层2.psd",
+    "sourceSha256": "78fd9c59173682708b72d3a14cba2e0cde1c400577467d75da6173378fe51285",
+    "canvas": {
+      "width": 4034,
+      "height": 2269
+    }
+  },
+  "panoramaFrame": {
+    "width": 2995.2000000000003,
+    "height": 1684.8
+  },
+  "floor": 2,
+  "nodePanel": {
+    "placeholder": "文字提示",
+    "design": {
+      "width": 642,
+      "height": 150,
+      "textX": 242,
+      "textY": 42,
+      "fontSize": 52.167588225726654,
+      "color": "#ffd306",
+      "worldUnitsPerPixel": 0.7139315815567675
+    },
+    "url": "assets/psd-hover-panel.png"
+  },
+  "hud": {
+    "visible": true
+  },
+  "arrivalNotice": {
+    "x": 49.1,
+    "y": 24.9,
+    "width": 32.1,
+    "height": 14.6
+  }
+}

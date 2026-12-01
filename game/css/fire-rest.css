@@ -1,0 +1,252 @@
+/* The original E02 hearth sits between the two activities it enables. */
+body #overlay#overlay .card.page .pg.node-pg.campfire-scene {
+  --camp-stock: #efdfb9;
+  --camp-ink: #2d2a23;
+  --camp-light: #f4dfb7;
+  --camp-heat: #efad57;
+  --camp-slate: #20252a;
+  --ui-line: #b89460;
+  --ui-muted: #42392e;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 42px 44px 26px;
+  background: linear-gradient(147deg,#2d2928 0 27%,#20252a 27% 72%,#332923 72%);
+  color: var(--camp-light);
+  &::before { content: none; }
+
+  & .campfire-title {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    min-height: 84px;
+    padding: 0 0 18px;
+  }
+  & .campfire-title::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 4px;
+    background: linear-gradient(90deg,#dc9d55 0 15%,#946835 15% 34%,#574232 34% 100%);
+    clip-path: polygon(0 0,100% 35%,100% 100%,0 100%);
+  }
+  & .campfire-title h2 {
+    margin: 0;
+    font: 700 72px/1.12 var(--planar-serif,serif);
+    letter-spacing: .065em;
+  }
+  & .fire-rest-plan {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);
+    grid-template-rows: minmax(410px,1fr) auto;
+    align-items: stretch;
+    gap: 20px 16px;
+    min-height: 0;
+    overflow: hidden auto;
+    padding: 0 0 8px;
+    scrollbar-color: #916c47 #252629;
+  }
+  & .campfire-hearth {
+    position: relative;
+    grid-area: 1 / 2;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    background: #262326;
+    border-block: 1px solid #856a4e;
+  }
+  & .campfire-illustration {
+    position: absolute;
+    inset: 0;
+    background: url('../assets/scenes/events/fixed-fire-imagegen.webp') center 63% / cover no-repeat;
+  }
+  & .campfire-hearth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 47% 80%,#efb56355,transparent 48%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  &:has(> .fire-rest-feedback) .campfire-hearth::after { opacity: 1; }
+  & .campfire-wing {
+    --wing-accent: #864e31;
+    --wing-wash: #c9995a;
+    display: grid;
+    grid-template-rows: auto auto minmax(150px,1fr);
+    align-content: end;
+    box-sizing: border-box;
+    gap: 14px;
+    padding: 30px 22px 22px;
+    background: linear-gradient(155deg,#f2e3c0,#dac493);
+    color: var(--camp-ink);
+    border-block-start: 6px solid var(--wing-accent);
+  }
+  & .campfire-health { grid-area: 1 / 1; align-self: end; min-height: 362px; }
+  & .campfire-cards {
+    --wing-accent: #3f6756;
+    --wing-wash: #a5b890;
+    grid-area: 1 / 3;
+    align-self: start;
+    min-height: 362px;
+  }
+  & .campfire-wing dl { margin: 0; }
+  & .campfire-wing dt {
+    font: 650 23px/1.24 var(--font-ui);
+    color: #574332;
+  }
+  & .campfire-wing dd {
+    margin: 8px 0 0;
+    font: 700 60px/1 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  & .campfire-wing dd small { font-size: 26px; font-weight: 520; color: #5c4a36; }
+  & .campfire-wing meter { appearance: none; width: 100%; height: 10px; margin: 6px 0; background: #b5a17b; }
+  & .campfire-wing meter::-webkit-meter-bar { height: 10px; background: #b5a17b; border: 0; }
+  & .campfire-wing meter::-webkit-meter-optimum-value { background: #985637; }
+  & .campfire-capacity { color: #574332; font: 540 21px/1.25 var(--font-ui); }
+  & .campfire-capacity b { margin-inline-start: 7px; color: var(--camp-ink); font-variant-numeric: tabular-nums; }
+  & .fire-rest-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    min-height: 160px;
+    width: 100%;
+    padding: 58px 16px 18px;
+    isolation: isolate;
+    border: 0;
+    border-inline-start: 5px solid var(--wing-wash);
+    background: var(--wing-accent);
+    color: #fff4dc;
+    text-align: left;
+    cursor: pointer;
+  }
+  & .fire-rest-option > b { font: 700 30px/1.15 var(--planar-serif,serif); }
+  & .fire-rest-option .choice-detail { font: 500 19px/1.4 var(--font-ui); }
+  & .fire-rest-option .choice-ghost {
+    position: absolute;
+    inset: 8px 8px auto auto;
+    width: 63px;
+    height: 57px;
+    opacity: .68;
+    pointer-events: none;
+    transition: transform 200ms ease-out, opacity 160ms ease-out;
+  }
+  & .fire-rest-option:not(:disabled):is(:hover,:focus-visible) { background: #292e2c; }
+  & .fire-rest-option:not(:disabled):is(:hover,:focus-visible) .choice-ghost { opacity: 1; transform: translateX(-9px); }
+  & .fire-rest-option:disabled { background: #61594c; color: #f1e4c8; cursor: default; }
+  & .fire-rest-option.is-used { border-inline-start-color: #91a980; background: #3f5546; }
+  & .fire-rest-option:focus-visible { outline: 3px solid #2b2420; outline-offset: 4px; }
+  & .campfire-ledger {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(270px,1fr) minmax(0,2fr) minmax(220px,1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 16px 22px;
+    background: var(--camp-stock);
+    color: var(--camp-ink);
+    border-block-start: 3px solid #b77e42;
+  }
+  & .campfire-ledger > .ui-disclosure {
+    grid-column: 3;
+    padding: 9px 0 0;
+    overflow-wrap: anywhere;
+  }
+  & .campfire-ledger > .ui-disclosure summary { color: #483626; font-size: 21px; }
+  & .campfire-ledger > .ui-disclosure .ui-disclosure-body { padding-top: 8px; }
+  & .campfire-ledger .ui-disclosure-body p + p { margin-block-start: 8px; }
+  & .fire-effect-preview { display: block; min-width: 0; padding: 8px 0 8px 14px; border-inline-start: 3px solid #b27840; }
+  & .fire-effect-preview p { color: #3e2d20; font: 680 22px/1.3 var(--font-ui); }
+  & .fire-effect-preview small { display: block; margin-top: 5px; color: #574332; font: 450 18px/1.4 var(--font-ui); }
+  & .fire-result-layout { min-width: 0; }
+  & .fire-result-layout .fire-result-cards { display: flex; flex-wrap: nowrap; gap: 15px; padding: 0 0 8px; overflow-x: auto; }
+  & .fire-result-cards > div { flex: 0 0 125px; }
+  & .fire-result-cards .hs-card { width: 125px; font-size: 13px; }
+  & .fire-result-label { color: #33523b; font: 650 18px/1.4 var(--font-ui); }
+  & .campfire-save {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 10px 15px;
+    background: #764634;
+    color: #fff1d4;
+    font-size: 20px;
+  }
+  & .campfire-save button { padding: 7px 16px; margin-top: 8px; border: 1px solid #e9bf7c; background: #e9bf7c; color: #32271c; }
+  & .campfire-footer .room-footer { background: #282928; border-top-color: #946835; padding: 8px 0 0; min-height: 68px; }
+  & .campfire-footer .room-footer button { border-radius: 0; background: #30352f; color: #f2debc; }
+  & .campfire-footer .room-footer .room-proceed { background: #d6ab70; color: #252822; }
+  & > .fire-rest-feedback.is-heal { inset: auto auto 29% 52px; width: 320px; }
+  & > .fire-rest-feedback.is-restore { inset: 38% 52px auto auto; width: 320px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay .card.page .campfire-scene {
+    & .campfire-health { --wing-origin: -18px; }
+    & .campfire-cards { --wing-origin: 18px; }
+    & .campfire-wing { animation: campfire-seat-in 300ms 55ms cubic-bezier(.22,.76,.26,1) backwards; }
+    & .ui-disclosure[open] .ui-disclosure-body { animation: campfire-note-open 180ms ease-out backwards; }
+  }
+}
+@keyframes campfire-seat-in {
+  from { opacity: 0; transform: translateX(var(--wing-origin)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes campfire-note-open {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The event template presents the same campfire actions below its illustration. */
+body #overlay#overlay .card.page .illustrated-node.event-storyboard.sc-fire {
+  --event-frame: url('../assets/scenes/events/fixed-fire-imagegen.webp');
+
+  & .fire-rest-plan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    color: var(--event-paper);
+  }
+
+  & .campfire-wing {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  & .campfire-wing dl { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+  & .campfire-wing dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+  & .campfire-wing meter { width: 100%; height: 20px; }
+  & .campfire-capacity { line-height: 20px; }
+
+  & .campfire-ledger {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 20px;
+    padding: 10px 0;
+    border-block-start: 1px solid #a9c5dc66;
+  }
+
+  & .fire-effect-preview { flex: 1 1 260px; }
+  & .fire-result-layout { min-width: 0; }
+  & .fire-result-cards { display: flex; flex-wrap: wrap; }
+  & .fire-result-cards .hs-card { width: 125px; font-size: 13px; }
+  & :is(.fire-result-label,.ui-disclosure summary) { color: var(--event-pale); }
+  & .campfire-save { flex-basis: 100%; }
+}

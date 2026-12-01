@@ -1,0 +1,198 @@
+/* 职责拆分自 base.css；保持原始级联顺序。 */
+/* ---------------- 基地中心（Hub） ---------------- */
+  .hub { display: flex; flex-direction: column; width: 100%; min-height: 0; position: relative;
+    background:
+      radial-gradient(1100px 460px at 50% -140px, rgba(147,147,147,.14), transparent 70%),
+      linear-gradient(180deg, #1f1f1f, #121212); }
+.hub-head{
+  & { display: flex; align-items: center; gap: 14px; flex-shrink: 0; padding: 15px 64px 13px 22px;
+    border-bottom: 1px solid #353535;
+    background: linear-gradient(180deg, rgba(107,107,107,.30), rgba(20,20,20,0)); }
+  & h2 { font-size: 22px; margin: 0; color: #dadada; letter-spacing: 3px; white-space: nowrap;
+    font-family: var(--font-display); text-shadow: 0 0 16px rgba(171,171,171,.25); }
+  & .sub { color: #8b8b8b; font-size: 12px; white-space: nowrap; }}
+  .hub-res { display: flex; gap: 8px; }
+  .hub-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .hub-tabs { display: flex; padding: 12px 22px 0; flex-shrink: 0; border-bottom: 1px solid #2a2a2a; }
+  /* v0.22 图标页签：大图标为主 + 小字注记 */
+.hub-tab{
+  & { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 10px 8px 9px; border-bottom: none; border-radius:0 0 0;
+    cursor: pointer; transition: background-color .14s, color .14s, border-color .14s; }
+  &:hover { color: #dadada; background: rgba(171,171,171,.06); }
+  &.on { border-color: #424242; }
+  & .dot { position: absolute; top: 7px; right: 12px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold-main); box-shadow: 0 0 7px rgba(230,203,118,.7); }}
+  .hub-page { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 24px; }
+  /* 页签切换过渡：内容区淡入上浮（仅切换页签时挂 page-in）；
+     2026-09-25 与 page-hub.css:31 的 page-in 入场双动画并存，此处改 none 让位 */
+  .hub-page.page-in, .dep-body.page-in { animation: none; }
+  @keyframes hubPageIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hub-page.page-in, .dep-body.page-in { animation: none; } }
+
+  /* 出发页 */
+.hub-card{
+  & { border: 1px solid #343434; border-radius: var(--radius-panel); padding: 14px 16px; text-align: left;
+    background: linear-gradient(180deg, #222222, #191919);
+    box-shadow: inset 0 1px 0 rgba(240,240,240,.04), 0 4px 14px rgba(0,0,0,.25); }
+  & > h3 { margin: 0 0 10px; font-size: 14.5px; color: #e4e4e4; letter-spacing: 1px; }
+  & > h3 .ic { width: 15px; height: 15px; vertical-align: -0.2em; }}
+.mode-card{
+  & { display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+    padding: 11px 13px; color: inherit;
+    transition: background-color .14s, color .14s, border-color .14s, box-shadow .14s; width: 100%; font-family: inherit; }
+  &:hover { border-color: #595959; }}
+#btnDeploy{
+  & { font-size: 16px; font-family: var(--font-display); cursor: pointer;
+    transition: filter .16s, box-shadow .16s, transform .16s; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  &:hover { filter: brightness(1.2);
+    box-shadow: 0 0 22px rgba(196,196,196,.35), inset 0 1px 0 rgba(237,237,237,.18); }
+  &:active { transform: scale(.97); }}
+
+  /* 仓库 / 升级 / 职业 / 成就共用 */
+  /* 可点击的仓库物品行（卖出 / 收藏） */
+   .dep-card[role="button"]:focus-visible, .bag-cell[role="button"]:focus-visible {
+    outline: 1px solid #e6cb76cc; outline-offset: 2px;
+  }
+  /* 出征整备 / 撤离整理页 */
+  .dep-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+.dep-n{
+  & { min-width: 26px; text-align: center; font-size: 14px; color: #797979; }
+  &.on { color: #d9d9d9; }}
+  .fulled { color: #a1a1a1 !important; }
+  /* 出征整备页底部：返回 + 确认出发 */
+  .dep-foot { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 14px; }
+.dep-foot #btnDeploy{
+  & { flex: 1.6; padding: 12px 0; font-size: 15px; letter-spacing: 4px; border-radius: var(--radius-panel);
+    border: 1px solid rgba(196,196,196,.65); color: #d9d9d9; font-family: var(--font-display); font-weight: 800;
+    background: linear-gradient(180deg, #515151, #2c2c2c); cursor: pointer;
+    transition: background-color .16s, color .16s, border-color .16s, filter .16s, box-shadow .16s, transform .16s;
+    box-shadow: inset 0 1px 0 rgba(237,237,237,.18), 0 4px 16px rgba(0,0,0,.4); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  &:hover { filter: brightness(1.2);
+    box-shadow: 0 0 22px rgba(196,196,196,.35), inset 0 1px 0 rgba(237,237,237,.18); }
+  &:active { transform: scale(.97); }}
+.ach-row{
+  & { display: flex; align-items: center; gap: 12px; padding: 10px 13px; text-align: left;
+    border: 1px solid #343434; border-radius: var(--radius-panel); background: #1d1d1d; }
+  &.done { border-color: rgba(196,196,196,.45); background: linear-gradient(180deg, #232323, #1c1c1c); }}
+  /* 标题页成就弹层条目入场：与基地页签同款 achRowIn（keyframes 在 page-ach.css），
+     前 8 行错峰、其余随首帧同入（密度克制）；作用域限定 #overlay .card 直下，
+     不触碰基地版 #hubMain.hub-ach 的高特异性编排 */
+
+  /* ---------------- 职业收藏室（2026-09-09） ---------------- */
+  /* 卡面按比例缩排：hs-card 为 10em × 14em，8px 字号 ≈ 80px 宽卡格 */
+
+  /* ---------------- 位图立绘（art.js 输出） ---------------- */
+  .art { line-height: 0; }
+  .art img { display: block; width: 100%; height: auto; }
+.hero-ava{
+  & .art { width: 100%; height: 100%; margin: 0; }
+  & img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }}
+.cls-foot{
+  & { flex-shrink: 0; text-align: center; padding-top: 14px; }
+  & .ov-btn:disabled { opacity: .45; cursor: not-allowed; }}
+
+  /* ---------- 角色选择主页面（2026-09-06 重做，杀戮尖塔 2 式）：
+     大幅立绘居右撑满 + 左侧信息面板 + 底部头像条 + 左下返回 / 右下确认 ---------- */
+  .cls2-page { padding: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .cls2-stage { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+.cls2-fullart{
+  & { position: absolute; top: 0; right: 0; bottom: 0; width: 72%;
+    display: flex; justify-content: center;
+    background: radial-gradient(ellipse at 62% 42%, rgba(134,139,142,.16), transparent 62%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000000 18%, #000000 88%, rgba(0,0,0,.55) 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000000 18%, #000000 88%, rgba(0,0,0,.55) 100%); }
+  & .roster-portrait, & img { height: 100%; width: auto; max-width: none; }}
+  .cls2-panel { position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 42%;
+    padding: 46px 34px 92px 48px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    background: linear-gradient(90deg, rgba(12,13,14,.86) 62%, rgba(12,13,14,0)); text-align: left; }
+  /* base.css #overlay .card.page h2{display:none} 会隐藏非 pg-head 的 h2，这里恢复角色名大字 */
+  #overlay .card.page h2.cls2-name { display: block; margin: 0; font-size: 52px; font-weight: 400; letter-spacing: 12px; color: #e4e3e0;
+    font-family: var(--font-display); line-height: 1.15; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .cls2-panel h3 { margin: 14px 0 2px; font-size: 13px; font-weight: 400; letter-spacing: 6px; color: #9a9fa2; }
+  .cls2-story { margin: 0; font-size: 13.5px; line-height: 2; color: #cccdce; }
+  .cls2-pool-btn { margin-top: auto; align-self: flex-start; }
+.cls2-hint{
+  & { margin: auto; color: #898d90; font-size: 14px; letter-spacing: 3px; line-height: 2.2; text-align: center; }
+  & .ic { width: 30px; height: 30px; opacity: .6; }}
+  /* 底部全角色头像条：叠进立绘区贴底，页面不再留黑色横带 */
+  .cls2-strip { position: absolute; z-index: 3; left: 0; right: 0; bottom: 14px;
+    display: flex; justify-content: center; gap: 14px; padding: 10px 18px 14px; }
+.cls2-face{
+  & { position: relative; width: 92px; height: 118px; padding: 0; overflow: hidden; cursor: pointer;
+    border: 2px solid rgba(134,139,142,.45); border-radius: var(--radius-panel); background: #161719;
+    transition: border-color .15s, transform .15s, box-shadow .15s; }
+  & .roster-portrait, & img { width: 100%; height: 100%; }
+  /* 09-25 二波 B 组：缩略卡统一 8% 冷青叠色（浅底位图统一压色，与舞台冷调同族）+ 底部姓名条金线 */
+  &::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: rgba(132,144,152,.08); }
+  & b { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 0 5px; z-index: 2;
+    font-size: 12.5px; font-weight: 500; letter-spacing: 3px; color: #e5e5e5; text-align: center;
+    border-top: 1px solid rgba(230,203,118,.5);
+    background: linear-gradient(180deg, transparent, rgba(9,10,11,.92) 70%); }
+  &:hover { border-color: #c2c7ca; }
+  &.sel { border-color: #e5ca73; box-shadow: 0 0 18px rgba(229,202,115,.35), inset 0 0 0 1px rgba(229,202,115,.5); }
+  &.sel b { color: #f7e29f; }}
+  /* 独立宽幅立绘（art-figure，无/常无欲）：主体层 cover 铺满，同图模糊延伸层填满左侧空区 */
+.cls2-fullart{
+  & .art-figure-wrap { position: absolute; inset: 0; display: block; }
+  & img.art-figure-back { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px);
+    max-width: none; object-fit: cover; object-position: center bottom; z-index: 0;
+    filter: blur(42px) saturate(.92) brightness(.75); }
+  & img.art-figure { position: relative; z-index: 1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center bottom; }}
+  /* 白塔选人壁纸：以底边为锚点，避免立绘下方随窗口高度出现留空 */
+.cls2-fullart .figure-baita img{
+  &.art-figure-back { inset: auto 0 0; width: 100%; height: 100%; }
+  &.art-figure { height: 100%; margin-top: 0; }}
+  .cls2-face img.art-figure { object-fit: cover; object-position: center 30%; }
+  /* 左下返回（局内同款朱红）/ 右下确认大键：与头像条同排贴底 */
+.cls2-confirm{
+   & { position: absolute; z-index: 3;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: var(--radius-panel); }
+  /* 09-25 二波 B 组（返回键一处）：朱红 → ak-sq ak-back-tl 同款（winter #12 暗底+发丝内框+金 hover） */
+  & { right: 30px; bottom: 22px; width: 58px; height: 58px; border: 1px solid #e5ca73; color: #232628;
+    background: linear-gradient(160deg, #f0d888, #d9bc5b);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 12px rgba(0,0,0,.4); }
+  &:hover { filter: brightness(1.08); }
+  &:disabled { opacity:.45; filter: grayscale(.8); cursor: not-allowed; transform: none; }}
+  #overlay .cls2-confirm:active:not(:disabled) { transform: translateY(1px); filter: brightness(.97); }
+   .cls2-confirm .svg-ic { width: 26px; height: 26px; }
+  /* 场景多敌人立绘 */
+
+/* ---------------- 宠物系统（2026-09-09 需求 #2/#4）---------------- */
+/* 仓库 / 升级页的宠物行 */
+/* 宠物区宠物蛋插画（LEG-6a，0926 W1）：nai-out 既有位图挂接（源件只读）。
+   深底盘面与暗卡同调，右上随说明行排版——蛋在 flex 行内撑高行盒，不与下方行叠压 */
+/* W2-03（0926）：仓库页经济总览行——三条经济线「币从哪来到哪去」一行可读 */
+/* 出征整备页的宠物携带条 */
+.pet-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.pet-strip-label { font-size: 12.5px; color: var(--amber-soft, #f1c947); font-weight: 700; }
+.pet-chip{
+& { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #e3e1de; background: rgba(52,47,34,.75);
+  border: 1.5px solid rgba(229,197,95,.4); cursor: pointer;
+  transition: background-color .15s, border-color .15s, box-shadow .15s; }
+&:hover { border-color: rgba(255,217,91,.8); }
+&.on { background: linear-gradient(180deg, rgba(120,92,28,.9), rgba(72,55,16,.9));
+  border-color: rgba(255,217,91,.9); box-shadow: 0 0 10px rgba(255,217,91,.35); }
+& .pet-chip-lv { font-size: 10.5px; opacity: .75; font-weight: 600; }
+& img { width: 13px; height: 13px; }}
+
+/* ---------- 选人页舞台统一（2026-09-25 UI 统一批·中心）：浅底立绘白幕治理 ----------
+   立绘为浅底位图，直贴深色界面时整块发白（09-25 审查 B 组 P0）。
+   舞台铺冬季冷调底，立绘底部压地面落影、四周压暗角，让画心融进场景；
+   将来换 NAI「冬夜军械库」底图时只需替换 .cls2-stage 的 background。 */
+.cls2-stage { background: url('../assets/scenes/ui-loop-0925/cls2-stage.webp') center / cover no-repeat, radial-gradient(130% 100% at 66% 26%, #35393d 0%, #272a2d 46%, #17191b 100%); }
+.cls2-fullart{
+& .roster-portrait, & img:not(.art-figure-back) { position: relative; z-index: 1; }
+&::before { content: ''; position: absolute; z-index: 0; left: 50%; bottom: 4.5%; width: 58%; height: 10%;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(8,9,9,.62), rgba(8,9,9,0) 72%); }
+&::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(140% 110% at 58% 46%, transparent 42%, rgba(14,15,16,.34) 78%, rgba(14,15,16,.6) 100%),
+    linear-gradient(90deg, rgba(14,15,16,.6), transparent 30% 76%, rgba(14,15,16,.52)),
+    linear-gradient(180deg, rgba(14,15,16,.45), transparent 24% 80%, rgba(10,11,11,.62)); }}

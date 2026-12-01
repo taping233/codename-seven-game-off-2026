@@ -1,0 +1,209 @@
+/* ═══════════════════════════════════════════════════════════════════
+   远征·事件/节点页美术升级（2026-09-24）——对标 page-slot-select /
+   page-expedition-hud 定稿语言：① 冷青统一调色+暗角视线归属
+   ② #e6cb76 暖金装饰（封条顶线/左缘金标/端点光点语言）③ 信息排版仪式感
+   （眉题章/主辅层级）④ 交互三档节奏 + 按压快按慢弹 + :focus-visible
+   金线焦点环 + 出入场 ⑤ 光标自查
+   作用域：nodeShell 事件/节点页——#overlay .node-pg:not(.event-themed)（.node-panel 容器 /
+   .node-kicker / .pg-head / .evt-opt 选项条 / .node-foot），以及 scenes.css
+   域对话卡 #overlay .card.scene（.scene 容器与 .scene-ops；
+   .scene-line p 纸面材质为 winter.css 既定定稿，保留不动）。
+   事件文案与 ink 驱动的内容结构不动；当前事件组件由 entry-events.css 维护；
+   新增动画仅 transform/opacity；shop-pg 有独立美术域，pg-head 规则同既有
+   惯例以 :not(.shop-pg) 排除。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── T0 统一节奏变量：fast=色彩/光晕/小位移，lift=回弹过冲（快按慢弹），press=按下快进 ── */
+.node-pg:not(.event-themed),
+#overlay .card.scene {
+  --evt-fast: .18s cubic-bezier(.33, 1, .68, 1);
+  --evt-lift: .32s cubic-bezier(.3, 1.4, .45, 1);
+  --evt-press: .09s ease-out;
+}
+
+/* ═════════ W1 事件面板 .node-panel：档案玻璃容器 + 顶缘金封条 ═════════ */
+
+/* W1a 右侧叙事面板：背景对齐真源 expedition-rewards.css #1112148c 半透明口径
+   （2026-09-15 老板定版：半透明遮罩透出背景图，不回近不透明）；
+   左缘分隔线与外阴影为本层增量，保留 */
+#overlay .node-pg:not(.event-themed){
+& .node-panel {
+  background: #1112148c;
+  border-left-color: rgba(234,210,130,.26);
+  box-shadow: -18px 0 44px rgba(8,9,9,.42), inset 0 1px 0 rgba(223,224,226,.05);
+}
+/* W1a-2 顶缘金封条：两端渐隐、中心提亮（对标选档卡封条 / HUD 底栏金线，静态不呼吸） */
+& .node-panel::before {
+  content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ead282a1 24%, #ead282c4 50%, #ead282a1 76%, transparent);
+  opacity: .6;
+}
+
+/* ═════════ W2 眉题章 + 标题：档案编号语言 ═════════ */
+
+/* W2a FIELD ENCOUNTER 眉题：制式对齐真源 expedition-rewards.css（#ead282 / 9px / 2px 字距），
+   编号用表格数字 */
+& .node-kicker {
+  color: #ead282;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+& .node-kicker span { color: #ead282; font-variant-numeric: tabular-nums; }}
+
+/* W2b 事件标题：色值对齐真源 #ebecec、阴影对齐真源 none（2026-09-25 审计：h2 三写统一） */
+#overlay .card.page .node-pg:not(.event-themed):not(.shop-pg) .pg-head h2 {
+  color: #ebecec;
+  text-shadow: none;
+}
+/* W2b-3 标题前图标：0.9em 随字缩放 + 默认平滑插值 + 微提亮（防小尺寸硬缩糊成暗块） */
+#overlay .node-pg:not(.event-themed) .node-panel .pg-head{
+& h2 .ic {
+  width: .9em;
+  height: .9em;
+  image-rendering: auto;
+  filter: brightness(1.15);
+}
+/* W2b-2 标题下分隔线：银金 #ead282 族 → 标准暖金发丝 */
+& { border-bottom-color: rgba(234,210,130,.22); }}
+
+/* W2c 叙事正文（.sub）：对齐真源口径 #b1b5b8 / 行高 1.6 / 字距 .5px——文字本体不动 */
+#overlay .card.page .node-pg:not(.event-themed):not(.shop-pg) .pg-head .sub {
+  color: #b1b5b8;
+  line-height: 1.6;
+  letter-spacing: .5px;
+}
+
+/* W2d 选项区上移（2026-09-25 审计 P2-17）：node-main 顶对齐 + 选项区贴正文，
+   修复单选项页正文顶置/唯一选项垂直居中导致的上下空旷（无单选项容器类，统一上移） */
+#overlay .node-pg:not(.event-themed) .node-main{
+& { justify-content:flex-start; }
+& .node-summary { margin-top:18px; }}
+
+/* ═════════ W3 选项条 .evt-opt：核心交互（冷青档案条 + 左缘金标 + 快按慢弹） ═════════ */
+
+/* W3a 底态：纵向冷青微渐变 + 过渡节奏分族（transform 走 lift，色彩走 fast） */
+#overlay .node-pg:not(.event-themed) .evt-opt{
+& {
+  border-color: rgba(170,174,177,.3);
+  background: #1f2123b0;
+  transition: transform var(--evt-lift), border-color var(--evt-fast),
+    background var(--evt-fast), box-shadow var(--evt-fast);
+}
+/* W3a-2 左缘金标短线：静止态低垂（scaleY .72 + 淡），hover/主行动点亮——
+   「这是可点的选项」的第二处常驻暗示（第一处是右侧 ▸） */
+&::before {
+  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #ead282b3 30%, #ead282b3 70%, transparent);
+  opacity: .5;
+  transform: scaleY(.72);
+  transform-origin: 50% 50%;
+  transition: opacity var(--evt-fast), transform var(--evt-fast);
+}
+
+/* W3b 悬停：右移 5px + 金边 + 底色对齐真源 #2d3134 + 金标立起、▸ 转暖金（不再叠加光晕） */
+&:hover:not(:disabled) {
+  border-color: #ead282;
+  background: #2d3134;
+}
+&:hover:not(:disabled)::before { opacity: .95; transform: scaleY(1); }
+&:hover:not(:disabled)::after { color: #ead282; }
+&:hover:not(:disabled) b { color: #f0f0f0; }
+
+/* W3c 按压：快进（.09s）缩压，松手沿 lift 曲线弹性回位 */
+&:active:not(:disabled) {
+  transform: translateX(5px) scale(.98);
+  transition: transform var(--evt-press), border-color var(--evt-press),
+    background var(--evt-press), box-shadow var(--evt-press);
+}
+
+/* W3d 键盘焦点：金线焦点环画在条内（-3px 内收，避免与相邻条重叠） */
+&:focus-visible {
+  outline: 1px solid #ead282cc;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 1px #101112, 0 0 12px rgba(234,210,130,.35);
+}
+
+/* W3e 语义 tone：
+   ok=主行动（获取并离开/进入闸门等）——金字 + 金标常亮，视觉上"最先读到这里" */
+&.ok b {
+  color: #ead282;
+  text-shadow: 0 0 10px rgba(234,210,130,.22);
+}
+&.ok::before { opacity: .75; transform: scaleY(1); }
+/* danger=高危选项——hover 转暖红警示（ID 级 hover 会压过 scenes 的裸 .danger，须显式接回） */
+&.danger:hover:not(:disabled) {
+  border-color: rgba(201,111,92,.75);
+  box-shadow: 0 6px 16px rgba(7,7,8,.4), 0 0 12px rgba(190,84,62,.22);
+}
+&.danger:hover:not(:disabled)::before {
+  background: linear-gradient(180deg, transparent, #c96f5cb3 30%, #c96f5cb3 70%, transparent);
+  opacity: .9;
+}
+&.danger:hover:not(:disabled) b { color: #f2d4cb; }
+
+/* W3f 禁用态（碎片不足/限次已用）：可见性由 scenes.css 单处定义（opacity .45+grayscale），
+   此处不再叠加压暗金标；光标回默认 */
+&:disabled { cursor: default; }
+&:disabled::before { transform: scaleY(.72); }}
+
+/* ═════════ W4 底部行动区 .node-foot 的 .ov-btn：同族三态 + 焦点环 ═════════ */
+#overlay .node-pg:not(.event-themed) .node-foot .ov-btn{
+
+& {
+  transition: color var(--evt-fast), border-color var(--evt-fast), background var(--evt-fast),
+    box-shadow var(--evt-fast), transform var(--evt-fast), filter var(--evt-fast);
+}
+&:active:not(:disabled) {
+  transform: translateY(0) scale(.96);
+  transition-duration: var(--evt-press);
+}
+&:focus-visible {
+  outline: 1px solid #ead282cc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #101112, 0 0 12px rgba(234,210,130,.35);
+}}
+
+/* ═════════ W5 出入场（2026-09-25 审计 P2-13：整页淡入+面板展开+逐条错峰三层叠加拖沓，
+   面板层动画停用；scenes 既有 nodeFadeIn / pg-head / evt-opt 错峰编排保留） ═════════ */
+#overlay .card.page:has(.node-pg:not(.event-themed)) .node-panel {
+  animation: none;
+}
+
+/* ═════════ W6 对话卡 .scene：容器冷青统一调色（纸面材质保留，只扣容器与选项） ═════════ */
+
+/* W6a 对话卡容器：旧灰渐变 → 冷青档案纸族（与 winter #overlay .card 同族）。
+   注意 scenes.css 的 #overlay .scene[data-asset-key=…] 背景图规则与本选择器同特异性，
+   若此处用 background 渐变会盖掉过场/场景卡的整屏背景图——故分两支：
+   无专属背景图的对话卡才上渐变；有图卡只把底色调统一为冷青深色（图加载前不露旧灰）。 */
+#overlay .card.scene{
+& { border-color: rgba(170,174,177,.32); }
+& .scene:not([data-asset-key]) { background: linear-gradient(180deg, #272a2d, #191b1d); }
+& .scene[data-asset-key] { background-color: #191b1d; }}
+
+/* W6e 对话卡行动键 .scene-ops .ov-btn：hover 金边 + 按压快按慢弹 + 焦点环 */
+#overlay .card.scene .scene-ops .ov-btn{
+& {
+  transition: color var(--evt-fast), border-color var(--evt-fast), background var(--evt-fast),
+    box-shadow var(--evt-fast), transform var(--evt-fast), filter var(--evt-fast);
+}
+&:hover:not(:disabled) {
+  border-color: rgba(230,203,118,.6);
+}
+&:active:not(:disabled) {
+  transform: translateY(0) scale(.96);
+  transition-duration: var(--evt-press);
+}
+&:focus-visible {
+  outline: 1px solid #e6cb76cc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #101112, 0 0 12px rgba(230,203,118,.35);
+}}
+
+/* ═════════ T6 光标自查 ═════════
+   .evt-opt 可点（基础 cursor:pointer）/ 禁用回默认（W3f 显式再声明）；
+   .scene 整卡 data-act="sceneNext"（点击任意处继续）补 pointer；
+   .node-foot .ov-btn / .scene-ops .ov-btn 均为 <button>，cursor-art 的
+   button:not(:disabled) 白名单已给互动光标；面板容器无数击语义不加 pointer。 */
+#overlay .card.scene .scene { cursor: pointer; }

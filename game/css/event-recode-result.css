@@ -1,0 +1,19 @@
+
+body #overlay{
+& .event-scene .recode-result {
+  display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:16px;padding:15px;
+  background:linear-gradient(119deg,#263735aa 0 45%,#23312a17 45% 81%,#23312abc 81%),
+    url('../assets/ui/planar-fables/p16.webp') right center/min(50%,320px) auto no-repeat,#354a40;
+  border:1px solid #a99a7e;
+}
+& .recode-result-item {
+  display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0;max-width:100%;box-sizing:border-box;padding:10px 14px 16px;
+  border:1px solid #b89b7b;border-top:4px solid #629180;background:linear-gradient(120deg,#2e292a 0 82%,#3c3232 82%);
+}}
+body #overlay .recode-result-source{
+& { display:flex; align-items:center; align-self:stretch; justify-content:space-between; gap:10px; margin:0; padding:6px 10px; color:#4d3b34; background:var(--planar-paper,#eddec4); font:650 20px/1.4 var(--font-ui); overflow-wrap:anywhere; }
+& span { color:#865143; font-size:27px; }}
+body #overlay .recode-result-card{
+& { display:flex; margin-top:auto; padding:0; border:0; border-radius:0; background:none; cursor:zoom-in; }
+& .hs-card { pointer-events:none; }
+&:focus-visible { outline:2px solid #ffcf96; outline-offset:4px; }}

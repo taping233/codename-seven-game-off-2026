@@ -1,0 +1,76 @@
+/* 2026-10-05: uncovered detail surfaces. Named recent page covers stay frozen.
+   Card-face interiors, rarity text, mounts and all drag/selection handlers stay intact. */
+/* Backpack is a separate run-time page, not the recently redesigned hub warehouse. */
+:where(body[data-ui-cover-context="ordinary"]) #overlay .card.bag-page{
+&:has(.bag-view) {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; border: 0; border-radius: 0; background: var(--cover-paper, #ebeced); box-shadow: none;
+}
+& #ovBody:has(.bag-view) { min-height: 0; height: 100%; overflow: hidden; }}
+:where(body[data-ui-cover-context="ordinary"]) #overlay .bag-view{
+& {
+  display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0;
+  background: var(--cover-paper, #ebeced); color: var(--cover-ink, #26292c);
+  font-family: var(--font-ui);
+}
+& .bag-head {
+  flex: none; align-items: flex-start; gap: 24px; margin: 0; padding: 24px 30px;
+  border-bottom: 2px solid var(--cover-gold, #ceb66b); background: none;
+}
+& .bag-head h2 { display: block; margin: 0 0 14px; color: var(--cover-ink, #26292c); font: 700 28px/1.4 var(--font-ui); letter-spacing: .07em; text-shadow: none; }
+& .bag-main { min-width: 0; padding: 18px; border: 1px solid #a4a7a973; background: #f3f3f3; overflow-x: auto; }
+& .bag-side { min-width: 0; display: grid; gap: 22px; }
+& .set-h { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid #b3b5b773; color: #26292c; font: 700 18px/1.4 var(--font-ui); letter-spacing: .04em; }
+& .mini-btn { min-height: 36px; padding: 8px 12px; border: 0; border-radius: 0; background: #2a2d30; color: #f1f0ee; font: 500 13px/1.4 var(--font-ui); box-shadow: none; }
+& .bag-grid { gap: 14px; }
+& .bag-slot.empty { background: #e2e3e4; border: 1px dashed #afb1b2; box-shadow: none; }
+& .bag-slot.empty.safe-empty { background: #e7e8e8; border-color: #90969a; }
+& .ov-empty { padding: 18px 0; color: #737679; font: 400 15px/1.7 var(--font-ui); }
+& button:focus-visible { outline: 2px solid #81878c; outline-offset: 3px; }}
+/* Ordinary card zoom is distinct from the frozen photo card-zoom family. */
+:where(body[data-ui-cover-context="ordinary"]) #cardZoom:not(.cz-photo){
+& { gap: 16px; padding: 24px 24px 52px; overflow-y: auto; justify-content: flex-start; justify-content: safe center; }
+& .cz-note {
+  flex: none; width: min(620px, 90%); max-height: 28vh; overflow-y: auto;
+  margin: 0; padding: 15px 18px; gap: 12px; border: 1px solid #a1a4a7; border-radius: 0;
+  background: #ebeced; color: #26292c; box-shadow: 3px 3px 0 #0e0f1033;
+}
+& .cz-note.has { border-color: #ceb66b; box-shadow: 3px 3px 0 #0e0f1033; }
+& .cz-note-tag { color: #6e603e; font: 700 13px/1.6 var(--font-ui); letter-spacing: .04em; }
+& :is(.cz-note-text,.cz-note-status) { color: #555b61; font: 400 14px/1.7 var(--font-ui); }
+& .cz-note.has .cz-note-text { color: #26292c; }
+& .cz-note-input {
+  min-width: 0; width: 100%; min-height: 70px; padding: 9px 12px;
+  border: 1px solid #9fa2a5; border-radius: 0; background: #f3f3f3;
+  color: #26292c; font: 400 15px/1.7 var(--font-ui); resize: vertical;
+}
+& .cz-foot {
+  position: relative; z-index: 2; flex: none; width: min(1020px, 94%);
+  padding: 16px 20px; border: 1px solid #a1a4a7; border-radius: 0;
+  background: #ebecedf5; color: #26292c; box-shadow: 3px 3px 0 #0e0f1033;
+}
+& .cz-foot .ov-note { margin: 12px 0 0; color: #555b61; font: 400 14px/1.7 var(--font-ui); }
+& .cz-foot .ov-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
+& .cz-foot .ov-btns + .ov-btns { margin-top: 12px; }
+& .cz-foot .ov-btn { min-height: 42px; padding: 10px 18px; border: 0; border-radius: 0; background: #2a2d30; color: #f1f0ee; font: 600 15px/1.4 var(--font-ui); clip-path: polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); }
+& .cz-foot .ov-btn.ok { background: #a98738; color: #f2f0ec; }
+& .cz-foot .ov-btn.danger { background: #865044; color: #f5f2f1; }
+& .cz-close { color: #26292c; background: #ebeced; border: 1px solid #9fa2a5; border-radius: 0; }
+& :is(button,textarea):focus-visible { outline: 2px solid #ceb66b; outline-offset: 3px; }}
+/* Warehouse tertiary details only: never a .stash-workspace or hub page. */
+/* Containers are third-level surfaces over card zoom, not a battle hand. */
+:where(body[data-ui-cover-context="ordinary"]) #overlay .card:has([data-act='pouchBack'],[data-act='pearlBack']){
+& { width: min(1100px, 95%); max-width: 95%; background: #ebeced; color: #26292c; }
+& .bt-hand { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 18px; margin: 18px 0 24px; }
+& :is(.ov-note,.ov-empty) { color: #555b61; font-size: 15px; line-height: 1.75; }}
+/* Light confirmation sheet. Actual destructive/safe actions and focus ordering remain. */
+:where(body[data-ui-cover-context="ordinary"]) #overlay.fx-glass{
+& .card:has(.glass-panel) { background: #ebecedf2; color: #26292c; border: 2px solid #2a2d30; border-radius: 0; }
+& .glass-panel { padding: 6px 2px; background: none; }
+& .glass-panel .ov-note { color: #555b61; font: 400 16px/1.8 var(--font-ui); text-shadow: none; }
+& .glass-panel .ov-note b { color: #26292c; }
+& .glass-panel .ov-btn { border: 0; border-radius: 0; color: #f1f0ee; background: #2a2d30; min-height: 44px; }
+& .glass-panel .ov-btn.danger { background: #865044; color: #f5f2f1; }}
+@media (max-width: 920px) {
+  :where(body[data-ui-cover-context="ordinary"]) #overlay .bag-view .bag-side { grid-template-columns: minmax(0, 1fr); }
+}

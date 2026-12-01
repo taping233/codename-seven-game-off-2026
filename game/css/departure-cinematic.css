@@ -1,0 +1,11 @@
+/* Shared black-transition owns opacity and timing. This layer only owns
+   departure/extraction input coverage and is removed by its transaction. */
+.departure-handoff.departure-black {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  overflow: hidden;
+  display: block;
+  pointer-events: auto;
+  outline: none;
+}

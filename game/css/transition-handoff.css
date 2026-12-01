@@ -1,0 +1,107 @@
+/* The black curtain closes with easeOutSine and opens with easeInSine. */
+:root {
+  --black-cover-ease-in: cubic-bezier(.61, 1, .88, 1);
+  --black-cover-ease-out: cubic-bezier(.12, 0, .39, 0);
+}
+
+.black-transition.black-transition {
+  background: #000 !important;
+  opacity: 0;
+  animation: none !important;
+  transition: opacity var(--motion-black-fade-in,300ms) var(--black-cover-ease-in) !important;
+}
+.black-transition.black-transition::before,
+.black-transition.black-transition::after { display: none !important; }
+.black-transition.black-transition-covered { opacity: 1; }
+.reduce-motion .black-transition.black-transition { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .black-transition.black-transition { transition: none !important; }
+}
+
+/* Rich or held covers in standalone scenes retain their dedicated reveal profile. */
+/* Resume is a quiet profile of the same handoff: stable artwork while loading,
+   then one fade. It never starts scenery/title entrance during departure. */
+#overlay .flow-transition[data-handoff-profile="resume"]:not(.black-transition){
+& {
+  background:#10171b!important; opacity:1;
+  animation:none!important; transform:none!important;
+  transition:opacity var(--motion-resume-exit,220ms) ease-in-out!important;
+}
+&.leaving { background:#10171b!important; opacity:0!important; }}
+#overlay [data-handoff-profile="resume"]{
+& .camp-entry-cut {
+  animation:none!important; transform:none!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+& .camp-entry-scenery {
+  animation:none!important; opacity:.85; transform:none;
+}
+& .silent-film-scenery {
+  background: radial-gradient(ellipse at 38% 40%, #675340 0%, #34332d 35%, #151d20 72%, #10171b 100%);
+}
+& .silent-film-scenery > .sf-stroke { display: none; }
+& .camp-entry-cut::before,
+& .camp-entry-cut::after { display:none; }
+& .transition-heading { transition:opacity var(--motion-change,160ms) ease-out; }
+& .transition-heading * { animation:none!important; }
+&.leaving .transition-heading { opacity:0; }}
+body[data-map-presentation="restoring"] :is(#sidebar,#layerBanner,#expeditionChapter,#resHud,#topBtns,#hpHud){
+& {
+  visibility:hidden!important; pointer-events:none!important;
+}
+&,
+& * {
+  animation:none!important; transition:none!important;
+}}
+.reduce-motion #overlay .flow-transition[data-handoff-profile="resume"] { transition:none!important; }
+@media (prefers-reduced-motion:reduce) {
+  #overlay .flow-transition[data-handoff-profile="resume"] { transition:none!important; }
+}
+.transition-handoff-rich{
+& { opacity:1; transition:opacity var(--motion-handoff,680ms) ease-in-out!important; }
+&:not(.leaving),
+&:not(.leaving) * { animation-play-state:paused!important; }
+&.leaving { opacity:0!important; pointer-events:none; }}
+#overlay{
+& .page-visual-scene.transition-handoff-rich.leaving { background:transparent; transition:none; }
+& .card.scene:has(.city-run-transition) { background:transparent!important; }}
+/* Held node artwork is readable on its first frame, including after the destination
+   inherits it. Readiness releases one fade, never a second scenery/title entrance. */
+#overlay .city-run-transition.resume-hold{
+& .camp-entry-cut {
+  animation:none!important; transform:none!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+& .camp-entry-scenery,
+& .transition-heading * {
+  animation:none!important; opacity:1; transform:none;
+}}
+#overlay .transition-handoff-held.transition-handoff-held{
+& {
+  opacity:1; animation:none!important; transform:none!important;
+  transition:opacity var(--motion-handoff,680ms) ease-in-out;
+}
+&.leaving { opacity:0; pointer-events:none; }}
+/* Plain covers use the same readiness boundary and a compositor fade. */
+.transition-handoff{
+&.transition-handoff:not(.page-visual-return) { opacity:1!important; transform:none!important; animation:none!important; transition:opacity var(--motion-handoff,180ms) var(--motion-ease-enter,ease-out)!important; }
+&.transition-handoff-leaving { pointer-events:none!important; }}
+.transition-handoff.transition-handoff-leaving:not(.page-visual-return),
+.page-visual-return[data-kind="panel"].transition-handoff-leaving { opacity:0!important; }
+.black-transition.transition-handoff.transition-handoff-leaving:not(.page-visual-return) {
+  transition-timing-function: var(--black-cover-ease-out) !important;
+}
+.reduce-motion :is(.transition-handoff,.transition-handoff-held) { transition:none!important; }
+@media (prefers-reduced-motion:reduce) { :is(.transition-handoff,.transition-handoff-held) { transition:none!important; } }
+body.reduce-motion .page-visual-return{
+&.page-visual-return.page-visual-return {
+  animation:none!important; transition:none!important; transform:none!important;
+}
+&.transition-handoff-leaving { opacity:0!important; }}
+@media (prefers-reduced-motion:reduce) {
+.page-visual-return{
+  &.page-visual-return.page-visual-return {
+    animation:none!important; transition:none!important; transform:none!important;
+  }
+  &.transition-handoff-leaving { opacity:0!important; }}
+}

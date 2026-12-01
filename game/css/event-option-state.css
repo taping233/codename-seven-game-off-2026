@@ -1,0 +1,17 @@
+/* Risk remains readable before hover and in the existing selection summary. */
+#overlay .card.page .pg.node-pg.event-scene .evt-opt{
+&[data-option-state="lethal"] {
+  outline: 2px solid #f0a8a1;
+  outline-offset: -2px;
+}
+&[data-option-state="lethal"] > span { color: #ffd1c9; }
+&[data-option-state="limited"] > span { color: #e2c593; }}
+
+body #overlay#overlay .card.page .illustrated-node.sc-event.event-themed:not(:has(.emergency-exit-story)) .illustrated-choice[data-option-state] {
+  &[data-option-state="lethal"] { outline: 0; border-color: #994f44; }
+  &[data-option-state="lethal"]::before { background: #994f44; }
+  & > .choice-detail > .evt-opt-state { color: #724b35; font-weight: 650; }
+  &[data-option-state="lethal"] > .choice-detail > .evt-opt-state { color: #873529; }
+  &[data-option-state="limited"] > .choice-detail > .evt-opt-state { color: #715122; }
+  &:focus-visible { outline: 2px solid var(--event-focus, #663c36); outline-offset: 2px; }
+}

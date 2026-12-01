@@ -1,0 +1,250 @@
+/* 选档 → 基地：档案收束、青蓝切面揭幕、人物与行动档案分层落位。
+   仅初次进入挂载；刷新/切页移除标记，不重播。 */
+/* 外壳静止是基地的常态，不能随 980ms 的临时标记撤掉，
+   否则 animation:none → 旧 pgIn 会在入场结束后再播放一次。关闭仍走原出口。 */
+body.interface-motion #overlay[data-ui-shell="content"]:not([data-ui-closing]),
+body.interface-motion #overlay[data-ui-shell="content"]:not([data-ui-closing]) > .card {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+/* 存档交接时外壳不露浅色底或通用卡片亮边，切幕超出上下各2px覆盖像素缝。 */
+#overlay[data-camp-entry] > .card.page:has(#hubMain.base-camp){
+& {
+  border: 0; border-radius: 0; outline: 0; box-shadow: none;
+  background: #10191f; overflow: clip;
+}
+&::before,
+&::after { content: none; display: none; }}
+#overlay[data-camp-entry]{
+& .camp-entry-ghost { border: 0; outline: 0; box-shadow: none; }
+& .camp-entry-cut { top: -2px; bottom: -2px; }
+/* 斜切右上缺口用壁纸同系冷蓝灰玻璃承接，随切幕离场揭开基地。 */
+& > .card.page:has(#hubMain.base-camp)::after {
+  content: ''; display: block; position: absolute; inset: 0; z-index: 29;
+  width: auto; height: auto; border: 0; box-shadow: none;
+  background: linear-gradient(135deg, #617d8ed9, #3f596dd1 58%, #718897cc);
+  backdrop-filter: blur(24px) saturate(.65);
+  -webkit-backdrop-filter: blur(24px) saturate(.65);
+  pointer-events: none;
+  animation: campUnderlayReveal .8s cubic-bezier(.65,0,.2,1) both;
+}}
+@keyframes campUnderlayReveal {
+  0%, 38% { transform: translateX(0); }
+  100% { transform: translateX(127%); }
+}
+#overlay[data-camp-entry] #hubMain.base-camp{
+& :is(.hub-head, .hub-body, .hub-page) {
+  animation: none !important;
+}
+& :is(.camp-brand, .hub-slot-label, .hub-res) {
+  animation: campHeaderSettle .48s cubic-bezier(.16,1,.3,1) .28s backwards;
+}
+& .hub-res { animation-delay: .32s; }
+& .hub-slot-label { animation-delay: .56s; animation-duration: .22s; }
+& .hub-tab {
+  animation: campNavSettle .48s cubic-bezier(.16,1,.3,1) .28s backwards;
+}
+& .hub-tab:nth-of-type(2) { animation-delay: .24s; }
+& .hub-tab:nth-of-type(3) { animation-delay: .28s; }
+& .hub-tab:nth-of-type(4) { animation-delay: .32s; }
+& .hub-tab:nth-of-type(5) { animation-delay: .36s; }
+& .hub-tab:nth-of-type(6) { animation-delay: .4s; }}
+/* 装饰副本仅存在 980ms；档案号从原位置移到基地标识，所有副本无交互。 */
+#overlay .card .pg.slot-page.camp-entry-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+  animation: campArchiveExit .52s cubic-bezier(.65,0,.25,1) forwards !important;
+}
+#overlay .camp-entry-ghost .slot-card{
+& {
+  animation: campOtherArchiveExit .32s cubic-bezier(.4,0,.2,1) forwards !important;
+}
+&.archive-picked {
+  transform-origin: 50% 55%;
+  animation: campPickedArchiveExit .48s cubic-bezier(.65,0,.25,1) forwards !important;
+}}
+@keyframes campArchiveExit {
+  0%, 18% { opacity: 1; clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+  88%, 100% { opacity: 0; clip-path: polygon(100% 0,100% 0,120% 100%,120% 100%); }
+}
+@keyframes campOtherArchiveExit {
+  to { opacity: 0; transform: translateX(-36px) translateY(8px) scale(.97); }
+}
+@keyframes campPickedArchiveExit {
+  20% { opacity: 1; transform: translateY(-6px) scale(1.035); }
+  to { opacity: 0; transform: translateX(64px) translateY(-12px) scale(1.08); }
+}
+/* 单个不透明切面负责视觉交接，细边与字牌随同一运动离场。 */
+:is(#overlay, .page-loading--city) .camp-entry-cut{
+& {
+  position: absolute; inset: 0 -20% 0 -20%; z-index: 31;
+  pointer-events: none; contain: layout paint;
+  background:
+    linear-gradient(115deg, transparent 56%, #ffffff03 56% 56.2%, transparent 56.2%),
+    linear-gradient(155deg, #18242d, #10191f 76%);
+  clip-path: polygon(0 0,84% 0,100% 100%,0 100%);
+  animation: campCutReveal .8s cubic-bezier(.65,0,.2,1) both;
+}
+&::before {
+  content: ''; position: absolute; inset: 0; z-index: 4;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, #ffffff06 14px 15px),
+    #224c57;
+  clip-path: polygon(78% 0,84% 0,100% 100%,94% 100%);
+}
+&::after {
+  content: ''; position: absolute; inset: 0; z-index: 4;
+  background: #9f8a59;
+  clip-path: polygon(77.7% 0,78% 0,94% 100%,93.7% 100%);
+}}
+:is(#overlay, .page-loading--city) .camp-entry-scenery{
+& {
+  position: absolute; inset: 0 14.285%; z-index: 1;
+  pointer-events: none; overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 28% 88%, transparent 100%);
+  animation: campSceneryPass .74s cubic-bezier(.22,1,.36,1) both;
+}
+& img {
+  display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: right center;
+  opacity: .85; transform: scale(1.04); transform-origin: 70% 60%;
+}}
+@keyframes campSceneryPass {
+  0%, 8% { opacity: 0; transform: translate3d(-32px,12px,0); }
+  32% { opacity: 1; transform: translate3d(0,0,0); }
+  72% { opacity: .85; transform: translate3d(24px,-4px,0); }
+  100% { opacity: 0; transform: translate3d(44px,-8px,0); }
+}
+:is(#overlay, .page-loading--city) .camp-entry-register{
+& {
+  position: absolute; inset: 13% 27% 14% 30%; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left; color: #6a8088; font: 10px/1.5 var(--font-mono); letter-spacing: .22em;
+  border-top: 1px solid #40566060; border-bottom: 1px solid #40566060;
+  padding: 13px 0; pointer-events: none;
+  animation: campRegisterReveal .7s cubic-bezier(.16,1,.3,1) both;
+}
+& small { font: inherit; }
+& span { align-self: flex-end; color: #7f8b87; letter-spacing: .12em; }
+&::before {
+  content: attr(data-watermark); position: absolute; left: -2%; top: 15%;
+  font: 900 clamp(100px,calc(var(--game-layout-width, 100vw) * 0.18),260px)/1 var(--font-ui); letter-spacing: -.065em;
+  color: #7b90990e; transform: skewY(-5deg);
+}
+&::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 5px;
+  background:
+    linear-gradient(to right, #9f8a59 0 22px, transparent 22px 97%, #9f8a59 97%),
+    repeating-linear-gradient(to right, #435963 0 1px, transparent 1px 18px);
+  transform-origin: left;
+  animation: campEntryRule .48s cubic-bezier(.16,1,.3,1) .08s backwards;
+}}
+@keyframes campRegisterReveal {
+  0%, 10% { opacity: 0; transform: translateX(-16px); }
+  30%, 65% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(12px); }
+}
+:is(#overlay, .page-loading--city) .camp-entry-caption{
+& {
+  position: absolute; left: 30%; top: 43%; z-index: 3; display: grid; gap: 12px;
+  color: #dddfd8; text-align: left; transform: rotate(-5deg);
+  animation: campEntryCaption .76s cubic-bezier(.16,1,.3,1) both;
+}
+& small {
+  justify-self: start; padding: 4px 9px; border: 1px solid #9f8a5950;
+  background: #9f8a590c; font: 13px/1.4 var(--font-mono); letter-spacing: .2em; color: #aa986b;
+}
+& strong {
+  justify-self: start; padding: 6px 20px 10px 0;
+  background: linear-gradient(100deg, #10191fee 70%, #10191f00);
+  font: 800 clamp(40px,calc(var(--game-layout-width, 100vw) * 0.06),86px)/1.1 var(--font-ui); letter-spacing: .06em;
+  animation: campTitleReveal .38s cubic-bezier(.16,1,.3,1) .12s backwards;
+}}
+@keyframes campTitleReveal {
+  from { opacity: 0; transform: translateX(-14px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+:is(#overlay, .page-loading--city) .camp-entry-caption{
+& span { font: 11px/1.5 var(--font-mono); letter-spacing: .16em; color: #859da3; }
+&::before {
+  content: ''; position: absolute; left: -22px; top: 3px; bottom: 3px; width: 5px;
+  background: linear-gradient(to bottom, #9f8a59 0 20%, #36525c 20% 84%, transparent 84%);
+}
+&::after {
+  content: ''; display: block; width: 100%; height: 7px; margin-top: 5px;
+  background:
+    linear-gradient(to right, #9f8a59 0 28px, transparent 28px) left bottom / 100% 2px no-repeat,
+    repeating-linear-gradient(to right, #52646c 0 1px, transparent 1px 12px) left top / 100% 1px no-repeat;
+  animation: campEntryRule .54s cubic-bezier(.16,1,.3,1) .12s backwards;
+  transform-origin: left;
+}}
+@keyframes campEntryRule {
+  from { opacity: 0; transform: scaleX(.15); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes campCutReveal {
+  0%, 38% { transform: translate3d(0,0,0); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+  100% { transform: translate3d(105%,0,0); clip-path: polygon(0 0,84% 0,100% 100%,0 100%); }
+}
+@keyframes campEntryCaption {
+  0%, 12% { opacity: 0; transform: translateX(-28px) rotate(-5deg); }
+  28% { opacity: 1; transform: translateX(2px) rotate(-5deg); }
+  38%, 50% { opacity: 1; transform: translateX(0) rotate(-5deg); }
+  82%, 100% { opacity: 0; transform: translateX(24px) rotate(-5deg); }
+}
+.camp-entry-identity {
+  position: fixed; z-index: 10000; pointer-events: none; white-space: nowrap;
+  transform-origin: 0 0; margin: 0; padding: 0;
+}
+#overlay .camp-entry-ghost .camp-identity-source { visibility: hidden; }
+@keyframes campHeaderSettle {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes campNavSettle {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+/* 地图/战斗场景只替换视觉，自动结束与点击跳过仍归原节点入口。 */
+body.interface-motion #overlay#overlay#overlay:has(.city-run-transition):not([data-ui-closing]),
+body.interface-motion #overlay#overlay#overlay:has(.city-run-transition):not([data-ui-closing]) > .card {
+  animation: none !important; opacity: 1; transform: none;
+}
+#overlay{
+&:has(.city-run-transition) { padding: 0; background: transparent; backdrop-filter: none; }
+& .card.scene:has(.city-run-transition) {
+  position: relative; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+& #ovBody:has(.city-run-transition) { position: absolute; inset: 0; height: 100%; padding: 0; overflow: hidden; }
+& .flow-transition.city-run-transition {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 100%; margin: 0; padding: 0;
+  overflow: hidden; background: transparent !important;
+}}
+#overlay .city-run-transition{
+&::before, &::after { content: none; }}
+body.reduce-motion{
+& #overlay[data-camp-entry] #hubMain.base-camp *,
+& #overlay .camp-entry-ghost { animation: none !important; }
+& #overlay .camp-entry-ghost,
+& .camp-entry-identity { display: none; }}
+body.reduce-motion :is(#overlay, .page-loading--city){
+& .camp-entry-cut { display: none; }
+& .camp-entry-caption::after,
+& :is(.camp-entry-register, .camp-entry-scenery, .camp-entry-caption strong),
+& .camp-entry-register::after { animation: none; }}
+@media (prefers-reduced-motion: reduce) {
+  #overlay[data-camp-entry] #hubMain.base-camp * { animation: none !important; }
+  #overlay .camp-entry-ghost,
+.camp-entry-identity { display: none; }
+:is(#overlay, .page-loading--city){
+  & .camp-entry-cut { display: none; }
+  & .camp-entry-caption::after,
+& :is(.camp-entry-register, .camp-entry-scenery, .camp-entry-caption strong),
+  & .camp-entry-register::after { animation: none; }}
+}

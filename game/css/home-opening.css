@@ -1,0 +1,151 @@
+@import url('./home-opening-film.css');
+
+html[data-home-opening-pending]::after {
+  position: fixed;
+  z-index: 2147482000;
+  inset: 0;
+  background: #13233d;
+  pointer-events: none;
+  content: '';
+}
+
+.home-opening[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  animation: homeOpeningClock var(--opening-duration) linear both;
+}
+
+.home-opening::backdrop { background: transparent; }
+
+.home-opening .opening-film {
+  animation: homeOpeningHandoff var(--opening-duration) linear both;
+}
+
+.home-opening .opening-film :is(.landing, .wordmark) { display: none; }
+
+/* 正式开场直接揭开主页雪景，避免两张不同裁切的角色插画交叠。 */
+.home-opening .opening-film .snowfield { display: none; }
+
+.home-opening .opening-film .landscape {
+  animation: homeOpeningLandscapeExit var(--opening-duration) linear both;
+}
+
+.home-opening .opening-film .route {
+  animation: openingFilmRoute var(--opening-duration) linear both,
+    homeOpeningTrailExit var(--opening-duration) linear both;
+}
+
+/* 片头星球落位后交给正式主页，避免两张星轨在淡出期间叠在一起。 */
+.home-opening .opening-film .planet {
+  animation: openingFilmPlanet var(--opening-duration) linear both,
+    homeOpeningPlanetOff var(--opening-duration) steps(1, end) both;
+}
+
+body #title#title.home-composed[data-home-opening] {
+  & .home-plate[data-surface-block],
+  & .home-cover-ribbon { animation: none !important; }
+
+  & #warmupTip { visibility: hidden; }
+
+  & .home-cover-orbit { animation: homeOpeningOrbitIn var(--opening-duration) linear both; }
+
+  & .home-door { animation: homeOpeningDock var(--opening-duration) steps(1, end) both; }
+
+  & .home-cover-title { animation: homeOpeningTitleIn var(--opening-duration) linear both; }
+
+  & #mStart::before,
+  & #mStart::after,
+  & #mStart > :is(.home-entry-underlay, .home-print-mount, .home-button-copy, .home-start-next) {
+    animation: homeOpeningMenu .58s 4.12s both;
+  }
+
+  & .home-support { animation: homeOpeningMenu .5s 4.27s both; }
+
+  & :is(.home-system, #titleDev) { animation: homeOpeningMenu .45s 4.45s both; }
+
+  & .home-footer { animation: homeOpeningMenu .45s 4.45s both !important; }
+}
+
+.home-opening-skip {
+  position: absolute;
+  inset: 5% 5% auto auto;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #9eb2cacc;
+  border-radius: 50%;
+  background: #101d31ed;
+  color: #f4ecd9;
+  cursor: pointer;
+  animation: homeOpeningSkip var(--opening-duration) linear both;
+}
+
+.home-opening-skip::before {
+  width: 23px;
+  height: 16px;
+  background: currentcolor;
+  clip-path: polygon(0 0, 45% 50%, 0 100%, 0 0, 45% 0, 90% 50%, 45% 100%, 45% 0, 92% 0, 100% 0, 100% 100%, 92% 100%, 92% 0);
+  content: '';
+}
+
+.home-opening-skip:hover { border-color: #edcb8e; }
+.home-opening-skip:focus-visible { outline: 2px solid #edcb8e; outline-offset: 4px; }
+
+@keyframes homeOpeningClock {
+  from, to { color: #f4ecd9; }
+}
+
+@keyframes homeOpeningHandoff {
+  0%, 87% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes homeOpeningLandscapeExit {
+  0%, 54% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+
+@keyframes homeOpeningTrailExit {
+  0%, 72% { filter: opacity(1); }
+  83%, 100% { filter: opacity(0); }
+}
+
+@keyframes homeOpeningOrbitIn {
+  0%, 83% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes homeOpeningDock {
+  from { opacity: 0; }
+  87%, to { opacity: 1; }
+}
+
+@keyframes homeOpeningPlanetOff {
+  from { visibility: visible; }
+  87%, to { visibility: hidden; }
+}
+
+@keyframes homeOpeningTitleIn {
+  0%, 76% { opacity: 0; clip-path: inset(0 100% 0 0); }
+  94%, 100% { opacity: 1; clip-path: inset(-25% -12% -30% -12%); }
+}
+
+@keyframes homeOpeningMenu {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+@keyframes homeOpeningSkip {
+  0%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}

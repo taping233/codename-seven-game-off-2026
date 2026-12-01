@@ -1,0 +1,7 @@
+#title#title.home-composed #warmupTip {
+  background: #2b2229ed;
+  color: var(--planar-light);
+  border-color: var(--planar-paper-edge);
+  border-radius: 0;
+  box-shadow: 3px 3px #6b4237;
+}

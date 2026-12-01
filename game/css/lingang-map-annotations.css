@@ -1,0 +1,54 @@
+.lg-map-clusters {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  font: 500 12px/1.35 var(--font-ui);
+  color: #46341d;
+}
+
+.lg-map-clusters details {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.lg-map-clusters details[open] { z-index: 1; }
+.lg-map-clusters summary {
+  display: grid;
+  min-width: 31px;
+  min-height: 23px;
+  place-items: center;
+  padding-inline: 5px;
+  cursor: pointer;
+  list-style: none;
+  background: #fff0cd;
+  border: 1px solid #a98542;
+  border-radius: 12px;
+}
+.lg-map-clusters summary::-webkit-details-marker { display: none; }
+.lg-map-clusters :is(summary,button):focus-visible { outline: 2px solid #e5b54d; outline-offset: 2px; }
+.lg-map-clusters ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 120px;
+  max-height: 124px;
+  overflow-y: auto;
+  margin: 4px 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid #bd9953;
+  background: #fff5dc;
+}
+.lg-map-clusters .lg-cluster-align-right ul { left: auto; right: 0; }
+.lg-map-clusters .lg-cluster-open-up ul { top: auto; bottom: 100%; }
+.lg-map-clusters button {
+  width: 100%;
+  border: 0;
+  padding: 4px 8px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.lg-map-clusters button:hover { background: #f5e2b4; }

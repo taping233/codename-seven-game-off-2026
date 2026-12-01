@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <mask id="outside-art" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="360">
+      <rect width="240" height="360" fill="#fff"/>
+      <path d="M31 54L75 38H187L218 62V166L195 186L152 206H35L24 184Z" fill="#000"/>
+    </mask>
+    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+    <radialGradient id="glow-0"><stop stop-color="#73caff" stop-opacity=".65"/><stop offset="1" stop-color="#73caff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-1"><stop stop-color="#a28bff" stop-opacity=".58"/><stop offset="1" stop-color="#a28bff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-2"><stop stop-color="#ff77ce" stop-opacity=".66"/><stop offset="1" stop-color="#ff77ce" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-3"><stop stop-color="#79efdf" stop-opacity=".65"/><stop offset="1" stop-color="#79efdf" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g mask="url(#outside-art)">
+    <rect width="240" height="360" fill="#151126"/>
+    <path d="M0 0H240V71L219 64L187 38H75L0 71Z" fill="#231d4b"/>
+      <path d="M0 0H113L89 13L62 16L0 49Z" fill="#373066"/>
+      <path d="M0 40L60 12L91 8L73 18L53 20L0 47Z" fill="#5393b3"/>
+      <path d="M0 44L57 17L70 17L57 21L0 49Z" fill="#a0cfdb"/>
+      <path d="M240 126V225H217L215 216L224 184L233 160Z" fill="#302451"/>
+      <path d="M240 186L228 203V224L240 216Z" fill="#49326c"/>
+  </g>
+  <path d="M31 54L75 38H187L218 62V166L195 186L152 206H35L24 184Z" fill="none" stroke="#b8dfeb" stroke-width="1.15" opacity=".73"/>
+  <path d="M30 72A92 92 0 0 0 17 137M185 34A105 105 0 0 1 228 84M225 158A109 109 0 0 1 185 198" stroke="#ba4f8f" stroke-width="2" fill="none"/>
+      <path d="M23 128L20 142L14 150L17 135Z M219 171L211 182L221 177L228 167Z" fill="#c767a4"/>
+      <path d="M0 204L22 203L39 211L65 211L84 220H145L170 210L204 204L240 182V202L212 218L176 221L155 230H46L21 222L0 222Z" fill="#594472"/>
+      <path d="M83 221H145L171 211L203 205L232 187L220 199L202 211L173 215L150 226H93Z" fill="#7e789d"/>
+      <!-- Petal folds open into the lower-left corner of the aperture. -->
+      <path d="M0 179L18 172L36 185L38 197L62 197L83 218L45 226H0Z" fill="#49305c"/>
+      <path d="M0 179L18 172L36 185L38 197L22 203L6 196Z" fill="#9c5986"/>
+      <path d="M18 172L36 185L38 197L23 190L16 192Z" fill="#c395b2"/>
+      <path d="M23 203L38 197H62L67 207L53 215L40 210L26 213Z" fill="#6b7298"/>
+      <path d="M38 197H62L67 207L51 204L44 210Z" fill="#9aaec1"/>
+      <path d="M61 215L73 209L85 216L78 223L65 224Z" fill="#ac779c"/>
+      <path fill="none" stroke-width="1.7" stroke-linecap="round" d="M0 46L33 30L65 17" stroke="#a8f5ff"/>
+      <path fill="none" stroke-width="1.7" stroke-linecap="round" d="M18 131Q16 111 23 92M223 163Q215 180 202 187" stroke="#ff91df"/>
+      <path fill="none" stroke-width="1.7" stroke-linecap="round" d="M47 205L61 202L76 216L91 221H105" stroke="#86dafa"/>
+      <path d="M36 204L47 200M71 215L78 217M230 96v22" stroke="#d6b8d3" fill="none" opacity=".62"/>
+  <ellipse mask="url(#outside-art)" cx="48" cy="16" rx="57" ry="22" fill="url(#glow-0)"/>
+  <ellipse mask="url(#outside-art)" cx="236" cy="98" rx="24" ry="51" fill="url(#glow-1)"/>
+  <ellipse mask="url(#outside-art)" cx="21" cy="190" rx="43" ry="32" fill="url(#glow-2)"/>
+  <ellipse mask="url(#outside-art)" cx="67" cy="215" rx="38" ry="15" fill="url(#glow-3)"/>
+  <path d="M0 224L18 236V327L47 360H0ZM240 218L223 233V324L193 360H240Z" fill="#35265d"/>
+    <path d="M0 325L21 346L47 360H26L0 342ZM240 321L216 344L193 360H211L240 335Z" fill="#b8dfeb" opacity=".57"/>
+    <path d="M12 240L22 230H213L228 245V329L207 353H31L12 334Z" fill="#151126" opacity=".65"/>
+    <path d="M18 241L29 232H210L222 244V328L204 349H35L18 330Z" fill="#f0e7f0"/>
+    <path d="M18 241L29 232H210L222 244V266H18Z" fill="#35265d"/>
+    <path d="M18 241L29 232H51L44 236H30L23 244V265H18Z" fill="#b8dfeb" opacity=".83"/>
+    <path d="M18 266H165L174 262H222V268H175L167 272H18Z" fill="#b8dfeb" opacity=".74"/>
+    <path d="M32 331L43 340H162L169 336H205M224 332L211 347" fill="none" stroke="#35265d" opacity=".43"/>
+  <rect width="240" height="360" mask="url(#outside-art)" filter="url(#paper-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>

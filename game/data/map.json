@@ -1,0 +1,638 @@
+{
+  "version": "0.3",
+  "boardId": "B1",
+  "boardName": "第七净化区 · 三环荒土",
+  "cols": 30,
+  "rows": 30,
+  "tile": 48,
+  "items": {
+    "wood": {
+      "name": "木材",
+      "value": 5,
+      "tier": "C"
+    },
+    "rations": {
+      "name": "口粮",
+      "value": 15,
+      "tier": "C"
+    },
+    "key": {
+      "name": "神秘钥匙",
+      "value": 100,
+      "tier": "A"
+    }
+  },
+  "chestTable": [
+    {
+      "name": "绷带",
+      "value": 45,
+      "tier": "C"
+    },
+    {
+      "name": "零散弹药",
+      "value": 35,
+      "tier": "C"
+    },
+    {
+      "name": "瓶装水",
+      "value": 25,
+      "tier": "C"
+    },
+    {
+      "name": "旧地图",
+      "value": 20,
+      "tier": "C"
+    }
+  ],
+  "eventEnemies": [
+    {
+      "id": "bandit",
+      "name": "截道拾荒者",
+      "hp": 3,
+      "atk": 3
+    }
+  ],
+  "randomEvents": [
+    {
+      "w": 3,
+      "coins": [
+        1,
+        3
+      ],
+      "text": "在瓦砾堆里捡到几枚旧世界硬币"
+    },
+    {
+      "w": 2,
+      "item": "chest",
+      "text": "翻到一批先行者遗留的物资"
+    },
+    {
+      "w": 2,
+      "nothing": true,
+      "text": "辐射风掠过荒原，什么也没发生"
+    },
+    {
+      "w": 1,
+      "coins": [
+        4,
+        6
+      ],
+      "text": "找到一只未撬过的保险柜！"
+    }
+  ],
+  "monsters": {
+    "infantry": {
+      "id": "infantry",
+      "name": "联邦巡防兵",
+      "atk": 4,
+      "hp": 4,
+      "behavior": "strike"
+    },
+    "archer": {
+      "id": "archer",
+      "name": "封锁线枪手",
+      "atk": 5,
+      "hp": 3,
+      "behavior": "volley"
+    },
+    "bandit": {
+      "id": "bandit",
+      "name": "截道拾荒者",
+      "atk": 3,
+      "hp": 3,
+      "behavior": "strike"
+    },
+    "cavalry": {
+      "id": "cavalry",
+      "name": "封锁线突击兵",
+      "atk": 5,
+      "hp": 6,
+      "behavior": "charge"
+    },
+    "orc_jav": {
+      "id": "orc_jav",
+      "name": "反抗组织掷弹兵",
+      "atk": 6,
+      "hp": 4,
+      "behavior": "volley"
+    },
+    "wolf_rider": {
+      "id": "wolf_rider",
+      "name": "裂颚匍行体",
+      "atk": 7,
+      "hp": 6,
+      "behavior": "charge"
+    },
+    "orc_axe": {
+      "id": "orc_axe",
+      "name": "板壳畸变体",
+      "atk": 4,
+      "hp": 7,
+      "behavior": "guard"
+    },
+    "fire_el": {
+      "id": "fire_el",
+      "name": "灼囊畸变体",
+      "atk": 10,
+      "hp": 7,
+      "behavior": "strike"
+    },
+    "water_el": {
+      "id": "water_el",
+      "name": "渗蚀畸变体",
+      "atk": 7,
+      "hp": 10,
+      "behavior": "guard"
+    },
+    "esper_crow": {
+      "id": "esper_crow",
+      "name": "白鸦",
+      "atk": 8,
+      "hp": 5,
+      "behavior": "volley"
+    },
+    "esper_candle": {
+      "id": "esper_candle",
+      "name": "烛火",
+      "atk": 9,
+      "hp": 6,
+      "behavior": "strike"
+    },
+    "grass_el": {
+      "id": "grass_el",
+      "name": "囊生畸变体",
+      "atk": 5,
+      "hp": 12,
+      "behavior": "curse"
+    },
+    "esper_silence": {
+      "id": "esper_silence",
+      "name": "静默",
+      "atk": 7,
+      "hp": 9,
+      "behavior": "curse"
+    },
+    "esper_echo": {
+      "id": "esper_echo",
+      "name": "回声",
+      "atk": 9,
+      "hp": 7,
+      "behavior": "volley"
+    },
+    "dragon": {
+      "id": "dragon",
+      "name": "封街巨躯",
+      "atk": 7,
+      "hp": 40,
+      "elite": true,
+      "behavior": "dragon"
+    },
+    "rager": {
+      "id": "rager",
+      "name": "暴怒者",
+      "atk": 2,
+      "hp": 5,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "allyDeathRage",
+      "desc": "一个友方角色死亡后，自身攻击力 +2。"
+    },
+    "deserter": {
+      "id": "deserter",
+      "name": "落难逃兵",
+      "atk": 3,
+      "hp": 7,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "allyDeathLoss",
+      "desc": "每有一个友方角色死亡，自身失去 2 点生命。"
+    },
+    "greedy_imp": {
+      "id": "greedy_imp",
+      "name": "拾能囊虫",
+      "atk": 4,
+      "hp": 5,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "deathEnergy",
+      "desc": "自身死亡后，为主人公回复 1 点能量。"
+    },
+    "swaggerer": {
+      "id": "swaggerer",
+      "name": "招摇过客",
+      "atk": 2,
+      "hp": 6,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "attackAura",
+      "desc": "其它所有友方单位攻击力 +2。"
+    },
+    "tin_mute": {
+      "id": "tin_mute",
+      "name": "覆板缄默者",
+      "atk": 4,
+      "hp": 9,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "damageCap",
+      "desc": "每次受到的伤害不超过 4 点；破甲与真实伤害无视此限制。",
+      "damageCap": 4
+    },
+    "heavy_hammer": {
+      "id": "heavy_hammer",
+      "name": "笨重锤手",
+      "atk": 8,
+      "hp": 8,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "evenAttack",
+      "desc": "仅偶数回合可以攻击。",
+      "evenAttack": true
+    },
+    "cultist": {
+      "id": "cultist",
+      "name": "封识信徒",
+      "atk": 6,
+      "hp": 6,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "blockPowerGain",
+      "desc": "存活期间，主人公无法获得攻击强化与法术强化。"
+    },
+    "fake_apothecary": {
+      "id": "fake_apothecary",
+      "name": "黑诊配药人",
+      "atk": 5,
+      "hp": 10,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "curseHeal",
+      "desc": "每次被附加诅咒时回复 2 点生命（受禁疗限制）。"
+    },
+    "camo_sniper": {
+      "id": "camo_sniper",
+      "name": "迷彩狙击手",
+      "atk": 7,
+      "hp": 4,
+      "elite": true,
+      "behavior": "strike",
+      "eliteSkill": "firstTurnStealth",
+      "desc": "第一回合具有潜行；其它友方角色均死亡时立即失去潜行。"
+    }
+  },
+  "encounters": [
+    {
+      "entries": [
+        {
+          "id": "bandit",
+          "size": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "infantry",
+          "size": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "archer",
+          "size": [
+            2,
+            3
+          ]
+        }
+      ],
+      "risk": "低",
+      "strategy": "试探：联邦巡防与反抗拾荒的零星交火，单体攻击为主，适合熟悉手牌与攒资源；拾荒者成群出没（2-3 只）"
+    },
+    {
+      "entries": [
+        {
+          "id": "infantry",
+          "size": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "archer",
+          "size": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "cavalry",
+          "size": [
+            2,
+            3
+          ]
+        }
+      ],
+      "risk": "中",
+      "strategy": "对峙：射手生命较低，机动兵更耐打；优先快速减员，或集中处理厚血目标。 每场固定 1 个本层精英，其余为普通怪，总数量沿原区间。",
+      "groups": [
+        {
+          "id": "l2-archer-cavalry",
+          "enemyIds": [
+            "archer",
+            "cavalry"
+          ],
+          "size": [
+            2,
+            2
+          ],
+          "strategy": "射手生命较低，机动兵更耐打；选择快速减员或集中处理厚血目标。"
+        }
+      ],
+      "guaranteedElite": [
+        "rager",
+        "deserter",
+        "greedy_imp"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "id": "wolf_rider",
+          "size": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "orc_axe",
+          "size": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "orc_jav",
+          "size": [
+            2,
+            3
+          ]
+        }
+      ],
+      "risk": "高",
+      "strategy": "异变：雪狼攻击凶猛，甲壳更耐打，掷弹兵生命较低；根据威胁与减员成本选择目标。 每场固定 1 个本层精英，其余为普通怪，总数量沿原区间。",
+      "guaranteedElite": [
+        "swaggerer",
+        "tin_mute",
+        "heavy_hammer"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "id": "water_el",
+          "size": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "fire_el",
+          "size": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "grass_el",
+          "size": [
+            1,
+            2
+          ]
+        }
+      ],
+      "risk": "极高",
+      "strategy": "核心区：腐蚀持续消耗、囊生畸变体厚血缠斗，随时准备战术取舍 每场固定 1 个本层精英，其余为普通怪，总数量沿原区间。",
+      "groups": [
+        {
+          "id": "l4-fire-grass",
+          "enemyIds": [
+            "fire_el",
+            "grass_el"
+          ],
+          "size": [
+            2,
+            2
+          ],
+          "strategy": "灼囊畸变体伤害更高，囊生畸变体更耐打；未被防住的攻击还会留下持续威胁。"
+        }
+      ],
+      "guaranteedElite": [
+        "cultist",
+        "fake_apothecary",
+        "camo_sniper"
+      ]
+    }
+  ],
+  "enemyPool": [
+    {
+      "id": "bandit",
+      "name": "截道拾荒者",
+      "hp": 3,
+      "atk": 3
+    }
+  ],
+  "chestKinds": {
+    "small": {
+      "name": "小型物资箱",
+      "icon": "[[icon:archive]]",
+      "cards": 1,
+      "coins": [
+        1,
+        1
+      ]
+    },
+    "medium": {
+      "name": "密封物资箱",
+      "icon": "[[icon:archive]]",
+      "pickFrom": 3,
+      "coins": [
+        1,
+        2
+      ]
+    },
+    "large": {
+      "name": "军用保险柜",
+      "icon": "[[icon:tools]]",
+      "cards": 3,
+      "coins": [
+        2,
+        3
+      ]
+    },
+    "boss": {
+      "name": "首脑保险柜",
+      "icon": "[[icon:medal]]",
+      "cards": 5,
+      "coins": null,
+      "coinCards": [
+        "金币",
+        "银币",
+        "铜币"
+      ]
+    }
+  },
+  "layerChests": [
+    {
+      "types": [
+        {
+          "k": "small",
+          "w": 7
+        },
+        {
+          "k": "medium",
+          "w": 3
+        }
+      ],
+      "count": [
+        {
+          "n": 1,
+          "w": 1
+        }
+      ]
+    },
+    {
+      "types": [
+        {
+          "k": "small",
+          "w": 4
+        },
+        {
+          "k": "medium",
+          "w": 4
+        },
+        {
+          "k": "large",
+          "w": 2
+        }
+      ],
+      "count": [
+        {
+          "n": 1,
+          "w": 1
+        }
+      ]
+    },
+    {
+      "types": [
+        {
+          "k": "medium",
+          "w": 7
+        },
+        {
+          "k": "large",
+          "w": 3
+        }
+      ],
+      "count": [
+        {
+          "n": 1,
+          "w": 7
+        },
+        {
+          "n": 2,
+          "w": 3
+        }
+      ]
+    },
+    {
+      "fixed": [
+        {
+          "k": "large",
+          "n": 1
+        },
+        {
+          "k": "medium",
+          "n": 1
+        }
+      ]
+    }
+  ],
+  "centerColor": "#4a3763",
+  "altar": {
+    "pos": [
+      3,
+      3
+    ],
+    "bosses": [
+      {
+        "id": "boss_general",
+        "name": "封控指挥官",
+        "hp": 50,
+        "atk": 5,
+        "cell": [
+          4,
+          3
+        ],
+        "icon": "将",
+        "affix": "grow",
+        "affixName": "军威",
+        "behavior": "general",
+        "affixDesc": "每个回合结束时攻击力 +2"
+      },
+      {
+        "id": "boss_orc",
+        "name": "囊巢母体",
+        "hp": 45,
+        "atk": 4,
+        "cell": [
+          4,
+          4
+        ],
+        "icon": "巢",
+        "affix": "frenzy",
+        "affixName": "狂乱",
+        "behavior": "orc_boss",
+        "affixDesc": "每回合攻击两次，每次附加 1 层流血或中毒"
+      },
+      {
+        "id": "boss_elem",
+        "name": "隔离区看守",
+        "hp": 48,
+        "atk": 8,
+        "cell": [
+          3,
+          4
+        ],
+        "icon": "障",
+        "affix": "aegis",
+        "affixName": "闭合隔膜",
+        "behavior": "element_boss",
+        "affixDesc": "偶数回合减免所有伤害（破甲可克制）"
+      },
+      {
+        "id": "boss_witness_pope", "name": "见证会教皇", "hp": 60, "atk": 1,
+        "cell": [4, 3], "icon": "证", "affix": "witness", "affixName": "苦难见证", "behavior": "witness_pope",
+        "affixDesc": "每次受到攻击伤害后攻击力 +1；每次受到法术伤害后回复 1 点生命（致死不回复，禁疗可阻止）。",
+        "desc": "盘踞实验室旧接待厅的见证会首领，把封城后的苦难称作见证。他吸收信众的异常反应，阻拦任何接近地下入口的人。每次受到攻击伤害后攻击力 +1；受到法术伤害后回复 1 点生命。"
+      },
+      {
+        "id": "boss_mutation_mother", "name": "畸变母体", "hp": 45, "atk": 6,
+        "cell": [4, 3], "icon": "孵", "affix": "brood", "affixName": "污染孵化", "behavior": "mutation_mother",
+        "affixDesc": "第 2、4、6 回合开始时，各召唤 1 个第二至第四层遭遇池中的随机怪物（含精英）。",
+        "desc": "检修通道中的感染者聚合体，裹住了失效的运送管线。它拖回街区中的感染者与武装人员，通道深处仍不断传来新的脚步声。第 2、4、6 回合开始时各召唤 1 个第二至第四层随机怪物。"
+      },
+      {
+        "id": "boss_mysterious_blocker", "name": "神秘拦路人", "hp": 55, "atk": 5,
+        "cell": [4, 3], "icon": "拦", "affix": "interdict", "affixName": "同受其咒", "behavior": "mysterious_blocker",
+        "affixDesc": "对战开始时，所有角色附加流血、中毒各 1 层，破甲、禁疗各 1 回合；每次攻击后随机清除自身 1 层诅咒。",
+        "desc": "守在实验室运货口的异常能力者，拒绝透露姓名和雇主。他将同一组伤痕施加给在场所有人，再从交锋中逐一剥离自己的诅咒。对战开始时所有角色获得流血、中毒各 1 层，破甲、禁疗各 1 回合；攻击后随机清除自身 1 层诅咒。"
+      },
+      {
+        "id": "boss_necromancer", "name": "死灵能力者", "hp": 75, "atk": 5,
+        "cell": [4, 3], "icon": "灵", "affix": "necrotic", "affixName": "死者回声", "behavior": "necromancer",
+        "affixDesc": "第 3、6、9 回合开始时，撕掉主人公牌库顶 2 张牌（本场移除，不触发消耗）；自身所有最终承伤永久依次变为 ×2、×4、×8。",
+        "desc": "停尸转运口的异常能力者，借死者残留的感知抹去对手尚未付诸行动的招式。每次引动回声，他自己的身体也更难承受现实中的伤害。第 3、6、9 回合开始时撕掉牌库顶 2 张牌，自身所有最终承伤永久依次变为 ×2、×4、×8。"
+      }
+    ]
+  }
+}

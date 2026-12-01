@@ -1,0 +1,1280 @@
+{
+  "version": 41,
+  "note": "实机卡库定版覆盖批次数据（同步自网页版实机卡库）。由 scripts/sync-cards-from-live.mjs 生成，勿手改；重跑该脚本整份重写。",
+  "changelog": [
+    "2026-12-01 实机卡库同步（v41）：覆盖 0 / 新增 0 / 退役名单 11 / 保留历史实机卡 73",
+    "2026-12-01 实机卡库同步（v40）：覆盖 0 / 新增 4 / 退役名单 9 / 保留历史实机卡 69",
+    "2026-11-05 实机卡库同步（v39）：覆盖 1 / 新增 0 / 退役名单 9 / 保留历史实机卡 68",
+    "2026-11-05 实机卡库同步（v38）：覆盖 8 / 新增 6 / 退役名单 9 / 保留历史实机卡 55",
+    "2026-10-10 实机卡库同步（v37）：覆盖 1 / 新增 0 / 退役名单 9 / 保留历史实机卡 56",
+    "2026-10-10 老板卡牌修正（v36）：毒爆1费；神秘召唤仅发现传说；员工通行证C传说；退役深海印记、魔法锅炉、急救合剂和重复员工通行证A合成材料，保留实际授予职业能力的通行证A。",
+    "2026-10-06 招式词条与银河之旅改版批次（v35）：银河之旅「你的所有武术均为 1 费」改「你的所有招式均为 1 费」——招式=武术+法术（terminology 定版口径）立为词条（term-tips 讲解 + descRich 高亮），实现侧 m9 rules 迁移 registerRule moveCost1（marker v2 + v1 旧版快照重放，m3 v3 先例）与 battle.engine 文本路径双旗标同落；desc 经 effect 解析兼容核对",
+    "2026-09-20 留言落实批次（v34）：迷之匣稀有度改史诗；魔法锅炉改为「注能(2)：随机获取3张卡牌」；员工通行证B改为随机获取1张传说卡且明确排除棱彩。",
+    "2026-09-20 快照防退回批次（v33）：补 tt6-goldhammer 整卡——09-19 老板留言批次定名「满电动力锤」落在 TABLETOP6，但 TABLETOP11 内联快照（09-09 冻结）播种在后将其压死且 sync 数组无此条目，实机始终显示旧名「矮人的帮助」；本版补条目令旧档重播纠正。同批 cards.js 侧 TT10/TT11 快照 30 行按定版对齐 + CC_RENAME/CC_DESC 对齐 + CC_RETIRE 移除封印肢体1-4（防各批次升版重播再度退回受缚之残影定版）",
+    "2026-09-20 禁咒补种批次（v32）：补 tt8-curse1~4 四张整卡——禁咒系列 09-16 随 v21 重做加入 cards.js 但从未进过 sync 数组，旧档播种库缺失且无补种机制，导致卡牌库搜不到；条目照 cards.js 定版（禁咒I 夺取攻击力 / II 冰冻 / III 中毒流血 / IV 沉默 1 回合，衍生法术 tokenOf tt8-hero-warlock）",
+    "2026-09-20 定名找回批次（v31）：补 tt8-hero-warlock 整卡覆盖——该卡此前的旧名「无极梦魇·血苑修罗」残留在旧档播种数据里且 sync 数组无此条目导致无法刷新，现按 2026-09-13 老板实机定名「禁术解放」整卡覆盖（cost 0/稀有/能力卡/牧师/无定横行）",
+    "2026-09-20 迭代评审批次（v30）：文案对齐实装口径整卡覆盖五张——圣盾半角句点改逗号+空格规范、骷髅王剑引号方向修正、银河之旅「招式」改「武术」（实现只降武术，正则已同步补分支）、星陨之力「火球术」改「火球」（现役卡名检索一致）、破甲重斩「。；」连用修正；desc 全部经 effect 解析兼容性核对（多轮评审终裁）",
+    "2026-09-19 老板拍板：同名双版「厉兵秣马」退役自建版 cc-prep，只留官方定版 tt7-ironcharge（本版只动 retire 名单，无覆盖批次）",
+    "2026-09-18 澄清批次（v26）：江湖救急回归本意「随机直接给3张临时卡牌」（撤销 v25 的「发现3张」措辞与面板流；回合开始消耗不变）",
+    "2026-09-18 留言落实批次（v25）：旋风斩 1→2 费；江湖救急「获取3张」改「发现3张」临时卡（发现面板逐张挑选，回合开始消耗）",
+    "2026-09-17 留言落实批次（v24）：火球稀有度改衍生（补 v23 缺失条目）；自然法杖/灵符稀有度改稀有；装备描述「限定技能」改「主动技能」（迷之匣同步）；删除灭魔之剑（tt3-dark-blade 整卡退役）",
+    "2026-09-16 实机反馈批次（v23）：火球改衍生稀有度且开局不再携带；删除桃（tt-peach 整卡退役）；修复 物资格路由/搜刮点只出资源卡/影蚀攻击还原/盗匪宝箱2个/江湖救急排除能力卡/整理界面全部带走+智能一键",
+    "2026-09-16 修正批次（v22）：深渊主宰·妲莉薇特改为 2 费可打出（旧日再临走打出结算：抽到6张/免疫诅咒/能量上限+1/法伤+1/可注能与必须注能招式均视为已注能/召唤4名无攻血封印肢体）；治愈回复 4→5 点生命；元素风暴删注能直接打出",
+    "2026-09-16 定版重做（v21）：邪渊主宰(tt8-hero-sealer)→受缚之残影——深海封印：开局洗入本牌+封印肢体1-4，5 张封印单卡无效果且无法打出，手牌集齐后破封化为深渊主宰·妲莉薇特（旧日再临）；封印肢体1-4 改为无效果封印单卡；新增 tt8-abyss-sovereign 深渊主宰·妲莉薇特（棱彩能力卡，化形形态）",
+    "2026-09-16 需求批次（v20）：破釜沉舟（2费稀有武术，末手触发2次；末手判定修正——背包砸击常驻令牌不计入手牌）+ 毒爆（2费史诗法术，毒伤引爆2次）",
+    "2026-09-16 需求批次（v19）：余烬爆裂（2费稀有法术，击杀再施放）+ 腐化之种（1费史诗法术，中毒死亡转移）；两句式均已实装战斗结算（battle.core 击杀连锁 + poisonLegacy 转移）",
+    "2026-09-13 删除恶魔之力 tt7-drunksong（同名双版收口只留 cc-demon，老板拍板）：从覆盖批次移入退役名单，版本 18 重播清旧档残卡；退役名单改为单调累积（脚本不再整份重写丢掉历史退役）",
+    "2026-09-13 实机卡库同步（v17）：覆盖 18 / 新增 9 / 退役 1",
+    "2026-09-12 实机卡库同步（v16）：覆盖 4 / 新增 0 / 退役 0",
+    "2026-09-12 充能火山(tt8-hero-descender)补 cls=降临者（常无欲专属）",
+    "2026-09-12 修复 v13 丢失的退役名单（tt-peach/tt6-timeskip 找回）；tt7-imitate=侠客（无专属）；邪渊主宰/充能火山改名入版",
+    "2026-09-12 修复 sync v12 整份重写丢失的历史覆盖批次：找回 26 张纯实机卡（cc-dual-wield, tt3eq-mistbox, cc-lava-blast, cc-double-boom, cc-cursed-blade, cc-chase-slash, cc-mana-surge, cc-rapid-fire, pet-egg, tt7-drunksong, tt7-ironcharge, cmtn79743r2n, cmtn7err0a7, tt-crystal, tt-key, tt-key-one, tt-keys-bunch, tt3-garnet-marble, tt3-savior-elixir, tt3sp-doom, tt6-mystery, tt6-systemsupply, tt8-hero-mage, tt8-hero-summoner, cmtn6ulm4boj, tt6-airdrop）+ tt7-imitate 补 cls=侠客（无专属）+ 邪渊主宰/充能火山改名同步",
+    "2026-09-12 实机卡库同步（v12）：覆盖 3 / 新增 0 / 退役 0",
+    "2026-09-10 需求批次（v10）：二刀流",
+    "2026-09-10 需求批次（v9）：迷之匣改版 + 桃",
+    "2026-09-10 需求批次（v8）：熔岩爆破 + 二次爆炸",
+    "2026-09-10 需求批次（v7）：诅咒之刃",
+    "2026-09-10 需求批次（v6）：追斩",
+    "2026-09-10 需求批次（v5）：法力奔涌",
+    "2026-09-10 需求批次（v4）：连续射击",
+    "2026-09-09 需求批次（v3）",
+    "2026-09-12：删除桃（与能量饮料重复，老板拍板），空投/商店改能量饮料口径；版本 11 重播清旧档残卡"
+  ],
+  "cards": [
+    {
+      "cost": 2,
+      "desc": "攻（+0），本回合每打出一张其他武术，费用-1。",
+      "dmg": 0,
+      "dmgType": "attack",
+      "id": "cc-chase-slash",
+      "name": "追斩",
+      "rarity": "稀有",
+      "type": "武术",
+      "value": 2
+    },
+    {
+      "cost": 2,
+      "desc": "攻（+3），附加手牌中的招式所具有的全部诅咒效果。",
+      "dmg": 3,
+      "dmgType": "attack",
+      "id": "cc-cursed-blade",
+      "name": "诅咒之刃",
+      "rarity": "稀有",
+      "type": "武术",
+      "value": 3
+    },
+    {
+      "cost": 1,
+      "desc": "对所有敌人造成 3 点法术伤害。",
+      "dmg": 3,
+      "dmgType": "spell",
+      "id": "cc-double-boom",
+      "name": "二次爆炸",
+      "rarity": "衍生",
+      "sellable": false,
+      "type": "法术",
+      "value": 0
+    },
+    {
+      "cost": 1,
+      "desc": "发现一张武术卡并额外获得1张复制。",
+      "id": "cc-dual-wield",
+      "name": "二刀流",
+      "rarity": "稀有",
+      "type": "武术",
+      "value": 2
+    },
+    {
+      "cost": 2,
+      "desc": "对全体敌人造成 2 点法术伤害；若击杀敌人，再施放一次。",
+      "dmg": 2,
+      "dmgType": "spell",
+      "id": "cc-ember-burst",
+      "name": "余烬爆裂",
+      "rarity": "稀有",
+      "type": "法术",
+      "value": 3
+    },
+    {
+      "cost": 2,
+      "desc": "攻（+3）；若本牌为最后一张手牌，效果触发 2 次。",
+      "dmg": 3,
+      "dmgType": "attack",
+      "id": "cc-last-stand",
+      "name": "破釜沉舟",
+      "rarity": "稀有",
+      "type": "武术",
+      "value": 3
+    },
+    {
+      "cost": 2,
+      "desc": "造成9点法术伤害，获得1张「二次爆炸」。",
+      "dmg": 9,
+      "dmgType": "spell",
+      "id": "cc-lava-blast",
+      "name": "熔岩爆破",
+      "rarity": "稀有",
+      "type": "法术",
+      "value": 4
+    },
+    {
+      "cost": 2,
+      "desc": "对随机敌人释放4个随机法术（这些随机法术默认已注能）。",
+      "dmg": 0,
+      "id": "cc-mana-surge",
+      "name": "法力奔涌",
+      "rarity": "传说",
+      "sellable": false,
+      "type": "法术",
+      "value": 5
+    },
+    {
+      "cost": 1,
+      "desc": "立即触发 2 次目标全部毒伤。",
+      "id": "cc-poison-burst",
+      "name": "毒爆",
+      "rarity": "史诗",
+      "type": "法术",
+      "value": 4
+    },
+    {
+      "cost": 1,
+      "desc": "本回合每打出一张其他招式，造成2点固定伤害（触发次数＝本回合已打出的招式数）。",
+      "dmg": 2,
+      "dmgType": "fixed",
+      "id": "cc-rapid-fire",
+      "name": "连续射击",
+      "rarity": "史诗",
+      "type": "武术",
+      "value": 3
+    },
+    {
+      "cost": 1,
+      "desc": "对 1 名敌人附加 2 层中毒；其死亡时，将中毒层数转移给另一名敌人。",
+      "id": "cc-rot-seed",
+      "name": "腐化之种",
+      "rarity": "史诗",
+      "type": "法术",
+      "value": 4
+    },
+    {
+      "cost": 2,
+      "desc": "发现一张传说卡。",
+      "dmg": 0,
+      "id": "cmtn125e1nk0",
+      "name": "神秘召唤",
+      "rarity": "史诗",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "self",
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "acquire",
+              "n": 1,
+              "pool": {
+                "kind": "传说"
+              },
+              "dest": "discover"
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "value": 4
+    },
+    {
+      "cls": "降临者",
+      "cost": 1,
+      "desc": "造成 5 点法术伤害；回合开始时，本牌伤害 +1。",
+      "dmg": 5,
+      "dmgType": "spell",
+      "id": "cmtn1lbhbqi4",
+      "name": "充能火球",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "enemy",
+            "area": false
+          },
+          "damageGrowthPerTurn": 1
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "damage",
+              "amountField": "dmg",
+              "target": "chosenEnemy"
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "本场战斗中，每次发现招式时，直接施放未选择的招式之一。",
+      "dmg": 0,
+      "id": "cmtn1r10xnl1",
+      "name": "黑暗形态",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "registerRule",
+              "rule": "discoveryCastUnchosen"
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 2
+    },
+    {
+      "cls": "侠客",
+      "cost": 0,
+      "desc": "随机获得3张临时卡牌，回合开始时将其消耗。",
+      "dmg": 0,
+      "id": "cmtn1wnhhym",
+      "name": "江湖救急-改",
+      "rarity": "职业",
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "随机获得 3 张卡牌。",
+      "dmg": 0,
+      "id": "cmtn28jv33wx",
+      "name": "搜索军用保险柜",
+      "rarity": "衍生",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "self",
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "acquire",
+              "n": 3,
+              "pool": {
+                "kind": "随机"
+              },
+              "dest": "hand"
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "攻击力4生命4，优先为主人承受伤害，自动攻击敌人",
+      "id": "cmtn6ulm4boj",
+      "name": "步兵",
+      "rarity": "衍生",
+      "sellable": false,
+      "type": "生物",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "回合开始时对所有敌方角色各施加一层随机诅咒，优先不重复。",
+      "dmg": 0,
+      "id": "cmtn79743r2n",
+      "name": "末日浩劫之门",
+      "rarity": "棱彩",
+      "sellable": false,
+      "type": "生物",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "armor": 5,
+      "cost": 0,
+      "desc": "回合开始时随机获取一项祝福，对全体友方施放，优先不重复。（获得潜行，持续 1 回合。获得 1 点攻击力。法伤 +1。减伤 1。获得 5 点护甲。净化。从这些中随机）",
+      "dmg": 0,
+      "id": "cmtn7err0a7",
+      "name": "天国之门",
+      "rarity": "棱彩",
+      "sellable": false,
+      "type": "生物",
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "本回合法伤 +1，抽 1 张牌。",
+      "dmg": 0,
+      "draw": 1,
+      "id": "neutral-temporary-circle",
+      "name": "临时法阵",
+      "rarity": "古朴",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": null,
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "blessing",
+              "key": "spellUp",
+              "stacks": 1,
+              "untilTurnEnd": true
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      },
+      "type": "法术",
+      "value": 2
+    },
+    {
+      "cost": 0,
+      "desc": "在仓库拆包。随机选择一个职业，获得该职业 3 张不同名的职业卡。",
+      "dmg": 0,
+      "id": "pack-career",
+      "name": "职业卡包",
+      "rarity": "职业",
+      "sellable": false,
+      "type": "资源",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "在仓库拆包。获得 5 张不同名的随机招式或装备，至少有 1 张传说卡。其余抽取中，稀有与史诗爆率翻倍。",
+      "dmg": 0,
+      "id": "pack-legendary",
+      "name": "传说卡包",
+      "rarity": "传说",
+      "sellable": false,
+      "type": "资源",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "在仓库拆包。获得 3 张不同名的随机招式或装备。",
+      "dmg": 0,
+      "id": "pack-normal",
+      "name": "普通卡包",
+      "rarity": "稀有",
+      "sellable": false,
+      "type": "资源",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "在仓库拆包。获得 5 张不同名的随机招式或装备，至少有 1 张装备。",
+      "dmg": 0,
+      "id": "pack-thick",
+      "name": "加厚卡包",
+      "rarity": "史诗",
+      "sellable": false,
+      "type": "资源",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "可以孵化宠物。",
+      "dmg": 0,
+      "id": "pet-egg",
+      "name": "宠物蛋",
+      "rarity": "传说",
+      "sellable": false,
+      "type": "资源",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "在背包中才能使用，可以复原最多 3 张卡牌。",
+      "dmg": 0,
+      "id": "tt-crystal",
+      "name": "能源结晶",
+      "rarity": "史诗",
+      "sellable": false,
+      "type": "道具",
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "解锁大门。",
+      "dmg": 0,
+      "id": "tt-key",
+      "name": "一把钥匙",
+      "rarity": "古朴",
+      "sellable": false,
+      "type": "资源",
+      "value": 2
+    },
+    {
+      "cost": 0,
+      "desc": "钥匙 ×3。",
+      "dmg": 0,
+      "id": "tt-key-one",
+      "name": "三把钥匙",
+      "rarity": "史诗",
+      "sellable": false,
+      "type": "资源",
+      "value": 6
+    },
+    {
+      "cost": 0,
+      "desc": "钥匙 ×2。",
+      "dmg": 0,
+      "id": "tt-keys-bunch",
+      "name": "两把钥匙",
+      "rarity": "稀有",
+      "sellable": false,
+      "type": "资源",
+      "value": 4
+    },
+    {
+      "cost": 0,
+      "desc": "随机获取 1 张传说卡（不含棱彩卡）。",
+      "dmg": 0,
+      "id": "tt-token-gold",
+      "name": "员工通行证B",
+      "rarity": "史诗",
+      "type": "道具",
+      "value": 4
+    },
+    {
+      "cost": 4,
+      "desc": "抽 2 张牌，并回复你的全部能量；消耗牌堆中每有 1 张法术牌，本牌费用减少 1 点。",
+      "draw": 2,
+      "id": "tt12-backupcell",
+      "name": "后备能源",
+      "rarity": "史诗",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": null,
+            "area": false
+          },
+          "costModifiers": [
+            {
+              "kind": "consumedSpellDiscount",
+              "amount": 1
+            }
+          ]
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "draw",
+              "amountField": "draw"
+            },
+            {
+              "op": "refillEnergy"
+            }
+          ]
+        }
+      },
+      "type": "法术"
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "注能（2）：抽 3 张牌；本回合，你免疫所有伤害和诅咒效果。",
+      "draw": 3,
+      "id": "tt12-felguard",
+      "infuse": 2,
+      "name": "邪能护体",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "self",
+            "area": false
+          },
+          "requirements": [
+            {
+              "kind": "infused"
+            }
+          ]
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "draw",
+              "amount": 3,
+              "when": {
+                "infused": true
+              }
+            },
+            {
+              "op": "blessing",
+              "key": "immune",
+              "duration": 1,
+              "when": {
+                "infused": true
+              }
+            },
+            {
+              "op": "registerRule",
+              "rule": "playerCurseImmune",
+              "duration": 1,
+              "when": {
+                "infused": true
+              }
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "armor": 3,
+      "cost": 1,
+      "desc": "攻（-1），+3 甲。",
+      "dmg": -1,
+      "dmgType": "attack",
+      "id": "tt2-forestarrow",
+      "name": "回音箭",
+      "rarity": "古朴",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "enemy",
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "damage",
+              "amountField": "dmg",
+              "target": "chosenEnemy"
+            },
+            {
+              "op": "armor",
+              "amount": 3
+            }
+          ]
+        }
+      },
+      "type": "武术",
+      "value": 2
+    },
+    {
+      "cost": 1,
+      "desc": "造成 4 点法术伤害。",
+      "dmg": 4,
+      "dmgType": "spell",
+      "id": "tt3-fireball",
+      "name": "火球",
+      "rarity": "衍生",
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 1
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "对全体敌人各施放 1 次「火球」；每击杀 1 名敌人，随机获得 1 张火球类招式。",
+      "dmg": 4,
+      "dmgType": "spell",
+      "id": "tt3-flame-storm",
+      "name": "风暴火球",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "enemy",
+            "area": true
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "execute",
+              "what": "fireball",
+              "count": 1,
+              "target": "allEnemies",
+              "rewardFireballOnKill": true
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "漂亮的小玩意，可出售。",
+      "dmg": 0,
+      "id": "tt3-garnet-marble",
+      "name": "石榴弹珠",
+      "rarity": "古朴",
+      "sellable": true,
+      "type": "资源",
+      "value": 4
+    },
+    {
+      "armor": 6,
+      "cls": "牧师",
+      "cost": 1,
+      "desc": "获得 6 点护甲；若你此时护甲为 0，本牌变为 0 费。",
+      "dmg": 0,
+      "id": "tt3-holy-shield",
+      "name": "圣盾",
+      "rarity": "职业",
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cost": 1,
+      "desc": "回复 6 点生命，净化自身。",
+      "dmg": 0,
+      "heal": 6,
+      "id": "tt3-holy-water",
+      "name": "治愈",
+      "rarity": "古朴",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "self",
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "heal",
+              "amountField": "heal"
+            },
+            {
+              "op": "cleanse",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "type": "法术",
+      "value": 2
+    },
+    {
+      "cost": 0,
+      "desc": "对战开始时，你的所有「初始攻击」化为 1 张不朽斩。",
+      "dmg": 0,
+      "id": "tt3-immortal-blade",
+      "name": "骷髅王剑",
+      "rarity": "传说",
+      "type": "装备",
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "回复 99 点生命。",
+      "dmg": 0,
+      "heal": 99,
+      "id": "tt3-savior-elixir",
+      "name": "斗神酒",
+      "rarity": "传说",
+      "sellable": false,
+      "type": "道具",
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "主动技能：发现两张随机招式，交换其费用。",
+      "dmg": 0,
+      "id": "tt3eq-mistbox",
+      "name": "迷之匣",
+      "rarity": "史诗",
+      "sellable": false,
+      "type": "装备",
+      "value": 2
+    },
+    {
+      "cost": 0,
+      "desc": "消灭 2 名 攻击力5点及以下小怪",
+      "dmg": 0,
+      "id": "tt3sp-doom",
+      "name": "TNT",
+      "rarity": "史诗",
+      "sellable": false,
+      "type": "道具",
+      "value": 4
+    },
+    {
+      "cost": 0,
+      "desc": "发现 1 张传说卡。",
+      "dmg": 0,
+      "id": "tt4-shine-token",
+      "name": "员工通行证C",
+      "rarity": "传说",
+      "type": "道具",
+      "value": 4
+    },
+    {
+      "cost": 2,
+      "desc": "本场对战中，你的所有招式均为 1 费。",
+      "dmg": 0,
+      "id": "tt5-galaxy-voyage",
+      "name": "银河之旅",
+      "rarity": "传说",
+      "type": "法术",
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "获得卡牌「闪金之锤」。",
+      "id": "tt6-goldhammer",
+      "name": "满电动力锤",
+      "rarity": "衍生",
+      "sellable": false,
+      "type": "事件",
+      "unrandom": true,
+      "value": 0
+    },
+    {
+      "cost": 0,
+      "desc": "获得员工通行证A碎片，+2 币。",
+      "dmg": 0,
+      "id": "tt6-mystery",
+      "name": "神秘补给",
+      "rarity": "衍生",
+      "type": "事件",
+      "unrandom": true
+    },
+    {
+      "cost": 0,
+      "desc": "获得员工通行证A碎片，木材 ×1。",
+      "dmg": 0,
+      "id": "tt6-systemsupply",
+      "name": "系统补给",
+      "rarity": "衍生",
+      "type": "事件",
+      "unrandom": true
+    },
+    {
+      "armor": 4,
+      "cls": "战士",
+      "cost": 2,
+      "desc": "攻5，附加破甲，持续 2 回合；击杀敌人时 +4 甲。",
+      "dmg": 5,
+      "dmgType": "attack",
+      "id": "tt7-demonbreaker",
+      "name": "破甲重斩",
+      "rarity": "职业",
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "法师",
+      "cost": 1,
+      "desc": "下一张法术施放 2 次。",
+      "dmg": 0,
+      "id": "tt7-elementstorm",
+      "name": "元素风暴",
+      "rarity": "职业",
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "armor": 12,
+      "cls": "战士",
+      "cost": 2,
+      "desc": "+12 甲，抽 2 张牌。",
+      "dmg": 0,
+      "draw": 2,
+      "id": "tt7-ironcharge",
+      "name": "厉兵秣马",
+      "rarity": "职业",
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "注能（2）：向随机敌人施放 4 次「火球」。",
+      "dmg": 0,
+      "id": "tt7-meteorstrong",
+      "infuse": 2,
+      "name": "星陨之力",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": null,
+            "area": false
+          },
+          "requirements": [
+            {
+              "kind": "infused"
+            }
+          ]
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "execute",
+              "what": "fireball",
+              "count": 4,
+              "target": "randomEnemy",
+              "when": {
+                "infused": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "主动技能：选择 1 张卡牌，下回合将其变为 0 费。",
+      "dmg": 0,
+      "id": "tt7-naturestaff",
+      "name": "自然法杖",
+      "rarity": "稀有",
+      "sellable": false,
+      "type": "装备",
+      "value": 3
+    },
+    {
+      "cost": 0,
+      "desc": "对战开始时，额外抽 2 张牌。",
+      "dmg": 0,
+      "draw": 2,
+      "id": "tt7-talisman",
+      "name": "灵符",
+      "rarity": "稀有",
+      "sellable": false,
+      "type": "装备",
+      "value": 3
+    },
+    {
+      "cls": "战士",
+      "cost": 2,
+      "desc": "攻（+1），目标为敌方全体。",
+      "dmg": 1,
+      "dmgType": "attack",
+      "id": "tt7-whirlwind",
+      "name": "旋风斩",
+      "rarity": "职业",
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "旧日再临：抽牌直到有 6 张手牌；免疫诅咒，能量上限 +1，法伤 +1，所有可注能与必须注能的招式均视为已注能；召唤 4 名封印肢体。",
+      "hero": true,
+      "id": "tt8-abyss-sovereign",
+      "name": "深渊主宰·妲莉薇特",
+      "rarity": "棱彩",
+      "sellable": false,
+      "type": "能力卡",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "牧师",
+      "cost": 0,
+      "desc": "抽到时施放：夺取 1 点攻击力。",
+      "id": "tt8-curse1",
+      "name": "禁咒I",
+      "rarity": "衍生",
+      "tokenOf": "tt8-hero-warlock",
+      "type": "法术",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cls": "牧师",
+      "cost": 0,
+      "desc": "抽到时施放：冰冻。",
+      "id": "tt8-curse2",
+      "name": "禁咒II",
+      "rarity": "衍生",
+      "tokenOf": "tt8-hero-warlock",
+      "type": "法术",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cls": "牧师",
+      "cost": 0,
+      "desc": "抽到时施放：中毒，流血。",
+      "id": "tt8-curse3",
+      "name": "禁咒III",
+      "rarity": "衍生",
+      "tokenOf": "tt8-hero-warlock",
+      "type": "法术",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cls": "牧师",
+      "cost": 0,
+      "desc": "抽到时施放：沉默 1 回合。",
+      "id": "tt8-curse4",
+      "name": "禁咒IV",
+      "rarity": "衍生",
+      "tokenOf": "tt8-hero-warlock",
+      "type": "法术",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+      "id": "tt8-curseimmune",
+      "name": "封印肢体1",
+      "rarity": "棱彩",
+      "sellable": false,
+      "tokenOf": "tt8-hero-sealer",
+      "type": "生物",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cost": 0,
+      "desc": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+      "id": "tt8-energycap",
+      "name": "封印肢体2",
+      "rarity": "棱彩",
+      "sellable": false,
+      "tokenOf": "tt8-hero-sealer",
+      "type": "生物",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cost": 0,
+      "desc": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+      "id": "tt8-healplus",
+      "name": "封印肢体4",
+      "rarity": "棱彩",
+      "sellable": false,
+      "tokenOf": "tt8-hero-sealer",
+      "type": "生物",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "寂灭苍穹：法伤 +1，本局对战中，每消耗 1 张卡牌，施放 1 次‘火球’。",
+      "hero": true,
+      "id": "tt8-hero-descender",
+      "name": "充能火山",
+      "rarity": "古朴",
+      "sellable": false,
+      "type": "能力卡",
+      "value": 8
+    },
+    {
+      "cls": "法师",
+      "cost": 2,
+      "desc": "万法乾坤：法伤 +1，回合开始时发现 1 张卡牌。",
+      "dmg": 0,
+      "hero": true,
+      "id": "tt8-hero-mage",
+      "name": "博览者的狂语",
+      "rarity": "稀有",
+      "sellable": false,
+      "type": "能力卡",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "降临者",
+      "cost": 2,
+      "desc": "深海封印：对战开始时，将本牌与四张「封印肢体」洗入牌库；手牌中集齐这 5 张封印之牌后破除封印，化为深渊主宰·妲莉薇特。无法打出。",
+      "hero": true,
+      "id": "tt8-hero-sealer",
+      "name": "受缚之残影",
+      "rarity": "棱彩",
+      "sellable": false,
+      "type": "能力卡",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "法师",
+      "cost": 2,
+      "desc": "元素潮汐：抉择：打开‘末日浩劫之门’或者‘天国之门’。两回合后，开启未选择的那扇‘门’",
+      "dmg": 0,
+      "hero": true,
+      "id": "tt8-hero-summoner",
+      "name": "花开两面",
+      "rarity": "棱彩",
+      "sellable": false,
+      "type": "能力卡",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "牧师",
+      "cost": 0,
+      "desc": "无定横行：将四张禁咒洗入牌库，然后抽 2 张牌。",
+      "hero": true,
+      "id": "tt8-hero-warlock",
+      "name": "禁术解放",
+      "rarity": "稀有",
+      "type": "能力卡",
+      "unrandom": true,
+      "value": 5
+    },
+    {
+      "cost": 0,
+      "desc": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+      "id": "tt8-nofocus",
+      "name": "封印肢体3",
+      "rarity": "棱彩",
+      "sellable": false,
+      "tokenOf": "tt8-hero-sealer",
+      "type": "生物",
+      "unrandom": true,
+      "value": 8
+    },
+    {
+      "cls": "侠客",
+      "cost": 1,
+      "desc": "造成（你的攻击力 - 1）点攻击伤害；若击杀目标，你获得 1 回合潜行。",
+      "dmg": -1,
+      "dmgType": "attack",
+      "id": "wu-invisible-kill",
+      "name": "千里不留行",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "enemy",
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "damage",
+              "amountField": "dmg",
+              "target": "chosenEnemy",
+              "onKill": {
+                "stealth": 1
+              }
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "侠客",
+      "cost": 1,
+      "desc": "抽 2 张武术牌；处于潜行时，本牌费用为 0。",
+      "draw": 2,
+      "id": "wu-listen-wind",
+      "name": "听风",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": null,
+            "area": false
+          },
+          "costModifiers": [
+            {
+              "kind": "stealthFree"
+            }
+          ]
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "draw",
+              "amount": 2,
+              "filter": {
+                "type": "武术"
+              }
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "侠客",
+      "cost": 2,
+      "desc": "造成（你的攻击力 + 3）点攻击伤害；本回合每有 1 名敌人死亡，本牌费用减少 1 点。",
+      "dmg": 3,
+      "dmgType": "attack",
+      "id": "wu-unspent-sword-intent",
+      "name": "剑意未销",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": "enemy",
+            "area": false
+          },
+          "costModifiers": [
+            {
+              "kind": "enemyDeathsThisTurnDiscount",
+              "amount": 1
+            }
+          ]
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "damage",
+              "amountField": "dmg",
+              "target": "chosenEnemy"
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "武术",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "侠客",
+      "cost": 0,
+      "desc": "主动技能：所有角色获得 1 回合潜行。每场战斗限用 1 次。",
+      "id": "wu-yellow-sand-cloak",
+      "name": "黄沙斗篷",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "equip": {
+          "onEquip": [],
+          "skill": {
+            "oncePerBattle": true,
+            "ops": [
+              {
+                "op": "blessing",
+                "key": "stealth",
+                "stacks": 1,
+                "target": "allCharacters"
+              }
+            ]
+          }
+        },
+        "triggers": {}
+      },
+      "sellable": false,
+      "type": "装备",
+      "unrandom": true,
+      "value": 3
+    },
+    {
+      "cls": "降临者",
+      "cost": 1,
+      "desc": "发现 1 张法术；每有 1 点法伤加成，额外重复 1 次。",
+      "dmg": 0,
+      "id": "wuyu-devouring-flame",
+      "name": "连营噬焰",
+      "rarity": "职业",
+      "rules": {
+        "version": 1,
+        "battle": {
+          "target": {
+            "side": null,
+            "area": false
+          }
+        },
+        "triggers": {
+          "onPlay": [
+            {
+              "op": "discover",
+              "count": 1,
+              "pool": {
+                "kind": "法术"
+              },
+              "extraPerSpellPower": 1
+            }
+          ]
+        }
+      },
+      "sellable": false,
+      "type": "法术",
+      "unrandom": true,
+      "value": 3
+    }
+  ],
+  "retire": [
+    "tt-econpack",
+    "cmtmvq6ss84l",
+    "tt6-timeskip",
+    "tt7-drunksong",
+    "tt-peach",
+    "tt3-dark-blade",
+    "cc-prep",
+    "tt3-deep-seal",
+    "tt3eq-boiler",
+    "tt-medneedle",
+    "tt-token-color"
+  ]
+}

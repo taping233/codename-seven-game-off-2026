@@ -1,0 +1,73 @@
+/* The open locker marks discovery. The inventory records received and pending loot. */
+body #overlay#overlay#overlay .room-reward.reward-replica.exploration-loot {
+  display: grid;
+  grid-template-columns: minmax(250px,28%) minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) auto;
+  gap: 0 26px;
+  padding: 24px 30px;
+  background: #293743;
+  color: #f2e4cc;
+  &::before { display: none; }
+  & .exploration-manifest { grid-area: 1/1/4/2; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: #e3d5b6; color: #30444a; border-bottom: 4px solid #aa7c50; }
+  & .exploration-vessel { flex: 1 0 230px; min-height: 230px; background: url('../assets/ui/planar-fables/loot-open-supply-locker.webp') center/contain no-repeat #e9ddc2; }
+  & .exploration-manifest-copy { flex: none; padding: 18px 22px; }
+  & .exploration-manifest-copy > span { color: #765e46; font-size: 18px; }
+  & .exploration-manifest h2 { margin: 7px 0 12px; font: 700 34px/1.2 var(--planar-serif); color: #30444a; }
+  & .exploration-manifest p { margin: 0; font-size: 20px; line-height: 1.5; color: #536055; }
+  & .exploration-manifest dl { display: grid; gap: 0; margin: 18px 0 0; }
+  & .exploration-manifest dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #ad9b79; font-size: 20px; }
+  & .exploration-manifest dd { margin: 0; color: #314f49; font-weight: 700; font-variant-numeric: tabular-nums; }
+  & > .reward-head { grid-area: 1/2; justify-content: start; text-align: left; padding: 8px 0 17px; background: none; border: 0; }
+  & .reward-head h3 { color: #f3e5c9; font: 700 36px/1.25 var(--planar-serif); letter-spacing: 0; text-shadow: none; }
+  & .reward-source, & .reward-rule { color: #d2cbb6; font-size: 20px; }
+  & > .reward-main { grid-area: 2/2; min-width: 0; min-height: 0; }
+  & .reward-stage { padding: 6px 8px 16px; background: #22313b; scrollbar-color: #b09d7c transparent; }
+  & .reward-objects { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,300px)); justify-content: center; align-items: start; align-content: start; gap: 26px 22px; min-height: 0; padding: 15px 10px; }
+  & .reward-unit { flex: none; width: 100%; gap: 13px; padding: 0 0 14px; background: #344955; border-bottom: 3px solid #a08a64; border-radius: 0; }
+  & .reward-unit .reward-card { width: 100%; min-width: 0; max-width: 300px; }
+  & .reward-claim { max-width: calc(100% - 20px); background: #e0d5b8; color: #2e4b48; border: 1px solid #abb696; border-radius: 0; backdrop-filter: none; }
+  & .reward-claim:disabled { color: #d4c9b3; background: #505b57; opacity: 1; }
+  & .reward-view-label { color: #f4e8d1; background: #2a3941; border-radius: 0; }
+  & .reward-unit.got { border-bottom-color: #a0ba8a; background: #34493c; }
+  & .reward-unit.dropped { border-bottom-color: #8b7d6e; background: #413c3b; }
+  & .reward-unit-state { color: #e2edc8; font-size: 21px; }
+  & .reward-group-heading { grid-column: 1/-1; justify-content: space-between; padding: 12px; background: #dfd4b7; color: #3b514b; border: 0; margin: 0; font-size: 22px; }
+  & .reward-group-heading > span { color: #5e694f; }
+  & .reward-unit[data-reward-category="bonus"] { width: 100%; padding: 0 0 14px; background: #36483e; border: 0; border-bottom: 3px solid #a0ba8a; }
+  & .reward-unit[data-reward-category="bonus"] .reward-card { width: 100%; min-width: 0; max-width: 300px; }
+  & .reward-unit.reward-coin-unit { grid-column: 1/-1; width: 100%; padding: 13px; box-sizing: border-box; border: 1px solid #9b926f; background: #3c4841; }
+  & .reward-coin-amount { font-size: 34px; color: #f0d395; }
+  & > .reward-foot.room-footer { grid-area: 3/2; padding: 16px 0 0; background: none; border-top: 2px solid #b0966d; }
+  & .reward-footer-info { color: #e5d9be; }
+  & .reward-capacity-note { color: #ffdab4; }
+  & :is(.reward-bag,.reward-exit,.reward-secondary-options) { border-radius: 0; color: #efe3c9; background: #40535b; backdrop-filter: none; }
+  & .reward-notice { padding: 10px 14px; color: #efe1c7; background: #35444b; }
+}
+body #overlay#overlay#overlay .exploration-loot-receipt .exploration-vessel { background-image: url('../assets/ui/planar-fables/loot-p03.webp'); }
+body #overlay#overlay#overlay .event-scene.sc-pickup:has(.exploration-search,.exploration-find) {
+  background-image: none !important;
+  background-color: #29343d;
+  &::before { background: none; }
+  & > .node-panel { grid-template-columns: minmax(0,55fr) minmax(0,45fr); gap: 34px; padding: 75px 42px 35px; }
+  & > .node-panel::before { clip-path: none; background: url('../assets/ui/planar-fables/loot-p03.webp') left center/54% auto no-repeat,#29343d; }
+  &:has(.exploration-find) > .node-panel::before { background-image: url('../assets/ui/planar-fables/loot-open-supply-locker.webp'); }
+  & .event-story { align-self: start; margin: 0; max-height: 27%; padding: 16px 22px; border: 0; background: #29343de8; }
+  & .event-story > .pg-head h2 { color: #f0debf; font: 700 36px/1.2 var(--planar-serif); }
+  & .event-narrative { color: #e6d9c1; font-size: 21px; }
+  & .event-decisions { align-self: stretch; margin: 0; padding: 0; max-height: 100%; border: 0; background: none; box-shadow: none; }
+  & :is(.exploration-search,.exploration-find) { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 18px; min-height: 380px; box-sizing: border-box; padding: 35px; background: #e3d6b8; border: 0; border-bottom: 5px solid #9b7653; color: #30434b; box-shadow: none; }
+  & .exploration-stage-label { font-size: 20px; color: #735c43; letter-spacing: .08em; }
+  & .exploration-search h3 { margin: 0; color: #314c50; font: 700 36px/1.3 var(--planar-serif); }
+  & .exploration-search .ps-lantern { color: #506c66; align-self: start; }
+  & .exploration-search .ps-tip { color: #5e6656; font-size: 22px; letter-spacing: 0; }
+  & .exploration-search .ps-ground { height: 10px; background: #aaa88b; }
+  & .exploration-search .ps-ground i { background: #496f73; }
+  & .exploration-find .gain-big { max-width: 100%; padding: 8px 0 20px; color: #314f50; border-bottom: 1px solid #a79470; font: 700 54px/1.15 var(--planar-serif); }
+  & .exploration-find .ov-note { max-width: 100%; color: #5e604e; font-size: 21px; }
+  & .exploration-find :is([data-act="pickupGo"],[data-act="pickupRetry"]) { width: 100%; margin-top: auto; background: #345963; }
+  & .exploration-find .evt-opt b { color: #f4e8cd; font-size: 24px; }
+}
+.reward-completion-receipt.exploration-receipt { display: grid; gap: 6px; max-width: min(520px,70vw); padding: 18px 24px; border: 1px solid #aabd9a; border-left: 5px solid #bad295; border-radius: 0; background: #dfd9bb; color: #304936; text-align: left; }
+.exploration-receipt strong { font-size: 26px; }
+.exploration-receipt > span { font-size: 19px; }
+.exploration-receipt p { margin: 0; font-size: 20px; overflow-wrap: anywhere; }

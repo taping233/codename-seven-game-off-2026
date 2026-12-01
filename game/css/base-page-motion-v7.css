@@ -1,0 +1,78 @@
+/* 基地外壳保持静止，首页路牌在进场遮罩揭开后依次落位。 */
+body #overlay#overlay#overlay#overlay > .card.page:has(#hubMain.base-frame-v7),
+body #overlay#overlay#overlay#overlay #ovBody:has(> #hubMain.base-frame-v7),
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 :is(.hub-body,.hub-page),
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .hub-page > * {
+  animation:none!important;
+  transform:none!important;
+  translate:none!important;
+  scale:none!important;
+  transition:none!important;
+}
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .base-home-v7,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .hub-page:has(> .base-home-v7),
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .base-room-art,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .base-room-art img,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .base-room-art::before,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .base-room-art::after,
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7:has(.base-home-v7) :is(.hub-head,.camp-brand,.hub-slot-label,.hub-res,.hub-tab) {
+  animation: none !important;
+}
+#overlay#overlay #hubMain.base-frame-v7{
+
+& .base-room-art,
+& .base-room-art img {
+  transition: none;
+}
+
+& .base-home-v7[data-base-motion-pending="1"] :is(
+  .road-hub-deck, .base-home-preparation, .base-home-affairs
+) {
+  visibility: hidden;
+}
+
+&:has(.base-home-v7[data-base-motion-pending="1"]) :is(.hub-head,.base-navigation-v7) { visibility:hidden; }
+
+& .base-home-v7 :is( .base-home-utility button, .base-home-launch button
+) {
+  transition-property: transform, color, background-color, border-color;
+  transition-duration: var(--motion-fast-exit, 110ms);
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+& .base-home-v7 :is( .base-home-utility button, .base-home-launch button
+):active:not(:disabled) {
+  transform: translateY(1px);
+}}
+body.reduce-motion #overlay#overlay #hubMain.base-frame-v7{
+
+& .base-home-v7 :is( .base-home-utility button, .base-home-launch button
+) {
+  transition: none;
+  transform: none;
+}
+
+& .base-home-v7[data-base-motion-pending="1"] :is(
+  .road-hub-deck, .base-home-preparation, .base-home-affairs
+) {
+  visibility: visible;
+}
+
+&:has(.base-home-v7[data-base-motion-pending="1"]) :is(.hub-head,.base-navigation-v7) { visibility:visible; }}
+
+@media (prefers-reduced-motion: reduce) {
+#overlay#overlay #hubMain.base-frame-v7{
+  &:has(.base-home-v7[data-base-motion-pending="1"]) :is(.hub-head,.base-navigation-v7) { visibility:visible; }
+  & .base-home-v7[data-base-motion-pending="1"] :is(
+    .road-hub-deck, .base-home-preparation, .base-home-affairs
+  ) {
+    visibility: visible;
+  }
+  & .base-home-v7 :is( .base-home-utility button, .base-home-launch button
+  ) {
+    transition: none;
+    transform: none;
+  }}
+}
+

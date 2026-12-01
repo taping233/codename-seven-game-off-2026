@@ -1,0 +1,249 @@
+/* ══ 背包 v2 玻璃界面（2026-10-15 WF-bag-redesign-1015 实装，老板拍板绝区零方向）══
+   景深背景 + 玻璃拟态：左栏分区钮 / 轻量格子（真实卡面+物资图标+数量+稀有度晕染）/ 独立卡牌详情。
+   拖拽浮影与落点高亮的基础样式仍在 scenes.css（.bag-ghost/.bag-slot.dragging/.bag-slot.drop-here）。 */
+/* 壳使用 1920×1080 布局坐标，交给 html 的统一 zoom 缩放一次。
+   vw/vh 是浏览器显示尺寸，在 zoom 内再次使用会把整页缩到左上角。 */
+body #overlay.bag-full { padding: 0; display: block; }
+body #overlay .card.bag-page{
+& {
+  width: var(--game-layout-width, 100%); max-width: var(--game-layout-width, 100%);
+  height: var(--game-layout-height, 100%); max-height: var(--game-layout-height, 100%);
+  margin: 0; border: 0; border-radius: 0; padding: 0; box-shadow: none;
+  transform: none !important; translate: none; scale: none;
+}
+& #ovBody { width: 100%; height: 100%; max-height: none; overflow: hidden; }
+& .bag-view.bag-v2 {
+  position: relative; overflow: hidden; height: 100%; width: 100%; box-sizing: border-box;
+  max-width: none; margin: 0; padding: 0;
+  background: #0b1017; color: #f2f4f6; font-size: 22px; text-align: left;
+}}
+body #overlay .card.bag-page .bag-v2{
+& .bag-bg {
+  position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+  object-fit: cover; filter: blur(22px) brightness(.5) saturate(1.25); z-index: 0; pointer-events: none;
+}
+& .bag-shell {
+  position: relative; z-index: 1; height: 100%; min-height: 0; box-sizing: border-box;
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 28px 34px;
+}
+& .bag-rail,
+& .bag-board,
+& .bag-detail {
+  background: rgba(14, 18, 26, .52); backdrop-filter: blur(26px) saturate(1.35);
+  -webkit-backdrop-filter: blur(26px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, .10); border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .32);
+}
+/* 退出键已在左栏内，随分区沿同一中线排布；不再预留悬浮按钮的顶部空洞。 */
+& .bag-rail { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px 10px; box-sizing: border-box; }
+& .bag-rz {
+  position: relative; width: 84px; height: 88px; border: 0; border-radius: 16px; cursor: pointer;
+  background: transparent; color: #aebfc9; display: flex; flex-direction: column; gap: 7px; align-items: center; justify-content: center;
+  transition: background .2s, color .2s, transform .2s;
+}
+& .bag-rz svg { width: 30px; height: 30px; }
+& .bag-rlabel { font-size: 18px; line-height: 1.3; white-space: nowrap; }
+& .bag-rz .bag-bdg {
+  position: absolute; top: -6px; right: -6px; min-width: 28px; height: 28px; padding: 0 6px;
+  border-radius: 10px; background: rgba(255, 255, 255, .14); color: #f2f4f6;
+  font-size: 16px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums;
+}
+& .bag-rz.on { color: #101319; background: #f5d97b; box-shadow: 0 6px 22px rgba(245, 217, 123, .35); }
+& .bag-rz.on .bag-bdg { background: #101319; color: #f5d97b; }
+& .bag-rz.drop-here { outline: 2px dashed #f5d97b; outline-offset: 2px; }
+& .bag-rlogo { margin-top: auto; font-size: 10px; letter-spacing: .3em; color: rgba(226, 232, 238, .34); writing-mode: vertical-rl; }
+/* 中列：标题 / 容量 / 资产（横排分割线分隔头/工具/网格三段） */
+& .bag-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: 0; }
+& .bag-head2 {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; padding: 4px 6px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+& .bag-kick { display: block; font-size: 10px; letter-spacing: .42em; color: rgba(226, 232, 238, .34); }
+& .bag-head2 h2 { display: flex; align-items: center; gap: 14px; margin: 2px 0 0; font-size: 40px; font-weight: 800; letter-spacing: .06em; line-height: 1.2; color: #f2f4f6; }}
+/* Match the shared archive-back ID specificity; geometry stays scoped to this rail. */
+body #overlay#overlay#overlay .card.bag-page .bag-v2 .bag-rail > .archive-back { position: static; inset: auto; flex: none; margin: 0 0 20px; width: 64px; height: 64px; }
+body #overlay .card.bag-page .bag-v2{
+& .bag-capchip {
+  margin-left: auto; display: flex; align-items: center; gap: 10px; padding: 0; border-radius: 0;
+  background: none; border: 0; box-shadow: none;
+}
+& .bag-capk { font-size: 18px; letter-spacing: .12em; color: #aebfc9; }
+& .bag-capbar { position: relative; width: 130px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .10); overflow: hidden; }
+& .bag-capbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, #d8b054, #f5d97b); }
+& .bag-capchip b { font-size: 28px; font-variant-numeric: tabular-nums; }
+& .bag-capchip small { font-size: 20px; color: #b7c7cf; font-variant-numeric: tabular-nums; }
+& .bag-cur { display: flex; gap: 20px; align-items: flex-end; }
+& .bag-tools {
+  display: flex; align-items: center; gap: 8px; padding: 16px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+& .bag-pill {
+  border: 1px solid transparent; background: rgba(255, 255, 255, .06); color: #93a7b1;
+  min-height: 60px; font-size: 22px; padding: 10px 22px; border-radius: 999px; cursor: pointer; font-family: inherit; letter-spacing: .04em;
+  transition: background .2s, color .2s;
+}
+& .bag-pill.on { background: #f5d97b; color: #101319; font-weight: 700; }
+& .bag-receipt { margin: 0 0 12px; padding: 10px 14px; color: #f5d97b; border: 1px solid #f5d97b66; border-radius: 10px; background: #101319dd; }
+& .bag-tgap { flex: 1; }
+& .bag-icbtn {
+  width: 60px; height: 60px; flex: none; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12); cursor: pointer;
+  background: rgba(255, 255, 255, .06); color: #c9d4dc; display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+}
+& .bag-icbtn svg { width: 26px; height: 26px; }
+& .bag-icbtn.gold { background: #f5d97b; border-color: #f5d97b; color: #101319; }
+/* 网格板 */
+& .bag-board { flex: 1; min-height: 0; margin-top: 16px; padding: 16px 20px; overflow-y: auto; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+& .bag-znote { margin: 0 0 14px; font-size: 22px; line-height: 1.55; letter-spacing: .02em; color: #b7c7cf; }
+/* 一行固定五列（老板定向），格子走卡面比例，卡面放大占满格子 */
+& .bag-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 0; background: none; border: 0; }
+& .bag-empty2 { margin: 8px 2px; color: #b7c7cf; font-size: 22px; }
+& .bag-tile {
+  position: relative; aspect-ratio: 5 / 7.4; height: auto; border-radius: 16px; cursor: pointer; overflow: hidden;
+  background: var(--tint, rgba(255, 255, 255, .055)); border: 1px solid transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .2s, border-color .2s;
+}
+/* 真实卡面格（老板反馈接入现行卡面并放大）：卡面自带名称/费用/框体，格底保留稀有度晕染 */
+& .bag-tile.card-face { padding-top: 3.2%; justify-content: flex-start; }
+& .bag-tile.card-face .hs-card {
+  width: calc(var(--game-layout-width, 100vw) * 0.142); max-width: calc(100% - 12px);
+  font-size: calc(var(--game-layout-width, 100vw) * 0.0142); margin: 0; flex: none;
+}
+& .bag-tile.card-face .bag-tstate {
+  bottom: 8px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; z-index: 3;
+  background: rgba(8, 10, 15, .6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px; padding: 2px 12px; letter-spacing: .14em;
+}
+/* Real card hosts and their count badges move together through card-state-motion.
+   Leave decorative supply slots on the CSS hover path, outside drag ownership. */
+& .bag-tile.sel { border-color: #f5d97b; box-shadow: 0 0 0 1.5px #f5d97b, 0 10px 30px rgba(0, 0, 0, .35); }
+& .bag-tile.dragging { opacity: .32; border-style: dashed; }
+& .bag-tile.drop-here { border-color: #f5d97b !important; box-shadow: inset 0 0 0 2px #f5d97b; }
+& .bag-tile.spent { filter: saturate(.3) brightness(.8); }
+& .bag-tico { width: 52px; height: 52px; z-index: 1; }
+& .bag-tico svg { width: 100%; height: 100%; }
+& .bag-tnm { max-width: 92%; z-index: 1; font-size: 14px; font-weight: 600; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+& .bag-tct {
+  position: absolute; top: 8px; right: 8px; z-index: 2; padding: 2px 9px; border-radius: 999px;
+  background: rgba(8, 10, 15, .55); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+& .bag-tcost {
+  position: absolute; top: 7px; left: 8px; z-index: 2; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #101319; background: var(--tc, #c8d2da);
+}
+& .bag-tstate {
+  position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; z-index: 2;
+  font-size: 18px; letter-spacing: .08em; color: #f5d97b;
+}
+& .bag-tile.spent .bag-tstate { color: rgba(230, 150, 140, .75); }}
+/* 背包详情只调整自己的阅读区，不改变基地仓库的同款特写。 */
+body:has(#overlay.bag-full .bag-v2) #cardZoom.inventory-zoom{
+& {
+  grid-template-columns: var(--inspect-card-width) 640px; gap: 24px 72px;
+}
+& .inventory-zoom-info {
+  height: 840px; min-height: 0; max-height: calc(var(--game-layout-height, 1080px) - 160px); padding: 36px;
+}
+& .inventory-zoom-info header { flex: none; padding-right: 72px; }
+& .inventory-zoom-info header small { font-size: 20px; }
+& .inventory-zoom-effect { flex: 1 1 auto; min-height: 0; overflow: auto; }
+& .inventory-zoom-effect h3 { font-size: 18px; }
+& .cz-foot { font-size: 22px; line-height: 1.65; }
+& .camp-card-actions .inspect-count { font-size: 22px; }
+& .inspect-collection-state { font-size: 18px; }
+& .inspect-collection-hint { font-size: 22px; }
+& .camp-card-actions .ov-btn { min-height: 60px; font-size: 22px; }
+& .cz-close { width: 60px; height: 60px; font-size: 22px; }}
+#overlay{
+& .hub, & .bag-view, & .settings-page { background:var(--bg-deep2); color:#ebecec; min-height:100%; }
+& .hub-head, & .bag-head, & .pg-head { background:rgba(17,18,20,.96); border-bottom:1px solid rgba(234,210,130,.24); padding:18px 24px; }
+& .hub-head h2, & .bag-head h2, & .pg-head h2 { color:#ebecec; letter-spacing:.16em; }
+& .hub-slot-label { color:#ead282; font:700 11px ui-monospace,monospace; letter-spacing:.12em; }
+& .hub-body { display:grid; grid-template-columns:150px minmax(0,1fr); flex:1; min-height:0; }
+& .hub-tabs { display:flex; flex-direction:column; padding:18px 10px; border-right:1px solid rgba(234,210,130,.18); border-bottom:0; }
+& .hub-tab { flex:0 0 auto; flex-direction:row; justify-content:flex-start; gap:10px; min-height:44px; padding:9px 12px; border-left:3px solid transparent; color:#a7abae; }
+& .hub-tab.on { color:#ebecec; background:rgba(234,210,130,.1); border-left-color:#ead282; box-shadow:none; }}
+#overlay .hub-page{
+& { min-width:0; overflow:auto; padding:24px clamp(18px,calc(var(--game-layout-width, 100vw) * 0.03),42px) 40px; }
+& .hub-card { border:1px solid rgba(194,199,202,.15); border-radius:0; box-shadow:none; }
+& .mode-card, & .cls-card { background:#1c1e20; border-color:rgba(194,199,202,.2); border-radius:0; }
+& .mode-card.on, & .cls-card.on { background:#272a2d; border-color:#ead282; box-shadow:inset 3px 0 #ead282; }}
+#overlay{
+& .bag-main, & .bag-side { background:rgba(25,26,28,.62); border:1px solid rgba(194,199,202,.14); padding:18px; }
+& .bag-side { background:#17181a; }
+& .bag-slot.empty, & .safe-empty { background:rgba(235,236,236,.025); border-color:rgba(194,199,202,.13); } /* 09-25 P2：fc-chip 与 baghelp 制式统一（底 #1c1e20 / 边 #ead28255，#ead282 为事件真源金保留） */ /* 09-25 P2：chip 数字暖米金，压过 winter.css 的 #eddca6 */
+/* 背包格标题右侧的排序按钮（2026-09-13：按稀有度/按种类；nowrap 防标题挤压折行成「按稀有/度」，2026-09-19 走查 B4） */
+& .bag-view .set-h, & .hub-page .set-h { color:#ead282; border-color:rgba(234,210,130,.22); }
+ & .ach-row { background:#1c1e20; border-color:rgba(194,199,202,.16); border-radius:0; }
+& .ov-btn, & .mini-btn { border-radius:0; }
+& .ov-btn.ok, & .mini-btn.ok { background:#ead282; color:#17181a; }
+& .ov-btn.danger, & .mini-btn.danger { background:#6f3539; border-color:#a96868; color:#ffe4df; }
+& .hub-back, & .pg-back { color:#c0c4c7; }}
+
+/* 出征整备页：覆盖 winter.css 的浅纸卡片与旧按钮，保证 720px 高度仍能完成确认。 */
+#overlay #depMain{
+& { min-height:0; height:100%; box-sizing:border-box; padding:16px 22px 18px; background:
+  linear-gradient(180deg,rgba(14,15,16,.92),rgba(11,12,13,.98)),
+  url('../assets/scenes/winter-expedition/outskirts.webp') center/cover no-repeat; }
+& .hub-head { flex-shrink:0; min-width:0; flex-wrap:wrap; padding:12px 16px 12px 96px; border:1px solid rgba(234,210,130,.24); border-radius:0; background:rgba(17,18,20,.94); } /* W1-03：左让位 96px 给返回方钮 */
+& .hub-res { min-width:0; flex-wrap:wrap; }
+& .hub-head h2 { display:block; color:#ebecec; font-size:clamp(18px,calc(var(--game-layout-width, 100vw) * 0.02),24px); }
+& .dep-body { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr); gap:16px; flex:1; min-height:0; overflow:hidden; align-items:stretch; }
+& .dep-body > .hub-card { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; padding:14px; border:1px solid rgba(194,199,202,.18); border-radius:0; background:rgba(25,26,28,.94); color:#ebecec; box-shadow:0 14px 34px rgba(0,0,0,.2); }
+& .dep-body > .hub-card > h3 { flex-shrink:0; margin:0 0 10px; padding-bottom:10px; border-bottom:1px solid rgba(234,210,130,.2); color:#ebecec; }
+& .dep-cards { flex:1 1 auto; min-height:0; max-height:none; overflow-y:auto; padding:4px 3px 8px; scrollbar-color:#4f545a var(--bg-deep2); }
+& .bag-grid { flex:1 1 auto; min-height:120px; overflow-y:auto; padding:9px; border-color:rgba(234,210,130,.38); border-radius:0; scrollbar-color:#4f545a var(--bg-deep2); }
+& > .dep-foot { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-top:12px; padding:10px 14px; border:1px solid rgba(194,199,202,.18); background:#151618; }
+& .dep-capacity { color:#bec1c3; font-size:12px; }
+& .dep-capacity b { color:#ebecec; font-variant-numeric:tabular-nums; }
+& .dep-foot #btnDeploy { min-height:42px; padding:11px 18px; border:1px solid #ead282; border-radius:0; background:linear-gradient(135deg,#dfdcd5,var(--gold-main) 58%,#d7ba5c); color:#17181a; box-shadow:0 6px 18px rgba(0,0,0,.24); font-weight:800; letter-spacing:.22em; }} /* 09-25 P2：主确认金钮渐变统一定版配方 #dfdcd5→var(--gold-main)→#d7ba5c */
+
+/* 基地其他页签：局部压过 winter.css 的浅纸文字，保持深海军蓝信息层级。 */
+#overlay .hub-page .hub-card{
+& { color:#ebecec; background:rgba(25,26,28,.84); border-color:rgba(194,199,202,.16); }
+& > h3, & .ov-note, & .ov-empty, & .dim, & .si-line { color:#d0d2d3; }
+ & .ach-row { background:#1c1e20; border-color:rgba(194,199,202,.16); }
+
+& .ic,
+& h3 .ic { filter:none; }
+& .hint,
+& .hint b { color:#a7abae; }}
+
+/* 基地壁纸提亮（09-20 高级感改造批1）：此前壁纸实际被本文件 :2 的 #overlay .hub 纯色
+   压死（特异性 1-1-0 胜 winter.css 的 #hubMain 1-0-0），并非罩层单方面所致；此处以同级
+   特异性、更靠后位置定稿生效栈——罩层减淡透出 hub-wallpaper.webp + 顶部淡金体积光。
+   口径：壁纸图为标题页同源竖幅立绘，罩过深等于没有、过浅则人物躯干抢内容视线，.55/.72 实机定稿 */
+#overlay #hubMain { background:
+  radial-gradient(1100px 320px at 50% -90px, rgba(237,208,114,.15), transparent 70%),
+  linear-gradient(180deg,rgba(14,15,16,.55),rgba(14,15,16,.72)),
+  url('../assets/scenes/hub-wallpaper.webp') center/cover no-repeat fixed; }
+
+/* —— 仓库页卡面化（09-20 高级感改造批2）：文字行 → 卡面网格，卡面复用整备页同款
+   cardHTML('sm')；点击行为不变（stashItem 弹窗）。命名避开旧 .stash-grid（bag 4×4 网格） —— */
+#overlay .hub-page .stash-cell{
+& { position:relative; padding:0; border:1px solid rgba(194,199,202,.22); border-radius:0; background:#191a1c; cursor:pointer; transition:transform .14s, border-color .14s, box-shadow .14s; }
+& .hs-card { width:100%; font-size:clamp(11px, calc(var(--game-layout-width, 100vw) * 0.009000000000000001), 13px); }
+&.collected { border-color:#ead282; box-shadow:inset 0 0 0 1px rgba(234,210,130,.5), 0 0 10px rgba(234,210,130,.12); }
+& .stack-count { position:absolute; right:3px; bottom:3px; z-index:5; min-width:18px; padding:1px 5px; border-radius:999px; color:#f0f0f0; background:rgba(14,15,16,.92); border:1px solid rgba(196,196,196,.55); font-size:10px; font-weight:800; }}
+/* 空仓库空态：给引导而不是留白 */
+/* 消耗区：行首小卡面缩略（点击行内按钮复原不变）；hs-card 用 font-size 缩放法缩到 36px 宽 */
+/* 物资物料格：大图标+大数字 */
+/* 宠物行适度放大 */
+/* 未孵化摘要行的按钮不被 .mini-btn 的 flex:1 拉满整行 */
+
+/* 09-25 二波 C 组：空物格淡虚线"卡背"轮廓——口袋/仓库空态在斜纹占位上叠一张
+   微倾虚线卡背剪影（双线内衬示卡背花纹），格语感对齐卡牌库；纯装饰 pointer-events:none */
+
+/* —— 商店货架化（09-20 高级感改造批3）：卡牌商品挂小卡面，物资挂大图标 —— */
+#overlay{
+& .hub-page .shop-shelf { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+& .hub-shop .hub-page,
+& .hub-upgrade .hub-page { background:linear-gradient(180deg,rgba(13,14,15,.7),rgba(13,14,15,.82)); }
+& .hub-shop .shop-shelf { grid-template-columns:1fr; }}
+
+/* —— 升级页重排（09-20 高级感改造批3）：上排两张扩建卡大数字化，下排宠物升级全宽，
+      整体撑满视口高度，不再留下 2/3 空白 —— */
+
+/* 珍珠盒沿用远征决策弹层的头部、滚动区与固定动作栏，只定义资源存取布局。 */

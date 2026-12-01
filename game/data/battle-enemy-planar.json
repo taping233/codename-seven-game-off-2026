@@ -1,0 +1,158 @@
+{
+  "bandit": {
+    "name": "尖牙鼠",
+    "height": 160,
+    "aspect": 1.321739,
+    "revision": "eebcbefb1545"
+  },
+  "infantry": {
+    "name": "长臂人",
+    "height": 275,
+    "aspect": 0.794737,
+    "revision": "d6f76dd07290"
+  },
+  "archer": {
+    "name": "骨喙雀",
+    "height": 168,
+    "aspect": 1.252059,
+    "revision": "4f96bb2e15a6"
+  },
+  "cavalry": {
+    "name": "沙犬",
+    "height": 180,
+    "aspect": 1.364452,
+    "revision": "ddfeae94071b"
+  },
+  "wolf_rider": {
+    "name": "炭背蜥",
+    "height": 167,
+    "aspect": 1.283784,
+    "revision": "de6939048d01"
+  },
+  "orc_axe": {
+    "name": "熔壳虫",
+    "height": 197,
+    "aspect": 1.087268,
+    "revision": "51775c0c44e0"
+  },
+  "orc_jav": {
+    "name": "喷火人",
+    "height": 267,
+    "aspect": 0.568421,
+    "revision": "332a219ce9fe"
+  },
+  "water_el": {
+    "name": "星甲兽",
+    "height": 203,
+    "aspect": 1.087268,
+    "revision": "d932c05c71a3"
+  },
+  "fire_el": {
+    "name": "坠星怪",
+    "height": 208,
+    "aspect": 0.989474,
+    "revision": "d03afcc3b891"
+  },
+  "grass_el": {
+    "name": "星刺花",
+    "height": 226,
+    "aspect": 1.038251,
+    "revision": "20706f9be0ba"
+  },
+  "rager": {
+    "name": "怒拳手",
+    "height": 273,
+    "aspect": 0.942105,
+    "revision": "514729808e65"
+  },
+  "deserter": {
+    "name": "连命人",
+    "height": 280,
+    "aspect": 0.903947,
+    "revision": "654b89ff5562"
+  },
+  "greedy_imp": {
+    "name": "蓄能鼠",
+    "height": 185,
+    "aspect": 1.163859,
+    "revision": "478f8bab06cb"
+  },
+  "swaggerer": {
+    "name": "战鼓手",
+    "height": 268,
+    "aspect": 0.865789,
+    "revision": "d498bafdc0e7"
+  },
+  "tin_mute": {
+    "name": "重壳虫",
+    "height": 218,
+    "aspect": 1.093525,
+    "revision": "660bf3864b49"
+  },
+  "heavy_hammer": {
+    "name": "蓄锤手",
+    "height": 290,
+    "aspect": 0.960526,
+    "revision": "501f8b2703ab"
+  },
+  "cultist": {
+    "name": "封印师",
+    "height": 280,
+    "aspect": 0.706579,
+    "revision": "54e0f88213af"
+  },
+  "fake_apothecary": {
+    "name": "咒医",
+    "height": 275,
+    "aspect": 0.822368,
+    "revision": "413a8f73792f"
+  },
+  "camo_sniper": {
+    "name": "隐身猎手",
+    "height": 237,
+    "aspect": 1.1875,
+    "revision": "f7fdf8034e00"
+  },
+  "boss_general": {
+    "name": "封控指挥官",
+    "height": 330,
+    "aspect": 0.565789,
+    "revision": "bb2ecaa7ebe8"
+  },
+  "boss_orc": {
+    "name": "囊巢母体",
+    "height": 314,
+    "aspect": 0.996053,
+    "revision": "52bbd69a6310"
+  },
+  "boss_elem": {
+    "name": "隔离区看守",
+    "height": 334,
+    "aspect": 0.780263,
+    "revision": "3cde6381483c"
+  },
+  "boss_witness_pope": {
+    "name": "见证会教皇",
+    "height": 341,
+    "aspect": 0.955263,
+    "revision": "2e65b63d44e3"
+  },
+  "boss_mutation_mother": {
+    "name": "畸变母体",
+    "height": 317,
+    "aspect": 1.407407,
+    "revision": "a7ce6df64010"
+  },
+  "boss_mysterious_blocker": {
+    "name": "神秘拦路人",
+    "height": 335,
+    "aspect": 0.981579,
+    "revision": "7493d1ff8be1"
+  },
+  "boss_necromancer": {
+    "name": "死灵能力者",
+    "height": 340,
+    "aspect": 0.984211,
+    "revision": "2c13e8b2d1a8"
+  }
+}

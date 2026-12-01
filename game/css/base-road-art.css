@@ -1,0 +1,119 @@
+.base-chapter-hero .base-chapter-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #d4e5f5c9, #dbe9f5d8 43%, #fbf5e9f2 68%, #f8f2e7f5),
+    url('../assets/ui/planar-fables/base-road-winter-block.webp') center / 100% 100% no-repeat,
+    var(--base-cream);
+}
+
+.base-chapter-portrait {
+  position: absolute;
+  inset: 3% auto 1% 0;
+  width: 45%;
+  display: grid;
+  place-items: end center;
+  filter: drop-shadow(2px 2px 0 #fff9ee) drop-shadow(-3px 4px 0 #45669a70);
+}
+
+.base-chapter-portrait > .art-figure {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Room mastheads pair an enlarged print mark with an environment from that facility. */
+.road-room-landmark {
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--road-blue);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.road-room-landmark::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 43%;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--room-scene) var(--room-crop, center) / cover no-repeat;
+  filter: saturate(.65);
+}
+
+.road-room-landmark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--room-paper-collage);
+}
+
+.road-room-landmark > span {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 3%;
+  width: 56%;
+  background: var(--room-mark) left center / auto 100% no-repeat;
+}
+
+.base-subpage[data-page="stash"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/home-paper-terrace.webp') left bottom / 55% 155% no-repeat,
+    url('../assets/ui/planar-fables/base-layer-orbit.webp') 48% 82% / 46% 90% no-repeat;
+  --room-scene: url('../assets/ui/planar-fables/base-logistics-p27.webp');
+  --room-crop: 50% 48%;
+  --room-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 66' fill='none' stroke='%23f8eddf' stroke-width='3'%3E%3Cpath d='M8 24 31 13 55 24 31 36zM8 24v22l23 13 24-13V24M31 36v23M54 12 75 2l23 10-23 12zM55 13v20l20 12 23-12V12M75 24v21M100 36l20-10 22 10-22 11zM100 36v19l20 10 22-10V36M120 47v18'/%3E%3C/svg%3E");
+}
+
+.base-subpage[data-page="shop"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/base-layer-orbit.webp') 17% 45% / 56% 115% no-repeat,
+    url('../assets/ui/planar-fables/base-layer-planet.webp') -14% center / 57% auto no-repeat;
+  --room-scene: url('../assets/scenes/shop/shop-cardstyle-approved-1011.webp');
+  --room-crop: 0% 44%;
+  --room-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 66' fill='%23f8eddf'%3E%3Cpath d='M4 21 69 21 78 8 14 8zM76 21h32l-8 11 45-17L120 0l-7 8H86zM150 44H88L77 57h65zM80 44H47l8-11L9 51l27 14 7-8h27z'/%3E%3C/svg%3E");
+}
+
+.base-subpage[data-page="ach"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/base-layer-beacon.webp') 52% 45% / auto 95% no-repeat,
+    url('../assets/ui/planar-fables/base-layer-moon.webp') -4% 34% / 51% auto no-repeat;
+  --room-scene: url('../assets/ui/planar-fables/card-archive-p35.webp');
+  --room-crop: 50% 58%;
+  --room-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 66' fill='none' stroke='%23f8eddf' stroke-width='3'%3E%3Cpath d='m6 51 22-46 30 7-22 46zM45 54 66 8l30 6-22 47zM82 55l22-46 31 6-22 47z'/%3E%3Cpath fill='%23f8eddf' d='m113 23 3 8 7 3-10 4-6 10-1-10-6-4 9-4z'/%3E%3C/svg%3E");
+}
+
+.base-subpage[data-page="upgrade"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/base-layer-engraving.webp') 30% center / 55% 110% no-repeat,
+    url('../assets/ui/planar-fables/home-paper-terrace.webp') left 36% / 62% auto no-repeat;
+  --room-scene: url('../assets/ui/planar-fables/base-construction-p23.webp');
+  --room-crop: 50% 62%;
+  --room-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 66' fill='none' stroke='%23f8eddf' stroke-width='3'%3E%3Cpath d='M13 64h48M28 63V12h15v52M28 57l15-13-15-12 15-12M8 20h139v-9H8zM18 11 38 2l69 9M70 11l11 9 11-9 11 9 11-9 11 9 11-9M126 21v21l-8 9h16l-8-9M112 52h29v10h-29z'/%3E%3C/svg%3E");
+}
+
+.base-subpage[data-page="courtyard"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/base-layer-flight.webp') 44% 12% / 28% auto no-repeat,
+    url('../assets/ui/planar-fables/home-paper-arc.webp') 0% 86% / 68% auto no-repeat;
+  --room-scene: url('../assets/scenes/courtyard-pond-v4.webp');
+  --room-crop: 70% 28%;
+  --room-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 66' fill='none' stroke='%23f8eddf' stroke-width='2'%3E%3Cellipse cx='64' cy='40' rx='54' ry='17'/%3E%3Cellipse cx='64' cy='40' rx='39' ry='11'/%3E%3Cpath fill='%23f8eddf' d='M26 34c22-19 48-20 67-8-17 13-42 17-67 8zm65-8 21-13-4 9 8 6z'/%3E%3Ccircle cx='35' cy='32' r='2' fill='%23131a2a' stroke='none'/%3E%3C/svg%3E");
+}
+
+.base-subpage[data-page="classes"] {
+  --room-paper-collage: url('../assets/ui/planar-fables/base-layer-orbit.webp') 58% 40% / 42% 120% no-repeat,
+    url('../assets/ui/planar-fables/base-layer-planet.webp') 11% 74% / 55% auto no-repeat;
+  --room-scene: url('../assets/ui/planar-fables/home-winter-quays.webp');
+  --room-crop: 50% 65%;
+  --room-mark: url('../assets/portraits/full/wu.webp');
+}
+
+.base-subpage[data-page="classes"] .road-room-landmark > span {
+  width: 94%;
+  background: url('../assets/portraits/full/wu.webp') 5% 14% / 30% auto no-repeat,
+              url('../assets/portraits/full/heixiang.webp') 45% 8% / 31% auto no-repeat,
+              url('../assets/portraits/full/baita.webp') 85% 6% / 30% auto no-repeat;
+}

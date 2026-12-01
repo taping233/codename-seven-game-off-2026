@@ -1,0 +1,61 @@
+/* Ordinary run/detail refinements, 2026-10-05. Named recent hub/photo
+   surfaces and research retain their existing presentation. */
+body[data-ui-cover-context='ordinary']{
+& {
+  --polish-ink: #26292c;
+  --polish-muted: #51575d;
+  --polish-paper: #ebeced;
+  --polish-sheet: #f3f3f3;
+  --polish-line: #b0b2b4;
+}
+
+/* I03: the map dock yields to an overlay, then returns without JS state. */
+&:has(#overlay:not([hidden]), #cardZoom) #sidebar,
+&:has(#overlay:not([hidden]), #cardZoom) #expeditionChapter,
+&:has(#overlay:not([hidden]), #cardZoom) #btnMapOverview {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* I01: outrank the older bag skin; colour and backing belong together. */
+& #overlay .card.bag-page .bag-view .bag-head h2,
+& #overlay .card.bag-page .bag-view .set-h,
+& #overlay .card.chest #ovTitle {
+  color: var(--polish-ink) !important;
+  text-shadow: none;
+}}
+
+/* I02: the tertiary shell previously retained a dark background. */
+
+/* I04: a single-column action group fits the report's actual side panel. */
+
+/* I05: disabled controls remain subdued while their reasons stay legible. */
+body[data-ui-cover-context='ordinary'] #overlay .node-pg > .node-panel .evt-opt:disabled{
+&,
+&:hover {
+  opacity: 1;
+  background: #e2e2e3;
+  color: var(--polish-muted);
+  border-style: dashed;
+}
+& b {
+  color: #44494e;
+}}
+body[data-ui-cover-context='ordinary'] #overlay .shop-pg.sc-shop .shop-slot{
+&.sold {
+  opacity: 1;
+  background: #e2e3e4;
+}
+&.sold .shop-empty {
+  color: #44494e !important;
+  background: #ebeced;
+  border: 1px dashed #939699;
+}
+&.buy[data-short] {
+  opacity: 1;
+}}
+
+/* I07: reuse the battle's existing transparent asset path. */
+body[data-ui-cover-context='ordinary'] #overlay .boss-intro-art.sts-figure::after {
+  display: none;
+}

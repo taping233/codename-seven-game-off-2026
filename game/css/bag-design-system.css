@@ -1,0 +1,72 @@
+@import url('./ui-design-system.css');
+/* Expedition slate surfaces retain the existing map scene and card identity.
+   Preserve five-column geometry, real card faces, drag hit areas and all input layers. */
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 {
+  --bag-stage:#101b28; --bag-paper:#edf2f3; --bag-glass:#152435b8; --bag-edge:#91c2c6; --bag-gold:#c9b477; --bag-type-title:var(--ui-text-title); --bag-type-number:38px;
+  --ui-ink:var(--bag-paper); --ui-muted:#b5c4cf; --ui-line:#a6bed52e;
+  --ui-blue:#9fc7cb; --ui-on-primary:#163239; --ui-panel:var(--bag-glass);
+  --ui-gold:var(--bag-gold); --archive-back-color:var(--bag-paper);
+  background:var(--bag-stage); color:var(--ui-ink); font-size:var(--ui-text-body);
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-bg { opacity:.34; filter:blur(12px) brightness(.6) saturate(.65); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-shell { background:linear-gradient(110deg,#101b28d9,#101b2870 70%); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rail {
+  border:1px solid var(--ui-line); border-radius:4px;
+  background:#101d2ae8;
+  box-shadow:0 8px 24px #02081030;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz {
+  border-radius:8px; border-color:transparent; background:transparent; color:var(--ui-muted);
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz:hover:not(.on):enabled { background:#91c2c626; color:var(--bag-paper); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz.on { background:#44607780; color:var(--bag-paper); box-shadow:inset 2px 0 var(--bag-gold),inset 0 1px 0 #d5f5ef38,0 4px 12px #061b2533; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz .bag-bdg { border-radius:6px; background:#18323bd9; color:var(--bag-paper); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz.on .bag-bdg { background:#b1a67d40; color:#e6d6a7; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-head2 {
+  gap:var(--ui-space-6); align-items:stretch; padding:0 0 var(--ui-space-6); border-color:var(--ui-line);
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-title {
+  display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; min-width:340px;
+  padding:var(--ui-space-4) 0; border:0; border-radius:0;
+  background:none; box-shadow:none;
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-head2 h2 { margin:0; color:var(--bag-paper); font-size:var(--bag-type-title); font-weight:700; letter-spacing:.02em; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-capchip { align-self:center; flex-wrap:wrap; justify-content:flex-end; gap:var(--ui-space-2) var(--ui-space-3); max-width:760px; padding:var(--ui-space-2) 0; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 :is(.bag-capk,.bag-capchip small) { color:var(--ui-muted); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-capchip b { color:var(--bag-paper); font-size:var(--bag-type-number); line-height:1.15; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-capbar { order:4; flex-basis:100%; width:100%; max-width:360px; height:3px; margin-left:auto; border-radius:2px; background:#91c2c62b; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-capbar i { border-radius:0; background:var(--bag-gold); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-count-summary { flex-basis:100%; color:var(--ui-muted); text-align:right; font:400 var(--ui-text-label)/1.4 var(--font-ui); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-count-summary strong { color:var(--bag-paper); font-weight:600; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tools { flex-wrap:wrap; gap:0 var(--ui-space-2); padding:var(--ui-space-4) 0; border-color:var(--ui-line); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-pill { min-height:var(--ui-control-height); padding:var(--ui-space-3) var(--ui-space-6); border:1px solid #91c2c61a; border-radius:6px; background:transparent; color:var(--ui-muted); font-size:var(--ui-text-body); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-pill:hover:not(.on):enabled { background:#527e8a40; color:var(--bag-paper); border-color:#91c2c666; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-pill.on { border-color:#91c2c66b; background:#44607780; color:var(--bag-paper); box-shadow:inset 0 1px 0 #d9f5ec40,inset 0 -2px #c9b477a6,0 4px 12px #071a2526; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-icbtn { border-color:var(--ui-line); border-radius:6px; background:#244b5659; color:var(--ui-muted); box-shadow:inset 0 1px 0 #d9f5ec1a,0 3px 8px #061b2526; width:var(--ui-control-compact); height:var(--ui-control-compact); min-height:var(--ui-control-compact); padding:0; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-icbtn.gold { background:#344e4b73; color:#dccb99; border-color:#c9b4774d; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-icbtn:hover:enabled { background:#527e8a66; color:var(--bag-paper); border-color:var(--bag-edge); }
+/* Press changes paint only; the retained plate and card controller own motion. */
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 :is(.bag-rz,.bag-pill,.bag-icbtn):active:enabled { background:#91c2c633; color:var(--bag-paper); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 :is(.bag-rz,.bag-pill,.bag-icbtn):disabled { color:#7d959a; background:#18323b66; border-color:#91c2c61a; box-shadow:none; cursor:default; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-board {
+  margin-top:var(--ui-space-4); padding:var(--ui-space-6) 20px;
+  border-color:#a6bed522; border-radius:4px;
+  background:linear-gradient(125deg,#17283a8c,#101b2859);
+  box-shadow:inset 0 1px 0 #d9f5ec0d;
+  backdrop-filter:none; -webkit-backdrop-filter:none; scrollbar-color:#91c2c666 transparent;
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile { border-radius:0; background:transparent; }
+/* Card artwork supplies its own frame. The actual host keeps keyboard focus. */
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile.card-face {
+  border-color:transparent; box-shadow:none;
+}
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile::before { border-radius:0; background:none; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile:not(.card-face) { background:#244c5659; border-bottom-color:var(--ui-line); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile.sel { border-color:var(--bag-gold); box-shadow:0 0 0 1.5px var(--bag-gold),0 10px 30px #00000059; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tile:focus-visible { outline:var(--ui-focus-width) solid var(--bag-edge); outline-offset:3px; }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-tnm { color:var(--bag-paper); font-size:var(--ui-text-body); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-receipt { margin:0 0 var(--ui-space-3); padding:var(--ui-space-3) var(--ui-space-4); border:0; border-left:2px solid var(--bag-gold); border-radius:6px; background:#244c566b; color:var(--ui-ink); font:400 var(--ui-text-label)/1.5 var(--font-ui); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-empty2 { display:flex; align-items:center; justify-content:center; gap:var(--ui-space-6); min-height:280px; border-bottom:1px solid var(--ui-line); color:var(--ui-muted); font-size:var(--ui-text-body); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 button:focus-visible { outline:var(--ui-focus-width) solid var(--bag-edge); outline-offset:var(--ui-focus-offset); }
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 :is(.bag-rail,.bag-title) button:focus-visible { outline-color:var(--bag-edge); }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="155 146 72 82">
+  <!-- Cropped from ../planar/xingyue.svg -->
+  <path xmlns="http://www.w3.org/2000/svg" d="M197 149A42 42 0 1 0 224 221A36 36 0 0 1 197 149Z" fill="#f0c665"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M194 155A36 36 0 0 0 213 224A33 33 0 0 1 194 155Z" fill="#f8e9ae"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M171 190a27 27 0 0 0 9 19m-3-20a22 22 0 0 0 8 16" stroke="#9b6b33" opacity=".62" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cx="211" cy="181" r="9" fill="#edc576"/>
+  <path xmlns="http://www.w3.org/2000/svg" d="M218 195l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f8e9ae"/>
+</svg>

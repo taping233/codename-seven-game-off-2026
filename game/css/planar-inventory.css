@@ -1,0 +1,383 @@
+/* Travel inventory and reward ledgers. Card faces and their drag geometry keep their own styles. */
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 {
+  --bag-stage: var(--planar-ground);
+  --bag-paper: var(--planar-light);
+  --bag-glass: var(--planar-night);
+  --bag-edge: var(--planar-paper-edge);
+  --bag-gold: var(--planar-focus);
+  --ui-muted: #ded4df;
+  --ui-line: var(--planar-line);
+  --ui-blue: #c6d6bb;
+  --ui-on-primary: var(--planar-ink);
+  --interface-selection-fill: var(--planar-paper);
+  --interface-selection-ink: var(--planar-ink);
+  --interface-focus: var(--planar-focus);
+
+  & .bag-bg { visibility: hidden; }
+  & .bag-shell {
+    background: linear-gradient(114deg, var(--planar-ground) 0 58%, var(--planar-indigo) 58% 74%, var(--planar-night) 74%);
+  }
+  & .bag-rail {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(var(--planar-night) 0 35%, transparent 61%),
+      url('../assets/ui/planar-fables/inventory-p08.webp') 53% bottom / auto 62% no-repeat,
+      var(--planar-night);
+    border-right: 1px solid var(--planar-paper-edge);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  /* P08's white parcel ties become the two crossing straps below the compartment index. */
+  & .bag-rail::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 48% 0 0;
+    background: linear-gradient(62deg, transparent 47%, #e5e1c08c 47% 48%, transparent 48%),
+      linear-gradient(116deg, transparent 49%, #e5e1c078 49% 50%, transparent 50%);
+    pointer-events: none;
+  }
+  & .bag-rz { border-radius: 0; }
+  & .bag-rz:hover:not(.on):enabled { background: #5a4147; color: var(--planar-light); }
+  & .bag-rz.on {
+    background: linear-gradient(135deg, transparent 86%, #be8869 86%), var(--planar-paper);
+    color: var(--planar-ink);
+    box-shadow: inset 3px 0 var(--planar-rust);
+  }
+  & .bag-rz .bag-bdg { border-radius: 0; background: #4d3840; }
+  & .bag-rz.on .bag-bdg { color: var(--planar-ink); background: #ad8a6340; }
+  & .bag-head2 {
+    padding-inline: 20px;
+    border-bottom: 3px solid var(--planar-paper-edge);
+    background: linear-gradient(125deg, transparent 84%, #788454 84% 85%, #3e513e 85% 93%, #93986b 93%), #303c2e;
+  }
+  & .bag-head2 h2 { font-family: var(--planar-serif); }
+  & .bag-tools { border-color: var(--planar-line); }
+  & :is(.bag-pill,.bag-icbtn) { border-radius: 0; }
+  & .bag-pill.on { color: var(--planar-ink); background: var(--planar-paper); box-shadow: inset 0 -3px var(--planar-paper-edge); }
+  & .bag-board {
+    border-top: 1px solid var(--planar-line);
+    background:
+      repeating-linear-gradient(90deg, #e1b48712 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(0deg, #e1b48712 0 1px, transparent 1px 48px),
+      #29332b;
+  }
+  & .bag-grid[data-zone="safe"] { border-top: 2px solid #71a494; }
+  & .bag-grid[data-zone="pocket"] { border-top: 2px solid #b4775f; }
+  & .bag-empty2 { color: #decbb0; }
+}
+
+body #overlay .card .container-store[data-collection-variant="container"] {
+  --store-scene: url('../assets/ui/planar-fables/inventory-p09.webp');
+  --store-ground: #1e342b;
+  --store-accent: #5f9c77;
+  --store-paper: #dce3c5;
+  --ui-ink: var(--planar-light);
+  --ui-muted: #d7c3ac;
+  --ui-line: var(--planar-line);
+  --ui-panel: #293e31;
+  --interface-focus: var(--planar-focus);
+  color: var(--planar-light);
+  border-radius: 0;
+  /* Shared battle decisions intentionally clear their own surfaces with important. */
+  background: var(--store-ground) !important;
+
+  &[data-decision-kind="pouch-store"] {
+    --store-scene: url('../assets/ui/planar-fables/inventory-p12.webp');
+    --store-ground: #352b22;
+    --store-accent: #ac8953;
+    --store-paper: #e8d5b3;
+    --ui-panel: #453a2b;
+  }
+
+  & .battle-decision-head {
+    isolation: isolate;
+    position: relative;
+    min-height: 142px;
+    padding-inline: clamp(16px, 2.4vw, 40px);
+    background: linear-gradient(124deg, var(--store-paper) 0 52%, var(--store-accent) 52% 53%, var(--store-ground) 53%) !important;
+    border-bottom: 3px solid var(--planar-paper-edge) !important;
+    color: var(--planar-ink);
+  }
+  & .battle-decision-head::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 16% 0 53%;
+    background: var(--store-scene) center 57% / auto 146% no-repeat;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  &[data-decision-kind="pouch-store"] .battle-decision-head::before { background-position: center 68%; }
+  & :is(.container-store-title, .container-store-capacity) {
+    padding: 8px 12px;
+    background: var(--store-paper);
+  }
+  & :is(.container-store-title h3,.container-store-capacity,.container-store-capacity b) { color: var(--planar-ink); }
+  & .container-store-title h3 { font-family: var(--planar-serif); }
+  & .container-store-capacity i {
+    height: 6px;
+    background: linear-gradient(to right, var(--store-ground) var(--store-fill), #a1a08055 var(--store-fill));
+  }
+  & .battle-decision-summary .ov-note { color: #e9d6b5; }
+  & .collection-columns {
+    padding: 0;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    background: var(--store-ground) !important;
+    scrollbar-color: #aa8963 #2b2922;
+    scroll-padding-block: 12px;
+  }
+  & .collection-columns > section {
+    padding: clamp(12px, 2vw, 28px);
+    background:
+      linear-gradient(132deg, transparent 0 17px, #74b89930 17px 19px, transparent 19px 34px, #74b89920 34px 36px, transparent 36px),
+      #14281f;
+  }
+  & .collection-columns > section + section { background: #29352b; border-color: #bba07975; }
+  & .container-column-head {
+    padding: 9px 14px;
+    margin-bottom: 0;
+    border: 1px solid #a68461;
+    background: var(--store-paper);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-inline-start: 6px solid var(--store-accent);
+  }
+  & .container-column-head h4 { color: var(--planar-ink); font-family: var(--planar-serif); }
+  & .collection-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 300px));
+    gap: clamp(12px, 2vw, 28px);
+    padding-inline: 7px;
+    border-inline-start: 1px solid var(--store-accent);
+    margin-inline-start: 10px;
+  }
+  & .pearl-store-card:not(:disabled):hover { border-color: #d8bc88; background: #39372c; }
+  & .pearl-store-card:disabled { opacity: 1; }
+  & .pearl-store-card:disabled .pearl-store-art { opacity: .55; }
+  & .pearl-store-caption {
+    color: #342e24;
+    background: linear-gradient(129deg, #eddfc3 0 91%, #c4ab83 91%);
+    border-color: #a6855f;
+  }
+  & .pearl-store-caption > span { color: inherit; }
+  & .pearl-store-card:disabled .pearl-store-caption { background: #c6b598; color: #453328; }
+  & .container-store-blocked {
+    padding: 6px 9px;
+    color: #ffe1bd;
+    background: #573c30;
+    border-inline-start: 2px solid #ba825f;
+    overflow-wrap: anywhere;
+  }
+  & .battle-card-inspect { color: #fff1d4; background: #333c31; border: 1px solid #9d9a75; border-radius: 0; }
+  & .ov-empty {
+    margin-block: 18px;
+    padding: 24px 18px;
+    border: 1px dashed var(--store-accent);
+    color: #f2dfbf;
+    background: #ffffff06;
+  }
+  /* The pouch's pendant chain becomes a vertical binding; the pearl case uses nested diagonal corners. */
+  &[data-decision-kind="pouch-store"] .collection-columns > section {
+    background: repeating-linear-gradient(0deg, #b7955366 0 4px, transparent 4px 12px) 10px 18px / 3px calc(100% - 36px) no-repeat, #30271e;
+    padding-inline-start: clamp(24px, 2.6vw, 42px);
+  }
+  &[data-decision-kind="pouch-store"] .collection-columns > section + section { background-color: #44382a; }
+  &[data-decision-kind="pouch-store"] .container-column-head { border-inline-start-width: 1px; border-block-start: 4px solid var(--store-accent); }
+  & .container-store-capacity:has(i[style="--store-fill:100%"]) { outline: 2px solid #a95b42; outline-offset: -2px; }
+  & .battle-decision-actions {
+    flex-wrap: wrap;
+    border-color: var(--planar-line);
+    background: #282923 !important;
+  }
+  & .battle-decision-actions .ov-btn { min-width: min(100%, 220px); }
+  & .battle-decision-actions .ov-btn.ok { color: #263a2d; background: #d3dbbd; border-color: #a1af8c; border-radius: 0; }
+  & .battle-decision-actions .operation-notice { overflow-wrap: anywhere; }
+  & .operation-notice:not(:empty) {
+    padding: 9px 14px;
+    color: #ebf1d6;
+    border-inline-start: 4px solid var(--store-accent);
+    background: #ffffff0d;
+    animation: inventory-transfer-receipt 260ms ease-out backwards;
+  }
+  & .operation-notice[data-notice-tone="warn"]:not(:empty) {
+    color: #ffe6c6;
+    border-inline-start-color: #cf9270;
+    background: #603d2c;
+  }
+  /* Keyed slot sync retains unchanged labels; only an arriving stack lays down a new action tape. */
+  & .container-store-slot .pearl-store-caption { animation: inventory-action-tape 240ms ease-out backwards; }
+  & .container-store-help[open] p { animation: inventory-transfer-receipt 220ms ease-out backwards; }
+  & :is(button,summary):focus-visible { outline: 2px solid var(--planar-focus); outline-offset: 3px; }
+}
+
+body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz.on {
+  animation: inventory-compartment-tab 250ms ease-out backwards;
+}
+@keyframes inventory-compartment-tab {
+  from { box-shadow: inset 12px 0 #8f9b63; }
+  to { box-shadow: inset 3px 0 var(--planar-rust); }
+}
+@keyframes inventory-action-tape {
+  from { opacity: .5; transform: translateY(-7px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes inventory-transfer-receipt {
+  from { opacity: .5; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #overlay .card .container-store[data-collection-variant="container"] :is(.pearl-store-caption, .operation-notice, .container-store-help p),
+  body #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz.on { animation: none; }
+}
+body.reduce-motion #overlay .card .container-store[data-collection-variant="container"] :is(.pearl-store-caption, .operation-notice, .container-store-help p),
+body.reduce-motion #overlay .card.bag-page .bag-v2.ui-design-system.bag-art-v3 .bag-rz.on { animation: none; }
+
+/* This footer is built by the live inventory stack reader, including equipment stacks. */
+body:has(#overlay:not([hidden]) > .card > #ovBody > .bag-v2) #cardZoom.inventory-zoom:not(.cz-photo) .inventory-zoom-info .camp-card-actions:has(.inspect-meta) {
+  & .inspect-meta {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    background: #dfcfad;
+    border-inline-start: 3px solid #987b58;
+  }
+  & .inspect-count b { color: #334c3e; font-variant-numeric: tabular-nums; }
+  & .ov-btns > :is(.ov-btn, .ov-note) { max-inline-size: 100%; min-inline-size: min(124px, 100%); overflow-wrap: anywhere; }
+  & .ov-btns > .ov-note { flex-basis: 100%; color: #793f32; }
+  & .ov-btn:is([data-act="pearlStoreZoom"], [data-act="pouchStoreZoom"]):not(:disabled) {
+    color: #294638;
+    background: #c9d5b7;
+    border-color: #839575;
+  }
+  & .ov-btn.danger:not(:disabled) { color: #fff2d3; background: #803f36; border-color: #985b4e; border-radius: 0; }
+  & .ov-btn:focus-visible { outline: 2px solid #825737; outline-offset: 3px; }
+}
+
+body #overlay .card .reward-capacity-organizer {
+  border: 1px solid var(--planar-paper-edge);
+  border-radius: 0;
+  color: var(--planar-light);
+  background: linear-gradient(124deg, #312630 0 86%, #58393e 86%);
+  & :is(header,footer) { border-color: var(--planar-line); }
+}
+
+/* P29 transfer station: full-width sorting belt, receiving dock, then signed manifest. */
+body #overlay .card.page .exr-page:is(#exMain,#exDone) {
+  --exr-ink: #f0e6c9; --exr-muted: #c9c8ad; --exr-line: #a6aa7b55; --exr-gold: #e5bb76;
+  color: var(--exr-ink); padding: 28px 48px 24px; gap: 18px;
+  background: linear-gradient(110deg,#24372f 0 78%,#3d4732 78% 78.3%,#26382c 78.3%);
+  & .exr-header { padding: 0 0 14px; border-bottom: 2px solid #bf9b62; }
+  &#exMain .exr-header { position:relative; isolation:isolate; }
+  &#exMain .exr-header::before { content:''; position:absolute; z-index:-1; inset:0 38% 0 26%; background:url('../assets/ui/planar-fables/inventory-extract-p29.webp') center 22% / auto 170% no-repeat; opacity:.65; pointer-events:none; }
+  & h2.exr-success-title { color: #f2e4c0; font: 600 42px/1.2 var(--planar-serif); }
+  & .exr-eyebrow { margin-bottom: 5px; color: #cbb68a; font-size: 16px; }
+  & .exr-transfer-steps { display:flex; align-items:center; gap:24px; margin:0; padding:0; list-style:none; }
+  & .exr-transfer-steps li { display:flex; align-items:center; gap:12px; min-width:150px; padding:10px 16px; border-block-start:2px solid #8d9974; color:#ccd4b5; }
+  & .exr-transfer-steps b { font:500 30px/1 Consolas,monospace; color:#c5ac73; }
+  & .exr-transfer-steps li:first-child { background:#d5c18b; color:#2b3f30; border-color:#f0dfaf; }
+  & .exr-transfer-steps li:first-child b { color:#445234; }
+  &[data-unclaimed-cards="0"] .exr-transfer-steps li:first-child { background:transparent; color:#ccd4b5; border-color:#8d9974; }
+  &[data-unclaimed-cards="0"] .exr-transfer-steps li:last-child { background:#d5c18b; color:#2b3f30; }
+  & .exr-layout { display:flex; flex-direction:column; gap:16px; min-height:0; }
+  & .exr-loot { flex:1 1 auto; min-height:0; }
+  & .exr-section-title { padding:0 4px 10px; }
+  & .exr-section-title h3 { font-family:var(--planar-serif); font-size:24px; }
+  & .exr-section-title h3 b { font-size:32px; }
+  & .exr-section-title > p { font-size:17px; color:#c7c5a9; text-align:right; }
+  & .exr-card-scroll { flex:1 1 auto; padding:4px 12px 12px 4px; scrollbar-color:#a7a077 #27352f; }
+  & .exr-card-grid { grid-template-columns:repeat(auto-fill,minmax(208px,1fr)); gap:24px; }
+  & .exr-item-meta b { border-radius:0; background:#162920; }
+  & .exr-deposit:not(:disabled) { border-radius:0; border-color:#9eac7d; color:#efe4c4; background:#3d5e48; }
+  & .exr-deposit:hover:not(:disabled) { background:#4b7256; }
+  & .exr-deposit:disabled { border-radius:0; color:#d8c8ac; background:#554737; border-color:#8a7255; }
+  & .exr-notice:not(:empty) { margin:0 0 10px; padding:10px 14px; border-inline-start:4px solid #c4ac6b; color:#f5dfb6; background:#17271f; }
+  & .exr-saved-shelf { border-block-start:3px solid #7f9d74; }
+  & .exr-saved-shelf > summary { padding:12px 16px; background:#344c39; color:#f0e6c9; }
+  & .exr-transfer-dock {
+    --exr-ink:#2e3829; --exr-muted:#5a6049;
+    position:relative; flex:none; display:grid; grid-template-columns:minmax(190px,.8fr) minmax(250px,1fr) minmax(0,1.8fr); gap:24px;
+    padding:18px 22px 40px; border:0; border-block-start:5px solid #c1ac73; color:var(--exr-ink);
+    background:linear-gradient(135deg,#b49a60 0 20px,transparent 20px 27px,#c0ab76 27px 30px,transparent 30px),#e7dcba;
+    box-shadow:0 5px #17271b80;
+  }
+  & .exr-dock-identity { border-inline-end:1px solid #a19b73; padding-inline-end:20px; }
+  & .exr-dock-identity > span { font-size:15px; color:#71613e; }
+  & .exr-dock-identity h3 { margin:6px 0 8px; font:600 26px/1.3 var(--planar-serif); }
+  & .exr-dock-identity p { font-size:17px; line-height:1.5; color:#566048; }
+  & .exr-capacity :is(span,small) { color:#5b513b; }
+  & .exr-capacity p { color:#38573e; font-size:18px; margin-bottom:6px; }
+  & .exr-meter { height:8px; margin:10px 0; background:#abb08a66; }
+  & .exr-meter i { background:#46634c; }
+  & .exr-store:has(.exr-meter i[style="width:100%"]), & .exr-store:has([data-act="exRetryStash"]) { border-block-start-color:#a25d3d; }
+  & .exr-store:has([data-act="exRetryStash"]) { background-color:#edcfab; }
+  & .exr-batch-actions { display:flex; flex-wrap:wrap; align-content:start; align-items:stretch; gap:10px; }
+  & .exr-batch-actions > .exr-button { flex:1 1 170px; width:auto; min-height:50px; margin:0; padding:10px 14px; font-size:21px; }
+  & .exr-batch-actions > p { flex:1 0 100%; font-size:17px; line-height:1.5; color:#67543b; }
+  & .exr-storage-details { --exr-ink:#f0e6c9; --exr-muted:#c9c8ad; position:absolute; z-index:6; right:22px; bottom:7px; width:300px; max-height:460px; overflow:auto; border:1px solid #8c9c72; padding:4px 12px; background:#26392d; color:#efe1bc; }
+  & .exr-storage-details > summary { color:#efe1bc; font-size:17px; }
+  & .exr-storage-details[open] { padding:14px 18px; box-shadow:0 8px 28px #111b13b3; }
+  & .exr-storage-details p { line-height:1.5; }
+  & .exr-empty { min-height:180px; border:1px dashed #a0a479; background:#91a4760a; }
+  &[data-unclaimed-cards="0"] .exr-empty { border-color:#88a279; background:#53754325; }
+  & .exr-footer { padding:14px 18px; background:#17291f; border-block-start:3px solid #9d9b70; }
+  & .exr-footer > button { min-height:54px; }
+  & .exr-finish-note b { color:#dae5bf; font-size:22px; }
+  & .exr-finish-note span { color:#d1cfb5; font-size:17px; }
+  & .exr-finish-note.is-risk b { color:#f1c69b; }
+  & .exr-finish-note.is-risk span { display:block; color:#e4cdb1; overflow:visible; }
+  & .exr-footer.is-confirming { background:#4b3025; border-block-start-color:#c08052; }
+  & .exr-confirm { animation:inventory-extraction-confirm 240ms ease-out backwards; }
+  & .exr-confirm-list { padding:8px 14px; background:#231d18; scrollbar-color:#c39565 #231d18; }
+  & .exr-confirm-list li { padding-block:4px; border-block-end:1px solid #a88b6644; color:#f2dfbd; }
+  & .exr-confirm-actions button { min-height:50px; }
+  & .exr-button { border-radius:0; }
+  & .exr-button.exr-primary:not(:disabled) { color:#fff6e0; background:#35634c; border-color:#87ac90; }
+  & .exr-button.exr-secondary:not(:disabled) { color:#392b28; background:#fff2da; border-color:#a27c60; }
+  & .exr-button.exr-danger:not(:disabled) { color:#fff3de; background:#8a3b30; border-color:#c88567; }
+  &[aria-busy="true"] .exr-store { outline:2px solid #e5c17e; outline-offset:3px; }
+  &[aria-busy="true"] .exr-store::after { content:''; position:absolute; left:48%; top:-19px; width:16px; height:16px; background:#d4b773; clip-path:polygon(50% 0,100% 100%,50% 70%,0 100%); pointer-events:none; animation:inventory-extraction-route 480ms ease-out both; }
+  &#exDone { padding:28px 48px 24px; }
+  &#exDone .exr-done-content { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; gap:36px; padding:0 10px 12px 0; scrollbar-color:#a7a077 #27352f; }
+  & .exr-receipt-sheet { padding:24px 28px; background:#ede1c2; color:#303d2b; border-block-start:6px solid #b99b60; box-shadow:6px 6px #14291e99; }
+  & .exr-receipt-heading { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-bottom:12px; border-bottom:2px solid #7f8d63; }
+  & .exr-receipt-heading h3 { font:600 28px/1.3 var(--planar-serif); }
+  & .exr-receipt-heading > span { color:#6b654d; font-size:16px; }
+  &#exDone .exr-totals { display:block; padding:0; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; }
+  &#exDone .exr-totals > div { display:grid; grid-template-columns:minmax(0,1fr) 130px 130px; align-items:baseline; gap:18px; padding:18px 0; border:0; border-bottom:1px solid #a7a078; }
+  &#exDone .exr-totals span { color:#3b4932; font-size:22px; }
+  &#exDone .exr-totals b { color:#344f31; font-size:32px; font-variant-numeric:tabular-nums; }
+  &#exDone .exr-totals small { font-size:17px; }
+  &#exDone .exr-totals .exr-destination { color:#66634a; }
+  &#exDone .exr-growth { max-width:none; padding:20px 0; border-bottom:1px solid #a7a078; }
+  &#exDone .exr-growth :is(.exr-growth-heading,.exr-growth-heading > span,.exr-growth-effects) { color:#38513a; }
+  &#exDone .exr-growth-note { color:#66634a; }
+  &#exDone .exr-growth-progress { background:#a7af8255; }
+  &#exDone .exr-growth-progress i { background:#526f48; }
+  &#exDone :is(.exr-done-cards,.exr-receipt-details) { border-block-start:0; }
+  &#exDone :is(.exr-done-cards,.exr-receipt-details) > summary { padding:10px 0; color:#384e32; border-bottom:1px solid #a7a078; }
+  &#exDone .exr-receipt-details p { color:#6a4d36; }
+  & .exr-route-record { min-width:0; }
+  & .exr-route-record::before {
+    content: '';
+    display: block;
+    height: 490px;
+    margin-bottom: 20px;
+    background: url('../assets/ui/planar-fables/inventory-extract-p29.webp') 50% 29% / 100% auto no-repeat #3a4130;
+    clip-path: polygon(0 0,100% 0,100% 89%,93% 100%,0 100%);
+  }
+  & .exr-route-caption { margin-top:20px; padding-top:16px; border-block-start:1px solid #a1a679; }
+  & .exr-route-caption > span { color:#d9c592; font:600 24px/1.4 var(--planar-serif); }
+  & .exr-route-caption p { margin-top:10px; font-size:18px; color:#d0d1b3; }
+  &#exDone .exr-saved-state { padding:8px 14px; color:#f0e6c9; border-inline-start:4px solid #8ba674; background:#3d583f; }
+  & :is(button,summary,[tabindex]):focus-visible { outline:3px solid #d3b77a; outline-offset:3px; }
+}
+@keyframes inventory-extraction-confirm { from { opacity:.5; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes inventory-extraction-route { from { opacity:0; transform:translateY(14px); } 30% { opacity:1; } to { opacity:0; transform:translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) {
+  body #overlay .card.page .exr-page:is(#exMain,#exDone) .exr-confirm,
+  body #overlay .card.page .exr-page:is(#exMain,#exDone)[aria-busy="true"] .exr-store::after { animation:none; }
+}
+body.reduce-motion #overlay .card.page .exr-page:is(#exMain,#exDone) .exr-confirm,
+body.reduce-motion #overlay .card.page .exr-page:is(#exMain,#exDone)[aria-busy="true"] .exr-store::after,
+body.reduce-motion #overlay .card.page .exr-page:is(#exMain,#exDone) :is(.exr-header,.exr-card-grid) { animation:none; }

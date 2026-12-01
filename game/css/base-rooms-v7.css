@@ -1,0 +1,202 @@
+/* 基地房间：开放陈列、大立绘与共用玻璃阅读层；不改卡牌身份与特写。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-page:has(> :is(.warehouse-v3,.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2)) {
+  --camp-bg:#14242d; --camp-paper:var(--base-v12-glass); --camp-sheet:var(--base-v12-glass-soft);
+  --camp-ink:var(--base-v12-ink); --camp-muted:var(--base-v12-muted); --camp-sub:var(--base-v12-muted);
+  --camp-line:var(--base-v12-line); --camp-dark:#172d37; --camp-accent:var(--base-v12-accent);
+  --camp-brass:#e2c891; --camp-blue:var(--base-v12-accent); --camp-action:#e2c891;
+  --camp-action-hover:#efd8a6; --camp-room-hover:#ffffff0a; --camp-room-selected:#9edce714;
+  --room-gap:clamp(28px,calc(var(--game-layout-width, 100vw) * 0.038),64px); --room-pad:clamp(28px,calc(var(--game-layout-width, 100vw) * 0.044000000000000004),76px);
+  color:var(--camp-ink); background:transparent;
+  padding:32px var(--room-pad) 40px; scrollbar-color:#a9b0a950 transparent;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.warehouse-v3,.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2) {
+  width:100%; max-width:none; min-width:0; margin:0; box-sizing:border-box;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.personnel-v2,.hub-archive-v3,.facilities-v2) > :is(.camp-section-head,.av3-header),
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-heading {
+  display:flex; flex-direction:row; align-items:baseline; flex-wrap:wrap; gap:20px 36px;
+  padding:0 0 24px; margin:0 0 30px; border:0; border-bottom:1px solid var(--camp-line);
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.personnel-v2,.hub-archive-v3,.facilities-v2,.trade-v5) > :is(.camp-section-head,.av3-header,.trade-v5-heading) h2 {
+  padding:0; margin:0; border:0; color:var(--camp-ink); font:500 clamp(34px,calc(var(--game-layout-width, 100vw) * 0.03),46px)/1.2 var(--font-ui);
+  letter-spacing:.06em; text-shadow:none; white-space:normal;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-utilities) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-left:auto;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.warehouse-v3,.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2) :is(.base-link,.person-utilities button) {
+  padding:8px 0; border:0; background:transparent; color:var(--camp-muted);
+  font:500 18px/1.45 var(--font-ui); letter-spacing:.02em; transition:color 160ms ease;
+}
+
+/* 浏览工具与内容共用一条基线，分类用字与下划线表达。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-toolbar) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin:0 0 30px; padding:0 0 18px;
+  border:0; border-bottom:1px solid var(--camp-line); background:transparent;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-toolbar) :is(input,select) {
+  box-sizing:border-box; width:auto; max-width:100%; min-height:44px; padding:8px 2px;
+  border:0; border-bottom:1px solid var(--camp-line); border-radius:0; background:transparent;
+  color:var(--camp-ink); font:18px/1.4 var(--font-ui); box-shadow:none;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-toolbar) select option { background:#242a29; color:#eeeae1; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-status,.trade-v5-modes) { display:flex; flex-wrap:wrap; gap:24px; background:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-status,.trade-v5-modes) :is(button,.mini-btn) {
+  width:auto; min-width:0; min-height:42px; padding:8px 0; border:0; border-bottom:1px solid transparent;
+  border-radius:0; color:var(--camp-muted); background:none; box-shadow:none; font:500 19px/1.4 var(--font-ui);
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.archive-status,.trade-v5-modes) :is(.on,.ok,.is-selected) {
+  color:var(--camp-ink); background:none; border-bottom-color:var(--camp-accent); box-shadow:none;
+}
+
+/* 仓库：整页卡牌货架，筛选展开为宽工具区，画作保持原色。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-header-actions { gap:20px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-purpose {
+  display:flex; align-items:center; flex-wrap:wrap; gap:18px; justify-content:space-between;
+  margin:0 0 24px; padding:14px 0; border:0; border-bottom:1px solid var(--camp-line); background:none;
+}
+/* 主线提供独立分类节点时，采用 1999 仓库的左分类 + 宽货架骨架。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-v3:has(> .warehouse-categories-v7) {
+  display:grid; grid-template-columns:minmax(155px,16%) minmax(0,1fr); grid-template-rows:auto auto auto minmax(400px,1fr); gap:0 34px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-v3:has(> .warehouse-categories-v7) > :is(.warehouse-purpose) { grid-column:1/-1; grid-row:2; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-categories-v7 {
+  display:flex; flex-direction:column; align-self:start; grid-column:1; grid-row:3/5; gap:10px; padding-top:4px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-categories-v7 button {
+  display:flex; align-items:center; gap:16px; min-height:62px; padding:12px 0 12px 18px; text-align:left;
+  border:0; border-radius:0; color:var(--camp-muted); background:none;
+  font:500 22px/1.35 var(--font-ui); letter-spacing:.02em; cursor:pointer;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .warehouse-categories-v7 :is(.on,.is-selected,[aria-pressed="true"]) { color:var(--base-v7-accent); background:none; }
+
+/* 人物：横向名册配合整张白底立绘与资料画布。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-page:has(> .personnel-v2) { --camp-bg:#20282e; --camp-paper:#20282e; --camp-line:#edf1ef24; --camp-accent:#8bd0df; --camp-action:#2f6372; --camp-action-hover:#407d8e; background:#20282e; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-stage {
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,.82fr); grid-template-rows:auto minmax(460px,1fr);
+  gap:24px 0; min-height:620px; height:auto; align-items:stretch;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-roster) {
+  grid-column:1/-1; display:flex; flex-direction:row; align-items:stretch; gap:16px;
+  height:auto; padding:0 0 12px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-face) {
+  flex:0 0 auto; display:grid; grid-template-columns:54px auto; align-items:center; justify-items:start; gap:4px 14px;
+  min-height:68px; padding:9px 18px 9px 0; border:0; border-bottom:1px solid transparent;
+  border-radius:0; background:none; color:var(--camp-muted); box-shadow:none; text-align:left;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-face.on) { background:none; border-bottom-color:var(--camp-accent); color:var(--camp-ink); box-shadow:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-face-art,.person-face > .companion-art) { grid-row:1/3; width:54px; height:54px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-face) b { font:500 18px/1.4 var(--font-ui); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-face small { grid-column:2; font-size:15px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .personnel-v2 .person-face { min-height:82px; min-width:178px; padding:10px 16px; grid-template-columns:60px auto; border-bottom:3px solid transparent; border-radius:7px; background:#151c22; transition:background 150ms,border-color 150ms,color 150ms; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .personnel-v2 .person-face-art { width:60px; height:60px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .personnel-v2 .person-face b { font-weight:700; font-size:20px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .personnel-v2 .person-face.on { color:#bde7ef; border-bottom-color:#8bd0df; background:#30444e; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-hero,.partner-display,.companion-hatch-art) {
+  position:relative; min-height:480px; height:auto; padding:0; border:0; background:#323d35; box-shadow:none;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero { overflow:hidden; display:flex; flex-direction:column; background:#fff; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero > img {
+  width:100%; height:clamp(430px,calc(var(--game-layout-height, 100vh) * 0.58),720px); object-fit:contain; object-position:center; flex:1; padding:18px 20px 0; background:#fff;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero.is-wide { height:auto; max-height:none; align-self:start; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero.is-wide > img { height:auto; max-height:720px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero figcaption {
+  min-height:90px; padding:20px 30px; border:0; border-top:1px solid #27362a18; background:#fff; color:#28352d;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero figcaption h3 { font:500 36px/1.25 var(--font-ui); margin-bottom:8px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-hero figcaption span { color:#657466; font-size:18px; }
+
+/* 阅读与操作结果共用现行玻璃变量，避免旧纸面变量透入嵌套控件。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.av3-medal-detail,.av3-back-detail,.companion-hatch,.trade-v5-desk) {
+  --camp-bg:#14242d; --camp-paper:var(--base-v12-glass); --camp-sheet:var(--base-v12-glass-soft);
+  --camp-ink:var(--base-v12-ink); --camp-muted:var(--base-v12-muted); --camp-sub:var(--base-v12-muted);
+  --camp-line:var(--base-v12-line); --camp-accent:var(--base-v12-accent);
+  --av3-ink:var(--camp-ink); --av3-muted:var(--camp-muted); --av3-line:var(--camp-line); --av3-accent:var(--camp-accent);
+  min-width:0; box-sizing:border-box; padding:32px 36px; border:1px solid var(--camp-line);
+  border-radius:14px; color:var(--camp-ink); background:var(--base-v12-glass); box-shadow:var(--base-v12-shadow);
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-stage .person-details {
+  display:flex; flex-direction:column; height:auto; max-height:none; overflow:visible; gap:28px; padding:32px 40px;
+  --camp-bg:#14242d; --camp-paper:var(--base-v12-glass); --camp-sheet:var(--base-v12-glass-soft);
+  --camp-ink:var(--base-v12-ink); --camp-muted:var(--base-v12-muted); --camp-sub:var(--base-v12-muted);
+  --camp-accent:var(--base-v12-accent); --camp-action:#e2c891; --camp-action-hover:#efd8a6;
+  background:var(--base-v12-glass); border:1px solid var(--camp-line); box-shadow:var(--base-v12-shadow);
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.av3-medal-detail,.av3-back-detail,.companion-hatch,.trade-v5-desk) :is(h3,h4) { color:var(--camp-ink); font-weight:500; letter-spacing:.02em; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.companion-hatch) h3 { font:500 29px/1.3 var(--font-ui); margin:0 0 12px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.companion-hatch) h4 { font:500 21px/1.45 var(--font-ui); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.companion-hatch) p { color:var(--camp-ink); font:20px/1.75 var(--font-ui); margin:8px 0 16px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-details,.facility-details,.companion-hatch) .hint { color:var(--camp-muted); font-size:17px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .camp-costs .missing { color:#edc49b; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-growth-summary { padding-bottom:22px; border-bottom:1px solid var(--camp-line); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-level { color:#367386; font:700 31px/1.3 var(--font-num); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-details .person-perk-value { color:var(--camp-ink); font-size:22px; font-weight:500; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-progress-track,.facility-track) { height:3px; background:#65715b30; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.person-progress-track,.facility-track) i { background:#7b8a6d; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-skin-grid { gap:24px; margin:20px 0; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-skin { gap:10px; padding-bottom:14px; border:0; border-bottom:1px solid var(--camp-line); background:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-skin.on { background:none; border-bottom-color:var(--camp-accent); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .person-skin img { height:180px; object-fit:contain; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .partner-display { justify-content:center; gap:20px; padding:36px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .partner-display > .companion-art { width:360px; max-width:80%; max-height:65%; filter:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .companion-hatch-scene { grid-template-columns:minmax(0,1.3fr) minmax(320px,.85fr); gap:var(--room-gap); max-width:none; margin:0; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .companion-hatch { gap:28px; justify-content:center; }
+
+/* 交易：整页商品陈列，右侧固定阅读与结算。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-page:has(> .trade-v5) { --camp-bg:#20282e; --camp-paper:#20282e; --camp-line:#edf1ef24; --camp-accent:#8bd0df; --camp-room-selected:#8bd0df18; background:#20282e; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-wallet { margin-left:auto; font-size:17px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-wallet b { font-size:30px; font-weight:700; color:#a9dce5; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-modes { margin:0 0 32px; border-bottom:1px solid var(--camp-line); gap:40px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-modes .base-link { padding-bottom:14px; font-size:23px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5 .trade-v5-modes .base-link.is-selected { color:#bde7ef; border-bottom:3px solid #8bd0df; font-weight:700; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-workspace { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(340px,.8fr); gap:var(--room-gap); align-items:start; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:row; gap:28px; overflow:visible; padding:0; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-item { grid-template-rows:220px auto auto; padding:16px 14px 20px; gap:12px 8px; border:2px solid transparent; border-radius:8px; background:#151c22; box-shadow:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-item.is-selected { background:#2c4049; border-color:#8bd0df; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-item-label b { font-size:22px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-item-price { color:#a9dce5; font-size:24px; font-weight:700; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-desk { --camp-bg:#151c22; --camp-paper:#151c22; --camp-sheet:#151c22; --camp-ink:#edf1ef; --camp-muted:#aeb8bd; --camp-sub:#aeb8bd; --camp-line:#edf1ef24; --camp-accent:#8bd0df; --camp-action:#2f6372; --camp-action-hover:#407d8e; position:sticky; top:0; display:block; padding:32px 36px; border:1px solid #edf1ef24; border-radius:10px; background:#151c22; box-shadow:none; color:var(--camp-ink); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-desk-heading h3 { font-size:32px; margin-top:8px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-art { width:100%; height:300px; margin:24px 0; padding-bottom:20px; border-bottom:1px solid var(--camp-line); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-description { font-size:20px; line-height:1.7; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-balance { padding:18px 0; margin-bottom:24px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-balance b { color:#a9dce5; font-size:29px; font-weight:700; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5 :is(.trade-v5-shortfall,.trade-v5-protection) { color:#e0b78e; border-left-color:#e0b78e; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-empty { display:flex; min-height:480px; padding:40px; }
+
+/* 收藏与见闻：宽陈列 + 大档案；段落目录转为顶部横向索引。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-page:has(> .hub-archive-v3) { --camp-bg:#20282e; --camp-paper:#20282e; --camp-sheet:#151c22; --camp-ink:#edf1ef; --camp-muted:#aeb8bd; --camp-line:#edf1ef24; --camp-accent:#8bd0df; --camp-room-selected:#8bd0df18; --camp-action:#2f6372; --camp-action-hover:#407d8e; background:#20282e; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 { --av3-ink:#edf1ef; --av3-muted:#aeb8bd; --av3-line:#edf1ef24; --av3-accent:#8bd0df; --av3-dark:#151c22; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 :is(.av3-medal-detail,.av3-back-detail) { --camp-bg:#151c22; --camp-paper:#151c22; --camp-sheet:#151c22; --camp-ink:#edf1ef; --camp-muted:#aeb8bd; --camp-sub:#aeb8bd; --camp-line:#edf1ef24; --camp-accent:#8bd0df; --camp-action:#2f6372; --camp-action-hover:#407d8e; --av3-ink:#edf1ef; --av3-muted:#aeb8bd; --av3-line:#edf1ef24; --av3-accent:#8bd0df; border:1px solid #edf1ef24; border-radius:10px; background:#151c22; color:var(--camp-ink); box-shadow:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-back { border:2px solid transparent; border-radius:8px; background:#151c22; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-back.on { background:#2c4049; border-color:#8bd0df; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3[data-archive-view="cards"] { height:auto; min-height:100%; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 :is(.av3-honours-layout,.av3-backs) { grid-template-columns:minmax(0,1.5fr) minmax(340px,.85fr); gap:var(--room-gap); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-medals { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:28px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-medal { border:2px solid transparent; border-radius:8px; background:#151c22; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-medal.selected { background:#2c4049; border-color:#8bd0df; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-medal > button { min-height:280px; padding:24px 14px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 :is(.av3-medal-detail,.av3-back-detail) { padding:32px 36px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .hub-archive-v3 .av3-inbox-reward { margin:0; padding:28px 0; border:0; border-bottom:1px solid var(--camp-line); background:none; }
+
+/* 扩建：设施分成开放的大陈列，关键容量留在阅读区。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-layout { grid-template-columns:minmax(0,1.4fr) minmax(340px,.85fr); gap:var(--room-gap); padding-top:0; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-map { gap:28px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-tile { align-items:flex-start; padding:28px; gap:22px; border:0; border-bottom:1px solid var(--camp-line); background:none; box-shadow:none; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-tile.on { background:var(--camp-room-selected); border-bottom-color:var(--camp-accent); }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-art { width:200px; max-width:100%; height:200px; align-self:center; color:#bdc4b8; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-tile h3 { font-size:28px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-tile b { font-size:35px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .facility-details { align-self:start; }
+
+/* 只控制房间内的操作按钮，仓库特写的 footer 与 camp-card-actions 不进入此作用域。 */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2) button.base-command[data-act] {
+  min-height:52px; padding:13px 20px; border:1px solid var(--camp-line); border-radius:0;
+  color:var(--camp-ink); background:none; box-shadow:none; clip-path:none; transform:none;
+  font:500 19px/1.45 var(--font-ui); transition:background 160ms ease,color 160ms ease,border-color 160ms ease;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2) button.base-command[data-act].base-command-primary { color:var(--base-v12-on-accent); background:var(--camp-action); border-color:transparent; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v5-checkout button.base-command[data-act].is-confirming { color:#fff5e9; background:#8c5038; border-color:transparent; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage :is(.warehouse-v3,.personnel-v2,.trade-v5,.hub-archive-v3,.facilities-v2) [hidden] { display:none; }

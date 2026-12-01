@@ -1,0 +1,361 @@
+import { cardPackCount } from '../cards/card-packs.js';
+import { isCardBrowserCurrent, cardBrowserItems } from '../ui/card-browser-state.js';
+import { captureOverlayPage } from '../ui/overlay-page.js';
+import { createHubOperationScope, runHubOperation } from './hub.presentation.js';
+import { createCollectionArt } from '../ui/collection-view-art.js';
+import { mountCollectionView, collectionItemHTML, collectionWorkspaceHTML } from '../ui/collection-view.js';
+import { syncViewChildren } from '../ui/view-children-sync.js';
+import { esc, escAttr } from '../core/shared.js';
+import { stackKeyOf } from './collection.commands.js';
+import { characterFor } from '../core/characters.js';
+import { bindCardNavigation } from './hub.presentation.js';
+import { captureInventoryZoomActions } from '../ui/inventory-zoom.js';
+import { warehouseCategoriesV7HTML } from './hub.warehouse-categories-v7.js';
+import { animateBaseRefresh } from './base-motion-v4.js';
+import { cardRarityCategories } from '../cards/card-rarity.js';
+
+const state = { slot: null, query: '', type: '', rarity: '', character: '', group: '', key: '', scrollTop:0 };
+export function clearWarehouseFilters() { Object.assign(state, { query: '', type: '', rarity: '', character: '', group: '', key: '', scrollTop:0 }); }
+const hasWarehouseFilters = () => Boolean(state.query || state.type || state.rarity || (state.group && !state.character));
+const inventoryKeyOf = stack => stackKeyOf(stack) || stack.card.name;
+function uniqueInventoryIndex(rows, wanted, readKey) {
+  let found = -1;
+  for (let index = 0, length = rows.length; index < length; index++) {
+    if (!(index in rows) || readKey(rows[index]) !== wanted) continue;
+    if (found !== -1) return -1;
+    found = index;
+  }
+  return found;
+}
+const protectedCard = (base, card) => typeof base.isCollectionProtected === 'function'
+  ? !!base.isCollectionProtected(card) : !!base.isCollected?.(card);
+const rarityCategories = card => cardRarityCategories(card, window.SDT.Cards?.rarityOf?.(card) ?? card.rarity);
+const growth = card => !!card.cls && (card.type === '能力卡' || rarityCategories(card).includes('职业'));
+const supply = card => card.id === window.SDT.Base.PET_EGG_ID || cardPackCount(card.id) > 0 || !!window.SDT.Base.materialInfo?.(card);
+function matches(card) {
+  return (!state.query || card.name.includes(state.query)) && (!state.type || card.type === state.type) && (!state.rarity || rarityCategories(card).includes(state.rarity))
+    && (!state.character || characterFor(card.cls)?.id === state.character)
+    && (!state.group || (state.group === 'growth' ? growth(card) : state.group === 'supplies' ? supply(card) : !supply(card)));
+}
+function synchronize(base) {
+  if (state.slot !== base.slot) { clearWarehouseFilters(); state.slot = base.slot; }
+}
+export function focusWarehouseForCharacter(id) { synchronize(window.SDT.Base); clearWarehouseFilters(); state.character = characterFor(id)?.id || ''; state.group = 'growth'; }
+export function warehouseSectionsHTML(base, view = 'cards') {
+  const pending = (base.data.pocket || []).reduce((sum, stack) => sum + stack.count, 0);
+  const tabs = [{id:'cards', name:'仓库', icon:'archive'}, {id:'pocket', name:'待复原', icon:'consumed-pile', count:pending}];
+  return `<nav class="warehouse-sections" aria-label="后勤分区">${tabs.map(tab => `
+    <button type="button" class="base-link warehouse-view" data-act="hubStashView" data-view="${tab.id}"${view === tab.id ? ' aria-current="page"' : ''}><span aria-hidden="true">[[icon:${tab.icon}]]</span><span>${tab.name}</span>${tab.count === undefined ? '' : ` <b data-warehouse-pocket-count>${tab.count} 张</b>`}</button>
+  `).join('')}</nav>`;
+}
+function warehouseSummary(base, pocket) {
+  return { stock:(pocket ? base.data.pocket : base.data.stash).reduce((sum, stack) => sum + stack.count, 0),
+    room:base.stashRoom?.() ?? '—', keys:base.data.keys || 0 };
+}
+function warehouseSummaryHTML(base, pocket) {
+  const facts = warehouseSummary(base, pocket);
+  return `<dl class="warehouse-custody-facts">${pocket ? '' : `<div><dt>在库卡牌</dt><dd><b data-warehouse-stock>${facts.stock}</b> 张</dd></div>`}<div><dt>仓库空位</dt><dd><b data-warehouse-room>${facts.room}</b> 格</dd></div>${pocket ? `<div><dt>钥匙</dt><dd><b data-warehouse-keys>${facts.keys}</b> 把</dd></div>` : ''}</dl>`;
+}
+function updateWarehouseSummary(root, base, pocket) {
+  const facts = warehouseSummary(base, pocket);
+  for (const key of ['stock', 'room', 'keys']) {
+    const target = root.querySelector(`[data-warehouse-${key}]`);
+    if (target) target.textContent = String(facts[key]);
+  }
+}
+function itemHTML(base, pocket, stack, filtered = !pocket && !matches(stack.card)) {
+  return collectionItemHTML(inventoryKeyOf(stack),stack.card.name,{
+    className:'stash-cell',artClass:'warehouse-card-art',captionClass:'stash-card-caption',selectedClass:'selected',selected:inventoryKeyOf(stack) === state.key,
+    attrs:{'data-stack-key':inventoryKeyOf(stack),'data-name':stack.card.name,'data-browse-filtered':filtered},
+    ariaLabel:`选择「${stack.card.name}」，${pocket ? '待复原' : '持有'} ${stack.count} 张`,caption:`<strong class="stack-count">×${stack.count}</strong>`,
+    status:protectedCard(base,stack.card) ? '<span class="warehouse-protected">收藏保护</span>' : '',
+  });
+}
+function itemsHTML(base,pocket,rows) {
+  const matching = new Set(rows);
+  return (pocket ? base.data.pocket : base.data.stash).map(stack => itemHTML(base,pocket,stack,!pocket && !matching.has(stack))).join('');
+}
+function filterOptionsHTML(base, field, label) {
+  const values = new Set(base.data.stash.flatMap(({ card }) => field === 'rarity' ? rarityCategories(card) : [card[field]]).filter(Boolean));
+  if (state[field]) values.add(state[field]);
+  return `<option value="">${label}</option>` + [...values].map(value => `<option value="${escAttr(value)}"${state[field] === value ? ' selected' : ''}>${esc(value)}</option>`).join('');
+}
+function syncWarehouseColumns(track) {
+  // Each tile reserves its complete framed art and caption height; rows never share the art slot.
+  const columns = Math.max(1, Math.floor((track.clientWidth + 12) / 286));
+  const layout = `repeat(${columns}, minmax(0,1fr))`;
+  if (track.style.gridTemplateColumns !== layout) track.style.gridTemplateColumns = layout;
+}
+function refreshWarehouseBrowser(browser, reset = false, suppliedItems = null, initialLayout = false) {
+  const track = browser.querySelector('.card-browser-track');
+  const items = cardBrowserItems(track, suppliedItems);
+  let hasVisible = false;
+  syncWarehouseColumns(track);
+  for (const item of items) {
+    const hidden = item.dataset.browseFiltered === 'true';
+    if (!hidden) hasVisible = true;
+    if (item.hidden !== hidden) item.hidden = hidden;
+  }
+  const empty = String(!hasVisible);
+  if (browser.dataset.empty !== empty) browser.dataset.empty = empty;
+  if (reset) state.scrollTop = 0;
+  // A new track is already at zero. Its first geometry read belongs to the art pass.
+  if (initialLayout ? state.scrollTop !== 0 : track.scrollTop !== state.scrollTop) track.scrollTop = state.scrollTop;
+}
+function emptyWarehouseHTML(base, pocket) {
+  if (pocket) return '<h3>暂无待复原卡牌</h3>';
+  const character = characterFor(state.character);
+  const eligible = character ? base.data.stash.some(stack => growth(stack.card) && characterFor(stack.card.cls)?.id === character.id) : base.data.stash.length > 0;
+  if (character && !eligible) return `<h3>暂无该人物的培养卡牌</h3><p>通过拆包或基地奖励获得该人物的培养卡牌后，可在这里使用。</p>`;
+  if (!base.data.stash.length) return '<h3>仓库暂无卡牌</h3><p>出征带回的卡牌会存入这里。</p><button class="mini-btn" data-act="hubHome">返回基地</button>';
+  return '<h3>没有匹配的卡牌</h3><p>试试其他牌名，或清除筛选。</p>';
+}
+
+export function warehouseHTML(view = 'cards') {
+  const { Base: base } = window.SDT;
+  synchronize(base);
+  const pocket = view === 'pocket';
+  const rows = pocket ? base.data.pocket : base.data.stash.filter(stack => matches(stack.card));
+  state.key = inventoryKeyOf(rows.find(item => inventoryKeyOf(item) === state.key) || rows[0] || { card: { name: '' } });
+  const person = characterFor(state.character);
+  const options = (field, label) => filterOptionsHTML(base, field, label);
+  return collectionWorkspaceHTML('warehouse',{className:'warehouse-v3 warehouse-v2 ui-scale-system',attrs:{'data-pocket':pocket},
+    tools:`<aside class="warehouse-custody" aria-label="后勤索引">
+      ${warehouseSectionsHTML(base, view)}
+      ${warehouseSummaryHTML(base, pocket)}
+      <div class="warehouse-controls-v12">${pocket
+        ? `<p class="warehouse-restore-route"><span aria-hidden="true">[[icon:warning]]</span> 出征会清空未复原卡牌。</p>`
+        : `${person ? `<div class="warehouse-purpose"><b>${esc(person.name)} · 职业卡牌</b></div>` : '<div class="warehouse-purpose" hidden></div>'}
+          ${warehouseCategoriesV7HTML(state.group)}
+          <div class="warehouse-toolbar collection-toolbar">
+            <input data-warehouse-filter="query" aria-label="搜索仓库卡牌" placeholder="搜索卡牌" value="${escAttr(state.query)}">
+            <select data-warehouse-filter="type" aria-label="筛选卡牌类型">${options('type', '全部类型')}</select>
+            <select data-warehouse-filter="rarity" aria-label="筛选卡牌品质">${options('rarity', '全部品质')}</select>
+          </div>
+          <button type="button" class="base-link warehouse-reset" data-act="warehouseReset"${hasWarehouseFilters() ? '' : ' hidden'}>清除筛选</button>`}
+      </div>
+    </aside>`,
+    list:`<header class="warehouse-rack-head"><h3>${pocket ? '待复原卡牌' : '卡牌清单'}</h3><span data-warehouse-count>${rows.length} 种</span>${pocket ? '' : '<p><span aria-hidden="true">[[icon:info]]</span> 点击物资卡可使用</p>'}</header><section class="card-browser" data-card-browser="${pocket ? 'warehouse-pocket' : 'warehouse'}" aria-label="${pocket ? '待复原卡牌' : '战利品卡牌'}"><div class="card-browser-track collection-list" tabindex="0" aria-label="向下滚动浏览卡牌">${itemsHTML(base, pocket, rows)}</div></section>
+      <div class="warehouse-no-results"${rows.length ? ' hidden' : ''}>${emptyWarehouseHTML(base, pocket)}</div>`,
+  });
+}
+export function bindWarehouse({ ui, base, sound, openCard, refresh = () => {}, refreshResources = () => {}, notify = (_text, _tone = 'ok') => { void _text; void _tone; }, noticeHTML = () => '' }) {
+  const root = /** @type {HTMLElement} */ (document.querySelector('.warehouse-v3'));
+  if (!root) return;
+  const slotId = base.slot;
+  const page = captureOverlayPage(window.SDT.UI);
+  const currentWarehouse = () => window.SDT.Base === base && base.slot === slotId
+    && page.matches({ includeRevision:false }) && isCardBrowserCurrent(root) && document.querySelector('.warehouse-v3') === root;
+  const pocket = root.dataset.pocket === 'true';
+  const browser = root.querySelector('[data-card-browser]');
+  let artProjection = null;
+  const artwork = createCollectionArt({root,track:browser.querySelector('.card-browser-track'),current:currentWarehouse,
+    host:'.warehouse-card-art',margin:600,prepareRender:() => {
+      const stacks = artProjection || new Map();
+      if (!artProjection) for (const stack of pocket ? base.data.pocket : base.data.stash) if (!stacks.has(inventoryKeyOf(stack))) stacks.set(inventoryKeyOf(stack),stack);
+      return item => {const stack = stacks.get(item.dataset.stackKey);return stack ? window.SDT.Cards.cardHTML(stack.card,'sm') : null;};
+    },
+  });
+  const refreshArt = artwork.refresh;
+  let rows = [], byKey, matchingStacks;
+  let initialLayout = true;
+  const view = mountCollectionView({root,browser,state,selection:'key',key:'stackKey',selectedClass:'selected',paged:false,
+    current:currentWarehouse,reconcile:() => state.key,
+    beforeRefresh:() => {
+      synchronize(base);
+      const list = pocket ? base.data.pocket : base.data.stash;
+      byKey = new Map();
+      for (const stack of list) if (!byKey.has(inventoryKeyOf(stack))) byKey.set(inventoryKeyOf(stack),stack);
+      rows = pocket ? list : list.filter(stack => matches(stack.card));
+      matchingStacks = new Set(rows);
+      state.key = inventoryKeyOf(rows.find(item => inventoryKeyOf(item) === state.key) || rows[0] || {card:{name:''}});
+    },
+    matches:item => { const stack = byKey.get(item.dataset.stackKey); return !!stack && (pocket || matchingStacks.has(stack)); },
+    layout:(items,reset) => {
+      refreshWarehouseBrowser(browser,reset,items,initialLayout);
+      initialLayout = false;
+      artProjection = byKey;
+      try {refreshArt();} finally {artProjection = null;}
+    },motion:animateBaseRefresh,
+    controls:['query','type','rarity'].map(field => /** @type {[string,string,{composition:boolean,skipEqual:boolean}]} */ ([`[data-warehouse-filter="${field}"]`,field,{composition:false,skipEqual:false}])),
+    results:() => {
+      updateWarehouseSummary(root, base, pocket);
+      const reset = /** @type {HTMLButtonElement} */ (root.querySelector('.warehouse-reset'));
+      if (reset) reset.hidden = !hasWarehouseFilters();
+      const empty = /** @type {HTMLElement} */ (root.querySelector('.warehouse-no-results'));empty.hidden = rows.length > 0;
+      if (!rows.length) empty.innerHTML = emptyWarehouseHTML(base,pocket);
+      const count = root.querySelector('[data-warehouse-count]');if (count) count.textContent = `${rows.length} 种`;
+      for (const button of /** @type {NodeListOf<HTMLElement>} */ (root.querySelectorAll('[data-act="warehouseGroup"]'))) {
+        const on = button.dataset.group === state.group;button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on));
+      }
+      const purpose = /** @type {HTMLElement} */ (root.querySelector('.warehouse-purpose'));if (purpose) purpose.hidden = !state.character;
+    },
+  });
+  const update = view.refresh;
+  const refreshInventory = (focus = false) => {
+    if (!currentWarehouse()) return false;
+    const track = browser.querySelector('.card-browser-track');
+    const focused = document.activeElement;
+    const hadListFocus = focused instanceof HTMLElement && track.contains(focused);
+    const stacks = new Map((pocket ? base.data.pocket : base.data.stash).map(stack => [inventoryKeyOf(stack), stack]));
+    const items = [...cardBrowserItems(track)];
+    state.scrollTop = track.scrollTop;
+    if (!stacks.has(state.key)) {
+      const index = items.findIndex(item => item.dataset.stackKey === state.key);
+      const nearby = [...items.slice(index + 1), ...items.slice(0, Math.max(0, index)).reverse()];
+      const next = nearby.find(item => !item.hidden && stacks.has(item.dataset.stackKey));
+      state.key = next?.dataset.stackKey || '';
+    }
+    const existing = new Map(items.map(item => [item.dataset.stackKey, item]));
+    let template;
+    let cursor = track.firstElementChild;
+    for (const [key, stack] of stacks) {
+      let item = existing.get(key);
+      existing.delete(key);
+      if (!item) {
+        template ||= document.createElement('template');
+        template.innerHTML = itemHTML(base, pocket, stack);
+        item = /** @type {HTMLElement} */ (template.content.firstElementChild);
+      } else {
+        // Artwork belongs to the mounted art window; only live inventory metadata changes.
+        const count = item.querySelector('.stack-count'), quantity = `×${stack.count}`;
+        if (count && count.textContent !== quantity) count.textContent = quantity;
+        const label = `选择「${stack.card.name}」，${pocket ? '待复原' : '持有'} ${stack.count} 张`;
+        if (item.getAttribute('aria-label') !== label) item.setAttribute('aria-label', label);
+        if (item.dataset.name !== stack.card.name) {
+          item.dataset.name = stack.card.name;
+          const name = item.querySelector('.collection-label');
+          if (name) name.textContent = stack.card.name;
+        }
+        const protectedStatus = item.querySelector('.warehouse-protected');
+        if (protectedCard(base, stack.card)) {
+          if (!protectedStatus) {
+            const status = document.createElement('span');
+            status.className = 'warehouse-protected'; status.textContent = '收藏保护';
+            item.appendChild(status);
+          }
+        } else protectedStatus?.remove();
+      }
+      if (item !== cursor) track.insertBefore(item, cursor);
+      cursor = item.nextElementSibling;
+    }
+    for (const item of existing.values()) item.remove();
+    const pendingCount = (base.data.pocket || []).reduce((sum, stack) => sum + stack.count, 0);
+    const pocketCount = root.querySelector('[data-warehouse-pocket-count]');
+    if (pocketCount) pocketCount.textContent = `${pendingCount} 张`;
+    if (!pocket) for (const [field, label] of [['type', '全部类型'], ['rarity', '全部品质']]) {
+      const select = /** @type {HTMLSelectElement} */ (root.querySelector(`[data-warehouse-filter="${field}"]`));
+      if (!select) continue;
+      const next = document.createElement('select');
+      next.innerHTML = filterOptionsHTML(base, field, label);
+      syncViewChildren(select, next);
+      if (select.value !== state[field]) select.value = state[field];
+    }
+    update();
+    refreshResources();
+    if (focus || hadListFocus && (!focused.isConnected || /** @type {HTMLElement} */ (focused).closest('[hidden]'))) {
+      /** @type {HTMLElement} */ (view.source(state.key) || track).focus({ preventScroll:true });
+    }
+    return true;
+  };
+  // 资源单击使用一张；其他卡单击打开对应操作台。
+  const select = (key) => {
+    if (!currentWarehouse()) return;
+    const list = pocket ? base.data.pocket : base.data.stash;
+    if (uniqueInventoryIndex(list, key, inventoryKeyOf) === -1) return;
+    state.key = key; update(); sound.tick();
+  };
+  const open = (key, from) => {
+    if (!currentWarehouse()) return;
+    const list = pocket ? base.data.pocket : base.data.stash;
+    const index = uniqueInventoryIndex(list, key, inventoryKeyOf);
+    if (index === -1) return;
+    const stack = list[index], name = stack.card.name;
+    view.select(key, false); sound.tick();
+    const visibleStacks = () => pocket ? base.data.pocket : base.data.stash.filter(stack => matches(stack.card));
+    const browse = {
+      getBrowseState:() => {
+        const stacks = visibleStacks();
+        return { items:stacks.map(stack => stack.card), index:stacks.findIndex(stack => inventoryKeyOf(stack) === key) };
+      },
+      onBrowse:(card, nextIndex) => {
+        if (!currentWarehouse()) return;
+        const next = visibleStacks()[nextIndex];
+        if (next?.card === card) open(inventoryKeyOf(next), view.source(inventoryKeyOf(next)));
+      },
+    };
+    if (!pocket && openCard) { openCard(index, { from, refreshInventory, notify, browse }); return; }
+    const keys = base.data.keys || 0, cost = pocket ? base.pocketKeyCost(stack) : 0;
+    const count = stack.count || 1;
+    const missing = pocket && (keys < cost || base.stashRoom() < count);
+    const footer = pocket ? `<div class="pocket-zoom-actions warehouse-restore-order" data-restore-state="${missing ? 'blocked' : 'ready'}"><header><b>复原入库</b><span>待复原 ${stack.count} 张</span></header><dl class="warehouse-restore-costs"><div${keys < cost ? ' class="missing"' : ''}><dt>消耗钥匙</dt><dd><b>${cost}</b> 把 <small>持有 ${keys}</small></dd></div><div${base.stashRoom() < count ? ' class="missing"' : ''}><dt>占用格数</dt><dd><b>${count}</b> 格 <small>空闲 ${base.stashRoom()}</small></dd></div></dl><button class="mini-btn ok" ${missing ? 'disabled' : ''} data-act="restoreCard" data-stack-key="${escAttr(stackKeyOf(stack))}" data-count="${count}" data-name="${escAttr(name)}" data-i="${index}">复原 ${count} 张 · ${cost} 把钥匙</button>${missing ? `<p>${[keys < cost ? `还需 ${cost - keys} 把钥匙` : '', base.stashRoom() < count ? `仓库空位不足，还需 ${count - base.stashRoom()} 格` : ''].filter(Boolean).join(' · ')}</p>` : ''}${noticeHTML()}</div>` : '';
+    /** @type {import('../ui/ui.dom.types.js').CardZoomElement | null} */ let zoom = null;
+    ui.showCardZoom(stack.card, { ...browse, presentation:'inventory', from, returnFocus:from, footer,
+      canNavigate:() => currentWarehouse() && !!zoom && document.getElementById('cardZoom') === zoom &&
+        !zoom.querySelector('[data-act="restoreCard"][aria-busy="true"]'),
+      onReopen:() => {
+        const currentList = pocket ? base.data.pocket : base.data.stash;
+        if (!currentWarehouse() || uniqueInventoryIndex(currentList, key, inventoryKeyOf) === -1) return false;
+        open(key, view.source(key));
+        return true;
+      },
+    });
+    zoom = /** @type {import('../ui/ui.dom.types.js').CardZoomElement} */ (document.getElementById('cardZoom'));
+    captureInventoryZoomActions();
+    zoom?._refreshCardZoomBrowse?.();
+  };
+  const materialScope = createHubOperationScope({ isCurrent:currentWarehouse,
+    notice:notify, log:(message, tone) => ui.log(message, tone),
+  });
+  browser.addEventListener('click', async event => {
+    const item = /** @type {Element} */ (event.target).closest('[data-browser-key]');
+    if (!item || !browser.contains(item) || /** @type {HTMLElement} */ (item).hidden || !currentWarehouse()) return;
+    const rows = pocket ? base.data.pocket : base.data.stash;
+    const index = uniqueInventoryIndex(rows, /** @type {HTMLElement} */ (item).dataset.browserKey, inventoryKeyOf);
+    if (index === -1) return;
+    const stack = rows[index];
+    if (!pocket && base.materialInfo?.(stack.card)) {
+      if (materialScope.busy) return;
+      select(/** @type {HTMLElement} */ (item).dataset.browserKey);
+      if (uniqueInventoryIndex(rows, stack.card.name, row => row.card.name) === -1) { notify('库存引用不唯一，请刷新仓库', 'warn'); ui.log('库存引用不唯一，请刷新仓库', 'warn'); return; }
+      if ((stack.count || 1) <= 1) return open(/** @type {HTMLElement} */ (item).dataset.browserKey, item);
+      return materialScope.run(() => runHubOperation({ scope:materialScope, throwCommandErrors:true,
+        run:() => base.useStashMaterial(stack.card.name, false), isSuccess:result => result?.ok === true,
+        isCurrent:currentWarehouse, notice:(message, tone) => {
+          const releasePending = notify(message, tone);
+          if (tone === 'warn') ui.log(message, 'warn');
+          return releasePending;
+        }, pending:`正在使用${stack.card.name}…`,
+        success:result => `使用${stack.card.name} ×${result.qty} · ${result.label} +${result.total}`,
+        failure:result => result?.msg || '材料未使用，请重试。',
+        onSuccess:result => { sound.ding?.(); ui.log(result.msg, 'loot'); },
+        refresh:() => { if (!refreshInventory()) refresh(); },
+      }), { controls:[item] });
+    }
+    open(/** @type {HTMLElement} */ (item).dataset.browserKey, item);
+  });
+  browser.querySelector('.card-browser-track').addEventListener('scroll', event => { if (currentWarehouse()) state.scrollTop = /** @type {HTMLElement} */ (event.target).scrollTop; }, { passive:true });
+  let artRefreshFrame = 0;
+  browser.addEventListener('load', () => {
+    if (!currentWarehouse() || artRefreshFrame) return;
+    artRefreshFrame = requestAnimationFrame(() => {
+      artRefreshFrame = 0;
+      // Image completion changes neither inventory nor filters. Only the track
+      // dimensions can need another column calculation; do not walk every stack.
+      if (currentWarehouse()) syncWarehouseColumns(browser.querySelector('.card-browser-track'));
+    });
+  }, true);
+  bindCardNavigation(browser.querySelector('.card-browser-track'), '[data-browser-key]', { activate: false });
+  ui.act('warehouseGroup', data => { if (!currentWarehouse()) return; if (!['', 'battle', 'supplies', 'growth'].includes(data.group)) return; state.group = data.group; if (data.group !== 'growth') state.character = ''; update(true); sound.tick(); });
+  ui.act('warehouseReset', () => {
+    if (!currentWarehouse()) return;
+    const character = state.character;
+    const hadResetFocus = document.activeElement === root.querySelector('.warehouse-reset');
+    clearWarehouseFilters();
+    if (character) { state.character = character; state.group = 'growth'; }
+    for (const input of root.querySelectorAll('[data-warehouse-filter]')) /** @type {HTMLInputElement | HTMLSelectElement} */ (input).value = '';
+    update(true);
+    if (hadResetFocus) /** @type {HTMLInputElement} */ (root.querySelector('[data-warehouse-filter="query"]'))?.focus({ preventScroll:true });
+  });
+  return refreshInventory;
+}

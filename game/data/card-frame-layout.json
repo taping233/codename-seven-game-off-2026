@@ -1,0 +1,181 @@
+{
+  "initial": {
+    "path": "ui/card-frames/planar/initial.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#b7c8cb",
+    "paper": "#e4e9e6",
+    "ink": "#28383e"
+  },
+  "common": {
+    "path": "ui/card-frames/planar/common.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#cbb481",
+    "paper": "#ece2cb",
+    "ink": "#40372d"
+  },
+  "rare": {
+    "path": "ui/card-frames/planar/rare.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#bdeae5",
+    "paper": "#e6f0ee",
+    "ink": "#172d46"
+  },
+  "epic": {
+    "path": "ui/card-frames/planar/epic.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#ded4eb",
+    "paper": "#eae7ef",
+    "ink": "#282039"
+  },
+  "legendary": {
+    "path": "ui/card-frames/planar/legendary.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#ffe2a0",
+    "paper": "#fbefd6",
+    "ink": "#473322"
+  },
+  "prism": {
+    "path": "ui/card-frames/planar/prism.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#b8dfeb",
+    "paper": "#f0e7f0",
+    "ink": "#151126"
+  },
+  "token": {
+    "path": "ui/card-frames/planar/token.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#9ebeb1",
+    "paper": "#dfe9e5",
+    "ink": "#2a4040"
+  },
+  "wu": {
+    "path": "ui/card-frames/planar/wu.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#a6cddd",
+    "paper": "#e3e6e4",
+    "ink": "#172036"
+  },
+  "xingyue": {
+    "path": "ui/card-frames/planar/xingyue.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#f0c665",
+    "paper": "#f1e8cd",
+    "ink": "#292737"
+  },
+  "changwuyu": {
+    "path": "ui/card-frames/planar/changwuyu.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#c4a2d8",
+    "paper": "#e8deeb",
+    "ink": "#32253f"
+  },
+  "baita": {
+    "path": "ui/card-frames/planar/baita.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#debd65",
+    "paper": "#e6e4cc",
+    "ink": "#25372e"
+  },
+  "heixiang": {
+    "path": "ui/card-frames/planar/heixiang.svg",
+    "width": 240,
+    "height": 360,
+    "opening": [
+      0,
+      0,
+      240,
+      360
+    ],
+    "accent": "#e7ae72",
+    "paper": "#ebe1cf",
+    "ink": "#352629"
+  },
+  "neutral": {
+    "path": "ui/card-frames/paper-1015/neutral.webp",
+    "width": 512,
+    "height": 768,
+    "opening": [
+      57,
+      61.5,
+      411,
+      650.5
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+/* The settings theme uses inline-flex on buttons; preserve the recovery visibility gate. */
+#overlay .pg.settings-page{
+& #setMusicRetry[hidden] { display: none; }
+& #setSfxRetry[hidden] { display: none; }}
+
+/* 使用音频自身的状态，不从提示文案推断。 */
+#overlay .pg.settings-page.settings-tabbed :is(#setMusicStatus, #setSfxStatus)[data-feedback-state]:not([data-feedback-state="neutral"]) {
+  margin-block: 6px;
+  padding: 5px 9px;
+  color: var(--planar-feedback-ink);
+  background: var(--planar-feedback-fill);
+  border-left: 3px solid var(--planar-feedback-edge);
+  overflow-wrap: anywhere;
+}

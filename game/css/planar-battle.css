@@ -1,0 +1,766 @@
+/* The live field, hand and resource prism keep distinct action lanes. */
+#overlay :is(.battle-stage.sts[data-boss], .battle-decision-unified[data-decision-kind][data-boss]) {
+  --battle-print: var(--planar-light, #fff1d8);
+  --battle-paper: var(--planar-paper, #e9dec4);
+  --battle-paper-ink: var(--planar-ink, #282720);
+  --battle-focus: var(--planar-focus, #ffb488);
+  --battle-stitch: #967958;
+  --battle-cabinet: #282d26;
+  --battle-recess: #302821;
+  --battle-seal: #c2d0b6;
+  --battle-seal-ink: #253a30;
+}
+
+
+/* Inked paper scenery anchors the portraits; the hand rests below its lower rail. */
+body #overlay .card.battle #ovBody > .battle-stage.sts[data-boss] {
+  --battle-unit-bottom: 44%;
+  --stage-gold: #d8b57a;
+  --stage-ink: #111019;
+  background:
+    radial-gradient(ellipse at 50% 34%, #36303c, transparent 68%),
+    var(--planar-grain, linear-gradient(transparent, transparent)),
+    var(--stage-ink);
+
+  & .battle-scene-world { clip-path: none; }
+  & .battle-scene-layer.scene-static {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    filter: saturate(.94) brightness(.91);
+
+  }
+  &[data-scenery-key="planar-floodgate"] .battle-stage-shade {
+    background: linear-gradient(to bottom, transparent 77%, #0d0b12 99%);
+  }
+  & .battle-stage-shade::after { content: none; }
+  & .battle-scene-world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    clip-path: none;
+    background: url('../assets/scenes/battle/astrolabe-mount.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  & .sts-topbar {
+    top: 32px;
+    bottom: 0;
+    align-content: start;
+    left: 60px;
+    right: 60px;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: start;
+    gap: 24px;
+  }
+  & .sts-encounter {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    translate: -50% 0;
+    display: grid;
+    grid-auto-flow: row;
+    justify-items: center;
+    gap: 8px;
+    width: min(30%, 480px);
+    padding: 9px 12px 12px;
+    background: none;
+    color: #f7e8c9;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 8px #080b16;
+  }
+  & .sts-encounter > b {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    color: inherit;
+    font: 700 44px/1.15 var(--planar-serif, serif);
+  }
+  & .sts-encounter > b::before,
+  & .sts-encounter > b::after {
+    content: '';
+    flex: 1;
+    height: 8px;
+    background: var(--stage-gold);
+    clip-path: polygon(0 48%, 87% 30%, 91% 0, 100% 50%, 91% 100%, 87% 70%, 0 58%);
+  }
+  & .sts-encounter > b::after { rotate: 180deg; }
+  & .sts-encounter-kicker { margin: 0; color: var(--stage-gold); font-size: 15px; }
+  & .sts-phase-dot { display: none; }
+  & .battle-command-phase {
+    margin: 0;
+    padding: 3px 10px;
+    color: #e3c99d;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  &[data-battle-state="foe"] .battle-command-phase { color: #ffc3ad; }
+  &[data-battle-state="focus"] .battle-command-phase { color: #c8e8e6; }
+  &[data-battle-state="warn"] .battle-command-phase { color: #ffc4aa; }
+  & .sts-topbar > .bt-potions { grid-area: 1 / 1; justify-self: start; align-self: center; }
+  & .sts-topbar > .battle-system-actions { grid-area: 1 / 3; pointer-events: auto; gap: 9px; }
+  & :is(.battle-settings-entry, .battle-menu-entry) {
+    background: #151d30eb;
+    border: 1px solid #c7a57380;
+    border-radius: 0;
+    color: #fff1d8;
+  }
+  & :is(.battle-settings-entry, .battle-menu-entry):is(:hover, :focus-visible) { background: #313d58; }
+
+  & .sts-me[data-roster-art] {
+    --battle-self-height: 614px;
+    bottom: 30%;
+    --battle-actor-height: var(--battle-self-height);
+    --battle-actor-foot-inset: 0px;
+    left: 18%;
+    width: var(--battle-self-height);
+  }
+  & .sts-me[data-roster-art] > .sts-figure { width: 100%; }
+  & .sts-me[data-roster-art] .art-figure {
+    width: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  & .sts-me[data-roster-art] > .sts-nameplate {
+    bottom: auto;
+    top: calc(100% + 44px);
+    gap: 0;
+    flex-direction: column-reverse;
+  }
+  & .sts-me[data-roster-art] .sts-headrow {
+    position: static;
+    transform: none;
+    display: inline-block;
+    margin: 0;
+    padding: 6px 30px 7px;
+    background:
+      linear-gradient(112deg, #6a4840 0 10%, #b98c59 10% 14%, transparent 14% 86%, #ad8458 86% 92%, #61434a 92%),
+      repeating-linear-gradient(0deg, transparent 0 4px, #4d321415 4px 5px),
+      #e0bd82;
+    border-block: 2px solid #f3dbac;
+    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%, 7% 51%);
+    color: #29201f;
+    text-shadow: none;
+    font: 700 24px/1.2 var(--planar-serif, serif);
+    cursor: default;
+  }
+  & .sts-me[data-roster-art] .sts-stats {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    min-height: 36px;
+    padding-inline: 8px;
+    background: linear-gradient(110deg, #4a4a60, #242a42 22% 89%, #4c4654);
+    border-block: 1px solid #c3a57770;
+  }
+  & .sts-me[data-roster-art] .sts-chips {
+    position: absolute;
+    left: calc(100% + 125px);
+    top: -38px;
+    width: 170px;
+    max-width: unset;
+  }
+  & .sts-allies { left: 35%; right: 51%; }
+  & .sts-foes { left: 62%; right: 3%; }
+  & .sts-foes:has(> .sts-foe:nth-child(3):last-child) {
+    left: 71%;
+    right: 1.8%;
+    bottom: 30%;
+    gap: 12px;
+  }
+  & .sts-foes:has(> .sts-foe:nth-child(3):last-child) .sts-figure {
+    scale: 1.22;
+    transform-origin: center bottom;
+  }
+  &:has(.bt-slot:nth-child(5)) .sts-foes { bottom: var(--battle-unit-bottom); }
+  & .sts-foes:has(> .sts-foe:only-child) { --enemy-pack-scale: 1.43; left: 63%; right: 11%; }
+  & :is(.sts-me[data-roster-art], .sts-foe) .sts-figure img {
+    filter: drop-shadow(0 4px 4px #080b16a6) drop-shadow(1px 0 0 #ead4a966);
+  }
+  & .sts-foe .sts-headrow {
+    padding: 5px 11px;
+    border: 1px solid #d6ae81;
+    border-left: 4px solid #a74534;
+    background: #2b2222;
+    color: #fff0d8;
+    font-family: var(--planar-serif, serif);
+  }
+  & .sts-foe .sts-unit-vitals > .sts-headrow {
+    bottom: calc(100% + 3px);
+    max-width: 100%;
+    padding: 4px 18px 5px;
+    color: #fff1d5;
+    font: 700 21px/1.15 var(--planar-serif, serif);
+    background: linear-gradient(110deg, #29273f 8%, #b89b72 8% 10%, #626381 10% 15%, #373d60 15% 85%, #626381 85% 90%, #b89b72 90% 92%, #29273f 92%);
+    border: 0;
+    border-block: 1px solid #b4a385;
+    clip-path: polygon(6% 0, 100% 0, 94% 52%, 100% 100%, 5% 100%, 0 50%);
+  }
+  & .sts-foe .sts-intent {
+    min-height: 34px;
+    padding: 3px 12px;
+    background: linear-gradient(112deg, #575064 7px, #292b43 7px calc(100% - 8px), #51495b 0);
+    border-block: 1px solid #b9a17c;
+    box-shadow: 0 2px #242238, 0 3px #8b7862;
+    color: #ffe0ba;
+  }
+  & .sts-unit .sts-hp {
+    background: linear-gradient(112deg, #544952 0 6%, transparent 6% 94%, #544952 94%), linear-gradient(#39394c, #262738 76%, #181b2b 76%);
+    border-block: 1px solid #ab956f;
+    box-shadow: 0 2px #302c3d;
+  }
+  & .sts-unit .sts-hp > span {
+    color: #fff4dd;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px #171728;
+  }
+  & .sts-foe .sts-hp-main { background: #c7634d; }
+  & :is(.sts-me,.sts-ally) .sts-hp-main { background: #8eb0a7; }
+
+  & .sts-hud {
+    --battle-hud-edge: 45px;
+    --battle-energy-width: 180px;
+    --battle-tactics-width: 240px;
+    --battle-hand-control-gap: 20px;
+    --battle-hud-bottom: 25px;
+    gap: 10px 0;
+  }
+  & .sts-hand { height: 374px; bottom: 102px; transition: opacity 210ms ease, translate 220ms ease; }
+  & .sts-resource-dock::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--battle-hud-edge) + 25px);
+    width: 128px;
+    height: 133px;
+    background: linear-gradient(90deg, #2d222d 6%, #a18b68 7% 8%, #503541 9% 90%, #b9a17b 91% 92%, #2d222d 93%);
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 50% 80%, 6% 100%);
+    pointer-events: none;
+  }
+  & .sts-resource-dock > .sts-energy-wrap { bottom: 71px; min-height: 0; height: 132px; justify-content: center; }
+  & .sts-resource-dock .sts-energy {
+    display: grid;
+    width: 132px;
+    height: 132px;
+    box-sizing: border-box;
+    padding: 24px 12px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    border: 3px double #d9b887;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 38% 30%, #694353, #382d40 75%);
+    box-shadow: inset 0 0 0 5px #292132, inset 0 0 0 6px #94775d;
+    color: #f5e2bb;
+    clip-path: none;
+  }
+  & .sts-energy .battle-energy-emblem { position: absolute; top: -9px; width: 29px; height: 29px; }
+  & .sts-energy .battle-energy-label { grid-area: 1 / 1; color: #dfbe91; }
+  & .sts-energy .battle-control-value { grid-area: 2 / 1; }
+  & .sts-energy .battle-control-value > b { color: #ffebc4; font: 700 48px/1 var(--planar-serif, serif); }
+  & .sts-energy .battle-control-value > span { color: #dfbe91; }
+
+  & .sts-resource-dock .sts-hud-l {
+    inset: 7.5% auto auto 31%;
+    translate: -50% 0;
+    width: 106px;
+  }
+  & .sts-hud-r {
+    position: absolute;
+    grid-area: auto;
+    inset: auto auto calc(var(--battle-hud-bottom) + 2px) var(--battle-hud-edge);
+    width: var(--battle-energy-width);
+  }
+  & .sts-hud-r:empty { display: none; }
+  & :is(.sts-resource-dock .sts-hud-l,.sts-hud-r) > .bt-pile {
+    min-height: 45px;
+    width: 100%;
+    padding: 4px 10px;
+    border: 1px solid #9b7861;
+    color: #f4dec6;
+    background: #20263d;
+    box-sizing: border-box;
+    text-shadow: none;
+  }
+  & :is(.sts-resource-dock .sts-hud-l,.sts-hud-r) > .bt-pile:hover { background: #353d5a; }
+  & .sts-resource-dock .sts-hud-l > .bt-pile {
+    grid-template-columns: 1fr;
+    grid-template-rows: 58px auto;
+    justify-items: center;
+    min-height: 116px;
+    border: 2px solid var(--stage-gold);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 30%, #35486d, #172034 67%);
+    box-shadow: inset 0 0 0 3px #141b2e, inset 0 0 0 4px #b598646e, 0 4px 11px #070a14cc;
+  }
+  & .sts-resource-dock .sts-hud-l > .bt-pile > .bt-pilecard {
+    grid-area: 1 / 1;
+    background: url('../assets/ui/planar-fables/home-paper-star.webp') center / 36px auto no-repeat;
+  }
+  & .sts-resource-dock .sts-hud-l > .bt-pile .hs-back { opacity: 0; }
+  & .sts-resource-dock .sts-hud-l > .bt-pile > b {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    font-size: 17px;
+    color: #fff0cc;
+  }
+  & .sts-resource-dock .sts-hud-l > .bt-pile > .bt-pile-cap {
+    grid-area: 2 / 1;
+    font: 700 21px/1.2 var(--planar-serif, serif);
+    color: #fff0cc;
+  }
+  & .sts-hud-r > .bt-pile { justify-content: flex-start; gap: 6px; }
+  & .sts-hud-r > .bt-pile .bt-pile-cap { font-size: 16px; }
+  & .sts-resource-dock > .bt-hand-page {
+    bottom: calc(var(--battle-hud-bottom) + 257px);
+    padding: 7px;
+    border: 1px solid #c49a6f;
+    background: #2c2323;
+    color: #fff2d6;
+  }
+  & .sts-resource-dock > .bt-hand-page.has-more { background: #dec8a1; color: #352724; }
+
+  & .sts-tactics {
+    padding: 12px 16px 13px;
+    gap: 7px;
+    position: relative;
+    border: 0;
+    background: linear-gradient(92deg, transparent, #19151cf5 15% 96%, transparent);
+  }
+  & .bt-turn-forecast { color: #d7c3ac; padding: 0 3px 7px; text-shadow: none; }
+  & .bt-turn-forecast b { color: #fff0d5; }
+  & .bt-turn-forecast.lethal { color: #ffc3a6; }
+  & .sts-end-turn {
+    position: relative;
+    isolation: isolate;
+    min-height: 66px;
+    border: 1px solid #d5976d;
+    background: linear-gradient(113deg, #9d7452 0 7%, #eddbb5 7% 83%, #c6a47c 83% 87%, #a47b59 87%);
+    color: #31232b;
+    text-shadow: none;
+    border-radius: 0;
+    clip-path: polygon(0 5%, 86% 0, 100% 50%, 86% 94%, 0 100%, 5% 53%);
+    font-family: var(--planar-serif, serif);
+  }
+  & .sts-end-turn:not(:disabled):hover { background: #ffe8bc; }
+  & .sts-end-turn:disabled { background: #3a3433; border-color: #9c8474; color: #e8dac3; opacity: 1; }
+  & .sts-end-turn:focus-visible { box-shadow: inset 0 0 0 3px #ffd9ac; }
+  & .sts-end-turn::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 6px;
+    background: #f1bd81;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  & .sts-end-turn.is-holding::after { transform: scaleX(1); transition: transform var(--battle-hold-duration,650ms) linear; }
+  & .battle-victory-feedback {
+    background: linear-gradient(90deg, transparent, #332623f0 15% 85%, transparent);
+    border-color: #bba781;
+    color: var(--battle-print);
+    font-family: var(--planar-serif, serif);
+  }
+  & :is(.bt-potion, .bt-potions-label) { border-color: #ae926f; background: #302a21ee; color: var(--battle-print); }
+  & .bt-potion.off { opacity: 1; background: #3b3830; border-color: #87795d; color: #e6d6b8; }
+  & .bt-potion.need-target:not(.off) { border-bottom-color: #b5c6aa; }
+  & .bt-potion.is-inspected { outline-color: var(--battle-focus); }
+  & .sts-topbar > .bt-potions { grid-area: 1 / 1; align-self: start; }
+  & .bt-potion-use {
+    background: linear-gradient(126deg, var(--battle-paper) 0 88%, #d3bc97 88%);
+    border: 1px solid #a38960;
+    border-block-start: 4px solid #785135;
+    border-radius: 0;
+    box-shadow: 5px 5px #241d20e0;
+    color: var(--battle-paper-ink);
+    scrollbar-color: #9e7959 transparent;
+  }
+  & .bt-potion-use-name { color: #573922; font: 700 19px/1.35 var(--planar-serif, serif); overflow-wrap: anywhere; }
+  & .bt-potion-use-hint { padding: 6px 8px; background: #d7c5a5; color: #483a2b; overflow-wrap: anywhere; }
+  & .bt-potion-use:has(.bt-potion-use-confirm:disabled) .bt-potion-use-hint { background: #e6c7ae; color: #703c34; }
+  & .bt-potion-use button { border-radius: 0; }
+  & .bt-potion-use-cancel { background: #f6ebd2; color: #3f3427; border-color: #997a5c; }
+  & .bt-potion-use-confirm { background: #38564a; color: #fff3da; border-color: #597666; }
+  & .bt-potion-use-confirm:disabled { opacity: 1; background: #cdbca1; color: #55493b; border-color: #a68e73; }
+  & .bt-potion-use-cancel:hover { background: #fff5de; }
+  & .bt-potion-use-confirm:hover:not(:disabled) { background: #496b5a; }
+  & .bt-potion-use button:focus-visible { outline: 2px solid #75513a; outline-offset: 2px; }
+  & .bt-slam-btn:not(:disabled):hover { border-color: #b6b991; }
+  & .bt-slam-btn.active {
+    border-color: #b6b991;
+    box-shadow: inset 0 0 0 1px #d4d6ae;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #overlay .card.battle #ovBody > .battle-stage.sts[data-boss] :is(.sts-hand,.battle-command-phase),
+  body #overlay .card.battle #ovBody > .battle-stage.sts[data-boss] .sts-end-turn.is-holding::after { transition: none; }
+}
+html[data-reduce-motion="true"] #overlay .card.battle #ovBody > .battle-stage.sts[data-boss] .sts-end-turn.is-holding::after,
+html[data-reduce-motion="true"] #overlay .card.battle #ovBody > .battle-stage.sts[data-boss] :is(.sts-hand,.battle-command-phase) { transition: none; }
+
+/* The full decision cabinet owns its paper header. Floating panels keep the battlefield visible. */
+body #overlay .card:has(.battle-decision.battle-decision-unified[data-decision-kind][data-boss]):not(:has(.battle-secondary-layer)) {
+  /* Override the legacy decision-shell paint while retaining its important geometry. */
+  background: #292a23 !important;
+  border-color: #9c7a55 !important;
+  border-radius: 0 !important;
+}
+
+body #overlay .battle-decision.battle-decision-unified[data-decision-kind][data-boss] {
+  --battle-tab: #6b4834;
+  color: var(--battle-print);
+
+  &.battle-secondary-panel {
+    --feedback-panel: #292c25;
+    border-color: var(--battle-stitch) !important;
+    border-radius: 0;
+    backdrop-filter: none;
+  }
+  &[data-boss="1"] { --battle-tab: #834639; }
+  & .battle-decision-head {
+    /* Prior decision skins set background and border with important. */
+    background: linear-gradient(128deg, var(--battle-paper) 0 88%, #cbb28b 88% 97%, var(--battle-tab) 97%) !important;
+    border-bottom: 1px solid var(--battle-stitch) !important;
+  }
+  & .battle-decision-head h3 { color: var(--battle-paper-ink); font-family: var(--planar-serif, serif); }
+  & .battle-decision-head > span { color: #513c2a; }
+  & .battle-decision-summary { border-bottom-color: #ab8b645e; }
+  & .battle-decision-content :is(.ov-note, .bt-settings .chk) { color: #e2d4b6; }
+  & .bt-settings input[type="checkbox"] { accent-color: var(--planar-teal, #337163); }
+  & :is(.battle-decision-source, .battle-decision-guidance, .battle-task-progress) { color: #dcceb1; }
+  & :is(.battle-discover-critical, .battle-card-action, .battle-option-action) { color: #edd6a5; }
+  & .battle-option-index { color: #d2b78c; }
+  & .battle-decision-actions { background: #201f19 !important; border-color: #755e43; }
+
+  & :is(.battle-decision-actions .ov-btn, .battle-card-inspect) {
+    background: #403729;
+    border: 1px solid #a28761;
+    border-radius: 0;
+    color: var(--battle-print);
+  }
+  & .battle-decision-actions .ov-btn.ok { background: var(--battle-seal); border-color: #8f9c80; color: var(--battle-seal-ink); }
+  & :is(.battle-decision-actions .ov-btn, .battle-card-inspect):focus-visible { outline-color: var(--battle-focus); }
+  & .battle-decision-actions .ov-btn:disabled { background: #48453a; color: #cbbd9d; border-color: #807454; }
+  &[data-decision-kind="choice"] .choice-opt {
+    background: linear-gradient(133deg, #3d3b30 0 90%, #574331 90%);
+    border-color: #947554;
+    border-radius: 0;
+    color: var(--battle-print);
+  }
+  &[data-decision-kind="choice"] .choice-opt:is(:hover, :focus-visible) { background: #4d4938; outline-color: var(--battle-focus); }
+  & .battle-pile-card.is-inspected { outline-color: #d6bf93; }
+}
+
+/* Give the printed decision title and phase label their own panels around the original scene. */
+body #overlay .battle-decision.battle-decision-unified[data-boss]:is([data-decision-kind="choice"], [data-decision-kind="discover"], [data-decision-kind="hand-select"], [data-decision-kind="formation"], :has([data-battle-discover])) > .battle-decision-head {
+  --decision-plate: url('../assets/ui/settings/planar-exposure-hd.webp');
+  --decision-plate-base: #3d4345;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(48px, 29%, 400px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(6px, 2vw, 28px);
+  min-height: 76px;
+  padding-block: 9px;
+  background: linear-gradient(116deg, #eee0c3 0 28%, var(--decision-plate-base) 28% 73%, #d8c6aa 73%) !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 19%;
+    background: var(--decision-plate) center 45% / cover no-repeat;
+    clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+    pointer-events: none;
+  }
+  & h3 { grid-column: 1; justify-self: start; background: #eee0c3; box-shadow: 6px 0 #eee0c3; }
+  & > span { grid-column: 3; margin-left: 0; justify-self: end; text-align: right; background: #d8c6aa; box-shadow: -6px 0 #d8c6aa; }
+  & > :is(h3, span) { min-width: 0; overflow-wrap: anywhere; }
+}
+body #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-kind="formation"] .battle-decision-head {
+  --decision-plate: url('../assets/ui/planar-fables/battle-p26.webp');
+  --decision-plate-base: #303b48;
+}
+body #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-kind="hand-select"] .battle-decision-head {
+  min-height: 58px;
+  padding-block: 6px;
+}
+
+@media (max-width: 760px) {
+  body #overlay .battle-decision.battle-decision-unified[data-boss]:is([data-decision-kind="choice"], [data-decision-kind="discover"], [data-decision-kind="hand-select"], [data-decision-kind="formation"], :has([data-battle-discover])) > .battle-decision-head {
+    grid-template-columns: minmax(0, 1fr) minmax(20px, 14%) minmax(0, 1fr);
+    column-gap: 5px;
+    padding-inline: clamp(12px, 3vw, 24px);
+    &::before { inset-inline: 32%; }
+    & > h3 { font-size: clamp(20px, 4vw, 28px); }
+    & > span { font-size: clamp(13px, 2.6vw, 18px); }
+  }
+}
+body #overlay .battle-stage.sts[data-boss][data-infusion-mode] [data-infusion-workspace] {
+  &::before {
+    background: linear-gradient(114deg, #261e228f 0 34%, #233630b8 34% 83%, #493139bd 83%),
+      url('../assets/ui/settings/planar-exposure-hd.webp') right 16% top 18% / min(56%, 900px) auto no-repeat;
+  }
+  & .infusion-progress { padding-inline: 10px; border-left: 3px solid #a7805e; background: var(--battle-paper); color: var(--battle-paper-ink); }
+  & .infusion-progress.is-ready { border-left-color: #739279; background: var(--battle-seal); color: var(--battle-seal-ink); }
+  & .infusion-selected-cards { border-color: #ab9273; background: #2b2c23c7; scrollbar-color: #ba9876 transparent; }
+  & .infusion-card-return { border-radius: 0; background: #dbbf95; color: #37271f; }
+  & :is(.infusion-hand-nav button, .infusion-actions .ov-btn) {
+    background: #35372d; color: var(--battle-print); border: 1px solid #9d8462; border-radius: 0;
+  }
+  & .infusion-actions .ok:not(:disabled) { background: var(--battle-seal); color: var(--battle-seal-ink); border-color: #a6ae90; }
+  & .infusion-actions .ov-btn:disabled { background: #49483d !important; color: #d2c2a6 !important; border-color: #887959 !important; }
+  & :is(.infusion-hand-nav button, .infusion-actions .ov-btn):focus-visible { outline-color: var(--battle-focus); }
+  & .infusion-card-face:focus-visible { outline: 3px solid var(--battle-focus); outline-offset: 2px; }
+}
+
+body #overlay .battle-stage.sts[data-boss][data-hand-selecting] [data-hand-selection] {
+  & [role="status"] {
+    max-inline-size: min(48%, 620px);
+    border-left: 5px solid #a87f59;
+    border-radius: 0;
+    background: var(--battle-paper);
+    color: var(--battle-paper-ink);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  & .ov-btn { background: #333329; border-color: #9a815f; border-radius: 0; color: var(--battle-print); }
+  & .ov-btn.ok:not(:disabled) { background: var(--battle-seal); color: var(--battle-seal-ink); border-color: #a6ae90; }
+  & .ov-btn:disabled { opacity: 1; background: #49483d; color: #d2c2a6; border-color: #887959; }
+  & .ov-btn:focus-visible { outline: 3px solid var(--battle-focus); outline-offset: 2px; }
+}
+
+body #overlay .battle-stage.sts[data-boss]:is([data-hand-selecting], [data-infusion-mode]) .sts-hand .bt-card .hs-card:focus-visible {
+  outline: 3px solid var(--battle-focus);
+  outline-offset: -3px;
+}
+
+/* Pile inspection keeps its original card grid and return action. */
+body #overlay .battle-decision.battle-decision-unified[data-decision-kind="pile"][data-boss]:has([data-battle-pile-view]) {
+  & > .battle-decision-head {
+    background: linear-gradient(116deg, #c5a480 0 12%, #e9dec4 12% 78%, #e9dec4bf 78%),
+      url('../assets/ui/planar-fables/battle-p30.webp') right 38% / 23% auto no-repeat, #e9dec4 !important;
+  }
+  & > .battle-decision-head h3 { color: var(--battle-paper-ink); font-family: var(--planar-serif, serif); }
+  & > .battle-decision-head .battle-pile-total { color: #533d2d; }
+  & > .battle-decision-content {
+    background: linear-gradient(128deg, #282226e8 0 31%, #2f4035d9 31% 82%, #4b332de8 82%) !important;
+  }
+  & .battle-pile-grid { scrollbar-color: #b99b78 transparent; }
+  & .battle-pile-card:focus-visible { outline: 3px solid var(--battle-focus); outline-offset: 2px; }
+  & .battle-pile-count { border-color: #9d8059; border-radius: 0; background: #312822; color: var(--battle-print); }
+  & .battle-pile-empty { color: var(--battle-print); }
+}
+
+/* P26's shield-shaped silhouette anchors the opponent dossier. P30's lunge
+   becomes visible only when the existing formation command is ready. */
+body #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-kind="formation"] {
+  --formation-silhouette: url('../assets/ui/planar-fables/battle-p26.webp');
+  display: grid;
+  grid-template-columns: clamp(240px, 23%, 340px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  & > .battle-decision-head {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 66px;
+    background: linear-gradient(128deg, #e9dec4 0 74%, #c4ab87 74% 76%, #d8c6aa 76%) !important;
+  }
+  & > .battle-decision-head::before { display: none; }
+  & > .battle-decision-head > span { grid-column: 2; }
+  & > .battle-decision-summary {
+    isolation: isolate;
+    position: relative;
+    grid-area: 2 / 1 / 4 / 2;
+    overflow: auto;
+    padding: 22px 20px 260px;
+    border-right: 1px solid #a58a6a;
+    background: linear-gradient(155deg, #393c38 0 67%, #6c4c43 67% 70%, #302b2e 70%) !important;
+    scrollbar-color: #a78c70 transparent;
+  }
+  & > .battle-decision-summary::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 270px;
+    background: var(--formation-silhouette) center 40% / cover no-repeat;
+    clip-path: polygon(0 10%, 89% 0, 100% 12%, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  & .boss-formation-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  & .boss-formation-summary > div { min-width: 0; overflow-wrap: anywhere; }
+  & .boss-formation-kicker { color: #d6c7ac; }
+  & .boss-formation-progress {
+    min-width: 0;
+    padding: 15px 12px;
+    border-top: 3px solid #b9c5a2;
+    background: #e8ddc1;
+    text-align: left;
+  }
+  & .boss-formation-progress strong { color: #30483b; }
+  & .boss-formation-progress :is(small, span) { color: #51483a; }
+  & > .battle-decision-content { grid-area: 2 / 1; padding: 20px 24px; }
+  & .boss-formation-affix {
+    display: block;
+    border-left: 4px solid #b8936b;
+    background: #443a32;
+    color: #efdfbe;
+  }
+  & .boss-formation-affix b { display: block; margin-bottom: 6px; color: #f0d2a0; }
+  & .boss-formation-rules { color: #d9c9aa; margin-bottom: 16px; }
+  & .boss-formation-rules summary { max-width: 100%; width: fit-content; overflow-wrap: anywhere; border-color: #9f8662; }
+  & .set-h { padding: 9px 12px; background: #e2d4b4; color: #332b24; }
+  & .bs-count { color: #5a4a37; }
+  & > .battle-decision-actions { grid-area: 3 / 2; padding: 14px 24px; border-top: 3px solid #967958; }
+  & .battle-decision-actions .ov-btns { justify-content: space-between; }
+  & [data-act="bossSel"][aria-pressed="true"] { outline: 3px solid #c6d7a4; outline-offset: 3px; }
+  &:has([data-act="bossGo"]:not(:disabled)) {
+    --formation-silhouette: url('../assets/ui/planar-fables/battle-p30.webp');
+  }
+  &:has([data-act="bossGo"]:not(:disabled)) .boss-formation-progress {
+    background: #d8e4bf;
+    border-top-color: #7ca25e;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-kind="formation"]:has([data-act="bossGo"]:not(:disabled)) > .battle-decision-summary::after {
+    animation: battle-formation-ready var(--motion-change, 180ms) ease-out;
+  }
+}
+@keyframes battle-formation-ready {
+  from { transform: translateX(-10px); opacity: .5; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Discovery is a comparison desk: action and origin, per-card consequences,
+   then confirmation. The retained battlefield remains available to observe. */
+body #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-kind="discover"] {
+  --discover-ink: #eee4cf;
+  --discover-muted: #cfc4ad;
+  --discover-accent: #d0dcb4;
+  & .battle-decision-summary {
+    padding: 18px 36px 14px;
+    border-bottom: 2px solid #9b886b;
+    background: #e5d9bd !important;
+  }
+  & .battle-discover-summary {
+    align-items: flex-start;
+    gap: 16px;
+    color: #2d352b !important;
+  }
+  & .battle-discover-action { color: #2d352b; font: 700 28px/1.35 var(--planar-serif, serif); }
+  & .battle-discover-context {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    max-width: 52%;
+    color: #514a39;
+    font: 500 18px/1.4 var(--font-ui);
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+  & .battle-discover-brief {
+    flex: none;
+    max-height: 112px;
+    overflow: auto;
+    padding: 8px 14px;
+    border-left: 3px solid #a3b488;
+    color: #e8dfcb;
+    background: #28352ee8;
+    font: 400 18px/1.45 var(--font-ui);
+    scrollbar-color: #b5b391 transparent;
+  }
+  & .battle-discover-brief p { margin: 0; }
+  & .battle-discover-brief p + p { margin-top: 5px; }
+  & .battle-discover-instruction { color: #cfcca9; }
+  & .battle-discover-slot {
+    flex: 0 0 294px;
+    width: 294px;
+    gap: 0;
+  }
+  & .battle-discover-comparison {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px 14px;
+    border-bottom: 3px solid #8b7b65;
+    color: #e5dac4;
+    background: #2d302b;
+    font: 400 18px/1.45 var(--font-ui);
+    overflow-wrap: anywhere;
+  }
+  & .battle-discover-candidate-name { color: #faf0d7; font-weight: 700; font-size: 21px; }
+  & .battle-discover-critical { text-align: left; color: #e8ce9c; }
+  & .battle-discover-slot:has([data-discovery-selected="true"]) .battle-discover-comparison {
+    border-bottom-color: #b9cd94;
+    color: #283b2b;
+    background: #dbe3c6;
+  }
+  & .battle-discover-slot:has([data-discovery-selected="true"]) .battle-discover-candidate-name { color: #25372a; }
+  & .battle-discover-slot:has([data-discovery-selected="true"]) .battle-discover-critical { color: #6b442d; }
+  & .battle-decision-actions {
+    border-top: 2px solid #8c9f79;
+    padding: 14px 28px;
+    background: #26332c !important;
+  }
+  & [data-act="btDiscoverConfirm"] { min-width: 240px; }
+  & .discovery-selection-status:not(:empty) {
+    flex: none;
+    margin: 0;
+    padding: 9px 16px;
+    border-left: 4px solid #d39a7c;
+    color: #ffe4cb;
+    background: #553b30;
+  }
+  &[data-discovery-busy="true"] .battle-decision-actions::before {
+    content: '正在确认选择…';
+    display: block;
+    margin-bottom: 8px;
+    color: #e7d9b7;
+    font: 500 18px/1.4 var(--font-ui);
+  }
+}
+body #overlay .battle-secondary-layer:has([data-battle-discover]) > :is(.battle-discover-observe, .battle-discover-return) {
+  top: 8px;
+  right: 12px;
+  border: 1px solid #b4a183;
+  border-radius: 0;
+  background: #2e392f;
+  color: #f0e7cf;
+  font-size: 18px;
+}
+body #overlay .battle-secondary-layer.battle-observing > .battle-discover-return {
+  padding: 13px 22px;
+  border-left: 5px solid #b9cd94;
+  background: #e5d9bd;
+  color: #2d352b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-comparison {
+    transition: background-color var(--motion-change, 180ms), border-color var(--motion-change, 180ms), color var(--motion-change, 180ms);
+  }
+}
+
+/* Reserve the actual observation button's corner without covering source text. */
+body #overlay .battle-secondary-layer .battle-decision.battle-decision-unified[data-boss][data-decision-kind="discover"] .battle-decision-summary {
+  padding-right: 180px;
+}

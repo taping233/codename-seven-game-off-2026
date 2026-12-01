@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="768" viewBox="0 0 1344 768">
+  <defs>
+    <linearGradient id="paper" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fbefda"/>
+      <stop offset="1" stop-color="#c7b897"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0e1725"/>
+      <stop offset=".55" stop-color="#192b3d"/>
+      <stop offset="1" stop-color="#0d1727"/>
+    </linearGradient>
+    <linearGradient id="axis" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d3ad79" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#eedab4"/>
+      <stop offset=".68" stop-color="#ffeed2"/>
+      <stop offset="1" stop-color="#d3ad79" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="rules" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0h14M0 0v14" fill="none" stroke="#a98258" stroke-width=".65" opacity=".23"/>
+    </pattern>
+    <pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path d="m1 3 1-.3m2 5 1.1-.2m0-6 .5-.3" stroke="#9c764c" stroke-width=".4" opacity=".44"/>
+    </pattern>
+    <pattern id="ticks" width="12" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0v4m6-1v1" stroke="#eed9af" stroke-width=".55"/>
+    </pattern>
+
+    <filter id="copperplate" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0" result="gray"/>
+      <feConvolveMatrix in="gray" order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" bias=".5" preserveAlpha="true"/>
+      <feComponentTransfer result="inkline">
+        <feFuncR type="table" tableValues=".12 .15 .2 .38 .96 .42 .21 .15 .12"/>
+        <feFuncG type="table" tableValues=".16 .19 .23 .41 .91 .45 .24 .19 .16"/>
+        <feFuncB type="table" tableValues=".22 .24 .26 .42 .80 .46 .27 .24 .22"/>
+      </feComponentTransfer>
+      <feComponentTransfer in="gray" result="wash">
+        <feFuncR type="linear" slope=".34" intercept=".66"/>
+        <feFuncG type="linear" slope=".35" intercept=".63"/>
+        <feFuncB type="linear" slope=".33" intercept=".61"/>
+      </feComponentTransfer>
+      <feBlend in="inkline" in2="wash" mode="multiply"/>
+    </filter>
+
+    <filter id="negative-print" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0" result="gray"/>
+      <feConvolveMatrix in="gray" order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" bias=".5" preserveAlpha="true"/>
+      <feComponentTransfer result="line">
+        <feFuncR type="table" tableValues=".96 .91 .75 .56 .08 .56 .75 .91 .96"/>
+        <feFuncG type="table" tableValues=".82 .75 .61 .48 .13 .48 .61 .75 .82"/>
+        <feFuncB type="table" tableValues=".58 .53 .44 .38 .20 .38 .44 .53 .58"/>
+      </feComponentTransfer>
+      <feComponentTransfer in="gray" result="wash">
+        <feFuncR type="linear" slope=".26" intercept=".015"/>
+        <feFuncG type="linear" slope=".28" intercept=".024"/>
+        <feFuncB type="linear" slope=".31" intercept=".05"/>
+      </feComponentTransfer>
+      <feBlend in="line" in2="wash" mode="screen"/>
+    </filter>
+  </defs>
+
+  <!-- The horizon and subject share the same register marks. -->
+  <g fill="none" stroke="#e6d3b0">
+    <circle cx="756" cy="198" r="273" stroke-width=".75" opacity=".56"/>
+    <path d="M500 185a257 257 0 0 1 484-108M780 454a257 257 0 0 0 199-133" stroke-width=".65" stroke-dasharray="2 5" opacity=".5"/>
+    <path d="M771 467v8M982 348l7 4M484 198h-10M1029 198h9" stroke-width="1.1" opacity=".8"/>
+    <path d="M110 397h476m272 0h398" stroke="url(#axis)" stroke-width="1.2"/>
+    <path d="M454 393v8m-4-4h8m446-4v8m-4-4h8m316-4v8m-4-4h8" stroke-width=".9"/>
+  </g>
+  <path d="M170 397h220v6H170zm678 0h392v6H848z" fill="url(#ticks)" opacity=".62"/>
+
+  <!-- Dark proof around the lower part of the open book and coat. -->
+  <g>
+    <path d="M469 334h171v88H469z" fill="#07101d" opacity=".34"/>
+    <path d="M465 329h171v88H465z" fill="url(#ink)" stroke="#cfad7b" stroke-width=".9"/>
+    <path d="M471 335h159v74H471z" fill="none" stroke="#bb9560" stroke-width=".55"/>
+    <path d="M465 329h21m-21 0v15m171 73h-21m21 0v-15" fill="none" stroke="#f5d59a" stroke-width="1.4"/>
+    <path d="M473 413h35m3 0h9" stroke="#cda679" stroke-width=".7"/>
+  </g>
+
+  <!-- Copperplate window follows the arc of the hair. -->
+  <g transform="translate(-24 -19)">
+    <path d="M1027 269h151v126h-151z" fill="#132238" opacity=".3"/>
+    <path d="M1022 264h151v126h-151z" fill="url(#paper)" stroke="#d2ae78" stroke-width=".9"/>
+    <path d="M1025 267h145v120h-145z" fill="url(#grain)" stroke="#957044" stroke-width=".6"/>
+    <path d="M1022 264h20m-20 0v20m151 106h-19m19 0v-20" fill="none" stroke="#fff4d7" stroke-width="1.3"/>
+    <path d="M1029 385h32m3 0h10" stroke="#816346" stroke-width=".65"/>
+  </g>
+</svg>

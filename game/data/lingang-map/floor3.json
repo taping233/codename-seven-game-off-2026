@@ -1,0 +1,2654 @@
+{
+  "title": "现代临港城市",
+  "camera": {
+    "x": 1280,
+    "y": 720,
+    "halfHeight": 842.4
+  },
+  "bounds": {
+    "left": -898.795476100702,
+    "top": -613.3710203708087,
+    "right": 3553.0194217201306,
+    "bottom": 2067.647350841313
+  },
+  "sprites": [
+    {
+      "id": "psd-bdf24b26483e-0",
+      "url": "assets/psd-bdf24b26483e-0.png",
+      "path": "地图/底图/纸张底色",
+      "x": 1256.25,
+      "y": 719.5,
+      "width": 5855,
+      "height": 3308,
+      "scaleX": 0.9199999999999999,
+      "scaleY": 0.9199999999999999,
+      "rotation": 0,
+      "order": 0,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "纸张底色",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background",
+        "name": "纸张底色",
+        "bounds": [
+          -95,
+          -35,
+          5760,
+          3273
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "normal",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "纸张底色"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-1",
+      "url": "assets/psd-bdf24b26483e-1.png",
+      "path": "地图/底图/烟",
+      "x": 959.75,
+      "y": 1264,
+      "width": 3563,
+      "height": 1096,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 1,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "烟",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "overlay",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "烟",
+        "bounds": [
+          458,
+          2160,
+          4021,
+          3256
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "overlay",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "烟"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-2",
+      "url": "assets/psd-bdf24b26483e-2.png",
+      "path": "地图/底图/烟",
+      "x": 1702.75,
+      "y": 330.5,
+      "width": 3575,
+      "height": 1682,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 2,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "烟",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "overlay",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "烟",
+        "bounds": [
+          1938,
+          0,
+          5513,
+          1682
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "overlay",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "烟"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-3",
+      "url": "assets/psd-bdf24b26483e-3.png",
+      "path": "地图/底图/日/图层 11",
+      "x": 1291,
+      "y": 708.5,
+      "width": 2518,
+      "height": 2986,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 3,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 11",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "hard light",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "图层 11",
+        "bounds": [
+          1643,
+          104,
+          4161,
+          3090
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "hard light",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "日",
+          "图层 11"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-3-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-4",
+      "url": "assets/psd-bdf24b26483e-4.png",
+      "path": "地图/底图/日/图层 11 拷贝",
+      "x": 1291,
+      "y": 708.5,
+      "width": 2518,
+      "height": 2986,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 4,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 11 拷贝",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "pin light",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "图层 11 拷贝",
+        "bounds": [
+          1643,
+          104,
+          4161,
+          3090
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "pin light",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "日",
+          "图层 11 拷贝"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-3-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-5",
+      "url": "assets/psd-bdf24b26483e-5.png",
+      "path": "地图/底图/水面底图",
+      "x": 1800.75,
+      "y": 999.25,
+      "width": 3677,
+      "height": 1433,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 5,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        0.6392156862745098
+      ],
+      "editorName": "水面底图",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "水面底图",
+        "bounds": [
+          2083,
+          1462,
+          5760,
+          2895
+        ],
+        "opacity": 163,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "normal",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "水面底图"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-6",
+      "url": "assets/psd-bdf24b26483e-6.png",
+      "path": "地图/底图/水面底图",
+      "x": 1476,
+      "y": 375.75,
+      "width": 3258,
+      "height": 1863,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 6,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        0.3803921568627451
+      ],
+      "editorName": "水面底图",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "水面底图",
+        "bounds": [
+          1643,
+          0,
+          4901,
+          1863
+        ],
+        "opacity": 97,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "normal",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "水面底图"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-7",
+      "url": "assets/psd-bdf24b26483e-7.png",
+      "path": "地图/底图/笔触素材",
+      "x": 661.75,
+      "y": 84,
+      "width": 943,
+      "height": 568,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 7,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触素材",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "color dodge",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "笔触素材",
+        "bounds": [
+          1172,
+          64,
+          2115,
+          632
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color dodge",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "笔触素材"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-8",
+      "url": "assets/psd-bdf24b26483e-8.png",
+      "path": "地图/底图/笔触",
+      "x": 881.5,
+      "y": 48.75,
+      "width": 442,
+      "height": 501,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 8,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "hard mix",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "笔触",
+        "bounds": [
+          1862,
+          27,
+          2304,
+          528
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "hard mix",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "笔触"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-9",
+      "url": "assets/psd-bdf24b26483e-9.png",
+      "path": "地图/底图/山",
+      "x": 332.75,
+      "y": 529.25,
+      "width": 1971,
+      "height": 1679,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 9,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "山",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "subtract",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "山",
+        "bounds": [
+          0,
+          399,
+          1971,
+          2078
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "subtract",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "山"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-0-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-10",
+      "url": "assets/psd-bdf24b26483e-10.png",
+      "path": "地图/底图/组 1/特效",
+      "x": 2115,
+      "y": 537.5,
+      "width": 140,
+      "height": 302,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 10,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "特效",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "exclusion",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "特效",
+        "bounds": [
+          4480,
+          1104,
+          4620,
+          1406
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "exclusion",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "组 1",
+          "特效"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-10-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-11",
+      "url": "assets/psd-bdf24b26483e-11.png",
+      "path": "地图/底图/组 1/星星2",
+      "x": 2545.5,
+      "y": 150.5,
+      "width": 222,
+      "height": 266,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 11,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "星星2",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "normal",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "星星2",
+        "bounds": [
+          5300,
+          348,
+          5522,
+          614
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "normal",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "组 1",
+          "星星2"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-10-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-12",
+      "url": "assets/psd-bdf24b26483e-12.png",
+      "path": "地图/底图/组 1/特效",
+      "x": 3265,
+      "y": -135.5,
+      "width": 340,
+      "height": 736,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 12,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "特效",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "exclusion",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "特效",
+        "bounds": [
+          6680,
+          -459,
+          7020,
+          277
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "exclusion",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "组 1",
+          "特效"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-10-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-13",
+      "url": "assets/psd-bdf24b26483e-13.png",
+      "path": "地图/底图/组 1/特效",
+      "x": 357.75,
+      "y": 1283,
+      "width": 157,
+      "height": 282,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 13,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "特效",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "exclusion",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "特效",
+        "bounds": [
+          956,
+          2573,
+          1116,
+          2919
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "exclusion",
+        "clipping": [],
+        "path": [
+          "地图",
+          "底图",
+          "组 1",
+          "特效"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-10-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-14",
+      "url": "assets/psd-bdf24b26483e-14.png",
+      "path": "地图/城市/红底/贴图",
+      "x": 1236.9232238523346,
+      "y": 724.0001798724588,
+      "width": 6923,
+      "height": 3256,
+      "scaleX": 0.6130352769172788,
+      "scaleY": 0.6130352769172788,
+      "rotation": 0,
+      "order": 14,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "贴图",
+      "editorLocked": false,
+      "role": "background",
+      "blendMode": "linear burn",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "贴图",
+        "bounds": [
+          -1163,
+          0,
+          5760,
+          3256
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "linear burn",
+        "clipping": [
+          {
+            "name": "图层 19",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "红底",
+          "贴图"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-14-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-15",
+      "url": "assets/psd-bdf24b26483e-15.png",
+      "path": "地图/城市/建筑7/图层 9",
+      "x": 2454.25,
+      "y": 173.25,
+      "width": 529,
+      "height": 619,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 15,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 9",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "hard mix",
+      "editorLocationId": 7,
+      "psdSource": {
+        "kind": "building",
+        "name": "图层 9",
+        "bounds": [
+          4964,
+          217,
+          5493,
+          836
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "hard mix",
+        "clipping": [],
+        "path": [
+          "地图",
+          "城市",
+          "建筑7",
+          "图层 9"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-15-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-16",
+      "url": "assets/psd-bdf24b26483e-16.png",
+      "path": "地图/城市/建筑7/09_沿海物流区",
+      "x": 2372.75,
+      "y": 217.25,
+      "width": 697,
+      "height": 395,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 16,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "09_沿海物流区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 7,
+      "psdSource": {
+        "kind": "building",
+        "name": "09_沿海物流区",
+        "bounds": [
+          4717,
+          417,
+          5414,
+          812
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 16",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑7",
+          "09_沿海物流区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-15-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-17",
+      "url": "assets/psd-bdf24b26483e-17.png",
+      "path": "地图/城市/建筑15/笔触",
+      "x": 186.75,
+      "y": 427.25,
+      "width": 499,
+      "height": 501,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 17,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "hard mix",
+      "editorLocationId": 15,
+      "psdSource": {
+        "kind": "building",
+        "name": "笔触",
+        "bounds": [
+          444,
+          784,
+          943,
+          1285
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "hard mix",
+        "clipping": [],
+        "path": [
+          "地图",
+          "城市",
+          "建筑15",
+          "笔触"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-17-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-18",
+      "url": "assets/psd-bdf24b26483e-18.png",
+      "path": "地图/城市/建筑15/特效xx",
+      "x": 29.75,
+      "y": 516.75,
+      "width": 259,
+      "height": 469,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 18,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "特效xx",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "overlay",
+      "editorLocationId": 15,
+      "psdSource": {
+        "kind": "building",
+        "name": "特效xx",
+        "bounds": [
+          250,
+          979,
+          509,
+          1448
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "overlay",
+        "clipping": [],
+        "path": [
+          "地图",
+          "城市",
+          "建筑15",
+          "特效xx"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-17-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-19",
+      "url": "assets/psd-bdf24b26483e-19.png",
+      "path": "地图/城市/建筑15/01_应急指挥站",
+      "x": 170.25,
+      "y": 444.25,
+      "width": 721,
+      "height": 521,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 19,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "01_应急指挥站",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 15,
+      "psdSource": {
+        "kind": "building",
+        "name": "01_应急指挥站",
+        "bounds": [
+          300,
+          808,
+          1021,
+          1329
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 10",
+            "bounds": [
+              0,
+              23,
+              5760,
+              3263
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑15",
+          "01_应急指挥站"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-17-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-20",
+      "url": "assets/psd-bdf24b26483e-20.png",
+      "path": "地图/城市/建筑13/02_中央商务区",
+      "x": 1940.5,
+      "y": 1359.5,
+      "width": 558,
+      "height": 434,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 20,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "02_中央商务区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 13,
+      "psdSource": {
+        "kind": "building",
+        "name": "02_中央商务区",
+        "bounds": [
+          3922,
+          2682,
+          4480,
+          3116
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 14",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑13",
+          "02_中央商务区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-20-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-21",
+      "url": "assets/psd-bdf24b26483e-21.png",
+      "path": "地图/城市/建筑12/06_滨海办公区",
+      "x": 2403.75,
+      "y": 841.5,
+      "width": 567,
+      "height": 400,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 21,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "06_滨海办公区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 12,
+      "psdSource": {
+        "kind": "building",
+        "name": "06_滨海办公区",
+        "bounds": [
+          4844,
+          1663,
+          5411,
+          2063
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 21",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑12",
+          "06_滨海办公区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-21-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-22",
+      "url": "assets/psd-bdf24b26483e-22.png",
+      "path": "地图/城市/建筑11/05_上城换乘站",
+      "x": 164.75,
+      "y": 990.25,
+      "width": 745,
+      "height": 363,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 22,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "05_上城换乘站",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 11,
+      "psdSource": {
+        "kind": "building",
+        "name": "05_上城换乘站",
+        "bounds": [
+          277,
+          1979,
+          1022,
+          2342
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 17",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑11",
+          "05_上城换乘站"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-22-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-23",
+      "url": "assets/psd-bdf24b26483e-23.png",
+      "path": "地图/城市/建筑4/03_自动货运港",
+      "x": 593.75,
+      "y": 854.5,
+      "width": 327,
+      "height": 216,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 23,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "03_自动货运港",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 4,
+      "psdSource": {
+        "kind": "building",
+        "name": "03_自动货运港",
+        "bounds": [
+          1344,
+          1781,
+          1671,
+          1997
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 20",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑4",
+          "03_自动货运港"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-23-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-24",
+      "url": "assets/psd-bdf24b26483e-24.png",
+      "path": "地图/城市/建筑10/港城管理中心 · 底色",
+      "x": 718.5,
+      "y": 400.5,
+      "width": 360,
+      "height": 346,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 24,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "港城管理中心 · 底色",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 10,
+      "psdSource": {
+        "kind": "building",
+        "name": "港城管理中心 · 底色",
+        "bounds": [
+          1577,
+          808,
+          1937,
+          1154
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 12",
+            "bounds": [
+              -797,
+              -124,
+              4963,
+              3116
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑10",
+          "港城管理中心 · 底色"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-24-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-25",
+      "url": "assets/psd-bdf24b26483e-25.png",
+      "path": "地图/城市/建筑5/笔触素材",
+      "x": 1720.75,
+      "y": 89.5,
+      "width": 751,
+      "height": 664,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 25,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触素材",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "vivid light",
+      "editorLocationId": 5,
+      "psdSource": {
+        "kind": "building",
+        "name": "笔触素材",
+        "bounds": [
+          3386,
+          27,
+          4137,
+          691
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "vivid light",
+        "clipping": [],
+        "path": [
+          "地图",
+          "城市",
+          "建筑5",
+          "笔触素材"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-25-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-26",
+      "url": "assets/psd-bdf24b26483e-26.png",
+      "path": "地图/城市/建筑5/11_滨海仓储区",
+      "x": 1723.5,
+      "y": 69.25,
+      "width": 558,
+      "height": 325,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 26,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "11_滨海仓储区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 5,
+      "psdSource": {
+        "kind": "building",
+        "name": "11_滨海仓储区",
+        "bounds": [
+          3488,
+          156,
+          4046,
+          481
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 15",
+            "bounds": [
+              -95,
+              0,
+              5665,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑5",
+          "11_滨海仓储区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-25-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-27",
+      "url": "assets/psd-bdf24b26483e-27.png",
+      "path": "地图/城市/建筑17/笔触素材",
+      "x": 470.5,
+      "y": 1288.5,
+      "width": 762,
+      "height": 466,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 27,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "笔触素材",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "vivid light",
+      "editorLocationId": 17,
+      "psdSource": {
+        "kind": "building",
+        "name": "笔触素材",
+        "bounds": [
+          879,
+          2524,
+          1686,
+          2990
+        ],
+        "opacity": 255,
+        "fillOpacity": 138,
+        "visible": true,
+        "blendMode": "vivid light",
+        "clipping": [],
+        "path": [
+          "地图",
+          "城市",
+          "建筑17",
+          "笔触素材"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-27-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-28",
+      "url": "assets/psd-bdf24b26483e-28.png",
+      "path": "地图/城市/建筑17/12_社区服务站",
+      "x": 617.75,
+      "y": 1251,
+      "width": 767,
+      "height": 398,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 28,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "12_社区服务站",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 17,
+      "psdSource": {
+        "kind": "building",
+        "name": "12_社区服务站",
+        "bounds": [
+          1172,
+          2483,
+          1939,
+          2881
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 13",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑17",
+          "12_社区服务站"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-27-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-29",
+      "url": "assets/psd-bdf24b26483e-29.png",
+      "path": "地图/城市/建筑16/04_城市服务中心",
+      "x": 787.25,
+      "y": 89.5,
+      "width": 571,
+      "height": 354,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 29,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "04_城市服务中心",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 16,
+      "psdSource": {
+        "kind": "building",
+        "name": "04_城市服务中心",
+        "bounds": [
+          1609,
+          182,
+          2180,
+          536
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 18",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑16",
+          "04_城市服务中心"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-29-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-30",
+      "url": "assets/psd-bdf24b26483e-30.png",
+      "path": "地图/城市/建筑19/建筑/13_下城街区",
+      "x": 1865,
+      "y": 999.25,
+      "width": 316,
+      "height": 171,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 30,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "13_下城街区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 19,
+      "psdSource": {
+        "kind": "building",
+        "name": "13_下城街区",
+        "bounds": [
+          3892,
+          2093,
+          4208,
+          2264
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 26",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑19",
+          "建筑",
+          "13_下城街区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-30-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-31",
+      "url": "assets/psd-bdf24b26483e-31.png",
+      "path": "地图/城市/建筑19/17_跨线桥监测站",
+      "x": 2043,
+      "y": 589.25,
+      "width": 288,
+      "height": 207,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 31,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "17_跨线桥监测站",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 19,
+      "psdSource": {
+        "kind": "building",
+        "name": "17_跨线桥监测站",
+        "bounds": [
+          4262,
+          1255,
+          4550,
+          1462
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 25",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑19",
+          "17_跨线桥监测站"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-30-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-32",
+      "url": "assets/psd-bdf24b26483e-32.png",
+      "path": "地图/城市/建筑20/图层 23",
+      "x": 1739.75,
+      "y": 302.25,
+      "width": 245,
+      "height": 151,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 32,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "图层 23",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "color",
+      "editorLocationId": 20,
+      "psdSource": {
+        "kind": "building",
+        "name": "图层 23",
+        "bounds": [
+          3677,
+          709,
+          3922,
+          860
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "color",
+        "clipping": [
+          {
+            "name": "图层 24",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑20",
+          "图层 23"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-32-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-33",
+      "url": "assets/psd-bdf24b26483e-33.png",
+      "path": "地图/城市/建筑21/07_模块住宅区",
+      "x": 965.75,
+      "y": 1207,
+      "width": 273,
+      "height": 176,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 33,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "07_模块住宅区",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 21,
+      "psdSource": {
+        "kind": "building",
+        "name": "07_模块住宅区",
+        "bounds": [
+          2115,
+          2506,
+          2388,
+          2682
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 27",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑21",
+          "07_模块住宅区"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-33-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-34",
+      "url": "assets/psd-bdf24b26483e-34.png",
+      "path": "地图/城市/建筑22/港城管理中心 · 底色",
+      "x": 1584,
+      "y": 1213.75,
+      "width": 290,
+      "height": 277,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 34,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "港城管理中心 · 底色",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 22,
+      "psdSource": {
+        "kind": "building",
+        "name": "港城管理中心 · 底色",
+        "bounds": [
+          3343,
+          2469,
+          3633,
+          2746
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 28",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑22",
+          "港城管理中心 · 底色"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-34-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-35",
+      "url": "assets/psd-bdf24b26483e-35.png",
+      "path": "地图/城市/建筑/01_应急指挥站",
+      "x": 1122,
+      "y": 178,
+      "width": 302,
+      "height": 218,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 35,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "01_应急指挥站",
+      "editorLocked": false,
+      "role": "architecture",
+      "blendMode": "saturation",
+      "editorLocationId": 1,
+      "psdSource": {
+        "kind": "building",
+        "name": "01_应急指挥站",
+        "bounds": [
+          2413,
+          427,
+          2715,
+          645
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "saturation",
+        "clipping": [
+          {
+            "name": "图层 29",
+            "bounds": [
+              0,
+              0,
+              5760,
+              3240
+            ],
+            "visible": true,
+            "opacity": 255,
+            "fillOpacity": 255,
+            "blend": "overlay",
+            "clipping": true
+          }
+        ],
+        "path": [
+          "地图",
+          "城市",
+          "建筑",
+          "01_应急指挥站"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-35-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-36",
+      "url": "assets/psd-bdf24b26483e-36.png",
+      "path": "地图/飞鸟",
+      "x": 2335,
+      "y": 807.75,
+      "width": 1014,
+      "height": 1807,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 36,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "飞鸟",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "luminosity",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "飞鸟",
+        "bounds": [
+          4483,
+          892,
+          5497,
+          2699
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "luminosity",
+        "clipping": [],
+        "path": [
+          "地图",
+          "飞鸟"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-36-group",
+      "editorOwnVisible": true
+    },
+    {
+      "id": "psd-bdf24b26483e-37",
+      "url": "assets/psd-bdf24b26483e-37.png",
+      "path": "地图/飞鸟",
+      "x": 186.75,
+      "y": 487,
+      "width": 829,
+      "height": 1390,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "rotation": 0,
+      "order": 37,
+      "visible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "editorName": "飞鸟",
+      "editorLocked": true,
+      "role": "background",
+      "blendMode": "luminosity",
+      "editorLocationId": null,
+      "psdSource": {
+        "kind": "background-effect",
+        "name": "飞鸟",
+        "bounds": [
+          279,
+          459,
+          1108,
+          1849
+        ],
+        "opacity": 255,
+        "fillOpacity": 255,
+        "visible": true,
+        "blendMode": "luminosity",
+        "clipping": [],
+        "path": [
+          "地图",
+          "飞鸟"
+        ]
+      },
+      "editorGroupId": "psd-bdf24b26483e-36-group",
+      "editorOwnVisible": true
+    }
+  ],
+  "regions": [
+    {
+      "id": 7,
+      "name": "建筑7",
+      "x": 2392.5,
+      "y": 328,
+      "sector": 0,
+      "art": {
+        "x": 2392.5,
+        "y": 173.25
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 15,
+      "name": "建筑15",
+      "x": 157.75,
+      "y": 634,
+      "sector": 3,
+      "art": {
+        "x": 157.75,
+        "y": 468
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 13,
+      "name": "建筑13",
+      "x": 1940.5,
+      "y": 1468,
+      "sector": 2,
+      "art": {
+        "x": 1940.5,
+        "y": 1359.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 12,
+      "name": "建筑12",
+      "x": 2403.75,
+      "y": 941.5,
+      "sector": 2,
+      "art": {
+        "x": 2403.75,
+        "y": 841.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 11,
+      "name": "建筑11",
+      "x": 164.75,
+      "y": 1081,
+      "sector": 1,
+      "art": {
+        "x": 164.75,
+        "y": 990.25
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 4,
+      "name": "建筑4",
+      "x": 593.75,
+      "y": 908.5,
+      "sector": 1,
+      "art": {
+        "x": 593.75,
+        "y": 854.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 10,
+      "name": "建筑10",
+      "x": 718.5,
+      "y": 487,
+      "sector": 3,
+      "art": {
+        "x": 718.5,
+        "y": 400.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 5,
+      "name": "建筑5",
+      "x": 1720.75,
+      "y": 255.5,
+      "sector": 0,
+      "art": {
+        "x": 1720.75,
+        "y": 89.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 17,
+      "name": "建筑17",
+      "x": 544.75,
+      "y": 1405,
+      "sector": 1,
+      "art": {
+        "x": 544.75,
+        "y": 1278.25
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 16,
+      "name": "建筑16",
+      "x": 787.25,
+      "y": 178,
+      "sector": 3,
+      "art": {
+        "x": 787.25,
+        "y": 89.5
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 19,
+      "name": "建筑19",
+      "x": 1950.5,
+      "y": 1042,
+      "sector": 2,
+      "art": {
+        "x": 1950.5,
+        "y": 789.75
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 20,
+      "name": "建筑20",
+      "x": 1739.75,
+      "y": 340,
+      "sector": 0,
+      "art": {
+        "x": 1739.75,
+        "y": 302.25
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 21,
+      "name": "建筑21",
+      "x": 965.75,
+      "y": 1251,
+      "sector": 1,
+      "art": {
+        "x": 965.75,
+        "y": 1207
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 22,
+      "name": "建筑22",
+      "x": 1584,
+      "y": 1283,
+      "sector": 2,
+      "art": {
+        "x": 1584,
+        "y": 1213.75
+      },
+      "floorEntrance": false,
+      "description": "文字提示"
+    },
+    {
+      "id": 1,
+      "name": "建筑1",
+      "x": 1122,
+      "y": 232.5,
+      "sector": 3,
+      "art": {
+        "x": 1122,
+        "y": 178
+      },
+      "floorEntrance": true,
+      "description": "文字提示"
+    }
+  ],
+  "road": {
+    "surface": {
+      "width": 19,
+      "curbWidth": 21,
+      "order": 51
+    },
+    "junctions": [
+      {
+        "x": 2392.5,
+        "y": 328
+      },
+      {
+        "x": 157.75,
+        "y": 634
+      },
+      {
+        "x": 1940.5,
+        "y": 1468
+      },
+      {
+        "x": 2403.75,
+        "y": 941.5
+      },
+      {
+        "x": 164.75,
+        "y": 1081
+      },
+      {
+        "x": 593.75,
+        "y": 908.5
+      },
+      {
+        "x": 718.5,
+        "y": 487
+      },
+      {
+        "x": 1720.75,
+        "y": 255.5
+      },
+      {
+        "x": 544.75,
+        "y": 1405
+      },
+      {
+        "x": 787.25,
+        "y": 178
+      },
+      {
+        "x": 1950.5,
+        "y": 1042
+      },
+      {
+        "x": 1739.75,
+        "y": 340
+      },
+      {
+        "x": 965.75,
+        "y": 1251
+      },
+      {
+        "x": 1584,
+        "y": 1283
+      },
+      {
+        "x": 1122,
+        "y": 232.5
+      }
+    ],
+    "parents": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "links": [],
+    "curves": [],
+    "editorRegionNodes": {
+      "1": 14,
+      "4": 5,
+      "5": 7,
+      "7": 0,
+      "10": 6,
+      "11": 4,
+      "12": 3,
+      "13": 2,
+      "15": 1,
+      "16": 9,
+      "17": 8,
+      "19": 10,
+      "20": 11,
+      "21": 12,
+      "22": 13
+    },
+    "editorPassageNodes": []
+  },
+  "cloudsSpeed": 0,
+  "style": {
+    "id": "continuous-source-layer-atlas",
+    "continuousColor": true,
+    "tile": {
+      "width": 1280,
+      "height": 720
+    },
+    "artStatus": "not finally accepted",
+    "description": "Prior source layers; one shared river, coastline and connecting streets; distinct vertical, diagonal, horizontal and dispersed compositions",
+    "inspiration": "User-provided paper/dark survey graphics: ultramarine, cyan, lavender and sparse acid yellow",
+    "palette": {
+      "paper": "#f5f5f0",
+      "dark": "#0b0e19",
+      "ultramarine": "#2524e9",
+      "cyan": "#00bdb9",
+      "lavender": "#dfd8f0",
+      "signal": "#e7ed24"
+    }
+  },
+  "passages": [
+    {
+      "id": "north-causeway",
+      "name": "北岸高架",
+      "a": 3,
+      "b": 0,
+      "x": 1280,
+      "y": 415,
+      "width": 620
+    },
+    {
+      "id": "west-approach",
+      "name": "西岸引桥",
+      "a": 3,
+      "b": 1,
+      "x": 640,
+      "y": 720,
+      "width": 510
+    },
+    {
+      "id": "east-viaduct",
+      "name": "东岸高架",
+      "a": 0,
+      "b": 2,
+      "x": 1920,
+      "y": 720,
+      "width": 560
+    },
+    {
+      "id": "port-bridge",
+      "name": "临港大桥",
+      "a": 1,
+      "b": 2,
+      "x": 1280,
+      "y": 1120,
+      "width": 720
+    }
+  ],
+  "areaThumbnails": [
+    {
+      "sector": 0,
+      "url": "assets/1002c4cf9d718893.png"
+    },
+    {
+      "sector": 1,
+      "url": "assets/31fddeef4a2bbd37.png"
+    },
+    {
+      "sector": 2,
+      "url": "assets/bec6acf92ab3a5e0.png"
+    },
+    {
+      "sector": 3,
+      "url": "assets/d25d8838542ba393.png"
+    }
+  ],
+  "source": {
+    "layers": 39,
+    "regions": 18,
+    "layout": "tools/source-scene.json",
+    "originalTransformsPreservedInSource": true,
+    "rejectedArtReferenced": false
+  },
+  "editorArtboard": {
+    "left": -898.795476100702,
+    "top": -613.3710203708087,
+    "width": 4451.814897820833,
+    "height": 2681.0183712121216
+  },
+  "editorGroups": [
+    {
+      "id": "psd-bdf24b26483e-0-group",
+      "name": "底图",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/底图"
+    },
+    {
+      "id": "psd-bdf24b26483e-3-group",
+      "name": "日",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/底图/日"
+    },
+    {
+      "id": "psd-bdf24b26483e-10-group",
+      "name": "组 1",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/底图/组 1"
+    },
+    {
+      "id": "psd-bdf24b26483e-14-group",
+      "name": "红底",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/红底",
+      "pivot": {
+        "x": 1236.9232238523346,
+        "y": 724.0001798724588
+      },
+      "scale": 1.2260705538345558,
+      "rotation": 0
+    },
+    {
+      "id": "psd-bdf24b26483e-15-group",
+      "name": "建筑7",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑7"
+    },
+    {
+      "id": "psd-bdf24b26483e-17-group",
+      "name": "建筑15",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑15"
+    },
+    {
+      "id": "psd-bdf24b26483e-20-group",
+      "name": "建筑13",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑13"
+    },
+    {
+      "id": "psd-bdf24b26483e-21-group",
+      "name": "建筑12",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑12"
+    },
+    {
+      "id": "psd-bdf24b26483e-22-group",
+      "name": "建筑11",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑11"
+    },
+    {
+      "id": "psd-bdf24b26483e-23-group",
+      "name": "建筑4",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑4"
+    },
+    {
+      "id": "psd-bdf24b26483e-24-group",
+      "name": "建筑10",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑10"
+    },
+    {
+      "id": "psd-bdf24b26483e-25-group",
+      "name": "建筑5",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑5"
+    },
+    {
+      "id": "psd-bdf24b26483e-27-group",
+      "name": "建筑17",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑17"
+    },
+    {
+      "id": "psd-bdf24b26483e-29-group",
+      "name": "建筑16",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑16"
+    },
+    {
+      "id": "psd-bdf24b26483e-30-group",
+      "name": "建筑19",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑19"
+    },
+    {
+      "id": "psd-bdf24b26483e-32-group",
+      "name": "建筑20",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑20"
+    },
+    {
+      "id": "psd-bdf24b26483e-33-group",
+      "name": "建筑21",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑21"
+    },
+    {
+      "id": "psd-bdf24b26483e-34-group",
+      "name": "建筑22",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市/建筑22"
+    },
+    {
+      "id": "psd-bdf24b26483e-35-group",
+      "name": "城市",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图/城市"
+    },
+    {
+      "id": "psd-bdf24b26483e-36-group",
+      "name": "地图",
+      "visible": true,
+      "locked": false,
+      "psdPath": "地图"
+    }
+  ],
+  "editorOverview": {
+    "x": 1327.1119728097144,
+    "y": 727.1381652352521,
+    "halfHeight": 1394.1295530303032
+  },
+  "psdImport": {
+    "source": "D:\\One drive\\OneDrive\\Desktop\\地图\\第三层.psd",
+    "sourceSha256": "bdf24b26483ec2c4ea617170cdaf5c6284d288766fc87f028a6e2cf6f8d03351",
+    "canvas": {
+      "width": 5760,
+      "height": 3240
+    }
+  },
+  "panoramaFrame": {
+    "width": 2995.2000000000003,
+    "height": 1684.8
+  },
+  "floor": 3,
+  "nodePanel": {
+    "url": "assets/psd-bdf24b26483e-panel.png",
+    "placeholder": "文字提示",
+    "color": "#8b0000",
+    "paperUrl": "assets/psd-bdf24b26483e-0.png"
+  },
+  "arrivalNotice": {
+    "x": 49.1,
+    "y": 24.9,
+    "width": 32.1,
+    "height": 14.6
+  }
+}

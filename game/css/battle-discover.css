@@ -1,0 +1,150 @@
+@import url('./secondary-ui-tokens.css');
+/* Reveal fits within the existing 350 ms input gate; snapshot refreshes resume it. */
+@keyframes battle-discover-reveal {
+  from { opacity:0; transform:translateY(22px) scale(.94); filter:brightness(1.5); }
+  65% { opacity:1; filter:brightness(1.12); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:brightness(1); }
+}
+@keyframes battle-discover-glint {
+  from { opacity:0; transform:translateX(-80%) skewX(-18deg); }
+  32% { opacity:.65; }
+  to { opacity:0; transform:translateX(80%) skewX(-18deg); }
+}
+body #overlay .battle-discover-slot {
+  position:relative;
+  animation:battle-discover-reveal 280ms cubic-bezier(.16,.7,.25,1) var(--discover-reveal-delay,0ms) both;
+}
+body #overlay .battle-discover-slot::after {
+  content:''; position:absolute; inset:0; border-radius:10px; pointer-events:none;
+  background:linear-gradient(105deg,transparent 36%,#ecdfc04d 48%,#f3eedb99 50%,transparent 62%);
+  animation:battle-discover-glint 280ms ease-out var(--discover-reveal-delay,0ms) both;
+}
+@media (prefers-reduced-motion:reduce) {
+  body #overlay .battle-discover-slot { animation:none; }
+  body #overlay .battle-discover-slot::after { display:none; animation:none; }
+}
+body.reduce-motion #overlay .battle-discover-slot { animation:none; }
+body.reduce-motion #overlay .battle-discover-slot::after { display:none; animation:none; }
+/* Battle discovery owns its glass surface; other discover-mode producers keep their own UI. */
+body #overlay .card.discover:has(.battle-decision[data-decision-kind="discover"]){
+& {
+  --discover-ink:#e7eff3;
+  --discover-muted:#b5c3cb;
+  --discover-accent:#ecdfc0;
+  display:flex!important;
+  width:min(1640px,calc(var(--game-layout-width,100vw) - 112px))!important;
+  height:min(920px,calc(var(--game-layout-height,100vh) - 96px))!important;
+  max-width:calc(var(--game-layout-width,100vw) - 112px)!important;
+  max-height:calc(var(--game-layout-height,100vh) - 96px)!important;
+  min-width:0;
+  min-height:0;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--ui-glass-line)!important;
+  border-radius:20px!important;
+  background:var(--ui-glass-surface)!important;
+  backdrop-filter:blur(var(--ui-glass-blur))!important;
+  -webkit-backdrop-filter:blur(var(--ui-glass-blur))!important;
+  box-shadow:0 24px 72px rgba(4,10,16,.38)!important;
+  color:var(--discover-ink)!important;
+  text-align:left;
+}
+& > :is(h2,.ov-x) { display:none!important; }
+& > #ovBody {
+  display:flex!important; flex:1 1 auto; width:100%; min-width:0; min-height:0; max-height:none!important; padding:0!important; overflow:hidden!important;
+}}
+body #overlay .battle-decision[data-decision-kind="discover"]{
+& {
+  display:flex; flex:1 1 auto; flex-direction:column; width:100%; height:100%; min-width:0; min-height:0; max-height:none!important;
+  margin:0; padding:0; border:0!important; background:none!important; color:var(--discover-ink);
+}
+& .battle-decision-head {
+  flex:none; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:28px 40px 20px;
+  border:0; background:none!important;
+}
+& .battle-decision-head h3 {
+  margin:0; color:var(--discover-accent); font:650 36px/1.3 var(--font-ui,sans-serif); letter-spacing:.04em;
+}
+& .battle-decision-head > span { color:var(--discover-muted); font-size:17px; }
+& .battle-decision-summary {
+  flex:none; padding:0 40px 20px; border:0; border-bottom:1px solid rgba(255,255,255,.12); background:none!important;
+}
+& .battle-discover-summary {
+  display:flex; align-items:center; justify-content:space-between; gap:24px; margin:0;
+  color:var(--discover-ink)!important; font:500 24px/1.45 var(--font-ui,sans-serif)!important; text-shadow:none!important;
+}
+& .battle-decision-content {
+  display:flex; flex:1 1 auto; min-width:0; min-height:0; padding:18px 32px 24px; overflow:hidden!important; background:none!important;
+}
+& .battle-discover-panel {
+  display:flex; flex:1 1 auto; flex-direction:column; width:100%; min-width:0; min-height:0; gap:10px;
+}
+& .battle-discover-options.bt-hand {
+  display:flex!important; flex:1 1 auto; flex-wrap:nowrap!important; align-items:flex-start; justify-content:safe center;
+  width:100%; min-width:0; min-height:0; max-height:none!important; box-sizing:border-box;
+  gap:64px!important; margin:0; padding:28px 32px 22px!important; overflow:auto!important; overscroll-behavior:contain;
+  scroll-padding-inline:32px; scroll-snap-type:x proximity; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:#b2c1c66b transparent;
+  border:0!important; background:none!important;
+}}
+body #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-card.bt-card{
+& {
+  --discovery-focus-offset:10px;
+  position:relative; display:flex; flex:0 0 360px; flex-direction:column; align-items:stretch; gap:14px;
+  width:360px!important; height:auto!important; min-width:0; min-height:0; margin:0; padding:0!important;
+  appearance:none; border:0!important; border-radius:10px; background:none!important; color:var(--discover-ink); box-shadow:none;
+  text-align:left; cursor:pointer; scroll-snap-align:center; transform:none; transition:transform 150ms ease-out;
+}
+& > .hs-card {
+  display:block; width:100%!important; max-width:none!important; height:auto!important; margin:0; font-size:24px!important;
+  filter:drop-shadow(0 12px 20px rgba(3,8,12,.28));
+}}
+@media (prefers-reduced-motion:reduce) {
+  body #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-card.bt-card,
+  body #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-card.bt-card:hover { transition:none; transform:none; }
+}
+body.reduce-motion #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-card.bt-card { transition:none; transform:none; }
+
+/* Card-choice composition: a centred card row over the current battlefield.
+   The 350 ms readiness and single-submit policy live in discover-input. */
+/* Retained-stage opacity blends into this opaque combat base, never the map. */
+body #overlay{
+&:has(.battle-secondary-layer .battle-discover-panel) #ovBody {
+  background:#10161b!important; isolation:isolate; overflow:hidden!important;
+}
+& .battle-secondary-layer:has(.battle-discover-panel)::before { content:''; position:absolute; inset:0; z-index:-1; background:#050d1766; }}
+body #overlay .battle-decision.battle-decision-unified.battle-secondary-panel[data-decision-kind="discover"]{
+& {
+  width:1700px!important; max-width:100%!important; border:0!important; background:none!important; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+& .battle-decision-head { padding:12px 40px 10px; }
+& .battle-decision-head h3 { color:#eee3c6; font-size:36px; }
+& .battle-decision-head>span { color:#c2d3dc; font-size:19px; }
+& .battle-decision-summary { padding:0 40px 14px; border:0; }
+& .battle-decision-content { padding:6px 30px 20px; overflow:hidden!important; }
+& .battle-discover-panel { gap:8px; }
+& .battle-discover-options { gap:52px!important; padding:16px 20px!important; align-items:start!important; }
+& .battle-discover-slot { display:flex; flex:0 0 300px!important; flex-direction:column; width:300px!important; gap:8px; }
+& .battle-discover-card.bt-card { width:300px!important; gap:10px; }
+& .battle-discover-card.bt-card>.hs-card { width:300px!important; max-width:none!important; }}
+body{
+& #overlay:has(.battle-discover-panel):not(:has(.battle-observing)) #ovBody > .battle-stage.sts { filter:blur(7px); opacity:.72; }
+/* Discovery keeps the scene, while its cards own the available controls. */
+& #overlay:not([hidden]):has(.battle-secondary-layer [data-battle-discover]):not(:has(.battle-observing)) #ovBody > .battle-stage.sts .sts-hud,
+&:has(#overlay:not([hidden]) .battle-secondary-layer [data-battle-discover]):not(:has(.battle-observing)) #sidebar {
+  display:none!important;
+}
+& #overlay:has(.battle-discover-panel):not(:has(.battle-observing)) > :is(#unitFrames,.battle-scene-foreground) { visibility:hidden!important; }}
+body #overlay .battle-decision.battle-decision-unified.battle-secondary-panel[data-decision-kind="discover"]{
+& .battle-decision-head { display:none; }
+& .battle-discover-summary { justify-content:space-between; }}
+body #overlay .battle-decision[data-decision-kind="discover"] .battle-discover-action { color:var(--discover-accent,#eee3c6); font-size:26px; font-weight:600; }
+body #overlay .battle-discover-critical { color:#d9c4a6; text-align:center; font-size:18px; }
+/* The full-screen secondary layer continues to own input during observation. */
+.battle-discover-return { position:absolute; top:24px; right:32px; z-index:1; }
+.battle-secondary-layer.battle-observing > .battle-decision[hidden] { display:none!important; }
+.battle-discover-observe { position:absolute; top:24px; right:32px; z-index:1; }
+.battle-discover-observe[hidden], .battle-discover-return[hidden] { display:none!important; }
+.battle-auto-cast { position:absolute; z-index:240; left:50%; top:50%; transform:translate(-50%,-50%); width:240px; pointer-events:none; }
+.battle-auto-cast[hidden] { display:none; }
+.sts-foe.is-elite .sts-headrow { color:#ddbd79; }
+.battle-elite-label { display:inline-block; margin-right:8px; padding:2px 6px; color:#f0d694; background:#3c301ccc; font-size:14px; }

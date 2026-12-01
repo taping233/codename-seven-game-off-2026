@@ -1,0 +1,9 @@
+/* 场景卡牌的命运提示；由 game.run.scenes.js 输出。 */
+.eps-fate{
+& {
+  color: #92979a;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+& img, & svg { width: 12px; height: 12px; vertical-align: -2px; }}

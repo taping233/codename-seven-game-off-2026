@@ -1,0 +1,32 @@
+/* 保留逐卡构图修正；卡面外观统一由 card-layout-selected.css 维护。
+   data-asset-key 由 art.js 写在 img 上，选择器与卡面文件一一对应。 */
+img{
+&[data-asset-key="card-equip-tt3-light-mail"]{object-position:80% 50%!important}
+&[data-asset-key="card-equip-tt3-holy-staff"]{object-position:50% 25%!important}
+&[data-asset-key="card-equip-tt2-venomstaff"]{object-position:50% 22%!important}
+&[data-asset-key="card-martial-tt3-skewer"]{object-position:65% 60%!important}
+&[data-asset-key="card-martial-cmtn1i64j7y7"]{object-position:50% 35%!important}
+&[data-asset-key="card-martial-cmtn1wnhhym"]{object-position:50% 60%!important}
+&[data-asset-key="card-wu-myriadswords"]{object-position:50% 40%!important}
+/* 迭代评审批次（09-20 美术岗 P1）：构图异常存量补丁——细火线居中/船压顶部/剑修灰底占比小，
+   裁切窗拉回主体；全量构图清单与重裁排产见评审报告 */
+&[data-asset-key="card-spell-tt3-fireball"]{object-position:50% 42%!important}
+&[data-asset-key="card-spell-tt5-galaxy-voyage"]{object-position:50% 28%!important}
+&[data-asset-key="card-martial-tt7-swordimmortal"]{object-position:50% 38%!important}}
+/* —— 自原 expedition-cards.css 保留的非皮肤条目（2026-09-12 删历史皮时并入）—— */
+.hs-card .hsc-art img[src*="expedition-starters"],.hs-card .hsc-art img[src*="wu-"]{object-position:50% 28%}
+/* 无职业卡横幅原画按人物位置取景，照相馆与卡牌共用。 */
+:is(.hs-card .hsc-art, .studio-photo-art) img {
+&[data-asset-key="card-martial-tt7-throwblade"] { --card-art-focus: 82% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-martial-tt7-goldencicada"] { --card-art-focus: 88% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-martial-tt7-swordimmortal"] { --card-art-focus: 0% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-martial-tt7-imitate"] { --card-art-focus: 38% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-martial-tt7-meteorrain"] { --card-art-focus: 0% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-martial-cmtn1wnhhym"] { --card-art-focus: 22% 50%; object-position: var(--card-art-focus) !important; }
+/* cardArtOverrides 的图片标识按卡 ID 输出，不含 martial/equip 前缀。 */
+&[data-asset-key="card-wu-listen-wind"] { --card-art-focus: 0% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-wu-invisible-kill"] { --card-art-focus: 8% 50%; object-position: var(--card-art-focus) !important; }
+&[data-asset-key="card-wu-unspent-sword-intent"] { --card-art-focus: 12% 50%; object-position: var(--card-art-focus) !important; }
+/* 装备照片默认 contain；这张是横版插画，须覆盖继承的完整展示模式以免上下黑边。 */
+&[data-asset-key="card-wu-yellow-sand-cloak"] { --photo-fit: cover; --card-art-focus: 12% 50%; object-fit: cover !important; object-position: var(--card-art-focus) !important; }
+}

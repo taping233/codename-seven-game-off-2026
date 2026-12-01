@@ -1,0 +1,26 @@
+/* HSR selection: selected portraits remain unmistakable; card review and
+   confirmation keep distinct actions. */
+#overlay .card.page .pg.cls2-page.roster-reference{
+& .cls2-face {
+  clip-path:none; border:1px solid transparent; box-shadow:none;
+}
+& .cls2-face.sel {
+  border-color:#e0ceb0; outline:2px solid #e0ceb0; outline-offset:3px;
+  box-shadow:none; transform:none;
+}
+& .cls2-face b {
+  background:#172832e8; color:#e9edf0; text-align:center;
+}
+& .cls2-mechanism > b { font-size:30px; }
+& .cls2-mechanism > p { margin:8px 0 18px; }
+/* Existing camp examples make every direct span span both columns. This
+   example has real card art, so pin its copy to the second column explicitly. */
+&[data-base-departure] .cls2-face.sel {
+  border:2px solid #e0ceb0; outline:2px solid #e0ceb0; outline-offset:-4px;
+}
+&[data-base-departure] .cls2-face.sel::before {
+  content:'✓'; position:absolute; inset:6px 6px auto auto; z-index:4;
+  width:26px; height:26px; display:grid; place-items:center;
+  color:#172832; background:#e0ceb0; font:700 20px/1 var(--font-ui);
+  pointer-events:none;
+}}

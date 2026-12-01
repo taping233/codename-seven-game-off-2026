@@ -1,0 +1,87 @@
+.map-layer-passage.map-layer-passage { position:fixed; inset:0; z-index:990; overflow:hidden; background:#090b0d; pointer-events:auto; }
+.map-layer-passage.map-layer-passage.leaving { background:transparent; }
+.layer-passage-caption {
+  position:absolute; z-index:32; left:9%; top:43%; max-width:27%;
+  color:#d8d3c7; font-family:var(--font-ui,serif); opacity:0;
+}
+.layer-passage-caption small { color:#a49b8d; font-size:12px; letter-spacing:.24em; }
+.layer-passage-caption h2 { margin:14px 0 12px; font-size:clamp(24px,3vw,42px); font-weight:400; letter-spacing:.18em; }
+.layer-passage-caption p { margin:0; color:#a9a69b; font-size:14px; letter-spacing:.12em; }
+.layer-passage-caption::before { content:''; display:block; width:36px; height:1px; margin-bottom:22px; background:#8c5240; }
+.passage-playing .layer-passage-caption { animation:layerPassageCaptionIn 850ms ease-out 650ms both; }
+.map-layer-passage.leaving .layer-passage-caption { animation:none; opacity:0; transition:opacity 360ms ease; }
+@keyframes layerPassageCaptionIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.map-layer-passage .silent-film-playing [data-film-motion="layer-descent"] > img {
+  animation:layerDescentApproach var(--silent-film-duration,3600ms) cubic-bezier(.2,.55,.3,1) both;
+  transform-origin:50% 57%;
+}
+.map-layer-passage [data-film-motion="layer-descent"] > .sf-shade {
+  display:block; inset:0;
+  background:linear-gradient(#060c164d,transparent 25% 70%,#060c1666),radial-gradient(ellipse,transparent 35%,#060c1655);
+}
+@keyframes layerDescentApproach {
+  0% { opacity:0; transform:scale(1); }
+  16% { opacity:1; }
+  100% { opacity:1; transform:scale(1.085); }
+}
+.map-layer-passage .silent-film-playing [data-film-motion="layer-watchline"] > img {
+  animation:layerWatchlineTraverse var(--silent-film-duration,3600ms) ease-out both;
+  transform-origin:68% 52%;
+}
+.map-layer-passage .silent-film-playing [data-film-motion="layer-ruins"] > img {
+  animation:layerRuinsSink var(--silent-film-duration,3600ms) cubic-bezier(.2,.55,.3,1) both;
+  transform-origin:67% 60%;
+}
+.map-layer-passage .silent-film-playing [data-film-motion="layer-core"] > img {
+  animation:layerCorePressure var(--silent-film-duration,3600ms) cubic-bezier(.25,.1,.5,1) both;
+  transform-origin:68% 48%;
+}
+.map-layer-passage [data-film-motion="layer-watchline"] > .sf-shade,
+.map-layer-passage [data-film-motion="layer-ruins"] > .sf-shade,
+.map-layer-passage [data-film-motion="layer-core"] > .sf-shade {
+  display:block; inset:0; background:radial-gradient(ellipse at 68% 50%,transparent 24%,#090b0d66 90%);
+}
+.map-layer-passage .silent-film-playing [data-film-motion="layer-watchline"] > .sf-shade {
+  background:linear-gradient(110deg,transparent 30%,#e8e5dd0a 48%,transparent 64%);
+  animation:layerWatchlineWind var(--silent-film-duration,3600ms) ease-out both;
+}
+@keyframes layerWatchlineTraverse {
+  0% { opacity:0; transform:translateX(2.4%) scale(1.045); }
+  18% { opacity:1; }
+  100% { opacity:1; transform:translateX(-1%) scale(1.045); }
+}
+@keyframes layerWatchlineWind {
+  from { transform:translateX(-36%); opacity:0; }
+  35% { opacity:1; }
+  to { transform:translateX(26%); opacity:0; }
+}
+@keyframes layerRuinsSink {
+  0% { opacity:0; transform:translateY(2.6%) scale(1.025); }
+  20% { opacity:1; }
+  100% { opacity:1; transform:translateY(-1.4%) scale(1.075); }
+}
+@keyframes layerCorePressure {
+  0% { opacity:0; transform:scale(.94); filter:brightness(.45); }
+  24% { opacity:1; filter:brightness(.65); }
+  78% { filter:brightness(1.06); }
+  100% { opacity:1; transform:scale(1.065); filter:brightness(.9); }
+}
+.reduce-motion .map-layer-passage { display:none; }
+@media (prefers-reduced-motion:reduce) { .map-layer-passage { display:none; } }
+
+.lingang-passage-gate {
+  position:absolute;
+  width:clamp(50px,9%,140px);
+  aspect-ratio:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse, var(--lingang-gate-light), transparent 68%);
+  animation:lingangGateDeparture 540ms ease-out both;
+  --lingang-gate-light:#4e385ba6;
+}
+.lingang-passage-gate[data-effect="sand"] { --lingang-gate-light:#f1d2a5bf; }
+.lingang-passage-gate[data-effect="flame"] { --lingang-gate-light:#ffa44cce; }
+@keyframes lingangGateDeparture {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(.25); }
+  30% { opacity:1; }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(1.25); }
+}

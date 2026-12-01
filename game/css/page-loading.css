@@ -1,0 +1,28 @@
+/* Position/input ownership only; the common black-transition owns both fades. */
+.page-loading { position:fixed; inset:0; z-index:990; pointer-events:auto; overflow:hidden; }
+.page-loading::before, .page-loading::after { content:none; }
+.page-loading.leaving { pointer-events:none; }
+.camp-black-cover { position:fixed; inset:0; z-index:991; pointer-events:auto; overflow:hidden; }
+
+.page-loading[data-presentation="city-entry"] {
+  width: var(--title-window-width, 100dvw);
+  height: var(--title-window-height, 100dvh);
+}
+
+.page-loading[data-presentation="city-entry"] > .city-cloud-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  background: #e2e8ee;
+
+  & > canvas {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 200%;
+    height: 100%;
+    will-change: transform;
+  }
+}

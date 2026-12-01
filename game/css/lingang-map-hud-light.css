@@ -1,0 +1,22 @@
+/* Dock dimensions from the supplied map's hudDockBounds. */
+.lingang-game-ui .lg-floor-marker {
+  left: 10.9%;
+  top: 4.8cqw;
+  width: max(120px, 17.3%);
+  aspect-ratio: 1 / .254;
+  container-type: size;
+}
+
+.lingang-game-ui .lg-floor-marker .lg-map-plaque-label {
+  inset: 60% 0 auto;
+  font: 700 max(10px, min(6.8cqw, 28cqh))/1 SimSun, serif;
+  text-shadow: 0 1px 2px #6c340b, 0 0 12px #d39a3e63;
+}
+
+.lingang-game-ui[data-artwork="planar"] .lg-floor-marker .lg-map-plaque-label {
+  inset: 57% 18% auto 4%;
+  font-family: var(--font-ui);
+  font-size: max(12px, min(8.45cqw, 33.3cqh));
+  letter-spacing: .035em;
+  text-shadow: none;
+}

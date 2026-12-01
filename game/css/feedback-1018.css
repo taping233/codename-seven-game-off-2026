@@ -1,0 +1,25 @@
+@import url('./secondary-ui-tokens.css');
+/* 10-18 player feedback: compact controls, stable inventory and clear states. */
+body #overlay#overlay #depMain.pg.hub.camp-detail.departure-cover .dep-filters{
+& { gap:8px; margin-bottom:10px; padding:0; }
+& :is(label,select,button,span) { font-size:15px; }
+& :is(select,button) { min-height:32px; padding:3px 8px; }}
+body #overlay .bag-v2{
+& .bag-rz { width:88px; min-height:90px; border-radius:4px; }
+& .bag-rz.on { background:#c3dce51a; border-color:#b3cbd5; box-shadow:inset 3px 0 #c6dee6; }
+& .card-face .hsc-val { visibility:visible; }}
+body #overlay#overlay #depMain.pg.hub.camp-detail.departure-cover .dep-recommend .mini-btn{
+& { background:#24313c; color:#dce6ed; border-color:#94aabb70; box-shadow:none; }
+&:hover:not(:disabled) { background:#354552; border-color:#c6d5de; }
+&:disabled { background:#1c242d; color:#71808d; border-color:#65758340; }}
+body #overlay#overlay #hubMain .facilities-v12 .facility-tile{
+& { min-width:0; overflow:hidden; padding-right:38px; }
+& > b { display:flex; flex-wrap:wrap; gap:4px 8px; min-width:0; max-width:100%; font-size:28px; line-height:1.4; white-space:normal; }
+& > b small { font-size:18px; white-space:normal; }}
+body #overlay#overlay #hubMain .warehouse-rules { flex:none; margin:0 0 12px; color:#b7cbd4; font-size:18px; }
+body #overlay .exr-page{
+& .exr-section-title > p { display:none; }
+& .exr-empty { min-height:380px; gap:24px; }
+& .exr-notice:empty { display:none; }
+& .exr-sidebar-scroll { gap:24px; padding-top:24px; }
+& .exr-finish-note > span { font-size:18px; }}

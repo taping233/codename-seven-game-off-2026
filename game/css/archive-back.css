@@ -1,0 +1,60 @@
+@import url('./navigation-feedback.css');
+:root { --archive-back-width:64px; --archive-back-height:58px; --archive-back-left:18px; --archive-back-top:16px; }
+/* 返回键共用尺寸、图标和透明底；页面只负责承托颜色与布局，反馈沿 navigation-feedback。 */
+:is(#overlay#overlay#overlay, #topBtns#topBtns#topBtns, #homeCredits#homeCredits#homeCredits) .archive-back {
+  position: absolute;
+  left: var(--archive-back-left, 18px);
+  top: var(--archive-back-top, 16px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--archive-back-width, 64px) !important;
+  height: var(--archive-back-height, 58px) !important;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+  color: var(--archive-back-color, #ebebeb);
+  transform: scale(1);
+  transform-origin: left top;
+  cursor: pointer;
+  transition: color .18s, filter .18s, transform .12s;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp{
+& { position: relative; }
+& .hub-head {
+  padding-left: 102px;
+}}
+:is(#overlay#overlay#overlay, #topBtns#topBtns#topBtns, #homeCredits#homeCredits#homeCredits) .archive-back{
+& svg:not(.navigation-exit-icon) { display: block; width: 24px; height: 24px; }
+&::before { content: none; }
+&::after { content: none; }
+&:hover {
+  transform: scale(1);
+}
+&:active {
+  transform: none;
+}
+&:focus-visible {
+  outline: 1px solid #e6cb76cc;
+  outline-offset: 2px;
+}}
+/* 带目的地文字的返回仍留在原布局中，图标与基础高度沿用公共件。 */
+:is(#overlay#overlay#overlay, #homeCredits#homeCredits#homeCredits) .archive-back:has(.ui-control-label) {
+  width: auto !important;
+  min-width: 104px;
+  gap: 12px;
+  padding: 0 16px;
+}
+/* 地图沿工具栏布局，位置由整组承接，退出动作仍打开原离开对局菜单。 */
+#topBtns#topBtns{
+& { left: 18px; top: 16px; align-items: center; }
+&#topBtns .archive-back { position: static; flex: none; }}

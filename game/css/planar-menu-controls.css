@@ -1,0 +1,423 @@
+/* The title landscape is recomposed at the scale of each control. */
+:root {
+  --menu-moon: url('../assets/ui/planar-fables/menu-lunar-print.webp');
+  --menu-cliff: url('../assets/ui/planar-fables/menu-cut-terrace.webp');
+  --menu-birds: url('../assets/ui/planar-fables/menu-flight-mark.webp');
+  --menu-reading-font: var(--font-ui);
+  --menu-display-font: var(--font-display);
+  --menu-number-font: var(--font-num), var(--font-ui);
+  --menu-paper-texture: var(--planar-cream-grain);
+  --menu-fiber: var(--planar-grain);
+  --menu-print-in: 310ms;
+  --menu-print-ease: var(--motion-ease-enter, cubic-bezier(.22, 1, .36, 1));
+  --menu-night: var(--planar-night);
+  --menu-edge: #8c859e;
+  --menu-ivory: var(--planar-paper);
+  --menu-title-art:
+    var(--menu-moon) right 24px center / 118px auto no-repeat,
+    var(--menu-cliff) right -64px bottom -96px / 264px auto no-repeat,
+    linear-gradient(132deg, var(--planar-ground) 0 59%, var(--planar-indigo) 59% 78%, var(--planar-night) 78%);
+  --menu-dark-art:
+    var(--menu-cliff) right -46px bottom -49px / min(42%, 340px) auto no-repeat,
+    var(--menu-fiber) center / 196px,
+    linear-gradient(125deg, var(--planar-ground) 0 75%, var(--planar-indigo) 75% 88%, var(--planar-night) 88%);
+  --menu-paper-art:
+    var(--menu-fiber) center / 196px,
+    linear-gradient(128deg, var(--menu-ivory) 0 90%, #f1d4df 90% 97%, var(--planar-accent) 97%);
+}
+
+@supports (background-image: -webkit-cross-fade(url('paper.webp'), linear-gradient(transparent, transparent), 88%)) {
+  :root {
+    --menu-fiber: -webkit-cross-fade(var(--menu-paper-texture), linear-gradient(transparent, transparent), 88%);
+  }
+}
+
+/* The veil softens the source screen. Reading surfaces stay opaque. */
+body #overlay:has(.ui-dialog-panel):not(.opaque, .room-view),
+body #overlay.pick-veil,
+body #overlay.fx-glass:not(.room-view) {
+  backdrop-filter: blur(8px);
+  background: #151c2d73;
+}
+#homeCredits.home-credits-dialog::backdrop {
+  backdrop-filter: blur(8px);
+  background: #151c2d80;
+}
+
+body #overlay#overlay.fx-glass:has(> .card > #ovBody > .leave-run-panel) {
+  background: #151c2d66;
+  backdrop-filter: blur(9px);
+  padding: 24px;
+  box-sizing: border-box;
+
+  /* The battle stage is detached while its leave menu owns the room overlay. */
+  &.room-view::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0);
+    background:
+      linear-gradient(132deg, #111e387a, #1929454d),
+      url('../assets/ui/planar-fables/home-completed-joins.webp') center / cover no-repeat;
+    filter: blur(9px);
+    pointer-events: none;
+  }
+  & > .card {
+    width: min(760px, 100%);
+    height: auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: var(--menu-paper-art);
+    font-family: var(--menu-reading-font) !important;
+    color: #292e3c;
+    border: 1px solid #8a7e78;
+    border-radius: 0;
+    box-shadow: 5px 5px #687d9c, 11px 12px #12182a;
+    backdrop-filter: none;
+  }
+  & > .card > #ovTitle {
+    padding: 26px min(32%, 175px) 24px 36px;
+    background: var(--menu-title-art);
+    border-bottom-color: #8e9fbd;
+    font-family: var(--menu-display-font) !important;
+    font-weight: 800;
+    letter-spacing: .045em;
+    text-align: start;
+    text-shadow: none;
+  }
+  & > .card > #ovBody {
+    width: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 0;
+    background: none;
+  }
+}
+
+body > .action-confirmation {
+  &::before { background: #151b2d73; backdrop-filter: blur(8px); }
+  & .confirmation-panel.ui-dialog-panel {
+    --dialog-title: #292e3c;
+    --dialog-copy: #3f4552;
+    --dialog-edge: #898a98;
+    --dialog-fill: var(--menu-paper-art);
+    --dialog-shadow: 5px 5px #687d9c, 11px 12px #12182a;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  & .confirmation-panel h2 {
+    padding: 6px min(26%, 124px) 12px 0;
+    background:
+      var(--menu-birds) right 6px center / min(24%, 82px) auto no-repeat,
+      linear-gradient(128deg, transparent 0 79%, #bac7d3 79% 93%, #8c9eb7 93%);
+    border-bottom: 2px solid #687d9c;
+    font-family: var(--menu-reading-font) !important;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+  & .confirmation-panel .confirmation-status { color: #813f32; }
+  & .confirmation-actions {
+    --interface-secondary-fill: #e4dfd1;
+    --interface-secondary-ink: #303b50;
+    --interface-secondary-line: #8a8e9e;
+    --interface-action-fill: #395579;
+    --interface-action-hover: #2b4160;
+    --interface-action-ink: #fff5e3;
+    --interface-danger-fill: #843f39;
+    --interface-danger-line: #843f39;
+    --interface-danger-ink: #fff5e3;
+    --interface-focus: #395579;
+    border-top-color: #a19a90;
+  }
+  & .confirmation-actions button.ui-control { border-radius: 0; }
+}
+
+#sugLayer .sug-panel {
+  background: var(--menu-paper-art);
+  & .sug-head {
+    padding-inline-end: 68px;
+    background: var(--menu-birds) right 8px top / 66px auto no-repeat;
+  }
+}
+
+body #overlay .slot-page .slot-card .slot-archive[open] {
+  & > .slot-archive-actions,
+  & > .slot-card-ops {
+    justify-content: flex-start;
+    padding: 8px 12px 9px;
+    background: var(--menu-night);
+    border-inline: 1px solid var(--menu-edge);
+  }
+  & > .slot-archive-actions {
+    border-top: 1px solid var(--menu-edge);
+  }
+  & > .slot-card-ops,
+  & > .slot-archive-actions:last-child {
+    padding-top: 5px;
+    background: var(--menu-dark-art);
+    border-bottom: 1px solid var(--menu-edge);
+    box-shadow: 3px 3px #687d9c;
+  }
+  & :is(.slot-archive-actions, .slot-card-ops) .mini-btn {
+    background: #dedbd0;
+    border-color: #8e9fbd;
+  }
+  & .slot-card-ops .mini-btn.danger { color: #842f31; }
+  & :is(.slot-archive-actions, .slot-card-ops) .mini-btn:hover:not(:disabled) {
+    background: #fff5e3;
+  }
+}
+
+body #overlay .battle-secondary-layer:has([data-decision-kind="settings"], [data-decision-kind="pile"]) {
+  backdrop-filter: blur(7px);
+  background: #17203540;
+}
+
+body #overlay .battle-decision.battle-decision-unified.battle-secondary-panel[data-decision-kind][data-boss] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  & .battle-decision-head {
+    padding-inline-end: max(28px, 16%);
+    background:
+      var(--menu-moon) right 8px center / min(14%, 118px) auto no-repeat,
+      linear-gradient(132deg, var(--planar-ground) 0 71%, var(--planar-accent) 71% 72%, var(--planar-indigo) 72% 92%, var(--planar-night) 92%) !important;
+    border-bottom-color: var(--menu-edge) !important;
+  }
+  & .battle-decision-head :is(h3, span) { color: var(--planar-light); text-shadow: none; }
+  & .bt-settings {
+    & :is(.hint, .ov-note) {
+      color: #c2ccdd;
+      font-family: var(--menu-reading-font) !important;
+    }
+    & .chk {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-bottom-color: #8095b25e;
+      font: 500 var(--interface-text-control, 20px)/1.5 var(--menu-reading-font);
+      font-family: var(--menu-reading-font) !important;
+    }
+    & .chk:focus-within { border-color: var(--planar-accent-light); }
+    & .chk:has(:checked) {
+      background: linear-gradient(132deg, var(--planar-indigo) 0 92%, var(--planar-control) 92%);
+      border-inline-start-color: var(--planar-enabled);
+    }
+    & .chk input[type="checkbox"] {
+      --menu-switch-travel: 20px;
+      appearance: none;
+      position: relative;
+      width: 46px;
+      height: 26px;
+      margin: 0;
+      border: 1px solid #8095b2;
+      border-radius: 1px;
+      background: var(--planar-control);
+      cursor: pointer;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 5px auto auto 5px;
+        width: 14px;
+        height: 14px;
+        background: #d2c6a9;
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 65% 100%, 0 100%);
+      }
+      &:checked { background: var(--planar-enabled); }
+      &:checked::before { translate: var(--menu-switch-travel) 0; background: #ffebc4; }
+      &:focus-visible { outline: 2px solid var(--planar-accent-light); outline-offset: 3px; }
+      @media (forced-colors: active) {
+        appearance: auto;
+        &::before { content: none; }
+      }
+    }
+  }
+}
+body #overlay .battle-decision.battle-decision-unified.battle-secondary-panel[data-decision-kind][data-boss]:not([data-decision-kind="discover"]) {
+  --feedback-panel: var(--menu-fiber) center / 196px, var(--menu-night);
+  border-color: var(--menu-edge) !important;
+  box-shadow: 5px 5px #101626;
+}
+body #overlay#overlay .card.discover:has(> #ovBody :is(.altar-sacrifice-manifest, .emergency-sacrifice)) {
+  border-color: var(--menu-edge) !important;
+  background: var(--menu-dark-art) !important;
+  box-shadow: 5px 5px #101626 !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body #overlay#overlay .card.discover:has(.altar-sacrifice-manifest) {
+  & > #ovTitle {
+    padding-inline-end: min(24%, 150px);
+    background: var(--menu-title-art);
+    border-left-color: var(--menu-edge);
+    color: #fff2da;
+    text-shadow: none;
+  }
+  & .altar-sacrifice-manifest {
+    background: var(--menu-paper-art);
+    border-color: var(--menu-edge);
+  }
+  & .sac-hand { background: #20283c; }
+}
+body #overlay#overlay .card.discover:has(> #ovBody > .emergency-sacrifice) {
+  --workshop-ink: #fff2da;
+  border-radius: 0;
+  & .emergency-sacrifice-head {
+    padding-inline-end: min(22%, 160px);
+    background: var(--menu-title-art);
+    border-left-color: var(--menu-edge);
+  }
+  & .emergency-sacrifice-head :is(h3,span,b) { color: #fff2da; }
+  & .scene-ops .ov-btn {
+    border-radius: 0;
+    background: #313e55;
+    &.ok { background: #455f82; }
+    &:hover:not(:disabled) { background: #526a8c; }
+  }
+}
+#sdt-term-tip.is-action-tip {
+  border: 1px solid var(--menu-edge);
+  border-inline-start: 3px solid #ab6752;
+  border-radius: 0;
+  background: var(--menu-dark-art);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 4px 4px #101626;
+}
+
+/* Match settings typography despite the legacy global font override. */
+body #overlay .leave-run-panel :is(.leave-run-description, .leave-run-context, .leave-run-actions button, .leave-run-secondary button),
+body > .action-confirmation :is(p, .confirmation-actions button),
+#sugLayer .sug-panel :is(p, textarea, button),
+#sdt-term-tip.is-action-tip {
+  font-family: var(--menu-reading-font) !important;
+}
+body #overlay .battle-decision.battle-secondary-panel[data-decision-kind][data-boss] .battle-decision-head :is(h3, .bt-settings-title, .bt-settings-title > span),
+body #overlay#overlay .card.discover .emergency-sacrifice-head h3,
+#sdt-term-tip.is-action-tip > b {
+  font-family: var(--menu-display-font) !important;
+  font-weight: 750;
+}
+body #overlay .battle-decision.battle-secondary-panel[data-decision-kind][data-boss] .battle-decision-head > span {
+  font-family: var(--menu-display-font) !important;
+  font-variant-numeric: tabular-nums;
+}
+body #overlay#overlay .card.discover :is(.altar-sacrifice-manifest, .emergency-sacrifice-head) [data-sac-count] {
+  font-family: var(--menu-number-font) !important;
+  font-variant-numeric: tabular-nums;
+}
+body #overlay .leave-run-panel .leave-run-actions button {
+  --menu-button-stock: #f8efd9;
+  --menu-button-fold: #b8c4d3;
+  --menu-button-type: #2a3142;
+  --menu-fold-width: 18px;
+  background: var(--menu-fiber) center / 160px,
+    linear-gradient(130deg, transparent 55%, var(--menu-button-fold) 55%) right bottom / var(--menu-fold-width) 100% no-repeat,
+    var(--menu-button-stock);
+  color: var(--menu-button-type);
+  &:is(:hover, :focus-visible):not(:disabled) {
+    --menu-fold-width: 54px;
+    background-color: var(--menu-button-stock);
+    box-shadow: inset 3px 0 var(--menu-button-fold);
+  }
+  &.leave-run-continue {
+    --menu-button-stock: #395579;
+    --menu-button-fold: #6785ad;
+    --menu-button-type: #fff5e3;
+    border-color: #567396;
+  }
+  &.leave-run-danger {
+    --menu-button-stock: #843f39;
+    --menu-button-fold: #ad5b50;
+    --menu-button-type: #fff5e3;
+    border-color: #a0594b;
+  }
+}
+
+@keyframes menuPrintRegister {
+  from { opacity: 0; translate: -12px 0; clip-path: inset(0 32% 0 0); }
+  64% { opacity: 1; translate: 2px 0; }
+  to { opacity: 1; translate: 0 0; clip-path: inset(0); }
+}
+@keyframes menuPaperSettle {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* The tooltip renderer owns its viewport position through translate. */
+@keyframes menuTipFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menuTitleGlint {
+  0% { opacity: 0; transform: translateX(-105%) scaleX(.25); }
+  25% { opacity: .82; }
+  72% { opacity: .64; }
+  100% { opacity: 0; transform: translateX(52%) scaleX(.9); }
+}
+@keyframes menuActionLand {
+  from { opacity: 0; transform: translateY(5px) scaleX(.1); }
+  65% { opacity: .9; transform: translateY(0) scaleX(1); }
+  to { opacity: 0; transform: translateY(0) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) {
+    & #overlay .battle-secondary-panel .bt-settings .chk input[type="checkbox"]::before {
+      transition: translate var(--motion-fast-enter, 180ms) var(--menu-print-ease);
+    }
+    & #overlay.fx-glass:not(.closing) .card:has(.leave-run-panel) > #ovTitle,
+    & #overlay:not(.closing) .battle-secondary-panel .battle-decision-head,
+    & #overlay.pick-veil:not(.closing) :is(.altar-sacrifice-manifest, .emergency-sacrifice-head),
+    & > .action-confirmation:not(.confirmation-leaving) .confirmation-panel h2,
+    & #sugLayer:not(.scr-out) .sug-head {
+      position: relative;
+      overflow: clip;
+      animation: menuPrintRegister var(--menu-print-in) var(--menu-print-ease) backwards;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent 12%, #819ed2 56%, #ffdb9f 73%, transparent 90%);
+        pointer-events: none;
+        animation: menuTitleGlint 460ms var(--menu-print-ease) 74ms both;
+      }
+    }
+    & #overlay.fx-glass:not(.closing) .leave-run-panel > :is(.leave-run-context, .leave-run-description, .leave-run-warning, .leave-run-consequences),
+    & > .action-confirmation:not(.confirmation-leaving) .confirmation-panel > p:not(.confirmation-status) {
+      animation: menuPaperSettle 260ms var(--menu-print-ease) 74ms backwards;
+    }
+    & #overlay.fx-glass:not(.closing) .leave-run-panel .leave-run-actions > button,
+    & > .action-confirmation:not(.confirmation-leaving) .confirmation-actions > button {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #e4b374 56%, #91aad2);
+        pointer-events: none;
+        transform-origin: right;
+        animation: menuActionLand 285ms var(--menu-print-ease) 134ms both;
+      }
+      &:nth-child(even)::after { animation-delay: 179ms; }
+      &:nth-child(n + 3)::after { animation-delay: 224ms; }
+    }
+    & #overlay .leave-run-panel .leave-run-actions button {
+      transition: background-size 240ms var(--menu-print-ease), box-shadow 160ms ease-out;
+    }
+    & #overlay .slot-card .slot-archive[open] > :is(.slot-archive-actions, .slot-card-ops) {
+      animation: menuPaperSettle var(--motion-fast-enter, 180ms) var(--menu-print-ease) backwards;
+    }
+    & #sdt-term-tip.is-action-tip:not([hidden]) {
+      animation: menuTipFadeIn var(--motion-fast-enter, 180ms) var(--menu-print-ease) backwards;
+    }
+  }
+}

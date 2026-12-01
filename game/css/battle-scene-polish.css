@@ -1,0 +1,28 @@
+/* Keep the sky unshaded; fade the existing shade in only across the ground below. */
+#overlay .battle-stage.sts[data-scenery-key="winter-platform-minimal"]{
+& .battle-stage-shade {
+  background:
+    radial-gradient(ellipse 62% 44% at 56% 54%, #08111a0d 0%, #08111a1f 46%, #050b128f 76%, #03070de0 100%),
+    linear-gradient(180deg, #060d1640 0%, #08111a24 35%, #08111a24 64%, #050b1280 82%, #03070de6 100%);
+  mask-image: linear-gradient(180deg, transparent 0% 54%, #000 62%);
+}
+& .sts-foe .sts-figure::after {
+  height: 16px;
+  background: radial-gradient(ellipse, #0f182d70, #15223733 46%, transparent 74%);
+}}
+#overlay .battle-stage.sts .battle-victory-feedback {
+  position: absolute;
+  z-index: 32;
+  top: 25%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 12px 32px;
+  border-block: 1px solid #eadfc18c;
+  color: #f2e8cc;
+  background: linear-gradient(90deg, transparent, #162538e6 18%, #162538e6 82%, transparent);
+  font: 600 clamp(22px, 2.2vw, 34px)/1.4 var(--font-ui, sans-serif);
+  letter-spacing: .12em;
+  text-shadow: 0 2px 8px #0d1629;
+  white-space: nowrap;
+  pointer-events: none;
+}

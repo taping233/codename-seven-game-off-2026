@@ -1,0 +1,70 @@
+/* The run menu groups resume, save and terminal actions on separate paper sections. */
+body #overlay:has(.leave-run-panel) { background:#1b1523a6; backdrop-filter:none; }
+body #overlay .card:has(.leave-run-panel){
+& {
+  width:min(760px,88%); max-width:88%; max-height:88%; height:auto; min-height:0;
+  display:flex; flex-direction:column; padding:0; overflow:hidden;
+  background:linear-gradient(150deg,#fff2dc21,transparent 60%),
+    var(--planar-grain) center / 210px, var(--planar-paper);
+  color:var(--planar-ink); border:1px solid var(--planar-paper-edge); border-radius:0;
+  box-shadow:5px 5px var(--planar-paper-edge),12px 14px #180f1a88; clip-path:none;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+&::before,&::after { content:none; }
+& #ovTitle {
+  flex:none; display:block; margin:0; padding:28px 42px 24px;
+  border:0; border-bottom:3px solid var(--planar-paper-edge); color:var(--planar-light);
+  background:linear-gradient(124deg,transparent 74%,#77413b 74% 82%,transparent 82%),
+    linear-gradient(124deg,transparent 82%,#393038 82%),var(--planar-ground);
+  font:600 32px/1.4 var(--planar-serif); text-align:left; letter-spacing:.05em;
+}
+& #ovBody { min-height:0; overflow:auto; padding:0; background:none; }}
+body #overlay{
+& .leave-run-panel.glass-panel { width:auto; max-width:none; margin:0; padding:28px 42px 24px; border:0; border-radius:0; box-shadow:none; background:none; color:var(--planar-ink); backdrop-filter:none; }
+& .card:has(.leave-run-panel) #ovCloseX { display:none; }
+& .leave-run-context { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:8px 22px; margin:0 0 16px; color:#51483f; font:500 16px/1.4 var(--font-ui); }
+& .leave-run-context > span + span { padding-left:22px; border-left:1px solid var(--planar-paper-line); }
+& .leave-run-description { max-width:660px; margin:0 0 24px; color:var(--planar-ink); font:400 20px/1.7 var(--font-ui); text-align:left; }}
+body #overlay .leave-run-actions{
+& { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:24px; }
+& button {
+  display:flex; align-items:center; justify-content:center; gap:12px; min-width:0; min-height:62px; padding:14px 20px;
+  border:1px solid var(--planar-paper-line); border-radius:0; background:#fff5dd80; color:var(--planar-ink); box-shadow:none;
+  font:600 21px/1.35 var(--font-ui); cursor:pointer;
+  transition:transform var(--motion-press,90ms) ease-out,background-color var(--motion-hover,140ms) ease-out,box-shadow var(--motion-hover,140ms) ease-out;
+}
+& .leave-run-continue { background:var(--planar-teal); color:#fff8ea; border-color:var(--planar-teal); }
+& .leave-run-save { background:#f7eed9; color:var(--planar-ink); border-color:#9c806c; }
+& .leave-run-save .ic { width:22px; height:22px; }
+& .leave-run-danger { background:var(--planar-rust); color:#fff6ed; border-color:var(--planar-rust); }
+& button:hover:not(:disabled) { background:#fff8e8; border-color:#846451; box-shadow:none; }
+& .leave-run-continue:hover:not(:disabled) { background:#28594e; }
+& .leave-run-save:hover:not(:disabled) { background:#fff8e8; }
+& .leave-run-danger:hover:not(:disabled) { background:#743326; }
+& button:active:not(:disabled) { transform:translateY(1px); box-shadow:none; }
+& button:disabled { opacity:.55; cursor:default; }}
+body #overlay .leave-run-panel{
+& [aria-busy="true"], &[aria-busy="true"] button { cursor:wait; }
+& button:focus-visible { outline:2px solid var(--planar-teal); outline-offset:4px; }}
+body #overlay .leave-run-secondary{
+& { display:flex; justify-content:flex-end; margin-top:26px; padding-top:18px; border-top:1px solid var(--planar-paper-line); }
+& button { display:flex; align-items:center; gap:12px; padding:6px 0 6px 16px; border:0; background:none; color:var(--planar-rust); font:500 16px/1.4 var(--font-ui); cursor:pointer; transition:color var(--motion-hover,140ms) ease-out,transform var(--motion-press,90ms) ease-out; }
+& button:hover:not(:disabled) { color:#6d2f24; text-decoration:underline; }
+& button:active:not(:disabled) { transform:translateY(2px); }}
+body #overlay .leave-run-warning { margin:0 0 24px; color:#783a30; font:600 22px/1.6 var(--font-ui); text-align:left; }
+body #overlay .leave-run-consequences{
+& { display:grid; gap:20px; margin:0; }
+& > div { display:grid; grid-template-columns:86px minmax(0,1fr); gap:20px; align-items:start; }
+& dt { padding:5px 0; color:#783a30; font:600 18px/1.6 var(--font-ui); }
+& > div + div dt { color:#2c6257; }
+& dd { margin:0; color:var(--planar-ink); font:400 20px/1.8 var(--font-ui); }}
+body #overlay .leave-run-status { margin:0 0 10px; padding:12px 16px; border-left:3px solid var(--planar-rust); background:#973d3019; color:#783a30; font:400 18px/1.65 var(--font-ui); }
+body #overlay .leave-run-panel{
+& :is(.ov-note,.ov-stats) { color:var(--planar-ink); font:400 19px/1.8 var(--font-ui); }
+& .doom-loot { border:0; padding:0; margin:24px 0; background:none; }
+& .doom-loot-h { color:#2c6257; font:500 18px/1.6 var(--font-ui); }
+& .doom-cards { justify-content:center; gap:18px; padding:24px 0; }
+& .doom-more { color:#51483f; }}
+/* Existing overlay motion owns enter and exit. */
+body.reduce-motion #overlay .leave-run-panel button { transition:none; }
+@media (prefers-reduced-motion:reduce) { body #overlay .leave-run-panel button { transition:none; } }

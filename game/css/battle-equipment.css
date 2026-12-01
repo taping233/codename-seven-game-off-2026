@@ -1,0 +1,139 @@
+/* Skill/equipment use a side lane; HP stays below the figure and statuses above. */
+#overlay .battle-stage.sts .sts-me > .sts-unit-vitals{
+& {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: auto;
+  padding: 0;
+}
+& > .sts-hp { flex: none; }
+}
+#overlay .battle-stage.sts{
+& .sts-me .sts-unit-actions {
+  --battle-unit-control-size: 48px;
+  position: absolute;
+  left: calc(50% - 220px - var(--battle-unit-control-size) - 18px);
+  right: auto;
+  top: auto;
+  bottom: calc(100% + 18px);
+  translate: none;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: var(--battle-unit-control-size);
+  max-width: none;
+  max-height: calc(var(--battle-self-height,350px) - 28px);
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  z-index: 12;
+  pointer-events: auto;
+}
+& .sts-unit-actions > .sts-equips { display: contents; }
+& .sts-unit-actions :where(.sts-equip, .bt-slam-btn) {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 var(--battle-unit-control-size);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--battle-unit-control-size);
+  height: var(--battle-unit-control-size);
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid #b6cbd752;
+  border-radius: 2px;
+  background: #15212c;
+  color: #e8f0f1;
+  box-shadow: none;
+  vertical-align: middle;
+}
+& .sts-equips .sts-equip { cursor: help; }
+}
+#overlay .battle-stage.sts .sts-equip{
+& .sts-equip-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+}
+& .sts-equip-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+& .sts-equip-art > :is(.ic, svg) {
+  width: 32px;
+  height: 32px;
+  margin: 5px;
+}
+& .sts-equip-disabled-action {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: default;
+  pointer-events: none;
+}}
+#overlay .battle-stage.sts .sts-equips .sts-equip{
+&[data-equip-state="ready"] {
+  border-color: #e9cb78;
+  cursor: pointer;
+}
+&[data-equip-state="busy"],
+&[data-equip-state="unavailable"],
+&[data-equip-state="used"] {
+  border-color: #82969e;
+}}
+#overlay .battle-stage.sts .sts-equip{
+&:focus-visible {
+  outline: 2px solid #d8edf1;
+  outline-offset: 2px;
+}
+&:hover:not(:disabled)[data-equip-state="ready"] { filter: brightness(1.08); }
+&:active:not(:disabled)[data-equip-state="ready"] { filter: brightness(.88); }
+&:disabled { cursor: default; }
+&[data-equip-state="used"] .sts-equip-art { opacity: .58; }
+& .sts-equip-state {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-top: 1px solid #fcf0ca;
+  border-left: 1px solid #fcf0ca;
+  border-radius: 3px 0 0 0;
+  background: #d7bc78;
+  color: #18242b;
+  font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
+}
+&[data-equip-state="busy"] .sts-equip-state,
+&[data-equip-state="used"] .sts-equip-state {
+  border-color: #b3c2c5;
+  background: #687e87;
+  color: #edf3f3;
+}
+& .sts-equip-state :is(.ic, svg) {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+}}

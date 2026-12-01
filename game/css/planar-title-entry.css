@@ -1,0 +1,2332 @@
+/* 只有可见标题画面延伸到游戏画框外，菜单继续沿用游戏坐标。 */
+html[data-game-layout="landscape"]:has(#title.home-composed:not([hidden])) {
+  &,
+  & > body,
+  & #viewport { overflow: visible; }
+}
+
+/* 从中央星球入口延伸出圆面、月牙与倾斜轨道。 */
+body #title#title.home-composed {
+  --home-phi: 1.618034;
+  --home-golden-share: calc(1 / var(--home-phi));
+  --home-golden-small: calc(1 - var(--home-golden-share));
+  --home-golden-small-percent: calc(var(--home-golden-small) * 100%);
+  --home-golden-step: calc(var(--home-golden-small-percent) * var(--home-golden-share));
+  --home-golden-inset: calc(var(--home-golden-small-percent) * var(--home-golden-small));
+  --home-support-width: 287px;
+  --home-support-label-height: 62px;
+  --home-edge: 6%;
+  --home-menu-bottom: 15%;
+  --home-start-art-height: 354px;
+  --home-door-art-height: calc(var(--home-start-art-height) * .9);
+  --home-tool-bottom: 3.4%;
+  --home-tool-height: 72px;
+  --home-tool-icon: 62px;
+  --home-tool-label-inset: 72px;
+  --home-paper: var(--planar-paper);
+  --home-action-blue: var(--planar-control);
+  --home-cut: 26px;
+  --home-fold-angle: 135deg;
+  --home-orbit-blue: #304d78;
+  --home-planet-art: url('../assets/ui/planar-fables/home-paper-planet.webp');
+  --home-horizon: calc(100% * var(--home-golden-share));
+  --home-foreground-top: calc(var(--home-horizon) + var(--home-golden-step));
+  /* 菜单基线沿用原始高度，星球独立缩放以露出外套边和入口上方的留白。 */
+  --home-start-top: calc(var(--home-horizon) - var(--home-start-art-height) / 2);
+  --home-label-shape: polygon(0 0, 100% 0, 100% calc(100% - var(--home-cut)),
+    calc(100% - var(--home-cut)) 100%, 0 100%);
+  --home-light: var(--planar-light);
+  --home-ink: var(--planar-ink);
+  --home-hairline: var(--planar-accent);
+  --home-action-ease: cubic-bezier(.22, .82, .31, 1);
+  /* 两张 1344 × 768 的雪景共用裁切，越过原画纸框后仍保持同一位置。 */
+  --home-snowfield-position: 58% 42%;
+  --home-snowfield-width: max(104.5%, calc(var(--title-window-height, 100dvh) * 1.75 * 1.045));
+
+  inset: 0 auto auto 0;
+  width: var(--title-window-width, 100%);
+  height: var(--title-window-height, 100%);
+  background: #253c4d url('../assets/ui/planar-fables/home-cover-snowfield.webp')
+    var(--home-snowfield-position) / var(--home-snowfield-width) auto no-repeat;
+
+  &::before {
+    z-index: 1;
+    opacity: 1;
+    mask-image: none;
+    mix-blend-mode: normal;
+    background:
+      radial-gradient(ellipse 56% 68% at 9% 13%, #06142cbe, #10294840 58%, transparent 100%),
+      linear-gradient(0deg, #061021f0, #10284a49 28%, transparent 54%);
+  }
+  /* 新雪坡与衣缘反光在中景渐入，原画的脸、天空与构图仍由底图提供。 */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('../assets/ui/planar-fables/home-cover-snowfield-blue-hour.webp')
+      var(--home-snowfield-position) / var(--home-snowfield-width) auto no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 43%, #000 60%);
+  }
+  & :is(.home-scene, .home-wallpaper-view, .home-wallpaper, .home-edge-band-top) { display: none; }
+  & :is(.home-corner, .home-ghost, .home-beams, .home-slash, .home-readout, .home-rail, .home-index) {
+    visibility: hidden;
+    animation: none;
+  }
+  & .title-inner {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+
+  & .home-cover-depth {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* 冬城与雪地足迹只在左侧雪线读得见，人物沿用底画。 */
+  & .home-cover-depth::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../assets/ui/planar-fables/home-cover-snowfield-city-lights.webp')
+      var(--home-snowfield-position) / var(--home-snowfield-width) auto no-repeat;
+    mask-image:
+      linear-gradient(90deg, transparent 5%, #000 16% 39%, transparent 44%),
+      linear-gradient(180deg, transparent 41%, #000 51% 68%, transparent 77%);
+    mask-composite: intersect;
+  }
+  & .home-cover-depth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #101a2fe0, #101a2f00 18%);
+  }
+
+  /* 拼贴按底画的画幅和裁切定位，窗体变化时仍对齐原景。 */
+  & .home-cover-collage {
+    position: absolute;
+    top: 42%;
+    left: 58%;
+    width: var(--home-snowfield-width);
+    aspect-ratio: 1344 / 768;
+    background: url('../assets/ui/planar-fables/home-cover-snowfield-collage.svg')
+      center / 100% no-repeat;
+    transform: translate(-58%, -42%);
+  }
+
+  & .home-cover-collage::before,
+  & .home-cover-collage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../assets/ui/planar-fables/home-cover-snowfield.webp') center / 100% no-repeat;
+  }
+
+  /* 两个印版窗在原画坐标取样，避免发丝和衣褶在纸边错位。 */
+  & .home-cover-collage::before {
+    clip-path: inset(calc(335% / 7.68) calc(714% / 13.44) calc(359% / 7.68) calc(471% / 13.44));
+    filter: url('../assets/ui/planar-fables/home-cover-snowfield-collage.svg#negative-print');
+  }
+
+  & .home-cover-collage::after {
+    clip-path: inset(calc(249% / 7.68) calc(199% / 13.44) calc(405% / 7.68) calc(1002% / 13.44));
+    filter: url('../assets/ui/planar-fables/home-cover-snowfield-collage.svg#copperplate');
+  }
+
+  /* 雪景两侧分别承接冷暗部和右上天光。 */
+  & .home-cover-facets,
+  & .home-cover-facet {
+    position: absolute;
+    inset: 0;
+  }
+  & .home-cover-facet-west {
+    background: linear-gradient(150deg, #101f3f96, #1d426978 50%, transparent 78%);
+    clip-path: polygon(0 0, 42% 0, 18% 76%, 0 76%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 76%);
+  }
+  & .home-cover-facets {
+    background: radial-gradient(ellipse 58% 82% at 47% 19%,
+      #10223a08 0 12%, #12273e1d 48%, #0b1c352f 100%);
+  }
+  & .home-cover-facet-east {
+    background:
+      radial-gradient(ellipse 37% 59% at 71% 3%, #e0edfc42, #bfddf41a 49%, transparent 100%);
+  }
+  & .home-cover-facet-seam::before,
+  & .home-cover-facet-seam::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  & .home-cover-facet-seam::before {
+    background: linear-gradient(180deg, #deeff9bd, #a7d2f15e 46%, #d5bd8a45 64%, transparent 76%);
+    clip-path: polygon(41.9% 0, 42.38% 0, 18.1% 76%, 18% 76%);
+  }
+  & .home-cover-facet-seam::after {
+    background: linear-gradient(180deg, #d8edffa1, #9ebfdf46 28%, transparent 62%);
+    clip-path: polygon(81.7% 0, 82.2% 0, 58.2% 72%, 57.9% 72%);
+  }
+  & .home-cover-ribbon {
+    position: absolute;
+    inset: 0;
+  }
+  /* 雪地浅坡衔接远处地平线与蓝色弧面，地形层不接收鼠标事件。 */
+  & .home-cover-ribbon::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--home-horizon) - 3%) -10% auto;
+    height: 28%;
+    background:
+      radial-gradient(ellipse 37% 54% at 74% 34%, #c1dcf373, transparent 100%),
+      linear-gradient(164deg, #3b567866, transparent 47%),
+      linear-gradient(180deg, #b7ccd735, #6d91af75 37%, #314e75 82%);
+    clip-path: polygon(0 65%, 17% 51%, 33% 29%, 46% 37%, 61% 21%, 73% 26%, 88% 40%, 100% 68%, 100% 100%, 0 100%);
+    mask-image: linear-gradient(180deg, transparent 6%, #000 45%);
+  }
+  & .home-cover-disc {
+    position: absolute;
+    inset: calc(var(--home-horizon) + 3%) -18% -20%;
+    overflow: hidden;
+    border-radius: 50%;
+    border-top: 9px solid #607993;
+    box-shadow: inset 0 4px 0 #2a425f;
+    background:
+      var(--planar-grain) 0 0 / 200px,
+      radial-gradient(ellipse 11% 15% at 51% 27%, #142b4999, #1a344c44 56%, transparent 100%),
+      radial-gradient(ellipse 49% 55% at 71% 0%, #90b9e28c, transparent 100%),
+      linear-gradient(115deg, #152847, var(--home-orbit-blue) 57%, #1c3559);
+    background-blend-mode: multiply, normal, normal, normal;
+  }
+  & .home-cover-planet-fragment {
+    position: absolute;
+    aspect-ratio: 656 / 510;
+    background: var(--home-planet-art) center / 100% 100% no-repeat;
+  }
+  /* 裁片保留原图纸纹，蒙版将浅色纹样和球面接入同一个圆面。 */
+  & .home-cover-planet-light {
+    inset: 2% auto auto 9%;
+    width: 36%;
+    rotate: 12deg;
+    mask-image: radial-gradient(ellipse 36% 38% at 27% 20%, #000 22%, transparent 100%);
+    opacity: .34;
+  }
+  & .home-cover-planet-blue {
+    inset: -8% 9% auto auto;
+    width: 43%;
+    rotate: -15deg;
+    mask-image: radial-gradient(ellipse 34% 41% at 65% 36%, #000 26%, transparent 100%);
+    opacity: .48;
+  }
+  & .home-cover-planet-ivory {
+    inset: -10% auto auto 8%;
+    width: 37%;
+    rotate: 12deg;
+    mask-image: radial-gradient(ellipse 23% 24% at 27% 65%, #000 22%, transparent 100%);
+    opacity: .36;
+  }
+  & .home-cover-orbit {
+    position: absolute;
+    inset: calc(var(--home-start-top) + 180px) 0 auto;
+    height: 290px;
+    background: linear-gradient(90deg, transparent 10%, #a4c8e96b 22%, #f5d492dc 44% 62%, #a1bedd65 77%, transparent 94%);
+    /* 曲线在主星球及托片后面经过，靠近主入口的部分用淡金色。 */
+    clip-path: inset(100%);
+    clip-path: shape(from 0% 89%,
+      curve to 40% 37% with 13% 90% / 29% 76%,
+      curve to 61% 9% with 47% 17% / 54% 12%,
+      curve to 100% 55% with 75% 3% / 93% 32%,
+      line to 100% 56%,
+      curve to 61% 10% with 93% 33% / 75% 4%,
+      curve to 40% 38% with 54% 13% / 47% 18%,
+      curve to 0% 90% with 29% 77% / 13% 91%, close);
+  }
+  /* 银环和金环共用同一张原图的位置与角度，保持原有弧度。 */
+  & .home-cover-planet-ring {
+    inset: 62% 1% auto auto;
+    width: 38%;
+    rotate: 8deg;
+    mask-image:
+      radial-gradient(ellipse 15% 16% at 89% 27%, #000 20%, transparent 100%),
+      radial-gradient(ellipse 23% 17% at 73% 58%, #000 28%, transparent 100%);
+    opacity: .28;
+  }
+  & .home-cover-foreground {
+    position: absolute;
+    inset: var(--home-foreground-top) -18% -38% -22%;
+    overflow: hidden;
+    border-radius: 50%;
+    rotate: 5deg;
+    background:
+      var(--planar-grain) 0 0 / 200px,
+      linear-gradient(166deg, #243951 0%, #17263d 19%, #111e34 49%);
+    background-blend-mode: multiply, normal;
+  }
+  /* 近坡只在坡脊留受光面，往底栏逐步收进暗部。 */
+  & .home-cover-foreground::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 23%;
+    background:
+      linear-gradient(171deg, #4d6f8938 10%, transparent 42%),
+      linear-gradient(160deg, #2b4359 16%, #314e6a 62%, #6285a1 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 54%, 77% 66%, 61% 48%, 51% 49%, 38% 34%, 27% 36%, 10% 66%, 0 64%);
+    mask-image: linear-gradient(to bottom, #000 7%, #000a 49%, transparent 100%);
+  }
+
+  /* 沿后景弧线及近景边缘露出原图的小段环边和纸纹。 */
+  & .home-cover-orbit-detail {
+    width: clamp(140px, 15%, 280px);
+    opacity: .22;
+  }
+  & .home-cover-orbit-detail-silver {
+    inset: 64% auto auto 7%;
+    rotate: -12deg;
+    mask-image: radial-gradient(ellipse 23% 13% at 15% 89%, #000 24%, transparent 100%);
+  }
+  & .home-cover-orbit-detail-paper {
+    inset: 66% auto auto 63%;
+    rotate: 9deg;
+    mask-image: radial-gradient(ellipse 15% 24% at 70% 42%, #000 28%, transparent 100%);
+    opacity: .29;
+  }
+  & .home-cover-orbit-detail-gold {
+    inset: 76% auto auto 49%;
+    z-index: 1;
+    rotate: 30deg;
+    mask-image: radial-gradient(ellipse 23% 9% at 58% 73%, #000 25%, transparent 100%);
+    opacity: .17;
+  }
+
+  /* 圆片、平行四边形与细纸边沿一条轴线错位叠放。 */
+  & .home-cover-inlay {
+    position: absolute;
+    width: clamp(150px, var(--home-golden-inset), 300px);
+    aspect-ratio: calc(var(--home-phi) * var(--home-phi));
+    isolation: isolate;
+  }
+  & .home-cover-inlay::before,
+  & .home-cover-inlay::after {
+    content: '';
+    position: absolute;
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  }
+  & .home-cover-inlay::before {
+    inset: 16% 0 7% 12%;
+    background: var(--home-planet-art) 27% 29% / 160% auto no-repeat;
+  }
+  & .home-cover-inlay::after {
+    inset: auto 12% 0 24%;
+    height: 9%;
+    background: var(--home-planet-art) 39% 15% / 300% auto no-repeat;
+    opacity: .8;
+  }
+  & .home-cover-inlay-disc {
+    position: absolute;
+    inset: 0 auto 0 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--home-planet-art) 47% 51% / 270% auto no-repeat;
+  }
+  & .home-cover-inlay-west {
+    inset: 7% auto auto 25%;
+    rotate: -20deg;
+    mask-image: radial-gradient(ellipse at 49% 58%, #000 20%, transparent 74%);
+    opacity: .26;
+  }
+  & .home-cover-inlay-east {
+    inset: 12% 17% auto auto;
+    rotate: 8deg;
+    opacity: .25;
+  }
+
+  /* 纸纹裁片留在近景两侧，天空保留原画。 */
+  & .home-cover-corner {
+    width: clamp(100px, 12%, 184px);
+    z-index: 1;
+  }
+  & .home-cover-corner-sw {
+    inset: auto auto -3% -2.5%;
+    rotate: 12deg;
+    mask-image: radial-gradient(ellipse 25% 27% at 50% 42%, #000 23%, transparent 100%);
+    opacity: .28;
+  }
+  & .home-cover-corner-se {
+    inset: auto -1.5% 1% auto;
+    rotate: 10deg;
+    mask-image: radial-gradient(ellipse 20% 17% at 74% 61%, #000 42%, transparent 100%);
+    opacity: .49;
+  }
+
+  & .home-cover-title {
+    position: absolute;
+    inset: 11% auto auto 6%;
+    z-index: 1;
+    width: min(690px, var(--home-golden-small-percent), 88vh);
+    margin: 0;
+    pointer-events: none;
+  }
+  & .home-cover-title::after {
+    content: '';
+    position: absolute;
+    inset: auto auto -8% 4%;
+    width: 72%;
+    height: 18px;
+    background:
+      repeating-linear-gradient(90deg, #d2edff7d 0 1px, transparent 1px 11px) 100% 8px / 22% 5px no-repeat,
+      linear-gradient(90deg, #e8c88c 14%, #bbdcea88 14% 90%, transparent 90%) 0 4px / 100% 1px no-repeat;
+  }
+  & .home-cover-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 7px 12px #0b182dc9);
+  }
+  @media (max-aspect-ratio: 6/5) {
+    background-position: 56% 42%;
+
+    & .home-cover-title {
+      inset: 7% auto auto 6%;
+      width: 44%;
+    }
+  }
+
+  & .title-inner::after {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, transparent 4%, #8299ae55 15%, #a0b3c154 80%, transparent 97%) center 90.5% / 100% 1px no-repeat,
+      linear-gradient(0deg, #101e32f2 0%, #16283e82 8%, transparent 16%);
+    mix-blend-mode: normal;
+    animation: none;
+    clip-path: none;
+    pointer-events: none;
+  }
+  & #titleDev {
+    inset: 7% var(--home-edge) auto auto;
+    background: #152436e8;
+    border: 1px solid #a9c0cf42;
+    box-shadow: 0 4px 12px #07182b3d;
+  }
+
+  & .home-command {
+    position: absolute;
+    inset: var(--home-start-top) auto auto 50%;
+    width: calc(var(--home-support-width) * var(--home-phi));
+    height: clamp(458px, calc(100% - var(--home-menu-bottom) - var(--home-start-top)), 492px);
+    padding: 0;
+    translate: -50% 0;
+    z-index: 2;
+  }
+  & .home-support {
+    position: absolute;
+    inset: auto calc(var(--home-golden-small-percent) / 2 - var(--home-support-width) / 2) calc(var(--home-menu-bottom) - 1%);
+    width: auto;
+    height: 330px;
+    padding: 0;
+    pointer-events: none;
+  }
+  & :is(.home-command, .home-support)::before { content: none; }
+  & .home-primary { display: block; height: 100%; margin: 0; }
+  & .home-collection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  & .home-plate {
+    color: var(--home-light);
+    background: none;
+    box-shadow: none;
+  }
+  & .home-plate::before,
+  & .home-plate::after {
+    inset: 0;
+    height: auto;
+    clip-path: none;
+    backdrop-filter: none;
+    filter: none;
+    animation: none;
+  }
+  & .home-plate::before { display: none; }
+  & .home-plate .home-button-copy::after,
+  & .home-plate .home-button-copy::before,
+  & .home-plate > :is(.home-hover-glow, .home-sheen) { display: none; }
+  & .home-plate .home-button-copy {
+    position: relative;
+    gap: 6px;
+    text-align: left;
+    margin: 0;
+    transform: none;
+  }
+  & .home-plate .home-button-hint[hidden] { display: none; }
+  & .home-plate .home-line-icon {
+    color: currentcolor;
+    filter: none;
+    animation: none;
+  }
+  & .home-plate:is(:hover, :focus-visible) .home-button-cn { text-shadow: none; }
+
+  /* 错位的印纸托住原有插画，颜色和线纹延伸到入口底板。 */
+  & .home-print-mount {
+    position: absolute;
+    z-index: -4;
+    inset: var(--mount-inset);
+    filter: drop-shadow(9px 13px 0 #1326429c) drop-shadow(8px 15px 12px #07101a80);
+    pointer-events: none;
+  }
+  & .home-print-mount::before,
+  & .home-print-mount::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  & .home-entry-underlay {
+    position: absolute;
+    z-index: -5;
+    inset: var(--underlay-inset, 30px 0 -12px -17px);
+    background:
+      linear-gradient(131deg, #649dc4 0 22%, transparent 22% 67%, #4776ae 67% 82%, #173957 82%),
+      #203951;
+    clip-path: polygon(0 28%, 24% 0, 74% 0, 96% 21%, 96% 66%, 100% 78%, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  & .home-start .home-entry-underlay {
+    --underlay-inset: 76% 5% -9px 9%;
+
+    background: #213c59;
+    clip-path: polygon(12% 0, 88% 0, 100% 31%, 100% 100%, 0 100%, 0 34%);
+  }
+  & .home-print-mount::before {
+    background:
+      repeating-linear-gradient(159deg, transparent 0 8px, var(--mount-grid) 8px 9px) 0 0 / 34% 100% no-repeat,
+      linear-gradient(var(--home-fold-angle), var(--mount-tint) 0 25%, var(--mount-paper) 25% 66%, var(--mount-tint) 66%);
+    clip-path: polygon(0 25%, 23% 0, 86% 0, 100% 20%, 100% 100%, 0 100%);
+  }
+  & .home-print-mount::after {
+    inset: 9px 9px 0;
+    border: 1px solid var(--mount-line);
+    border-bottom: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 11px, 5% 11px, 5% 100%, 0 100%);
+  }
+  & .home-primary .home-start {
+    --mount-inset: 65% 16% 93px 15%;
+    --mount-paper: #486581;
+    --mount-grid: #c6d8e10a;
+    --mount-tint: #304b66;
+    --mount-line: #d2e2ec12;
+    --label-backing: #355da0;
+    --label-height: calc(var(--home-support-label-height) * var(--home-phi));
+    --label-delay: 40ms;
+  }
+  & .home-start .home-print-mount {
+    filter: drop-shadow(3px 5px 0 #18314b);
+    mask-image: linear-gradient(to bottom, transparent 8%, #0005 54%, #000 93%);
+    opacity: .64;
+  }
+  & .home-collection .home-guide {
+    --label-delay: 95ms;
+    --support-plane: #3c6281;
+    --support-crest: #99bccb;
+    --support-tab: #3b617f;
+  }
+  & .home-collection .home-library {
+    --label-delay: 150ms;
+    --support-plane: #345674;
+    --support-crest: #92afce;
+    --support-tab: #405f85;
+    --moon-offset: 22px;
+  }
+  & .home-primary .home-plate::before {
+    display: block;
+    z-index: -2;
+    inset: auto 0 0 5px;
+    height: var(--label-height);
+    clip-path: var(--home-label-shape);
+    background: var(--label-backing);
+    transform: translateY(9px);
+  }
+  /* 三个主入口沿用原插画区域，完整呈现壁纸裁出的透明构图。 */
+  & .home-primary .home-start {
+    --door-art: var(--home-planet-art);
+    width: 100%;
+    height: 100%;
+    align-items: flex-end;
+    padding: 0 36px 28px;
+    gap: 15px;
+    color: var(--home-ink);
+    filter: none;
+  }
+  & .home-primary .home-start::after,
+  & .home-primary .home-start:hover::after {
+    --paper-end: 72%;
+
+    inset: auto 0 4px;
+    height: var(--label-height);
+    clip-path: var(--home-label-shape);
+    background:
+      linear-gradient(90deg, #ffffffad, #ffffff31) 20px 13px / calc(100% - 40px) 1px no-repeat,
+      linear-gradient(90deg, #51678e78, #51678e39) 20px calc(100% - 13px) / calc(100% - 40px) 1px no-repeat,
+      repeating-linear-gradient(90deg, #d5e1ebe3 0 4px, transparent 4px 10px) calc(100% - 25px) 15px / 55px 3px no-repeat,
+      var(--planar-grain) center / 180px,
+      linear-gradient(119deg, var(--planar-accent) 0 2%, transparent 2%),
+      linear-gradient(180deg, #fff9 0%, transparent 53%, #2d67a028 100%),
+      linear-gradient(119deg, var(--home-paper) 0 var(--paper-end), var(--home-action-blue) var(--paper-end)) !important;
+    background-blend-mode: normal, normal, normal, multiply, normal, normal, normal;
+  }
+  & .home-primary .home-start:is(:hover, :focus-visible)::after {
+    --home-paper: var(--planar-light);
+    --home-action-blue: var(--planar-control-hover);
+  }
+  & .home-door {
+    position: absolute;
+    z-index: -1;
+    inset: 2px auto auto calc(50% + 24px);
+    width: calc(var(--home-door-art-height) * 656 / 510);
+    height: var(--home-door-art-height);
+    translate: -50% 0;
+    pointer-events: none;
+    background: var(--door-art) center top / contain no-repeat;
+    filter: drop-shadow(0 13px 10px #101f3a70);
+  }
+  & .home-door-ring {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: start center;
+    container-type: size;
+    pointer-events: none;
+  }
+  /* 沿原画描出星环的可见轮廓。 */
+  & .home-door-ring::before,
+  & .home-door-ring-gold {
+    grid-area: 1 / 1;
+    width: min(100cqw, calc(100cqh * 656 / 510));
+    aspect-ratio: 656 / 510;
+    background: var(--door-art) center / 100% 100% no-repeat;
+    clip-path: shape(from 11% 52%,
+      curve to 0% 76% with 5% 60% / 0% 67%,
+      curve to 15% 92% with 0% 87% / 2% 92%,
+      curve to 93% 42% with 42% 93% / 78% 65%,
+      curve to 99.8% 21% with 97% 35% / 100% 27%,
+      curve to 70.5% 9.4% with 100% 9% / 91% 5.4%,
+      line to 74% 13.2%,
+      curve to 96% 23% with 88% 10% / 97% 12%,
+      curve to 88% 43% with 96% 28% / 92% 37%,
+      curve to 15% 87% with 68% 69% / 37% 88%,
+      curve to 5% 72% with 4% 87% / 1% 81%,
+      curve to 14% 53% with 6% 65% / 11% 59%, close);
+  }
+  & .home-door-ring::before {
+    content: '';
+    filter: grayscale(1) brightness(.55);
+  }
+  & .home-door-ring-gold {
+    filter: sepia(1) saturate(2.8) contrast(1.06);
+    mask-image: linear-gradient(90deg,
+      transparent calc(50% - var(--home-ring-reveal) - 2%),
+      #000 calc(50% - var(--home-ring-reveal)) calc(50% + var(--home-ring-reveal)),
+      transparent calc(50% + var(--home-ring-reveal) + 2%));
+  }
+  & .home-start:is(:hover, :focus-visible) .home-door-ring-gold {
+    --home-ring-reveal: 51%;
+  }
+  /* 暖色反光压在球面内，星环以外的纸纹、冷面及阴影保持原色。 */
+  & .home-door-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 14% 8% at 62% 69%, #f6c87545, #d39c491a 49%, transparent 100%);
+    clip-path: ellipse(37% 49% at 51% 50%);
+    mask: var(--door-art) center top / contain no-repeat;
+    mix-blend-mode: screen;
+  }
+  & .home-start .home-button-cn {
+    font: 850 52px/1.04 var(--font-ui);
+    letter-spacing: .11em;
+  }
+  & .home-start-next {
+    flex: none;
+    display: flex;
+    align-items: center;
+    margin: 0 0 0 auto;
+    padding: 10px 5px 10px 17px;
+  }
+  & .home-start-next::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: auto 42px var(--label-height) auto;
+    width: 27%;
+    height: 21%;
+    background: linear-gradient(150deg, #b0c7d500, #8baacb65 36%, #d9c08dba 87%);
+    clip-path: inset(100%);
+    clip-path: shape(from 0% 0%, curve to 92% 100% with 56% 9% / 82% 67%,
+      line to 89% 100%, curve to 0% 2% with 80% 68% / 55% 11%, close);
+    pointer-events: none;
+  }
+  & .home-start .home-arrow {
+    width: var(--planar-arrow-width);
+    height: var(--planar-arrow-height);
+    flex: 0 0 var(--planar-arrow-width);
+    margin: 0;
+    color: #ffffff;
+    opacity: 1;
+  }
+
+  & .home-support .home-plate {
+    --label-height: var(--home-support-label-height);
+    --support-sign-shape: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+
+    margin: 0;
+    align-items: flex-end;
+    justify-content: flex-start;
+    color: #e5ecf2;
+    padding: 0 17px 16px;
+    gap: 8px;
+  }
+  & .home-support .home-print-mount {
+    --mount-inset: 0 0 49px;
+
+    filter: drop-shadow(2px 5px 6px #0a172744);
+  }
+  & .home-support .home-print-mount::before {
+    height: auto;
+    aspect-ratio: 656 / 510;
+    background: var(--home-planet-art) center / 100% 100% no-repeat;
+  }
+  /* 共同的纸面材质沿飞鸟和新月各自的轮廓裁切。 */
+  & .home-support .home-print-mount::after {
+    z-index: -1;
+    inset: 40% 5% -2px 12%;
+    border: 0;
+    background:
+      var(--planar-grain) center / 160px,
+      linear-gradient(164deg, var(--support-crest), var(--support-plane) 44%, #213c5d 85%);
+    background-blend-mode: multiply, normal;
+    clip-path: polygon(var(--home-golden-step) 0, 100% 0, calc(100% - var(--home-golden-step)) 100%, 0 100%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 99%);
+    opacity: .78;
+  }
+  & .home-guide .home-print-mount::after {
+    inset: 42% -5% -7% 8%;
+    clip-path: polygon(22% 14%, 100% 0, 80% 100%, 0 100%);
+  }
+  & .home-library .home-print-mount::after {
+    inset: 38% 7% -7% -6%;
+    clip-path: ellipse(50% 45% at 50% 55%);
+  }
+  & .home-support .home-plate:is(:hover, :focus-visible) .home-print-mount::after { opacity: 1; }
+
+  /* 从源图取球面左下的象牙白纹样，衬住飞鸟的飞行方向。 */
+  & .home-guide .home-print-mount::before {
+    inset: -65% auto auto -21%;
+    width: 225%;
+    clip-path: ellipse(17% 15% at 31% 65%);
+    clip-path: shape(from 16% 61%,
+      curve to 46% 50% with 27% 56% / 41% 47%,
+      curve to 43% 58% with 49% 53% / 46% 56%,
+      curve to 22% 83% with 36% 66% / 25% 76%,
+      curve to 16% 61% with 16% 75% / 16% 69%, close);
+    opacity: .79;
+  }
+
+  /* 银环只在月牙下方露出短弧，上方留给发梢的完整轮廓。 */
+  & .home-library .home-print-mount::before {
+    inset: 0 auto auto calc(-87% - var(--moon-offset));
+    width: 202%;
+    clip-path: ellipse(15% 20% at 88% 17%);
+    clip-path: shape(from 73% 9%,
+      curve to 100% 23% with 88% 4% / 100% 10%,
+      curve to 92% 42% with 100% 32% / 96% 37%,
+      line to 89% 40%,
+      curve to 96% 23% with 93% 35% / 96% 28%,
+      curve to 75% 14% with 96% 15% / 86% 11%, close);
+    mask-image: radial-gradient(ellipse 17% 18% at 91% 33%, #000 22%, transparent 100%);
+    opacity: .43;
+  }
+  &:not([data-home-phase="out"]) .home-support .home-plate { pointer-events: auto; }
+  & .home-support .home-plate::before {
+    display: block;
+    z-index: -2;
+    inset: auto -6px -5px 9px;
+    height: var(--label-height);
+    clip-path: var(--support-sign-shape);
+    background: var(--support-tab);
+  }
+  & .home-support .home-plate::after {
+    --tab-start: calc(100% - var(--home-golden-inset));
+
+    inset: auto 0 2px;
+    height: var(--label-height);
+    clip-path: var(--support-sign-shape);
+    border-top: 1px solid #aac2d278;
+    background: linear-gradient(110deg, #233850 0 var(--tab-start), var(--support-tab) var(--tab-start));
+  }
+  & .home-support .home-plate:is(:hover, :focus-visible)::after {
+    filter: brightness(1.2);
+  }
+  & .home-support .home-plate .planar-forward-arrow {
+    --planar-arrow-width: 17px;
+    --planar-arrow-height: 11px;
+
+    position: absolute;
+    inset: auto calc(var(--home-golden-inset) / 2 - var(--planar-arrow-width) / 2) 24px auto;
+    color: #b4cadb;
+    transform: none;
+  }
+  & .home-support .home-plate .home-button-cn {
+    font: 690 28px/1.08 var(--font-ui);
+    letter-spacing: .10em;
+  }
+  & .home-collection .home-guide {
+    align-self: end;
+    justify-self: start;
+    width: var(--home-support-width);
+    height: 275px;
+  }
+  & .home-guide:disabled { cursor: default; }
+  & .home-guide:disabled > .planar-forward-arrow { display: none; }
+  & .home-guide:disabled .home-button-hint { color: #e2e9ef; font: 500 17px/1.25 var(--font-ui); }
+  & .home-guide .home-destination-art {
+    position: absolute;
+    z-index: -1;
+    inset: auto auto 49px 0;
+    width: 264px;
+    height: 226px;
+    background: url('../assets/ui/planar-fables/home-entry-wallpaper-swallow.webp') center / contain no-repeat;
+    filter: drop-shadow(0 9px 5px #314e6955);
+    transform-origin: 31% 78%;
+  }
+
+  & .home-collection .home-library {
+    align-self: end;
+    justify-self: end;
+    width: var(--home-support-width);
+    height: 275px;
+  }
+  & .home-library .home-destination-art {
+    position: absolute;
+    z-index: -3;
+    inset: auto auto 59px calc(50% - var(--moon-offset));
+    width: 287px;
+    height: 216px;
+    translate: -50% 0;
+    background: url('../assets/ui/planar-fables/home-paper-crescent.webp') center bottom / contain no-repeat;
+    filter: drop-shadow(0 9px 8px #314e6966);
+    transform-origin: 63% 90%;
+  }
+
+  /* 首页系统工具。 */
+  & .home-system {
+    position: absolute; inset: auto var(--home-edge) var(--home-tool-bottom) auto;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(512px, 44%); gap: 16px;
+    margin: 0; padding: 0; border: 0; background: none; opacity: 1;
+  }
+  & .home-footer { bottom: var(--home-tool-bottom); right: auto; }
+  & .home-system .home-plate,
+  & #btnTitleMute.home-tool {
+    height: var(--home-tool-height); padding: 0 0 0 var(--home-tool-label-inset);
+    align-items: center; justify-content: flex-start;
+    border: 0; background: none; box-shadow: none; filter: none;
+  }
+  & .home-system .home-plate { width: 100%; }
+  & #btnTitleMute.home-tool {
+    position: relative; width: 155px;
+  }
+  & .home-system .home-settings { --tool-art: url('../assets/ui/planar-fables/home-tool-keyboard-geometry.webp'); }
+  & .home-system .home-makers { --tool-art: url('../assets/ui/planar-fables/home-tool-stele-planar.webp'); }
+  & .home-system .home-exit { --tool-art: url('../assets/ui/planar-fables/home-tool-running-exit-planar.webp'); }
+  & .home-system .home-plate::after {
+    content: ''; inset: 0 auto 0 0; width: var(--home-tool-icon);
+    background: var(--tool-art) center / contain no-repeat;
+    filter: drop-shadow(0 3px 3px #163c6055);
+    opacity: .8;
+  }
+  & .home-system::before, & .home-system::after,
+  & .home-system .home-plate::before { content: none; }
+  & .home-system .home-button-cn, & .home-sound-state {
+    color: #c4d0e4; font: 680 21px/1.2 var(--font-ui);
+    letter-spacing: .07em; white-space: nowrap;
+  }
+  & #btnTitleMute.home-tool::before, & #btnTitleMute.home-tool::after { content: none; }
+  & #btnTitleMute .home-microphone {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--home-tool-icon);
+    height: 100%;
+    opacity: .8;
+    pointer-events: none;
+  }
+  & .home-system .home-plate:is(:hover, :focus-visible)::after,
+  & #btnTitleMute:is(:hover, :focus-visible) .home-microphone { opacity: 1; }
+  & #btnTitleMute .home-microphone path { stroke: none; }
+  & .home-microphone-slash, & #btnTitleMute.muted .home-microphone-waves { display: none; }
+  & #btnTitleMute.muted .home-microphone-slash { display: inline; }
+  & #btnTitleMute.home-tool:not(.muted) { width: var(--home-tool-label-inset); padding: 0; }
+  & #btnTitleMute:not(.muted) .home-sound-state { display: none; }
+  & #btnTitleMute:is(:hover, :focus-visible) .home-sound-state { color: #f0f6ff; }
+
+  & :is(.home-plate, .home-tool):focus-visible {
+    outline: 2px solid var(--planar-focus);
+    outline-offset: 5px;
+  }
+  & :is(.home-primary, .home-collection) .home-plate:focus-visible {
+    & :is(.home-door, .home-destination-art) {
+      filter: drop-shadow(0 0 4px #4fa9e0) drop-shadow(0 7px 8px #0a2944);
+    }
+  }
+  & .home-system .home-plate:is(:hover, :focus-visible) .home-button-cn {
+    color: #f0f6ff;
+  }
+}
+
+@property --home-ring-reveal {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 3.5%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #title.home-composed .home-door-ring-gold {
+    transition: --home-ring-reveal 680ms cubic-bezier(.2, .65, .35, 1);
+  }
+
+  body:not(.reduce-motion) #title#title.home-composed {
+    & .home-entry-underlay,
+    & .home-support .home-plate .planar-forward-arrow {
+      transition: translate 250ms var(--home-action-ease);
+    }
+    & .home-plate:is(:hover, :focus-visible) .home-entry-underlay { translate: 5px 3px; }
+    & .home-support .home-plate:is(:hover, :focus-visible) .planar-forward-arrow { translate: 4px 0; }
+    & .home-start:is(:hover, :focus-visible) .home-arrow { transform: translateX(6px); }
+    &[data-home-phase="in"] .home-cover-ribbon {
+      animation: homeCoverDepthIn var(--home-enter-duration, 380ms) var(--home-action-ease) var(--home-enter-delay, 0ms) both;
+    }
+    & .home-guide:is(:hover, :focus-visible) .home-destination-art { transform: translateY(-6px) rotate(-4deg); }
+    & .home-library:is(:hover, :focus-visible) .home-destination-art { transform: translateY(-6px) rotate(3deg); }
+    & .home-guide:active .home-destination-art,
+    &[data-home-phase="out"] .home-guide.is-picked .home-destination-art { transform: translateY(-10px) rotate(-7deg); }
+    & .home-library:active .home-destination-art,
+    &[data-home-phase="out"] .home-library.is-picked .home-destination-art { transform: translateY(-5px) scale(.97); }
+    & .home-system .home-settings:is(:hover, :focus-visible)::after { transform: rotate(-8deg) scale(1.04); }
+    & .home-system .home-makers:is(:hover, :focus-visible)::after { transform: translateY(-4px) rotate(-3deg); }
+    & .home-system .home-exit:is(:hover, :focus-visible)::after { transform: translateX(5px); }
+    & #btnTitleMute .home-microphone { transition: transform 270ms var(--home-action-ease); }
+    & #btnTitleMute:is(:hover, :focus-visible) .home-microphone {
+      transform: rotate(-7deg) scale(1.06);
+    }
+    & .home-print-mount {
+      transition: transform 320ms var(--home-action-ease);
+    }
+    & .home-support .home-print-mount::before {
+      transition: translate var(--motion-hover-out, 320ms) var(--home-action-ease), opacity var(--motion-hover-out, 320ms) ease-out;
+    }
+    & .home-guide:is(:hover, :focus-visible) .home-print-mount::before { translate: 4px -2px; }
+    & .home-library:is(:hover, :focus-visible) .home-print-mount::before { opacity: .72; }
+    & :is(.home-primary, .home-collection) .home-plate:is(:hover, :focus-visible) .home-print-mount {
+      transform: translateY(-6px);
+    }
+    & :is(.home-primary, .home-collection) .home-plate:active .home-print-mount {
+      transform: translateY(3px);
+    }
+    &[data-home-phase="in"] .home-print-mount {
+      animation: homePrintUnfold min(320ms, calc(var(--home-enter-duration, 380ms) - var(--label-delay))) var(--home-action-ease)
+        calc(var(--home-enter-delay, 0ms) + var(--label-delay)) both;
+    }
+    &[data-home-phase="in"] :is(.home-primary, .home-collection) .home-plate::after {
+      animation: homeLabelSettle min(270ms, calc(var(--home-enter-duration, 380ms) - var(--label-delay) - 60ms)) var(--home-action-ease)
+        calc(var(--home-enter-delay, 0ms) + var(--label-delay) + 60ms) both;
+    }
+    & .home-system .home-plate::after,
+    & :is(.home-destination-art, .home-start .home-arrow) {
+      transition: transform 270ms var(--home-action-ease);
+    }
+
+    /* Finish the detail motion inside the existing departure, even when focus is restored. */
+    &[data-home-phase="out"] .is-picked :is(.home-destination-art, .home-arrow) {
+      transition-duration: calc(var(--motion-exit, 180ms) * .55);
+    }
+  }
+
+}
+
+@keyframes homeCoverDepthIn {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes homePrintUnfold {
+  0% { opacity: 0; transform: translateY(19px) rotate(-3deg); }
+  68% { opacity: 1; transform: translateY(-3px) rotate(.65deg); }
+  100% { transform: none; }
+}
+@keyframes homeLabelSettle {
+  0% { opacity: 0; transform: translateX(-12px); }
+  75% { opacity: 1; transform: translateX(2px); }
+  100% { transform: none; }
+}
+
+@font-face {
+  font-family: 'Credits KuaiLe';
+  src: url('../assets/fonts/credits-kuaile.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 星空片尾：星图承载标题，五人署名共用一条阅读基线。 */
+body #title.home-composed #homeCredits {
+  --night-ink: #142b40;
+  --night-muted: #4b5962;
+  --night-light: #f3eff7;
+  --archive-back-color: var(--night-ink);
+  box-sizing: border-box;
+  isolation: isolate;
+  width: min(1360px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  padding: 0;
+  overflow: auto;
+  color: var(--night-ink);
+  background: #eee9dd;
+  border: 1px solid #60717b;
+  border-radius: 0;
+  box-shadow: 0 24px 88px #070b1bb3;
+  backdrop-filter: none;
+
+  &::backdrop { background: #0d1124d9; backdrop-filter: blur(7px); }
+  & > form { position: absolute; inset: 16px auto auto 24px; z-index: 2; }
+  & .home-credits-back {
+    position: static; padding: 9px; background: #14182d99;
+    color: var(--night-light); border: 1px solid #c3c2dc77;
+  }
+  & .home-credits-back:hover { background: #3c415d; }
+  & .home-credits-back:focus-visible { outline: 2px solid #344eae; outline-offset: 3px; }
+  & .credits-heading {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center;
+    min-height: clamp(240px, 30vw, 360px);
+    box-sizing: border-box; padding: 60px 4% 46px;
+    background: #171d36;
+  }
+  & .credits-orbits {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
+  }
+  & .credits-heading::after { content: none; }
+  & h2::after {
+    content: ''; display: block; position: absolute; bottom: -13px;
+    width: 56px; height: 5px; border-radius: 3px; background: #cf705b;
+  }
+  & h2 {
+    position: relative; margin: 0; padding: 0; border: 0; color: #18253a;
+    font: 700 clamp(46px, 5.2vw, 72px)/1.2 var(--font-ui);
+    letter-spacing: .035em; text-shadow: none;
+  }
+  & > .credits-section-title,
+  & .home-makers-list {
+    background:
+      radial-gradient(ellipse at 0 50%, #a7793a11, transparent 36%),
+      radial-gradient(ellipse at 100% 50%, #ab835b12, transparent 42%),
+      linear-gradient(#faf6e9cb, #faf6e9cb),
+      url('../assets/ui/photo-studio/paper-grain.webp') left top / 135px repeat #faf6e9;
+  }
+  & > .credits-section-title {
+    display: flex; align-items: center; gap: 18px;
+    margin: 0; padding: 22px 2.4% 4px; border: 0; color: var(--night-ink); text-align: left;
+    font: 700 19px/1.4 var(--font-ui); letter-spacing: .08em;
+  }
+  & > .credits-section-title::after {
+    content: ''; flex: 1; height: 1px; background: #8e806755;
+  }
+  & .credits-team-progress {
+    order: 1;
+    color: var(--night-muted);
+    font: 500 14px/1.4 var(--font-ui);
+    letter-spacing: 0;
+  }
+  & .home-makers-list {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%; max-width: none; margin: 0; padding: 0;
+    border: 0; gap: 0;
+  }
+  & .home-makers-list div {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 10% 25px; border: 0; text-align: left; background: none;
+  }
+  & .credit-emblem { display: block; width: 44px; height: 44px; margin: 0 0 9px; }
+  & .home-makers-list dt {
+    color: var(--night-muted); font: 400 18px/1.45 var(--font-ui); letter-spacing: .10em;
+  }
+  & .home-makers-list dd {
+    order: -1; margin: 0; color: #253158;
+    font-weight: 400; font-size: clamp(29px, 3.2vw, 44px); line-height: 1.3;
+    font-family: 'Credits KuaiLe', sans-serif !important;
+    letter-spacing: .015em; text-shadow: none;
+  }
+  & .credit-member {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-family: inherit !important;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  & .credit-member:hover { color: #344eae; }
+  & .credit-member:focus-visible { outline: 2px solid #344eae; outline-offset: 4px; }
+  & .credit-emblem-frame {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-block-end: 9px;
+  }
+  & .credit-emblem-frame > .credit-emblem {
+    grid-area: 1 / 1;
+    margin: 0;
+    transform-origin: center 70%;
+    pointer-events: none;
+  }
+  & .credit-emblem-pressed,
+  & .credit-member[aria-pressed='true'] .credit-emblem-default {
+    opacity: 0;
+  }
+  & .credit-member[aria-pressed='true'] .credit-emblem-pressed {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.reduce-motion) & .credit-emblem-default {
+      transition: opacity 130ms ease-in, transform 170ms cubic-bezier(.55, .08, .8, .45);
+    }
+    body:not(.reduce-motion) & .credit-member[aria-pressed='true'] .credit-emblem-default {
+      transform: rotate(-17deg) scale(.46, .74);
+    }
+    body:not(.reduce-motion) & .credit-member[aria-pressed='true'] .credit-emblem-pressed {
+      animation: creditEmblemUnfold 330ms cubic-bezier(.2, .7, .25, 1) 85ms backwards;
+    }
+  }
+  & .credits-confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    contain: strict;
+    overflow: clip;
+    pointer-events: none;
+  }
+  & .credits-confetti i {
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    width: 8px;
+    height: 12px;
+  }
+  & .credits-confetti i:nth-child(3n) { height: 8px; border-radius: 50%; }
+  & .credits-models {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 38px;
+    margin: 0 2.4%; padding: 18px 0 21px; background: transparent;
+    border: 0; border-top: 0;
+  }
+  & .credits-models::before { content: none; }
+  & .credits-models .credits-section-title {
+    margin: 0; color: var(--night-ink); font-size: 18px; letter-spacing: .05em;
+  }
+  & .credits-model-label { color: var(--night-muted); font-size: 18px; }
+  & .credits-extra-thanks {
+    justify-content: flex-start; gap: 5px 26px; padding: 0; color: var(--night-muted);
+    font: 500 20px/1.5 'Oxanium', var(--font-ui);
+  }
+  @media (max-width: 680px) {
+    & .credits-heading { min-height: 180px; }
+    & h2 { width: 2.3em; font-size: 34px; }
+    & .home-makers-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    & .home-makers-list dd { font-size: 26px; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #title.home-composed #homeCredits[open] {
+    & .orbit-disc { animation: creditsDiscSeat 1.22s cubic-bezier(.16,.78,.2,1) backwards; }
+    & .orbit-star {
+      transform-box: fill-box; transform-origin: center;
+      animation: creditsStarOpen 1.28s 0.2s cubic-bezier(.22,.85,.24,1) backwards;
+    }
+    & .orbit-ring {
+      stroke-dasharray: 1; animation: creditsOrbitDraw 1.86s 0.42s ease-out backwards;
+    }
+    & .orbit-ring-outer { animation-direction: normal; animation-delay: 0.62s; transform-origin: 920px 120px; transform: rotate(135deg); }
+    & .orbit-satellite { transform-origin: 920px 120px; animation: creditsSatelliteArrive 2.03s 0.3s cubic-bezier(.2,.65,.25,1) backwards; }
+    & h2 { animation: creditsTitleUnfold 1.09s 0.2s var(--home-ui-ease) backwards; }
+    & h2::after { transform-origin: left; animation: creditsRuleIn 1.09s 0.47s both; }
+    & .home-makers-list div { --credit-delay: .42s; animation: creditsSignatureIn .84s var(--home-ui-ease) var(--credit-delay) backwards; }
+    & .home-makers-list div:nth-child(2) { --credit-delay: 0.61s; }
+    & .home-makers-list div:nth-child(3) { --credit-delay: 0.8s; }
+    & .home-makers-list div:nth-child(4) { --credit-delay: 0.97s; }
+    & .home-makers-list div:nth-child(5) { --credit-delay: 1.16s; }
+    & .credit-emblem {
+      transform-origin: 38% 76%;
+      animation: creditsEmblemSettle .85s var(--credit-delay) backwards;
+    }
+  }
+}
+@keyframes creditEmblemUnfold {
+  from { opacity: 0; transform: rotate(-14deg) scale(.5, .73); }
+  65% { opacity: 1; transform: rotate(5deg) scale(1.12, .95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes creditsEmblemSettle {
+  0% { transform: translateY(6px) rotate(-15deg) scale(.76); }
+  62% { transform: translateY(-2px) rotate(4deg) scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes creditsDiscSeat { from { transform: translate(-210px, 90px); } }
+@keyframes creditsStarOpen { from { transform: rotate(-45deg) scale(.02); } }
+@keyframes creditsOrbitDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes creditsSatelliteArrive { from { transform: rotate(97deg); opacity: 0; } 25% { opacity: 1; } }
+@keyframes creditsTitleUnfold { from { clip-path: inset(0 100% -18px 0); } to { clip-path: inset(0 0 -18px 0); } }
+@keyframes creditsRuleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes creditsSignatureIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 断开页保留单一恢复动作，隐藏与转场沿用屏幕控制。 */
+body #exitScr {
+  isolation: isolate;
+  background: repeating-linear-gradient(132deg, transparent 0 22px, #f1d7ac1b 22px 23px, transparent 23px 31px),
+    linear-gradient(132deg, #3a4a41 0 17%, #2a232c 17% 75%, #623e3c 75% 91%, #8d543f 91%);
+
+  & .title-inner {
+    position: relative;
+    inset: auto;
+    width: min(540px, calc(100% - 72px));
+    padding: clamp(27px, 5vw, 58px);
+    justify-items: center;
+    gap: 21px;
+    color: var(--planar-ink);
+    background: linear-gradient(135deg, transparent 0 84%, #b6755526 84% 93%, #b6755550 93%),
+      var(--planar-grain) center / 180px, var(--planar-paper);
+    background-blend-mode: normal, multiply, normal;
+    border: 1px solid var(--planar-paper-edge);
+    border-top: 5px solid var(--planar-rust);
+    box-shadow: 4px 4px 0 var(--planar-paper-edge), 9px 9px 0 #17131b;
+  }
+  & .exit-msg {
+    margin: 0;
+    color: var(--planar-ink);
+    font: 750 clamp(25px, 4vw, 47px)/1.3 var(--planar-serif);
+    letter-spacing: .08em;
+  }
+  & #mBack {
+    width: min(252px, 100%);
+    min-height: 46px;
+    padding: 10px 15px;
+    color: var(--planar-light);
+    background: #3c574b;
+    border: 1px solid #344b40;
+    border-radius: 0;
+    clip-path: none;
+    box-shadow: 3px 3px 0 #91715c;
+    text-shadow: none;
+  }
+  & #mBack:is(:hover, :focus-visible) {
+    background: #2f483c;
+    box-shadow: 3px 3px 0 #91715c;
+  }
+  & #mBack:focus-visible { outline: 2px solid var(--planar-rust); outline-offset: 3px; }
+}
+
+/* Save selection pairs the archive index with an illustrated sky. */
+@font-face {
+  font-family: 'Slot Display Serif';
+  src: url('../assets/fonts/slot-display-serif.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Slot Cinzel';
+  src: url('../assets/fonts/slot-cinzel.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+#overlay:has(> .card > #ovBody > .slot-page:not(.camp-entry-ghost)) {
+  width: var(--title-window-width, 100%);
+  height: var(--title-window-height, 100%);
+}
+
+#overlay .card .pg.slot-page {
+  --slot-grain: var(--planar-cream-grain);
+  --slot-planet-art: url('../assets/ui/planar-fables/home-paper-planet.webp');
+  --slot-paper: var(--planar-paper);
+  --slot-chalk: var(--planar-light);
+  --slot-night: var(--planar-night);
+  --slot-ink: var(--planar-ink);
+  --slot-red: var(--planar-accent);
+  --slot-pink: var(--planar-accent-light);
+  --slot-paper-shape: polygon(0 12px, 14px 0, 78% 0, calc(100% - 24px) 12px, 100% 34px, calc(100% - 5px) 91%, calc(100% - 25px) 100%, 0 100%);
+  --slot-display-font: 'Slot Display Serif', 'Noto Serif SC', SimSun, serif;
+  --slot-number-font: 'Slot Cinzel', Georgia, serif;
+  --archive-back-color: var(--slot-chalk);
+  display: grid;
+  grid-template:
+    'title title' auto
+    'error error' auto
+    'index folio' minmax(min-content, 1fr)
+    / minmax(188px, .39fr) minmax(0, 1fr);
+  gap: 0 clamp(24px, 3.2vw, 54px);
+  min-height: 0;
+  height: 100%;
+  padding: clamp(38px, 6vh, 78px) max(6%, calc((100% - 1580px) / 2)) clamp(25px, 5vh, 65px);
+  overflow: auto;
+  isolation: isolate;
+  color: var(--slot-chalk);
+  background: var(--slot-night);
+
+  &::before { content: none; }
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background:
+      linear-gradient(133deg, #0e101d88 0 23%, transparent 23.4%) top left / 46% 36% no-repeat,
+      linear-gradient(309deg, #17152589 0 21%, transparent 21.4%) bottom right / 37% 45% no-repeat,
+      radial-gradient(ellipse at center, transparent 48%, #10111d1c 72%, #10111d54 100%),
+      radial-gradient(ellipse at 66% 44%, transparent 0 37%, #13132242 67%, #11121ee0 100%),
+      linear-gradient(0deg, #10111de0, #151523a6 13%, #18182758 25%, transparent 38% 90%, #17162868);
+    pointer-events: none;
+  }
+
+  /* The global UI font is forced in winter.css. Keep the folio's display faces scoped here. */
+  & :is(.slot-card-name, .slot-card-status, .slot-card-cta) {
+    font-family: var(--slot-display-font) !important;
+  }
+  & :is(.slot-index-number, .slot-card-name > span) {
+    font-family: var(--slot-number-font) !important;
+  }
+
+  & .slot-page-head {
+    grid-area: title;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 46px);
+    margin: 0 0 clamp(20px, 4vh, 48px);
+    padding: 0;
+    border: 0;
+    animation: none;
+  }
+  & .slot-page-head::after {
+    content: '';
+    flex: 1;
+    height: 10px;
+    background:
+      linear-gradient(90deg, #ddc3a980, #fff7e64a 76%, #fff7e623) center / 100% 1px no-repeat,
+      linear-gradient(135deg, transparent 25%, #e6c6a2 26% 74%, transparent 75%) left center / 8px 8px no-repeat;
+  }
+
+  & .slot-page-head h1 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    color: var(--slot-chalk);
+    font: 700 clamp(22px, 2vw, 34px)/1.25 var(--slot-display-font);
+    letter-spacing: .12em;
+  }
+  & .slot-page-head h1::after { content: attr(aria-label); }
+  & .slot-page-mark {
+    position: relative;
+    display: block;
+    width: clamp(49px, 5.2vw, 82px);
+    aspect-ratio: 1.25;
+    background:
+      linear-gradient(90deg, #2c2a2b96, #2c2a2b96) 45% 49% / 43% 1px no-repeat,
+      linear-gradient(90deg, #2c2a2b96, #2c2a2b96) 37% 63% / 30% 1px no-repeat,
+      linear-gradient(135deg, var(--slot-paper) 0 75%, #ad644f 75%) 0 0 / 78% 73% no-repeat,
+      linear-gradient(135deg, #a5a0ae 0 83%, transparent 84%) 60% 58% / 81% 72% no-repeat,
+      linear-gradient(135deg, #696b8b 0 83%, transparent 84%) right bottom / 79% 71% no-repeat;
+  }
+
+  & .slot-restore-error:not([hidden]) {
+    grid-area: error;
+    margin: 0 0 12px;
+    padding: 9px 14px;
+    border-inline-start: 4px solid var(--slot-pink);
+    color: var(--slot-chalk);
+    background: #713338;
+    overflow-wrap: anywhere;
+  }
+
+  & .slot-index-track {
+    --slot-index-offset: 12px;
+    grid-area: index;
+    align-self: center;
+    display: grid;
+    gap: clamp(13px, 2.4vh, 27px);
+    padding: 0;
+    position: relative;
+  }
+  & .slot-index-track::before {
+    position: absolute;
+    content: '';
+    inset: 6% auto 6% -16px;
+    width: 1px;
+    background: linear-gradient(transparent, #fff7e66b 18% 83%, transparent);
+  }
+  & .slot-index-key {
+    display: grid;
+    position: relative;
+    min-width: 0;
+    margin-inline-end: calc(-1 * var(--slot-index-offset));
+    padding: 0 var(--slot-index-offset) 0 0;
+    border: 0;
+    background: none;
+    color: var(--slot-chalk);
+    text-align: start;
+    font: 650 20px/1.25 var(--font-ui);
+    cursor: pointer;
+  }
+  & .slot-index-face {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: clamp(42px, 4.5vw, 66px) minmax(2.25em, max-content) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(8px, 1.1vw, 18px);
+    min-height: clamp(58px, 9.6vh, 94px);
+    min-width: 0;
+    padding: 5px clamp(9px, 1.3vw, 18px);
+    border: 1px solid #c5ae9566;
+    border-block-start-color: #eee0c3a6;
+    border-radius: 23px 23px 3px 3px;
+    background:
+      linear-gradient(100deg, #171925ee, #28293ec7),
+      var(--slot-grain) center / 225px;
+    box-shadow: inset 0 1px #fff7e64f, inset 0 -1px #171827a3;
+    pointer-events: none;
+    translate: var(--slot-index-shift, 0px) 0;
+  }
+  & .slot-index-face::before,
+  & .slot-index-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+  }
+  & .slot-index-face::after {
+    background: #fff0ce;
+  }
+  & .slot-window-glass {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 0;
+    background: none;
+  }
+  & .slot-weather-index { width: 94%; height: auto; aspect-ratio: 1; object-fit: contain; }
+  & .slot-index-key[aria-pressed='true'] .slot-weather-index { filter: drop-shadow(0 1px 1px #2931433b); }
+  & .slot-index-number {
+    font: 700 1.43em/.96 var(--slot-number-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.055em;
+  }
+  & .slot-index-status {
+    justify-self: end;
+    padding-inline-end: clamp(6px, 1.8vw, 20px);
+    color: #f4e8d4;
+    font: 610 .94em/1.2 var(--slot-display-font);
+    letter-spacing: .115em;
+    white-space: nowrap;
+  }
+  & .slot-index-play-time {
+    display: block;
+    margin-block-start: 3px;
+    font-size: .72em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+  }
+  & .slot-index-key[aria-pressed='true'] {
+    --slot-index-shift: var(--slot-index-offset);
+  }
+  & .slot-index-face::before {
+    background:
+      linear-gradient(100deg, #fff7e6aa, #f7ead580),
+      var(--slot-grain) center / 160px, var(--slot-paper);
+    background-blend-mode: normal, multiply, normal;
+  }
+  & .slot-index-key[aria-pressed='true'] .slot-index-face { border-color: #e0be92; }
+  & .slot-index-key[aria-pressed='true'] .slot-index-face::before { opacity: 1; }
+  & .slot-index-key:is(:hover, :focus-visible) .slot-index-face::after { opacity: .13; }
+  & .slot-index-key:active .slot-index-face::after { opacity: .25; }
+  & .slot-index-key[aria-pressed='true'] .slot-index-number { color: #753139; }
+  & .slot-index-key[aria-pressed='true'] .slot-index-status { color: var(--slot-ink); }
+
+  & .slot-deck {
+    grid-area: folio;
+    align-self: center;
+    display: block;
+    width: min(100%, 920px);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    position: relative;
+    isolation: isolate;
+  }
+  & .slot-deck::before,
+  & .slot-deck::after { content: none; }
+  & .slot-folio {
+    position: relative;
+    isolation: isolate;
+  }
+  & .slot-folio[hidden] { display: none; }
+  & .slot-folio::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 12px -13px -11px 16px;
+    background:
+      linear-gradient(122deg, #20344cba, #3c5577a8 72%, #26395380),
+      var(--slot-planet-art) 66% 34% / 132% auto no-repeat,
+      #283b56;
+    clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 93%, 96% 100%, 0 100%);
+    pointer-events: none;
+  }
+  /* 原星球的环边从纸页右下露出，和纸面共用切档容器。 */
+  & .slot-folio::after {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: auto -12% -16% auto;
+    width: 42%;
+    aspect-ratio: 656 / 510;
+    background: var(--slot-planet-art) center / 100% 100% no-repeat;
+    mask-image: radial-gradient(ellipse 37% 22% at 66% 72%, #000 20%, transparent 100%);
+    rotate: 11deg;
+    opacity: .38;
+    pointer-events: none;
+  }
+  & .slot-card {
+    --folio-color: #a57c4e;
+    --folio-paper: var(--planar-cream-paper);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    gap: clamp(18px, 3.2vh, 38px);
+    width: 100%;
+    max-width: none;
+    min-height: clamp(445px, 67vh, 620px);
+    height: auto;
+    margin: 0;
+    padding: clamp(34px, 4.2vw, 68px) clamp(34px, 4.6vw, 72px);
+    border: 0;
+    border-inline-start: 7px solid var(--folio-color);
+    border-radius: 0;
+    border-image: none;
+    color: var(--slot-ink);
+    text-align: start;
+    background:
+      radial-gradient(ellipse at 24% 33%, #fffdfbb8, transparent 76%),
+      linear-gradient(113deg, #e8dfd617, transparent 15% 76%, #cfc0b226),
+      var(--planar-cream-grain) 27% 31% / 285px, var(--folio-paper);
+    background-blend-mode: normal, normal, soft-light, normal;
+    box-shadow: inset 0 0 0 1px #fffdf7be;
+    clip-path: var(--slot-paper-shape);
+    overflow: visible;
+  }
+  & .slot-card[hidden] { display: none; }
+  & .slot-weather-contact {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+  }
+  & .slot-weather-contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: var(--slot-paper-shape);
+    background:
+      radial-gradient(ellipse 29% 25% at 99% 0%, #577b9e48, transparent 97%),
+      linear-gradient(110deg, transparent 68%, #91adbf27 76%, transparent 79% 83%, #7d9bb626 90%, transparent 98%);
+  }
+  & .slot-weather-contact[data-panel-weather='thunder']::before {
+    background:
+      radial-gradient(ellipse 33% 32% at 100% 0%, #8198c577, transparent 98%),
+      linear-gradient(116deg, transparent 70%, #91a3c241 79%, transparent 83% 86%, #627ca339 93%, transparent);
+  }
+  & .slot-weather-contact:not([data-panel-weather='snow'])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: var(--slot-paper-shape);
+    background:
+      radial-gradient(ellipse 4px 7px at 94% 10%, #fbfeff 0 19%, #82a8c089 48%, transparent 77%),
+      radial-gradient(ellipse 3px 5px at 97% 17%, #fbfeff 0 21%, #6f96b379 52%, transparent 84%),
+      radial-gradient(ellipse 3px 6px at 91% 6%, #fbfeff 0 20%, #8eb1c482 53%, transparent 85%);
+  }
+  & .slot-weather-contact[data-panel-weather='snow']::before {
+    background:
+      radial-gradient(ellipse 33% 10% at 96% 0%, #c0d6e66e, transparent 98%),
+      radial-gradient(ellipse 8% 32% at 100% 9%, #d2e8f284, transparent 98%);
+  }
+  & .slot-weather-contact[data-panel-weather='snow']::after {
+    content: '';
+    position: absolute;
+    inset: -6px 7% auto 56%;
+    height: 15px;
+    background:
+      radial-gradient(ellipse 13% 46% at 16% 55%, #fcffff 0 40%, transparent 90%),
+      radial-gradient(ellipse 25% 55% at 47% 55%, #f7fcff 0 55%, transparent 98%),
+      radial-gradient(ellipse 20% 62% at 78% 69%, #f7fcff 0 46%, transparent 98%);
+    filter: drop-shadow(0 2px 0 #9ab6cc61);
+  }
+
+  /* 落点与溅水／积雪共用一条时间轴，落点贴住同一段页缘。 */
+  & .slot-weather-hit {
+    --hit-edge: 0px;
+
+    position: absolute;
+    display: none;
+    inset: var(--hit-edge) auto auto var(--hit-x);
+    width: 1px;
+    height: 1px;
+  }
+  & .slot-weather-hit:nth-child(even) { --hit-edge: 5px; }
+  & .slot-weather-hit::before,
+  & .slot-weather-hit::after {
+    content: '';
+    position: absolute;
+  }
+  & .slot-weather-hit::before {
+    inset: auto auto 0 -1px;
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(transparent, #c1e7ff);
+    rotate: 18deg;
+    transform-origin: bottom;
+  }
+  & .slot-weather-hit::after {
+    inset: -8px auto auto -14px;
+    width: 28px;
+    height: 14px;
+    background:
+      radial-gradient(circle at 21% 49%, #e8f9ff 0 1.3px, transparent 2.5px),
+      radial-gradient(circle at 50% 13%, #f8fdff 0 1.4px, transparent 2.5px),
+      radial-gradient(circle at 79% 54%, #c6e4f7 0 1.2px, transparent 2.5px),
+      radial-gradient(ellipse at center, transparent 31%, #7fabc2a8 34% 45%, transparent 49%) bottom / 100% 6px no-repeat;
+  }
+  & .slot-weather-hit b {
+    position: absolute;
+    inset: 7px auto auto -2px;
+    width: 6px;
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 46% 76%, #f6fcff, #81aec37a 59%, transparent 76%);
+    border-inline-end: 1px solid #6c96b784;
+  }
+  & [data-panel-weather='snow'] .slot-weather-hit::before {
+    inset: auto auto 0 -6px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #fff, #d5eeffa8 46%, transparent 70%);
+    rotate: none;
+  }
+  & [data-panel-weather='snow'] .slot-weather-hit::after {
+    inset: -4px auto auto -8px;
+    width: 16px;
+    height: 7px;
+    background: radial-gradient(ellipse at 50% 56%, #f7fdff 39%, #cbdeedaf 64%, transparent 73%);
+  }
+  & .slot-card::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 15px 22px 16px 16px;
+    height: auto;
+    background:
+      linear-gradient(#73665c53, #73665c53) left top / 17px 1px no-repeat,
+      linear-gradient(#73665c53, #73665c53) left top / 1px 17px no-repeat,
+      linear-gradient(#73665c53, #73665c53) right bottom / 17px 1px no-repeat,
+      linear-gradient(#73665c53, #73665c53) right bottom / 1px 17px no-repeat,
+      repeating-linear-gradient(0deg, #5b505938 0 1px, transparent 1px 5px) right bottom / 13% 10% no-repeat,
+      repeating-linear-gradient(0deg, #5b505926 0 1px, transparent 1px 7px) right 7% bottom / 14% 6% no-repeat;
+    pointer-events: none;
+  }
+  & .slot-card::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 31%;
+    background:
+      repeating-radial-gradient(ellipse at 100% 100%, transparent 0 22%, #65595443 22.3% 22.6%, transparent 23% 31%)
+        right bottom / 64% 100% no-repeat,
+      linear-gradient(128deg, transparent 63%, color-mix(in srgb, var(--folio-color), transparent 72%) 63% 67%, transparent 67% 72%,
+        color-mix(in srgb, var(--folio-color), transparent 83%) 72%);
+    pointer-events: none;
+  }
+  & :is(.slot-art-2, [data-slot='2'].slot-index-key, [data-sky-slot='2']) {
+    --folio-color: #6978a1;
+    --sky-deep: #434865;
+    --sky-light: #a3a5c5;
+    --sky-arc: #dba883;
+    --sky-glide: -16% 3%;
+    --sky-point: 39%;
+    --sky-horizon: 104% 124%;
+    --loft-height: 25%;
+    --sky-plane: polygon(43% 0, 100% 0, 100% 68%, 76% 86%, 5% 65%, 25% 35%);
+  }
+  & :is(.slot-art-3, [data-slot='3'].slot-index-key, [data-sky-slot='3']) {
+    --folio-color: #4d7c89;
+    --sky-deep: #2f4759;
+    --sky-light: #7e9ba7;
+    --sky-arc: #8cc5bf;
+    --sky-glide: 8% -18%;
+    --sky-point: 43%;
+    --sky-horizon: 100% 69%;
+    --loft-height: 34%;
+    --sky-plane: polygon(49% 0, 100% 20%, 100% 100%, 12% 100%, 39% 56%, 23% 47%);
+  }
+  & :is(.slot-art-4, [data-slot='4'].slot-index-key, [data-sky-slot='4']) {
+    --folio-color: #87536b;
+    --sky-deep: #322746;
+    --sky-light: #765d81;
+    --sky-arc: #f0c690;
+    --sky-glide: -13% 14%;
+    --sky-point: 39%;
+    --sky-horizon: 104% 101%;
+    --loft-height: 40%;
+    --sky-plane: polygon(46% 0, 100% 0, 100% 80%, 58% 100%, 61% 47%, 20% 68%);
+  }
+  & :is(.slot-art-5, [data-slot='5'].slot-index-key, [data-sky-slot='5']) {
+    --folio-color: #627f9c;
+    --sky-deep: #394c70;
+    --sky-light: #99afca;
+    --sky-arc: #b0d8df;
+    --sky-glide: 3% 17%;
+    --sky-point: 43%;
+    --sky-horizon: 57% 132%;
+    --loft-height: 18%;
+    --sky-plane: polygon(31% 3%, 68% 0, 100% 25%, 100% 73%, 65% 100%, 24% 89%, 4% 43%);
+  }
+  & .slot-sky {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 70% 42%, transparent 31%, #16152561 87%),
+      linear-gradient(90deg, #171928ed 0%, #252635a8 34%, transparent 68%),
+      radial-gradient(ellipse at 77% 37%, #fff1cd36, transparent 34%),
+      var(--slot-grain) center / 355px,
+      radial-gradient(ellipse at var(--sky-horizon, 90% 88%), var(--sky-light, #baa394) 0 48%, transparent 48.3%),
+      linear-gradient(147deg, var(--sky-deep, #354263) 0 56%, var(--sky-arc, #de9d60) 56% 56.4%, var(--sky-deep, #354263) 56.4%);
+    background-blend-mode: normal, normal, normal, soft-light, normal, normal;
+    pointer-events: none;
+    opacity: 0;
+  }
+  & .slot-sky[hidden] { display: none; }
+  & .slot-sky:not([hidden]) { opacity: 1; z-index: -1; }
+  & .slot-sky::before {
+    content: '';
+    position: absolute;
+    inset: -12% -10% -3% 40%;
+    background:
+      radial-gradient(ellipse at 53% 53%, transparent 0 39%, var(--sky-arc, #de9d60) 39.2% 39.7%, transparent 40% 44%, #fff7e672 44.2% 44.4%, transparent 45%);
+    transform: rotate(-24deg);
+    opacity: .77;
+  }
+  & .slot-sky::after {
+    content: '';
+    position: absolute;
+    inset: 6% 0 0 54%;
+    z-index: -1;
+    background:
+      repeating-linear-gradient(123deg, #fff7e625 0 1px, transparent 1px 8px) 82% 14% / 32% 37% no-repeat,
+      linear-gradient(144deg, transparent 0 28%, #d8c4b338 28% 52%, transparent 52% 66%, #11162b33 66%);
+    clip-path: var(--sky-plane, polygon(29% 0, 100% 6%, 100% 100%, 0 70%, 16% 46%));
+  }
+  & :is([data-sky-slot='3'], [data-sky-slot='4'])::before {
+    inset: 0 0 0 30%;
+    background:
+      linear-gradient(127deg, transparent 0 43%, #fff7e638 43% 43.3%, transparent 43.3%),
+      linear-gradient(127deg, transparent 0 58%, var(--sky-arc) 58% 58.2%, transparent 58.2%);
+    transform: none;
+  }
+  & [data-sky-slot='5']::before {
+    inset: 2% 3% 7% 45%;
+    background:
+      radial-gradient(ellipse at 55% 50%, transparent 0 35%, #fff7e64f 35% 36%, transparent 36%),
+      repeating-linear-gradient(122deg, transparent 0 80px, #d6ffff38 81px 82px, transparent 83px 160px);
+    clip-path: polygon(36% 0, 77% 4%, 100% 43%, 76% 94%, 30% 100%, 0 53%);
+  }
+  & .slot-cloud {
+    position: absolute;
+    pointer-events: none;
+  }
+  & .slot-cloud-far {
+    z-index: 0;
+    inset: 46% -10% -2% 33%;
+    opacity: .27;
+    background: url('../assets/ui/settings/paper-cloud-small.png') 100% 70% / min(79%, 820px) auto no-repeat;
+  }
+  & .slot-cloud-loft {
+    inset: 9% -7% auto 10%;
+    height: var(--loft-height, 24%);
+    opacity: .35;
+    background:
+      url('../assets/ui/settings/paper-cloud-small.png') 8% 75% / min(32%, 480px) auto no-repeat,
+      url('../assets/ui/settings/paper-cloud-large.png') 98% 4% / min(40%, 620px) auto no-repeat;
+  }
+  & .slot-cloud-near {
+    z-index: 2;
+    inset: auto -11% -14% -12%;
+    height: 52%;
+    opacity: .48;
+    background:
+      url('../assets/ui/settings/paper-cloud-large.png') 0 94% / min(71%, 1440px) auto no-repeat,
+      url('../assets/ui/settings/paper-cloud-small.png') 100% 100% / min(60%, 1020px) auto no-repeat;
+  }
+  & .slot-bird-flock {
+    position: absolute;
+    z-index: 2;
+    inset: 27% auto auto 66%;
+    width: clamp(65px, 10vw, 140px);
+    height: 52px;
+    color: #342a3b;
+    opacity: .79;
+  }
+  & .slot-bird-flock i {
+    position: absolute;
+    display: block;
+    width: 27%;
+    height: 22px;
+    inset: 17% auto auto 0;
+    background: currentColor;
+    clip-path: polygon(0 14%, 27% 22%, 47% 53%, 64% 29%, 100% 10%, 83% 43%, 59% 69%, 48% 89%, 35% 58%);
+  }
+  & .slot-bird-flock i:nth-child(2) { inset: 49% auto auto 33%; width: 22%; height: 16px; }
+  & .slot-bird-flock i:nth-child(3) { inset: 0 auto auto 68%; width: 20%; height: 13px; }
+  & .slot-weather-hero {
+    position: absolute;
+    z-index: 1;
+    inset: var(--sky-point, 44%) 7% auto auto;
+    width: clamp(175px, 28vw, 440px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  & .slot-sky-effect {
+    position: absolute;
+    z-index: 3;
+    inset: -14%;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 5%, #0004 39%, #000 67%);
+  }
+  & .slot-precipitation,
+  & .slot-precipitation::before {
+    position: absolute;
+    inset: -194px;
+  }
+  & .slot-precipitation { inset: 0; }
+  & .slot-precipitation::before { content: ''; }
+  & .slot-weather-particle {
+    --weather-fall: calc(var(--title-window-height, 100vh) * 1.2);
+
+    display: none;
+    position: absolute;
+    inset: var(--weather-y) auto auto min(98%, var(--weather-x));
+    opacity: calc(.47 + var(--weather-depth) * .41);
+  }
+  & .slot-sky:not([hidden]) .slot-weather-particle { display: block; }
+  & :is([data-sky-slot='3'], [data-sky-slot='4'], [data-sky-slot='5']) .slot-sky-effect { inset: 0; }
+  & [data-sky-slot='1'] .slot-sky-effect {
+    background: conic-gradient(from 215deg at 78% 40%, transparent 0 9%, #ffce8a44 9% 16%, transparent 16% 33%, #ffe0ae32 33% 47%, transparent 47% 100%);
+  }
+  & [data-sky-slot='2'] .slot-sky-effect {
+    background:
+      radial-gradient(ellipse 31% 5% at 66% 36%, #e3d2dc44 0 90%, transparent 92%),
+      radial-gradient(ellipse 27% 6% at 95% 58%, #e3d2dc2f 0 90%, transparent 92%);
+  }
+  & :is([data-sky-slot='3'], [data-sky-slot='4']) .slot-precipitation::before {
+    background: url('../assets/ui/slot-picker-weather/fx/rain.webp') 17px 35px / 84px 144px;
+    opacity: .31;
+  }
+  & :is([data-sky-slot='3'], [data-sky-slot='4']) .slot-weather-particle {
+    --rain-drift: calc(var(--weather-fall) * -.28);
+
+    width: calc(1.3px + var(--weather-depth) * 1.6px);
+    height: calc(27px + var(--weather-depth) * 61px);
+    rotate: 16deg;
+    background: linear-gradient(transparent 4%, #75a7ccd1 43%, #c3e6ff 75%, #eef8ff 91%, transparent);
+  }
+  & [data-sky-slot='4'] .slot-weather-particle {
+    --rain-drift: calc(var(--weather-fall) * -.47);
+
+    height: calc(36px + var(--weather-depth) * 68px);
+    rotate: 25deg;
+  }
+  & [data-sky-slot='4'] .slot-sky-effect::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 84% 32%, #d9daff57, transparent 44%);
+    opacity: 0;
+  }
+  & [data-sky-slot='4'] .slot-sky-effect::after {
+    content: '';
+    position: absolute;
+    inset: 3% 4% 30% 71%;
+    background: #dce7ff;
+    clip-path: polygon(80% 0, 57% 22%, 62% 33%, 45% 48%, 53% 51%, 20% 100%, 45% 55%,
+      34% 47%, 57% 33%, 52% 23%, 57% 15%, 34% 27%, 30% 49%, 14% 69%, 26% 47%, 29% 25%, 65% 10%);
+    opacity: .16;
+  }
+  & [data-sky-slot='5'] .slot-precipitation::before {
+    background: url('../assets/ui/slot-picker-weather/fx/snow.webp') 41px 13px / 144px 144px;
+    opacity: .34;
+  }
+  & [data-sky-slot='5'] .slot-weather-particle {
+    --snow-drift: calc(25px + var(--weather-depth) * 115px);
+
+    width: calc(4px + var(--weather-depth) * 7px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 44% 39%, #fff 0 12%, #ebf6fed6 38%, #dceeff00 73%);
+  }
+  & [data-sky-slot='5'] .slot-weather-particle:nth-child(2n) {
+    --snow-drift: calc(-24px - var(--weather-depth) * 95px);
+  }
+  & [data-sky-slot='5'] .slot-weather-particle:nth-child(3n) {
+    width: calc(10px + var(--weather-depth) * 7px);
+    background: #edf8ff;
+    clip-path: polygon(44% 0, 56% 0, 56% 39%, 90% 19%, 96% 29%, 62% 50%, 96% 71%, 90% 81%,
+      56% 61%, 56% 100%, 44% 100%, 44% 61%, 10% 81%, 4% 71%, 38% 50%, 4% 29%, 10% 19%, 44% 39%);
+  }
+
+  & .slot-file-index,
+  & .slot-file-detail,
+  & .slot-file-actions {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    width: min(100%, 720px);
+  }
+  & .slot-file-index {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #625e5788;
+  }
+  & .slot-file-index::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    flex: none;
+    margin-bottom: .72em;
+    background: var(--slot-red);
+    transform: rotate(45deg);
+  }
+  & .slot-card .slot-card-name {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .6em;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--slot-ink);
+    font: 820 clamp(25px, 2.8vw, 43px)/1.12 var(--slot-display-font);
+    letter-spacing: .16em;
+    text-indent: 0;
+    text-shadow: none;
+  }
+  & .slot-card-name > span {
+    color: #713f47;
+    font: 700 clamp(52px, 5.4vw, 88px)/.83 var(--slot-number-font);
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .slot-card .slot-card-status {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #753139;
+    font: 735 clamp(21px, 2.2vw, 31px)/1.32 var(--slot-display-font);
+    letter-spacing: .07em;
+    text-shadow: none;
+    white-space: normal;
+  }
+  & .slot-card .slot-card-status::before { display: none; }
+  & .slot-card .slot-card-desc {
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
+    color: var(--slot-ink);
+    font: 500 clamp(20px, 1.5vw, 25px)/1.45 var(--font-ui);
+  }
+  & .slot-card-desc :is(.si-line em, .si-sub, .slot-empty, .si-saved) { color: #55545a; }
+  & .slot-card-desc .slot-empty { font-size: inherit; }
+  & .slot-card-desc .si-line {
+    padding-block: 3px;
+    line-height: 1.48;
+  }
+  & .slot-card-desc .si-line b { color: var(--slot-ink); font-variant-numeric: tabular-nums; }
+  & .slot-card-desc .si-progress {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 17px;
+    margin: 12px 0 0;
+    padding: 8px 0 7px;
+    border: 0;
+    border-bottom: 1px solid #625e573d;
+    background: none;
+  }
+  & .slot-card-desc .si-progress > span { color: #615652; font-size: .91em; letter-spacing: .1em; }
+  & .slot-card-desc .si-progress > b { font-weight: 730; font-size: 1.16em; }
+
+  & .slot-file-actions {
+    display: grid;
+    align-items: start;
+    padding-top: 2px;
+  }
+  & .slot-file-actions > :is(.slot-card-cta, .slot-archive) { grid-area: 1 / 1; }
+  & .slot-file-actions > .slot-card-cta { position: relative; z-index: 1; }
+  & .slot-file-actions:has(> .slot-archive) > .slot-card-cta { max-width: 51%; }
+  & .slot-file-actions:has(> .slot-card-cta) .slot-archive > summary {
+    width: fit-content;
+    min-block-size: 56px;
+    margin-inline-start: min(55%, 287px);
+    align-content: center;
+  }
+  & .slot-card .slot-card-cta,
+  & .slot-card.filled:hover .slot-card-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(100%, 265px);
+    min-height: 56px;
+    margin: 0;
+    padding: 8px 21px;
+    border: 1px solid #454757;
+    border-radius: 0;
+    background:
+      linear-gradient(125deg, #272836ee, #33293eec),
+      var(--slot-grain) center / 185px;
+    color: var(--slot-chalk);
+    box-shadow: none;
+    font: 740 24px/1.25 var(--slot-display-font);
+    letter-spacing: .095em;
+  }
+  & .slot-card .slot-card-cta::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border: solid #e4c6a0;
+    border-width: 1px 1px 0 0;
+    rotate: 45deg;
+  }
+  & .slot-card .slot-card-cta:is(:hover, :focus-visible) { background: #454757; }
+  & .slot-card .slot-card-cta:active { background: #222337; box-shadow: inset 0 2px 6px #12132280; }
+  & .slot-card .slot-card-ops { display: flex; flex-wrap: wrap; width: auto; margin: 0; gap: 8px; opacity: 1; }
+  & .slot-card .slot-archive { width: auto; max-width: 100%; margin: 0; }
+  & .slot-card :is(.slot-archive, .slot-more) > summary {
+    padding: 5px 0;
+    color: var(--slot-ink);
+    font: 625 18px/1.4 var(--slot-display-font);
+    letter-spacing: .06em;
+    text-align: start;
+    cursor: pointer;
+  }
+  & .slot-card :is(.slot-archive, .slot-more) > summary:is(:hover, :focus-visible) {
+    color: #753139;
+    background-color: #a57c4e12;
+  }
+  & .slot-card :is(.slot-archive, .slot-more) > summary:active { background-color: #a57c4e2b; }
+  & .slot-card .slot-more { margin-top: 8px; }
+  & .slot-card :is(.slot-archive-actions, .slot-archive .slot-card-ops) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0 0;
+  }
+  & .slot-card :is(.slot-card-ops, .slot-archive-actions) .mini-btn {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    min-height: 34px;
+    padding: 5px 11px;
+    border: 1px solid #625e576b;
+    border-radius: 0;
+    background: #fff7e6b3;
+    color: var(--slot-ink);
+    clip-path: none;
+    box-shadow: none;
+    font: 600 17px/1.25 var(--font-ui);
+    white-space: normal;
+  }
+  & .slot-card .mini-btn.danger { color: #753139; }
+  & .slot-card .mini-btn:is(:hover, :focus-visible) { background: var(--slot-chalk); }
+  & .slot-card .mini-btn:active { box-shadow: inset 0 2px 5px #4b352c30; }
+  & .slot-card .mini-btn.arm,
+  & .slot-card .mini-btn.danger.arm { background: #713338; color: var(--slot-chalk); }
+  & :is(.slot-card-cta, .mini-btn, summary):focus-visible {
+    outline: 2px solid #753139;
+    outline-offset: 2px;
+  }
+  & .slot-index-key:focus-visible .slot-index-face {
+    outline: 2px solid var(--slot-pink);
+    outline-offset: -3px;
+  }
+  & .slot-index-key:focus-visible { outline: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduce-motion) #overlay .card .pg.slot-page {
+    & .slot-index-face { transition: translate 230ms cubic-bezier(.22,1,.36,1), border-color 170ms ease-out; }
+    & .slot-index-face::before { transition: opacity 170ms ease-out; }
+    & .slot-index-face::after { transition: opacity 150ms ease-out; }
+    & .slot-index-key:active .slot-index-face::after { transition-duration: 65ms; }
+    & :is(.slot-index-number, .slot-index-status) { transition: color 170ms ease-out; }
+    & :is(.slot-archive, .slot-more) > summary { transition: background-color 150ms ease-out, color 150ms ease-out; }
+    & .slot-sky {
+      transition: opacity 260ms ease-out, display 260ms allow-discrete;
+    }
+    & .slot-sky[data-sky-cut] { transition: none; }
+    & .slot-sky:not([hidden]) {
+      @starting-style { opacity: 0; }
+    }
+    & .slot-cloud-loft { animation: slot-cloud-drift 24s -5s ease-in-out infinite alternate; }
+    & .slot-cloud-near { animation: slot-cloud-drift 17s -3s ease-in-out infinite alternate-reverse; }
+    & .slot-sky:not([hidden]) :is(.slot-cloud-loft, .slot-cloud-near),
+    & .slot-sky:not([hidden]) .slot-precipitation::before {
+      will-change: transform;
+    }
+    & .slot-weather-hero { animation: slot-weather-ink 400ms 55ms cubic-bezier(.22,.69,.24,1) both; }
+    & .slot-bird-flock { animation: slot-bird-flight 17s -4s linear infinite; }
+    & .slot-bird-flock i { animation: slot-bird-wing 1.35s ease-in-out infinite alternate; }
+    & .slot-bird-flock i:nth-child(2) { animation-delay: -.4s; }
+    & .slot-bird-flock i:nth-child(3) { animation-delay: -.7s; }
+    & :is([data-sky-slot='3'], [data-sky-slot='4']) .slot-precipitation::before {
+      animation: slot-sky-rain-far 1.05s linear infinite;
+    }
+    & .slot-sky:not([hidden]) .slot-weather-particle {
+      inset: -9% auto auto var(--weather-x);
+      animation: slot-rain-particle var(--weather-time) linear var(--weather-phase) infinite;
+    }
+    & [data-sky-slot='5']:not([hidden]) .slot-weather-particle {
+      animation-name: slot-snow-particle;
+    }
+    & :is([data-sky-slot='1'], [data-sky-slot='2']):not([hidden]) .slot-sky-effect {
+      animation: slot-sky-light-drift 16s ease-in-out infinite alternate;
+    }
+    & [data-sky-slot='4']:not([hidden]) .slot-sky-effect::before {
+      animation: slot-sky-lightning-bloom 1.08s 210ms both;
+    }
+    & [data-sky-slot='4']:not([hidden]) .slot-sky-effect::after {
+      animation: slot-sky-lightning 1.08s 210ms both;
+    }
+    & [data-sky-slot='5'] .slot-precipitation::before { animation: slot-sky-snow-far 13s linear infinite; }
+    &[data-slot-switched] .slot-folio:not([hidden]) {
+      transition: opacity 200ms ease-out, translate 310ms cubic-bezier(.22, 1, .36, 1);
+
+      @starting-style {
+        opacity: .13;
+        translate: 14px 7px;
+      }
+    }
+    &[data-slot-switched] .slot-folio:not([hidden])::after {
+      transition: opacity 260ms ease-out 65ms, translate 340ms cubic-bezier(.22, 1, .36, 1);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 8px;
+      }
+    }
+    & .slot-folio:not([hidden]) .slot-weather-hit {
+      display: block;
+    }
+    & .slot-weather-hit::before { animation: slot-panel-rain-hit var(--hit-time) linear var(--hit-delay) infinite; }
+    & .slot-weather-hit::after { animation: slot-panel-splash var(--hit-time) linear var(--hit-delay) infinite; }
+    & .slot-weather-hit b { animation: slot-panel-droplet var(--hit-time) linear var(--hit-delay) infinite; }
+    & [data-panel-weather='snow'] .slot-weather-hit::before { animation-name: slot-panel-snow-hit; }
+    & [data-panel-weather='snow'] .slot-weather-hit::after { animation-name: slot-panel-snow-rest; }
+    & .slot-folio:not([hidden]) [data-panel-weather='thunder']::before {
+      animation: slot-panel-lightning 1.08s 210ms both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #overlay .card .pg.slot-page .slot-index-key { transition: none; }
+}
+
+body.reduce-motion #overlay .card .pg.slot-page .slot-index-key { transition: none; }
+
+@keyframes slot-weather-ink {
+  from { opacity: 0; transform: scale(.94); translate: var(--sky-glide, 14% -7%); }
+  to { opacity: 1; transform: none; translate: 0 -50%; }
+}
+
+@keyframes slot-panel-rain-hit {
+  0% { opacity: 0; translate: 26px -84px; }
+  8% { opacity: .88; }
+  35% { opacity: 1; translate: 0 0; }
+  36%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes slot-panel-splash {
+  0%, 34%, 61%, 100% { opacity: 0; }
+  35% { opacity: .55; scale: .52; }
+  42% { opacity: .85; scale: 1; translate: 0 -3px; }
+  61% { scale: 1.22; translate: 0 0; }
+}
+
+@keyframes slot-panel-droplet {
+  0%, 39%, 100% { opacity: 0; translate: 0 0; }
+  51% { opacity: .76; translate: 0 4px; }
+  86% { opacity: .56; translate: 0 35px; }
+  98% { opacity: 0; translate: 0 43px; }
+}
+
+@keyframes slot-panel-snow-hit {
+  0% { opacity: 0; translate: 22px -93px; }
+  15% { opacity: .88; }
+  32% { translate: 8px -49px; }
+  56% { opacity: 1; translate: 0 0; }
+  58%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes slot-panel-snow-rest {
+  0%, 54%, 100% { opacity: 0; }
+  59%, 86% { opacity: .94; }
+}
+
+@keyframes slot-panel-lightning {
+  0%, 34%, 100% { filter: none; }
+  17% { filter: brightness(1.42); }
+  48% { filter: brightness(1.24); }
+}
+
+@keyframes slot-cloud-drift {
+  to { transform: translate3d(9%, -4%, 0); }
+}
+
+@keyframes slot-bird-flight {
+  from { opacity: 0; transform: translate3d(34vw, 15px, 0); }
+  14%, 80% { opacity: .79; }
+  to { opacity: 0; transform: translate3d(-75vw, -33px, 0); }
+}
+
+@keyframes slot-bird-wing {
+  from { transform: scaleY(.65) rotate(-5deg); }
+  to { transform: scaleY(1.1) rotate(3deg); }
+}
+
+@keyframes slot-rain-particle {
+  to { translate: var(--rain-drift) var(--weather-fall); }
+}
+
+@keyframes slot-snow-particle {
+  33% { translate: calc(var(--snow-drift) * .7) calc(var(--weather-fall) / 3); rotate: 24deg; }
+  67% { translate: calc(var(--snow-drift) * .32) calc(var(--weather-fall) * .67); rotate: -14deg; }
+  to { translate: var(--snow-drift) var(--weather-fall); rotate: 36deg; }
+}
+
+@keyframes slot-sky-light-drift {
+  from { opacity: .65; translate: -1% 0; }
+  to { opacity: 1; translate: 1% 1%; }
+}
+@keyframes slot-sky-rain-far {
+  to { transform: translate3d(-84px, 144px, 0); }
+}
+
+@keyframes slot-sky-lightning {
+  0%, 34% { opacity: .12; }
+  17% { opacity: .48; }
+  48% { opacity: .31; }
+  to { opacity: .16; }
+}
+
+@keyframes slot-sky-lightning-bloom {
+  0%, 34%, 100% { opacity: 0; }
+  17% { opacity: .43; }
+  48% { opacity: .21; }
+}
+@keyframes slot-sky-snow-far {
+  to { transform: translate3d(-144px, 144px, 0); }
+}
+
+@media (max-width: 670px) {
+  #overlay .card .pg.slot-page {
+    grid-template: 'title' auto 'error' auto 'index' auto 'folio' minmax(min-content, 1fr) / minmax(0, 1fr);
+    padding-inline: 5%;
+
+    & .slot-index-track {
+      --slot-index-offset: 0px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(4px, 2vw, 12px);
+      padding: 0;
+      margin-bottom: 12px;
+      border: 0;
+    }
+    & .slot-index-track::before { content: none; }
+    & .slot-index-key { font-size: 13px; text-align: center; }
+    & .slot-index-face {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 2px;
+      padding: 5px 1px;
+    }
+    & .slot-weather-index { max-width: 40px; }
+    & .slot-window-glass { max-width: 44px; }
+    & .slot-index-status { justify-self: center; padding-inline-end: 0; }
+    & .slot-weather-hero { display: none; }
+  }
+}
+
+@supports selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.reduce-motion) #overlay .card .pg.slot-page :is(.slot-archive, .slot-more) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 180ms ease-out, content-visibility 180ms allow-discrete;
+      }
+      &[open]::details-content { block-size: auto; }
+    }
+  }
+}
+

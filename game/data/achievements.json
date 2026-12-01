@@ -1,0 +1,281 @@
+{
+  "achievements": [
+    {
+      "id": "firstExtract",
+      "icon": "[[icon:exit]]",
+      "name": "初出茅庐",
+      "desc": "首次撤离成功",
+      "reward": {
+        "wood": 2
+      }
+    },
+    {
+      "id": "extract3",
+      "icon": "[[icon:bag]]",
+      "name": "老练搜刮者",
+      "desc": "累计撤离成功 3 次",
+      "reward": {
+        "rations": 2
+      }
+    },
+    {
+      "id": "kill10",
+      "icon": "[[icon:swords]]",
+      "name": "猎手",
+      "desc": "累计击败 10 个敌人",
+      "reward": {
+        "wood": 2
+      },
+      "back": "wolf"
+    },
+    {
+      "id": "firstBoss",
+      "icon": "[[icon:skull]]",
+      "name": "破壁者",
+      "desc": "首次击败污染核心的变异首脑",
+      "reward": {
+        "wood": 3
+      },
+      "back": "boss"
+    },
+    {
+      "id": "allBoss",
+      "icon": "[[icon:crystal]]",
+      "name": "净化征服者",
+      "desc": "击败全部 3 只变异首脑",
+      "reward": {
+        "rations": 3
+      },
+      "back": "altar"
+    },
+    {
+      "id": "rich30",
+      "icon": "[[icon:coin]]",
+      "name": "小有积蓄",
+      "desc": "单局撤离时携带 ≥ 30 币",
+      "reward": {
+        "rations": 2
+      },
+      "back": "coin"
+    },
+    {
+      "id": "stash20",
+      "icon": "[[icon:archive]]",
+      "name": "仓廪充实",
+      "desc": "累计运回 20 张卡牌入库",
+      "reward": {
+        "rations": 2
+      },
+      "back": "vault"
+    },
+    {
+      "id": "bagMax",
+      "icon": "[[icon:bag]]",
+      "name": "能工巧匠",
+      "desc": "背包扩建至满级（30 格）",
+      "reward": {
+        "rations": 3
+      }
+    },
+    {
+      "id": "safeMax",
+      "icon": "[[icon:paw]]",
+      "name": "最忠实的伙伴",
+      "desc": "伙伴安全格扩至 6 格",
+      "reward": {
+        "wood": 3
+      },
+      "back": "pet"
+    },
+    {
+      "id": "class3",
+      "icon": "[[icon:medal]]",
+      "name": "崭露头角",
+      "desc": "任意职业熟练度达到 3 级",
+      "reward": {
+        "wood": 2
+      }
+    },
+    {
+      "id": "collectGold",
+      "icon": "[[icon:coin]]",
+      "name": "珍品收藏家",
+      "desc": "收藏桌游珍宝「金币」",
+      "reward": {
+        "wood": 2
+      }
+    },
+    {
+      "id": "collectLegend",
+      "icon": "[[icon:medal]]",
+      "name": "传说典藏",
+      "desc": "收藏任意一张传说卡牌",
+      "reward": {
+        "rations": 2
+      }
+    },
+    {
+      "id": "collect5",
+      "icon": "[[icon:home]]",
+      "name": "博物学家",
+      "desc": "收藏 5 张不同的卡牌",
+      "reward": {
+        "rations": 3
+      }
+    },
+    {
+      "id": "petHatch1",
+      "icon": "[[icon:paw]]",
+      "name": "驯养新手",
+      "desc": "首次孵化出伙伴",
+      "reward": {
+        "rations": 2
+      }
+    },
+    {
+      "id": "petHatch3",
+      "icon": "[[icon:crystal]]",
+      "name": "孵蛋专家",
+      "desc": "累计孵化 3 位伙伴",
+      "reward": {
+        "wood": 2
+      }
+    },
+    {
+      "id": "petMax",
+      "icon": "[[icon:medal]]",
+      "name": "心有灵犀",
+      "desc": "任意伙伴升至 5 级",
+      "reward": {
+        "wood": 3
+      }
+    },
+    {
+      "id": "petAll",
+      "icon": "[[icon:home]]",
+      "name": "宠物满堂",
+      "desc": "集齐全部 6 位伙伴",
+      "reward": {
+        "rations": 4
+      }
+    },
+    {
+      "id": "unlimitedEnergy",
+      "icon": "[[icon:bolt]]",
+      "name": "无限能源",
+      "desc": "在一回合内打出 10 张及以上的招式（0 费连招流可达成）",
+      "reward": {
+        "rations": 2
+      }
+    },
+    {
+      "id": "weaponMaster",
+      "icon": "[[icon:swords]]",
+      "name": "武器大师",
+      "desc": "在一场战斗中穿戴 5 件装备及以上",
+      "reward": {
+        "wood": 2
+      }
+    },
+    {
+      "id": "runeFan",
+      "icon": "[[icon:gem]]",
+      "name": "符文爱好者",
+      "desc": "仓库拥有 5 块不同属性的符文",
+      "reward": {
+        "keys": 2
+      }
+    },
+    {
+      "id": "savior",
+      "icon": "[[icon:exit]]",
+      "name": "拯救者",
+      "desc": "击败 2 位研究所所主",
+      "reward": {
+        "rations": 4
+      }
+    },
+    {
+      "id": "beautifulVase",
+      "icon": "[[icon:sparkles]]",
+      "name": "好美的花瓶！",
+      "desc": "仓库拥有 1 块双属性的彩虹符文",
+      "reward": {
+        "keys": 3
+      }
+    },
+    {
+      "id": "excuseMe",
+      "icon": "[[icon:runner]]",
+      "name": "借过",
+      "desc": "一回合内击杀完全形态·元素领主的复活体",
+      "reward": {
+        "wood": 3
+      }
+    },
+    {
+      "id": "labScore1",
+      "icon": "[[icon:gem]]",
+      "name": "实验数据·铜",
+      "desc": "研究所累计结算分数达 500",
+      "reward": {
+        "keys": 3
+      }
+    },
+    {
+      "id": "labScore2",
+      "icon": "[[icon:gem]]",
+      "name": "实验数据·银",
+      "desc": "研究所累计结算分数达 1500",
+      "reward": {
+        "card": "tt3-thunderblast"
+      }
+    },
+    {
+      "id": "labScore3",
+      "icon": "[[icon:crystal]]",
+      "name": "实验数据·金",
+      "desc": "研究所累计结算分数达 4000",
+      "reward": {
+        "card": "tt3-immortal-blade"
+      }
+    }
+  ],
+  "collectionMilestones": [
+    {
+      "id": "m5",
+      "need": 5,
+      "reward": {
+        "wood": 3
+      }
+    },
+    {
+      "id": "m15",
+      "need": 15,
+      "reward": {
+        "rations": 5
+      }
+    },
+    {
+      "id": "m30",
+      "need": 30,
+      "reward": {
+        "keys": 10
+      }
+    },
+    {
+      "id": "m45",
+      "need": 45,
+      "reward": {
+        "legend": 2
+      }
+    },
+    {
+      "id": "mAll",
+      "need": "all",
+      "reward": {
+        "egg": 1
+      }
+    }
+  ]
+}

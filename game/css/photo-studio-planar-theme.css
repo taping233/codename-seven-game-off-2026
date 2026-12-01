@@ -1,0 +1,517 @@
+/* 照相馆：照片校样、抽片背签与贯穿两区的曝光斜面。 */
+body.cardlib-open {
+  --studio-night: #2b2a24;
+  --studio-ink: #38362b;
+  --studio-olive: #747663;
+  --studio-ivory: #eee6d7;
+  --studio-paper-edge: #d7c8ad;
+  --studio-board: #baac92;
+  --studio-copper: #c6a181;
+  --studio-clay: #804d40;
+  --studio-vermilion: #995f4e;
+  --studio-focus: #d0bd9f;
+  --studio-control-fill: #3c3c32;
+  --studio-control-hover: #514e41;
+  --studio-light-fill: #dfd4c0;
+  --studio-rule: #776d5865;
+  --studio-grain: url('../assets/ui/photo-studio/paper-grain.webp');
+  --studio-cut: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  --studio-orbit: url('../assets/ui/settings/orbital-city.webp');
+  --studio-engraving: url('../assets/ui/photo-studio/orbit-engraving.webp');
+  --studio-paper: linear-gradient(122deg, #eee5d5f2, #e0d5c1ed),
+    url('../assets/ui/settings/orbital-city-paper.webp') center / 250px, var(--studio-ivory);
+}
+
+body.cardlib-open #overlay .studio-archive {
+  --studio-room-image: var(--studio-orbit);
+  --studio-selection-ink: var(--studio-focus);
+  --collection-ink: var(--studio-ivory);
+  --collection-muted: #dfd5c3;
+  --collection-accent: var(--studio-copper);
+  --collection-line: #c3b49861;
+  --collection-header-bg: var(--studio-night);
+  --collection-hover: #baa88929;
+  --su-ink: var(--studio-ivory);
+  --su-muted: #dfd5c3;
+  --sa-paper-ink: var(--studio-ink);
+  background: linear-gradient(106deg, #2b2a24f5, #35342ae3 56%, #5657479c 82%, #5b594680),
+    var(--studio-orbit) center / cover no-repeat, var(--studio-night) !important;
+  background-blend-mode: normal, luminosity, normal;
+}
+
+body.cardlib-open #overlay .studio-archive::before,
+body.cardlib-open #overlay .studio-archive .studio-room-scene > * {
+  display: none;
+}
+
+/* The exposed sweep is kept outside the photograph grid's reading area. */
+body.cardlib-open #overlay .studio-archive .studio-room-scene::before,
+body.cardlib-open #overlay .studio-archive .studio-room-scene::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+body.cardlib-open #overlay .studio-archive .studio-room-scene::before {
+  background: var(--studio-engraving) right 5% bottom 1% / 30% auto no-repeat,
+    radial-gradient(ellipse 50% 90% at 105% 114%,
+      var(--studio-paper-edge) 0 56%, var(--studio-vermilion) 56.3% 57.5%, var(--studio-olive) 58% 74%, transparent 74.3%);
+  background-blend-mode: luminosity, normal;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-room-scene::after {
+  background: var(--studio-grain) right bottom / 360px, var(--studio-vermilion);
+  background-blend-mode: multiply;
+  clip-path: polygon(100% 46%, 100% 54%, 86% 77%, 68% 100%, 65% 100%, 83% 74%);
+  opacity: .66;
+}
+
+body.cardlib-open #overlay .studio-archive > .collection-page-header {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  align-items: end;
+  background: linear-gradient(110deg, transparent 0 73%, var(--studio-control-hover) 73.1% 89%, var(--studio-clay) 89.1% 100%),
+    var(--studio-grain) center / 320px, var(--collection-header-bg);
+  background-blend-mode: normal, multiply, normal;
+  border-bottom-color: var(--collection-line);
+  box-shadow: none;
+  backdrop-filter: none;
+
+  & .collection-titlebar {
+    min-height: 84px;
+  }
+
+  & .collection-navigation {
+    padding-inline: 0 24px;
+  }
+
+  & .studio-category-tabs {
+    max-width: max-content;
+    margin-bottom: 6px;
+  }
+}
+
+body.cardlib-open #overlay .studio-archive .studio-filterbar {
+  padding-block-end: 12px;
+  border-bottom-color: #b4aa8b66;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-category-tabs .type-tab {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-category-tabs .type-tab.on {
+  color: var(--studio-ink) !important;
+  background: var(--studio-paper-edge) !important;
+  clip-path: var(--studio-cut);
+}
+
+body.cardlib-open #overlay .studio-archive .studio-category-tabs .type-tab:not(.on):hover {
+  color: var(--studio-focus) !important;
+}
+
+body.cardlib-open #overlay .studio-archive :is(.studio-search, .studio-select-shell, .studio-choice-menu) {
+  background: #38372ff5 !important;
+  border-color: #a99b806e !important;
+}
+
+body.cardlib-open #overlay .studio-archive :is(.studio-choice-option, .studio-choice-trigger),
+body.cardlib-open #overlay .studio-archive #cardSearch {
+  color: var(--studio-ivory) !important;
+}
+
+body.cardlib-open #overlay .studio-archive #cardSearch::placeholder {
+  color: #dfd5c3 !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-search:focus-within {
+  outline-color: var(--studio-focus);
+}
+
+body.cardlib-open #overlay .studio-archive .studio-active-filters button {
+  color: var(--studio-ink) !important;
+  background: var(--studio-light-fill) !important;
+  border-color: #aa9c81 !important;
+}
+
+body.cardlib-open #overlay .studio-archive #libGrid {
+  --studio-scroll-perf: transparent;
+  scrollbar-color: #b2a58caa transparent;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-photo-paper[data-photo-mount],
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .cz-photo-main .cz-photo-paper[data-photo-mount] {
+  background: var(--studio-paper) !important;
+  background-blend-mode: normal !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-photo-paper[data-photo-mount] {
+  --paper-shadow: 2px 3px #8c806b, 5px 7px #212018ba;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-photo-caption .type-badge {
+  color: #6b6454 !important;
+}
+
+body.cardlib-open #overlay .studio-archive .library-inspector,
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .cz-photo-info {
+  background: linear-gradient(131deg, transparent 0 85%, #827c6042 85%),
+    var(--studio-engraving) right bottom / 45% auto no-repeat,
+    var(--studio-paper) !important;
+  background-blend-mode: normal !important;
+  box-shadow: inset 0 3px var(--studio-vermilion), 5px 5px var(--studio-paper-edge), 10px 10px var(--studio-olive) !important;
+}
+
+body.cardlib-open #overlay .studio-archive :is(.pv-cost, .pv-desc .d-num) {
+  color: var(--studio-clay) !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-zoom {
+  color: #fff5e8 !important;
+  background: linear-gradient(126deg, var(--studio-clay) 0 87%, var(--studio-vermilion) 87%) !important;
+  border-radius: 0;
+  clip-path: var(--studio-cut);
+}
+
+body.cardlib-open #overlay .studio-archive .studio-zoom:hover {
+  background: var(--studio-vermilion) !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-zoom:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--studio-focus) !important;
+}
+
+body.cardlib-open #overlay .studio-archive .clib-empty-icon {
+  color: var(--studio-focus);
+  background: radial-gradient(circle, #80745c70, var(--studio-control-fill) 69%, transparent 71%);
+}
+
+/* 沿用备注的保存结果色。 */
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .cz-note-status[data-feedback-state]:not([data-feedback-state="neutral"]) {
+  padding: 3px 7px;
+  color: var(--planar-feedback-ink);
+  background: var(--planar-feedback-fill);
+  border-left: 3px solid var(--planar-feedback-edge);
+}
+
+/* Return, categories and filters share the same angled edge and flat feedback. */
+body.cardlib-open #overlay#overlay#overlay .studio-archive .studio-exit {
+  --nav-touch-bg: var(--studio-control-hover);
+  clip-path: var(--studio-cut) !important;
+  color: var(--studio-ivory);
+  background: var(--studio-control-fill) !important;
+}
+
+body.cardlib-open #overlay#overlay#overlay .studio-archive .studio-exit:is(:hover, :focus-visible) {
+  background: var(--nav-touch-bg) !important;
+}
+
+body.cardlib-open #overlay .studio-archive {
+  & .studio-category-tabs .type-tab:not(.on):hover {
+    background: var(--studio-control-fill) !important;
+  }
+
+  & .studio-search,
+  & .studio-select-shell {
+    border: 0 !important;
+    box-shadow: inset 0 -1px #b5a88da6 !important;
+    background: var(--studio-control-fill) !important;
+  }
+
+  & :is(.studio-choice[open], .studio-choice.has-condition) .studio-choice-trigger {
+    background: var(--studio-control-hover);
+    box-shadow: inset 3px 0 var(--studio-copper);
+  }
+
+  & .studio-choice-menu {
+    min-width: max(100%, 230px);
+    border: 0 !important;
+    border-top: 2px solid var(--studio-copper) !important;
+    border-radius: 0;
+    box-shadow: 4px 4px #211e18bf;
+  }
+
+  & .studio-choice-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+    background: var(--studio-control-hover) !important;
+  }
+
+  & .studio-choice-option[aria-selected="true"] {
+    box-shadow: inset 3px 0 var(--studio-focus);
+  }
+
+  & :is(.studio-clear, .studio-active-filters button, .clib-empty .hs-btn) {
+    border: 0 !important;
+    border-radius: 0;
+    clip-path: var(--studio-cut);
+    background: var(--studio-light-fill) !important;
+    color: var(--studio-ink) !important;
+  }
+
+  & :is(.studio-clear, .studio-active-filters button, .clib-empty .hs-btn):is(:hover, :focus-visible):not(:disabled) {
+    background: var(--studio-focus) !important;
+  }
+
+  & .lib-show {
+    border-left: 2px solid var(--studio-copper);
+    padding-inline-start: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .clib-empty {
+    clip-path: var(--studio-cut);
+    background: linear-gradient(135deg, var(--studio-olive) 0 19%, transparent 19%), var(--studio-control-fill);
+  }
+
+  & .clib-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 58px;
+    margin-inline: auto;
+    clip-path: var(--studio-cut);
+    background: var(--studio-ink);
+  }
+
+  & .clib-empty .hs-btn {
+    min-height: 38px;
+    padding-inline: 16px;
+  }
+
+  & .clib-empty .studio-shutter {
+    color: var(--studio-focus);
+  }
+}
+
+/* Mount identity reads as a solid edge and a clipped fastener at both scales. */
+body.cardlib-open #overlay .studio-archive
+  .studio-photo-paper[data-photo-mount]::after {
+  border: 0;
+  border-image: none !important;
+  box-shadow: inset 0 0 0 1px #2924198a, inset 0 -4px color-mix(in srgb, var(--mount-metal) 65%, var(--studio-board));
+  filter: none;
+}
+
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .studio-photo-ornament {
+  border: 0;
+  border-image: none;
+  box-shadow: inset 0 0 0 2px #2924198a, inset 0 -7px color-mix(in srgb, var(--mount-metal) 65%, var(--studio-board));
+  filter: none;
+}
+
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .studio-photo-corner {
+  display: none;
+}
+
+body.cardlib-open #overlay .studio-archive .lib-cardwrap [data-photo-mount] > .studio-mount-mark,
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo [data-photo-mount] > .studio-mount-mark {
+  border: 0;
+  background: color-mix(in srgb, var(--mount-metal) 65%, var(--studio-board)) !important;
+  box-shadow: none !important;
+  transform: translateX(-50%);
+  clip-path: var(--studio-cut);
+}
+
+body.cardlib-open #overlay .studio-archive .studio-photo-art::after,
+body.cardlib-open #overlay .studio-archive .studio-mount-mark::before,
+body.cardlib-open #overlay .studio-archive .studio-mount-mark::after,
+body.cardlib-open #overlay .studio-archive .studio-thumbnail-stamp::after,
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .cz-photo-image::after,
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .studio-mount-mark::before,
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo .studio-mount-mark::after {
+  display: none !important;
+}
+
+body.cardlib-open #overlay .studio-archive .studio-thumbnail-stamp[data-studio-rarity] {
+  transform: none;
+  border-width: 0 0 0 2px;
+  border-style: solid;
+  opacity: 1;
+}
+
+/* The index, contact sheet and reverse are three different surfaces of the same folio. */
+@media (min-width: 960px) and (min-height: 600px) {
+  body.cardlib-open #overlay .studio-archive {
+    display: grid;
+    grid-template-columns: clamp(108px, 11%, 196px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+
+    & > .collection-page-header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      border-bottom: 0;
+      border-right: 1px solid #c6ab8565;
+      background: linear-gradient(162deg, #71584a 0 21%, #564a3d 21.2% 82%, #39372e 82.2%),
+        var(--studio-grain) center / 280px;
+      background-blend-mode: multiply, normal;
+    }
+
+    & > .collection-page-header .collection-navigation {
+      flex: 1;
+      min-height: 0;
+      padding: 0 12px 18px 18px;
+      display: flex;
+    }
+
+    & > .collection-page-header .studio-category-tabs {
+      flex: 1;
+      flex-direction: column;
+      max-width: none;
+      overflow: auto;
+      gap: 5px;
+      margin-bottom: 0;
+    }
+
+    & .studio-category-tabs .type-tab {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 53px;
+      padding-inline: 11px 8px;
+      color: var(--studio-ivory);
+    }
+
+    & .studio-category-tabs .type-tab.on {
+      color: var(--studio-ink) !important;
+      background: var(--studio-paper-edge) !important;
+    }
+
+    & .studio-category-tabs .type-tab:not(.on):hover {
+      background: var(--studio-control-hover) !important;
+    }
+
+    & .studio-tab-badge {
+      display: block;
+    }
+
+    & .clib-main {
+      grid-template-columns: minmax(0, 2.8fr) minmax(260px, 1fr) !important;
+      gap: 33px !important;
+      padding: 27px 39px 33px 28px !important;
+    }
+
+    & .studio-room-scene::before {
+      background: var(--studio-engraving) right bottom / 33% auto no-repeat,
+        radial-gradient(ellipse 54% 91% at 110% 108%,
+          var(--studio-paper-edge) 0 58%, var(--studio-vermilion) 58.3% 59.5%, var(--studio-olive) 60% 77%, transparent 77.3%);
+    }
+
+    & .studio-room-scene::after {
+      clip-path: polygon(100% 0, 100% 13%, 69% 67%, 72% 34%);
+      background-color: var(--studio-vermilion);
+    }
+
+    & .studio-catalog {
+      gap: 12px;
+    }
+
+    & .studio-catalog::after {
+      display: none;
+    }
+
+    & #libGrid {
+      width: 100%;
+      margin-right: 0;
+      padding: 20px 17px 22px !important;
+      gap: 18px 16px !important;
+      background: repeating-linear-gradient(0deg, #262623bb 0 7px, transparent 7px 26px) 4px 0 / 3px 100% no-repeat,
+        repeating-linear-gradient(0deg, #262623bb 0 7px, transparent 7px 26px) right 4px top / 3px 100% no-repeat,
+        linear-gradient(126deg, var(--studio-paper-edge) 0 12%, var(--studio-board) 12.2% 100%) !important;
+    }
+
+    & .studio-photo-paper[data-photo-mount] {
+      --paper-shadow: 2px 2px #5a4a384f;
+    }
+
+    & .lib-cardwrap[aria-current='true'] .studio-photo-paper {
+      --studio-selection-ink: var(--studio-clay);
+    }
+
+    & .library-inspector {
+      margin-block-start: clamp(36px, 7vh, 92px);
+      max-height: calc(100% - clamp(36px, 7vh, 92px));
+      background: linear-gradient(133deg, transparent 0 77%, #827c6042 77%),
+        var(--studio-engraving) right bottom / 52% auto no-repeat,
+        var(--studio-paper) !important;
+      box-shadow: inset 0 4px var(--studio-vermilion), 8px 9px var(--studio-paper-edge), 14px 16px var(--studio-olive) !important;
+    }
+  }
+}
+
+body.cardlib-open:has(.studio-archive) .term-tip {
+  border: 0;
+  border-top: 2px solid var(--studio-vermilion);
+  background: var(--studio-paper);
+  box-shadow: 4px 4px #3c392da8;
+}
+
+/* The inspector and the reverse share the same reading rules and inset controls. */
+body.cardlib-open #overlay .studio-archive {
+  & .studio-dossier-title {
+    border-bottom: 1px solid var(--studio-rule);
+    padding-bottom: 8px;
+    background: linear-gradient(120deg, var(--studio-clay) 0 70%, transparent 71%) left bottom / 42px 3px no-repeat;
+  }
+
+  & .pv-nav {
+    gap: 4px;
+  }
+
+  & .pv-navbtn,
+  & .studio-locate {
+    border: 0 !important;
+    border-radius: 0;
+    background: var(--studio-light-fill) !important;
+    color: var(--studio-ink) !important;
+  }
+
+  & :is(.pv-navbtn, .studio-locate):is(:hover, :focus-visible):not(:disabled) {
+    background: var(--studio-focus) !important;
+  }
+
+  & .pv-pos {
+    font-variant-numeric: tabular-nums;
+    color: var(--studio-ink);
+  }
+
+  & :is(#libGrid, .studio-choice-menu, .studio-dossier-scroll) {
+    --studio-scroll-top: #b0a68f;
+    --studio-scroll-rail: var(--studio-rule);
+    --studio-scroll-hover-top: #94896f;
+  }
+
+  & :is(#libGrid, .studio-choice-menu, .studio-dossier-scroll)::-webkit-scrollbar-thumb {
+    background: var(--studio-scroll-top);
+    background-clip: padding-box;
+    border-radius: 0;
+  }
+
+  & :is(#libGrid, .studio-choice-menu, .studio-dossier-scroll)::-webkit-scrollbar-thumb:hover {
+    background: var(--studio-scroll-hover-top);
+    background-clip: padding-box;
+  }
+}
+
+body.cardlib-open:has(.studio-archive) #cardZoom.cz-photo {
+  & .cz-photo-title {
+    background: linear-gradient(120deg, var(--studio-clay) 0 70%, transparent 71%) left bottom / 42px 3px no-repeat;
+    border-bottom-color: var(--studio-rule);
+  }
+
+  & .cz-note.editable {
+    border-top-color: var(--studio-rule) !important;
+  }
+
+  & .cz-note-input {
+    padding-inline: 8px;
+    background: repeating-linear-gradient(transparent 0 29px, #82765e30 29px 30px), #dbceb66b !important;
+  }
+
+  & .cz-note-input:focus-visible {
+    outline-color: #71654f;
+  }
+}

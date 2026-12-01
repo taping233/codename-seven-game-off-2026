@@ -1,0 +1,2 @@
+/* 选人页人物保持静止，兼容尚未清除的旧待机标记。 */
+.cls2-fullart.idle-stage[data-idle-motion] .art-figure-wrap { animation: none; }

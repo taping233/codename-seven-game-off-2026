@@ -1,0 +1,99 @@
+@import url('./ui-design-system.css');
+/* Real references: ZZZ inventory 20250113020143.jpg / Residual Signal shop.
+   Scoped to the two logistics pages; inventory zoom and its actions remain owned elsewhere. */
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage {
+  & .warehouse-v3 { display:flex; flex-direction:column; height:100%; min-height:0; gap:16px; }
+  & .warehouse-v3 .warehouse-controls-v12 { display:flex; flex-direction:column; flex:none; gap:12px; }
+  & .warehouse-v3 .warehouse-categories-v7 { display:flex; flex-direction:row; align-self:stretch; gap:8px; padding:6px; border:1px solid var(--base-v12-line); border-radius:12px; background:var(--base-v12-glass); -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+  & .warehouse-v3 .warehouse-categories-v7 button { flex:1; justify-content:center; min-height:52px; padding:10px 14px; border-radius:8px; font-size:var(--base-type-label,20px); }
+  & .warehouse-v3 .warehouse-categories-v7 button.on { color:#14242d; background:#9edce7; }
+  & .warehouse-v3 > .collection-body { flex:1; min-height:0; overflow:hidden; }
+  & .warehouse-v3 .card-browser { height:100%; min-height:0; background:var(--base-v12-glass); -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+  & .hub-page:has(> :is(.trade-v5.trade-v12)) { box-sizing:border-box; height:100%; min-height:0; max-height:100%; overflow:hidden; background:transparent; padding:24px 30px; }
+  & :is(.trade-v5.trade-v12) {
+    --camp-ink:#f1f4ee; --camp-muted:#aeb8bb; --camp-line:var(--base-v12-line,#f2f5f02b); --camp-accent:var(--base-v12-accent,#9edce7);
+    --camp-room-hover:#ffffff0a; --camp-room-selected:#9edce714; --camp-action:#9edce7; --camp-action-hover:#bce8ee;
+    display:flex; flex-direction:column; box-sizing:border-box; height:100%; min-height:0; max-height:100%; overflow:hidden;
+    grid-template-columns:none; grid-template-rows:none; gap:0;
+    color:var(--camp-ink); max-width:none; width:100%; margin:0; background:transparent;
+    & > * { grid-column:auto; grid-row:auto; min-width:0; }
+    & > :is(.camp-section-head,.trade-v5-heading) { display:flex; gap:20px; align-items:center; min-height:54px; margin:0 0 18px; padding:0 0 12px; border-bottom:1px solid var(--camp-line); }
+    & > :is(.camp-section-head,.trade-v5-heading) h2 { margin:0; font:700 var(--ui-text-title)/1.2 var(--base-font-title); color:var(--camp-ink); }
+    & :is(.base-link,.mini-btn) { color:var(--camp-ink); }
+    & [hidden] { display:none; }
+    --ui-text-title:var(--base-type-title,32px);
+    --ui-text-body:var(--base-type-body,22px);
+    --ui-text-label:var(--base-type-label,20px)
+  }
+  & .trade-v5.trade-v12 {
+    & .trade-v5-wallet { display:none; }
+    & .trade-v12-layout { display:grid; flex:1; min-height:0; overflow:hidden; grid-column:auto; grid-row:auto; grid-template-columns:166px minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:20px; }
+    & .trade-v5-modes { display:flex; flex-direction:column; gap:8px; min-height:0; overflow:auto; margin:0; padding:14px 8px; border:2px solid #ffffff29; border-radius:24px; background:var(--base-v12-glass); -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+    & .trade-v5-modes .base-link { display:flex; align-items:center; gap:10px; width:100%; min-height:68px; padding:14px 12px; border:0; border-bottom:1px solid #ffffff18; border-radius:10px; color:#f1f4ee; font-size:21px; text-align:left; }
+    & .trade-v5-modes .base-link span { font-size:25px; }
+    & .trade-v5-modes .base-link.is-selected { border:0; color:#111719; background:#9edce7; }
+    & .trade-v12-stash-link { margin-top:auto; }
+    & .trade-v5-workspace { display:grid; min-height:0; overflow:hidden; grid-template-columns:minmax(0,1fr) 480px; grid-template-rows:minmax(0,1fr); gap:20px; align-items:stretch; }
+    & .trade-v5-rail { display:flex; flex-direction:column; min-height:0; overflow:hidden; min-width:0; background:transparent; border:0; padding:0; }
+    & .trade-v12-categories { display:flex; justify-content:flex-end; padding:4px; gap:4px; border:1px solid var(--camp-line); border-radius:24px; background:var(--base-v12-glass); -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+    & .trade-v12-categories button { flex:1; padding:10px 12px; border:0; border-radius:20px; background:transparent; color:#f1f4ee; font-weight:bold; cursor:pointer; font-size:21px; }
+    & .trade-v12-categories button.on { background:#9edce7; color:#111719; }
+    & .trade-v12-shelf-heading { display:flex; justify-content:space-between; padding:12px 15px; margin:16px 0 12px; border:1px solid var(--camp-line); border-radius:10px; background:var(--base-v12-glass); font-size:var(--base-type-label,19px); -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+    & .trade-v12-shelf-heading span { color:var(--camp-muted); }
+    & .trade-v5-list { display:grid; flex:1; min-height:0; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); align-content:start; gap:16px; overflow:auto; padding:4px 4px 8px; }
+    & .trade-v5-item { display:flex; flex-direction:column; position:relative; min-width:0; padding:10px 8px 0; gap:8px; border:2px solid #ffffff28; border-radius:16px; background:var(--base-v12-glass-soft); color:#f1f4ee; box-shadow:0 4px 0 #080d1080; }
+    & .trade-v5-item.is-selected { border-color:var(--camp-accent); background:linear-gradient(135deg,#9edce738,#24434b9e); }
+    & .trade-v5-thumb { display:flex; justify-content:center; align-items:center; width:100%; height:410px; margin:0; min-height:410px; }
+    & .trade-v5-thumb :is(img,svg) { max-width:100%; max-height:100%; object-fit:contain; }
+    & .trade-v5-item-label { display:flex; flex-direction:column; gap:5px; text-align:center; }
+    & .trade-v5-item-label b { display:none; }
+    & .trade-v5-item-label > span { color:var(--camp-muted); font-size:var(--base-type-label,19px); }
+    & .trade-v5-item-price { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:4px 0 0; padding:8px 0; border-radius:0; background:transparent; color:#f1f4ee; font-size:var(--base-type-label,21px); }
+    & .trade-v5-desk { display:flex; flex-direction:column; position:relative; top:auto; overflow:hidden; padding:22px; gap:12px; min-height:0; border:1px solid #d2e3e32e; border-radius:14px; background:var(--base-v12-glass); color:#f1f4ee; -webkit-backdrop-filter:var(--base-v12-filter); backdrop-filter:var(--base-v12-filter); box-shadow:var(--base-v12-shadow); }
+    & .trade-v5-desk-heading { flex:none; margin:0; }
+    & .trade-v5-reading { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+    & .trade-v5-owned { font-size:var(--base-type-body,22px); color:var(--camp-muted); margin:12px 0; }
+    & .trade-v5-settlement { flex:none; display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--camp-line); padding-top:12px; }
+    & .trade-v5-desk-heading h3 { margin:8px 0 0; font:800 23px/1.3 var(--base-font-title); color:#f1f4ee; font-size:30px; }
+    & .trade-v5-desk-heading > span { font-size:var(--base-type-body,22px); color:var(--camp-muted); }
+    & .trade-v5-art { display:flex; align-items:center; justify-content:center; width:100%; height:380px; min-height:380px; margin:0 0 12px; padding:8px; border:0; background:transparent; }
+    & .trade-v5-art :is(img,svg) { max-width:100%; max-height:100%; object-fit:contain; }
+    & .trade-v5-description { margin:0; color:#f0f4f3; font-size:var(--base-type-body,22px); line-height:1.55; }
+    & .trade-v5-balance { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; border:0; font-size:var(--base-type-body,22px); }
+    & .trade-v5-balance > div { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+    & .trade-v5-balance :is(dt,dd) { margin:0; }
+    & .trade-v5-balance dt { color:var(--camp-muted); }
+    & .trade-v5-balance dd { color:var(--camp-ink); font-variant-numeric:tabular-nums; text-align:right; }
+    & .trade-v5-total dd { color:var(--camp-accent); font-weight:800; }
+    & .trade-v5-checkout { display:flex; flex-direction:column; gap:8px; margin-top:auto; }
+    & .trade-v5-checkout button.base-command[data-act] { min-height:46px; padding:12px 14px; border-radius:23px; font-size:var(--base-type-label,19px); }
+    & .trade-v5-checkout button.base-command[data-act].base-command-primary { color:#172a35; background:#e2c891; }
+    & .trade-v5-checkout button.base-command[data-act].is-confirming { color:#fff4e9; background:#925638; }
+    & :is(.trade-v5-shortfall,.trade-v5-protection) { margin:0; font-size:var(--base-type-body,22px); }
+    & .trade-v5-capacity { display:flex; gap:12px; font-size:var(--base-type-label,19px); }
+    & .trade-v5-empty { justify-content:center; }
+    & .trade-v12-no-items { padding:40px 16px; grid-column:1/-1; color:var(--camp-muted); text-align:center; }
+  }
+}
+
+/* 商品复用完整卡牌，币值复用顶部资源胶囊与 E 版图标。 */
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .trade-v12 :is(.trade-v5-thumb,.trade-v5-art) .hs-card { flex:none; width:210px; margin:0; }
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .trade-v12 .base-resource-value { min-width:0; min-height:36px; gap:12px; padding:3px 6px 3px 14px; border-radius:22px; }
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .trade-v12 .base-resource-value b { font-size:21px; }
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .trade-v12 .base-resource-value .base-painted-icon { width:28px; height:28px; }
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v12 .trade-v5-thumb .hs-card { width:210px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v12 .trade-v5-art .hs-card { width:220px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v12 .trade-v5-balance { font-size:var(--base-type-body,22px); gap:6px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v12 .trade-v5-checkout .base-command { font-size:var(--base-type-body,22px); min-height:58px;
+}
+#overlay#overlay#overlay #hubMain.pg.hub.base-frame-v7 .trade-v12 .trade-v5-art .hs-card { width:220px;
+}
+#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage .trade-v12 .trade-v5-item { min-height:390px; max-width:260px; justify-self:center; width:100%;
+}
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .trade-v12 .trade-v5-balance { font-size:var(--base-type-body,22px); line-height:1.4;
+}
+body #overlay#overlay#overlay#overlay #hubMain.base-frame-v7 .trade-v12 .trade-v5-item-label { font-size:var(--base-type-body,22px);
+}

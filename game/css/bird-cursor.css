@@ -1,0 +1,10 @@
+/* Loaded first so this layer's important cursor wins over control styles. */
+@layer game-cursor {
+  @media (any-pointer: fine) {
+    *,
+    *::before,
+    *::after {
+      cursor: url("../assets/ui/bird-cursor-flight.webp") 3 4, default !important;
+    }
+  }
+}

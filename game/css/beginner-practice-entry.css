@@ -1,0 +1,14 @@
+#overlay .beginner-guide .run-guide-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: .5em 1.1em .5em 2.6em;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 92% 100%, 0 100%);
+  background: url('../assets/ui/planar-fables/home-entry-wallpaper-planet.webp') left .45em center / 1.7em auto no-repeat, #263953;
+  color: #f4ead5;
+  font: 650 21px/1.4 var(--font-ui);
+  cursor: pointer;
+}
+#overlay .beginner-guide .run-guide-switch[aria-pressed='true'] { background-color: #f2deb0; color: #253851; }
+#overlay .beginner-guide .run-guide-switch:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }

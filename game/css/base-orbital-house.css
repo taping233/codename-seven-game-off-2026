@@ -1,0 +1,424 @@
+@font-face {
+  font-family: 'Orbital Noto Serif';
+  src: url('../assets/fonts/base-orbital-serif.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+#overlay#overlay#overlay #hubMain.base-frame-v7 :is(.orbital-place, .orbital-title h2, .orbital-room-sign b, .base-home-operations > h3) {
+  font-family: 'Orbital Noto Serif', var(--base-folio-serif) !important;
+}
+
+#overlay#overlay#overlay #hubMain.base-frame-v7 .orbital-place {
+  display: inline-block;
+  margin-top: 3px;
+  color: #e4aec6;
+  font-size: var(--base-type-label);
+  letter-spacing: .09em;
+}
+
+#overlay#overlay#overlay #hubMain.base-frame-v7 {
+  & .orbital-room[data-room="upgrade"] { --prop-ink: #d1deef; }
+  & .orbital-room[data-room="shop"] { --prop-ink: #f0afc3; }
+  & .orbital-room[data-room="stash"] { --prop-ink: #efdbc2; }
+  & .orbital-room[data-room="courtyard"] { --prop-ink: #dae1c8; }
+  & .orbital-room[data-room="ach"] { --prop-ink: #f5e2b3; }
+  & .orbital-room[data-room="classes"] { --prop-ink: #e8c6ca; }
+  & .orbital-prop {
+    position: absolute;
+    z-index: -1;
+    inset: auto 8px calc(100% - 8px) auto;
+    width: 76px;
+    height: 61px;
+    color: var(--prop-ink);
+    background: currentColor;
+    pointer-events: none;
+    transition: translate 210ms ease;
+  }
+
+  & [data-room="classes"] .orbital-prop {
+    rotate: -20deg;
+    clip-path: polygon(0 21%, 76% 11%, 76% 0, 100% 0, 100% 41%, 76% 41%, 76% 30%, 50% 33%, 77% 100%, 64% 100%, 43% 51%, 28% 100%, 18% 100%, 34% 37%, 0 42%);
+  }
+
+  & [data-room="ach"] .orbital-prop {
+    background:
+      radial-gradient(circle at 30% 34%, #d49ab4 0 10%, transparent 11%),
+      radial-gradient(circle at 67% 33%, #e3c17e 0 13%, transparent 14%),
+      linear-gradient(0deg, transparent 46%, currentColor 47% 55%, transparent 56%);
+    border: 3px solid currentColor;
+  }
+
+  & [data-room="courtyard"] .orbital-prop {
+    border-radius: 55% 55% 0 0 / 80% 80% 0 0;
+    background: radial-gradient(circle at 58% 38%, #e3ba80 0 13%, transparent 14%), linear-gradient(160deg, #63829a 0 58%, currentColor 59%);
+  }
+
+  & [data-room="stash"] .orbital-prop {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 18%, #55465c 18% 25%, transparent 25% 34%) center / 30% 100% no-repeat,
+      repeating-linear-gradient(0deg, currentColor 0 28%, #8c687a 29% 34%);
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 0 13%);
+  }
+
+  & [data-room="shop"] .orbital-prop {
+    background: repeating-linear-gradient(112deg, currentColor 0 18%, #f6deb9 18% 33%);
+    clip-path: polygon(13% 0, 85% 0, 100% 45%, 83% 45%, 83% 100%, 12% 100%, 12% 45%, 0 45%);
+  }
+
+  & [data-room="upgrade"] .orbital-prop {
+    clip-path: polygon(0 44%, 25% 44%, 40% 35%, 38% 16%, 23% 5%, 44% 2%, 61% 22%, 63% 44%, 100% 44%, 100% 56%, 92% 56%, 92% 100%, 86% 100%, 86% 56%, 12% 56%, 12% 100%, 6% 100%, 6% 56%, 0 56%);
+  }
+}
+
+#overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7.base-subpage {
+  & .hub-body { grid-template: minmax(0, 1fr) / clamp(178px, 13vw, 245px) minmax(0, 1fr); }
+  & .hub-page { grid-area: 1 / 2; padding-inline: clamp(20px, 2.4vw, 44px); }
+
+  & .orbital-atlas {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    min-height: 0;
+    overflow: auto;
+    padding: 17px 13px 14px 17px;
+    border-inline-end: 1px solid #d09ab46b;
+    background:
+      linear-gradient(139deg, #29293e 0 58%, #3c3046 58% 60%, #282739 60%),
+      var(--base-folio-grain) center / 160px;
+    background-blend-mode: multiply;
+  }
+
+  & .orbital-atlas-home {
+    display: grid;
+    min-height: 82px;
+    padding: 3px 9px 9px;
+    border: 0;
+    border-bottom: 1px solid #e2aabc83;
+    background: #252636;
+    color: var(--base-folio-chalk);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  & .orbital-atlas-home b {
+    font-family: 'Orbital Noto Serif', var(--base-folio-serif) !important;
+    font-size: 23px;
+  }
+
+  & .orbital-atlas-window {
+    display: block;
+    width: min(100%, 114px);
+    height: 52px;
+    margin-inline: auto;
+    border-radius: 55% 55% 0 0 / 86% 86% 0 0;
+    background: url('../assets/ui/planar-fables/base-orbital-window.webp') center / cover;
+    box-shadow: -4px 0 #bb6d89, 5px 0 #d1a0aa;
+  }
+
+  & .orbital-atlas-rooms {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+  }
+
+  & .orbital-room {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex: none;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    min-height: 55px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 0;
+    color: #fff4db;
+    background: none;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  & .orbital-room::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(112deg, #40364a 72%, #4e3a4e 72%);
+    clip-path: polygon(4px 2px, calc(100% - 9px) 0, 100% 29%, 100% 93%, 7px 100%, 0 75%);
+  }
+
+  & .orbital-room:is(:hover, :focus-visible)::before { background: #594257; }
+  & .orbital-room[aria-current="page"] { color: var(--base-folio-ink); --prop-ink: #6e435d; }
+  & .orbital-room[aria-current="page"]::before {
+    background: linear-gradient(120deg, transparent 88%, #d79ab6 88% 95%, #914962 95%),
+      var(--base-folio-sheet);
+  }
+
+  & .orbital-prop { position: relative; inset: auto; z-index: auto; width: 28px; height: 25px; }
+  & .orbital-room-sign { display: grid; gap: 2px; }
+  & .orbital-room-sign b { font-size: 20px; line-height: 1.03; }
+  & .orbital-room-sign > span { font-size: 14px; opacity: .9; }
+  & .orbital-room-rewards { position: absolute; inset: 2px 2px auto auto; padding: 1px 4px; font-style: normal; color: #fff1dc; background: #a74c68; }
+  & .orbital-atlas button:focus-visible { outline: 2px solid #eab1cc; outline-offset: -3px; }
+}
+
+#overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7[data-page="deploy"] {
+  background: #232331;
+
+  & .hub-body { grid-template-rows: minmax(0, 1fr); }
+  & .hub-page { grid-row: 1; }
+  & > .hub-head { background: #242433; }
+  & > .hub-head .camp-brand h2 { font-size: var(--base-type-body); }
+
+  & .base-home-v7 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(560px, 1fr) auto auto;
+    align-content: start;
+    gap: 0;
+    width: min(100%, 2300px);
+    padding: 0;
+    margin-inline: auto;
+  }
+
+  & .orbital-house {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 35% 12%, #454759, transparent 64%),
+      #252635;
+  }
+
+  & .orbital-building {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+  }
+
+  & .orbital-building::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      linear-gradient(122deg, #212231 9%, transparent 36% 79%, #2526358c 97%),
+      linear-gradient(0deg, #252635 0%, transparent 35%);
+  }
+
+  & .orbital-collage,
+  & .orbital-collage i { position: absolute; pointer-events: none; }
+
+  & .orbital-collage { inset: 0; z-index: -2; }
+  & .orbital-collage::before,
+  & .orbital-collage::after { content: ''; position: absolute; }
+
+  /* Architectural materials compose the plate without an interior perspective. */
+  & .orbital-collage::before {
+    inset: 6% 4% 3% 12%;
+    background:
+      repeating-linear-gradient(123deg, #51495612 0 1px, transparent 2px 8px),
+      var(--base-folio-grain) center / 310px, #e8dfcc;
+    background-blend-mode: multiply, multiply, normal;
+    clip-path: polygon(13% 5%, 71% 0, 98% 26%, 88% 41%, 100% 87%, 50% 100%, 0 76%, 11% 35%, 0 23%);
+  }
+
+  & .orbital-collage i:nth-child(1) {
+    inset: 2% 24% -3% 30%;
+    border-radius: 50% 50% 0 0 / 63% 63% 0 0;
+    background:
+      linear-gradient(0deg, #242536ef 0%, transparent 52%),
+      url('../assets/ui/planar-fables/base-orbital-window.webp') 47% 48% / cover no-repeat;
+    box-shadow: -12px 0 #b45c75, 14px 0 #d3a4a6;
+  }
+
+  & .orbital-collage i:nth-child(2) {
+    inset: 12% 9% 22% 39%;
+    border: 1px solid #deb7aa;
+    border-radius: 50%;
+    background: radial-gradient(circle at 65% 43%, #fff4d66b 0 7%, transparent 7.5%);
+    transform: rotate(-26deg) scaleY(.45);
+  }
+
+  & .orbital-collage i:nth-child(3) {
+    inset: 10% 4% 8% 12%;
+    background:
+      repeating-linear-gradient(130deg, #fff0df27 0 1px, transparent 2px 7px),
+      linear-gradient(107deg, #4a4b60 0 24%, #c08798 24% 73%, #53394b 73%);
+    clip-path: polygon(0 41%, 52% 0, 100% 14%, 77% 30%, 53% 12%, 0 56%, 16% 64%, 43% 56%, 71% 88%, 100% 65%, 100% 76%, 71% 100%, 42% 68%, 14% 78%);
+  }
+
+  & .orbital-collage::after {
+    inset: auto 5% 14% 8%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fce8bf 20% 80%, transparent);
+  }
+
+  & .orbital-title {
+    position: absolute;
+    z-index: 2;
+    inset: clamp(14px, 2.4vh, 38px) auto auto clamp(40px, 5vw, 90px);
+    color: #fff3d9;
+    pointer-events: none;
+  }
+
+  & .orbital-title h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: clamp(46px, 5.5vw, 105px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: .13em;
+    text-shadow: 1px 3px #222231;
+  }
+
+  & .orbital-title::after {
+    content: '';
+    display: block;
+    width: 84%;
+    height: 2px;
+    margin-top: 16px;
+    background: linear-gradient(90deg, #e5a8b9, #e5a8b957 55%, transparent);
+  }
+
+  & .orbital-room {
+    position: absolute;
+    z-index: 3;
+    top: var(--room-y);
+    left: var(--room-x);
+    display: flex;
+    align-items: center;
+    padding: 7px 14px 9px;
+    min-width: 142px;
+    min-height: 55px;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 0;
+    color: #fff6e0;
+    background: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    isolation: isolate;
+    filter: drop-shadow(0 4px 3px #10101bbc);
+  }
+
+  & .orbital-room[data-room="classes"] { --room-x: 32%; --room-y: 32%; }
+  & .orbital-room[data-room="ach"] { --room-x: 62%; --room-y: 26%; }
+  & .orbital-room[data-room="courtyard"] { --room-x: 83%; --room-y: 53%; }
+  & .orbital-room[data-room="stash"] { --room-x: 18%; --room-y: 68%; }
+  & .orbital-room[data-room="shop"] { --room-x: 68%; --room-y: 77%; }
+  & .orbital-room[data-room="upgrade"] { --room-x: 43%; --room-y: 67%; }
+
+
+  & .orbital-room::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    clip-path: polygon(10px 5px, 91% 0, 100% 38%, 94% 90%, 9% 100%, 0 72%);
+    background:
+      linear-gradient(120deg, #42293f 0%, #332b45 73%, #77495f 73%),
+      var(--base-folio-grain) center / 180px;
+    background-blend-mode: multiply;
+    box-shadow: inset 0 3px #f5d7ac;
+    transition: filter 190ms ease;
+  }
+
+  & .orbital-room::after {
+    content: '';
+    position: absolute;
+    inset: auto auto -10px calc(50% - 3px);
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    border: 1px solid #fff1ca;
+    background: #a45876;
+    box-shadow: 0 0 0 4px #a4587630;
+    transition: scale 190ms ease;
+  }
+
+  & .orbital-room:is(:hover, :focus-visible)::before { filter: brightness(1.45); }
+  & .orbital-room:is(:hover, :focus-visible)::after { scale: 1.45; }
+  & .orbital-room:is(:hover, :focus-visible) .orbital-prop { translate: 0 -4px; }
+  & .orbital-room:focus-visible { outline: 2px solid #fff1cc; outline-offset: 4px; }
+  & .orbital-room-sign { display: flex; flex-direction: column; gap: 1px; width: 100%; }
+  & .orbital-room-sign b { font-size: clamp(22px, 2.0vw, 34px); line-height: 1.07; letter-spacing: .05em; }
+  & .orbital-room-sign span { color: #e8c3b8; font-size: 15px; line-height: 1.2; }
+  & .orbital-room-rewards { position: absolute; inset: -5px -1px auto auto; padding: 1px 6px; background: #a74c68; color: #fff1dc; font-style: normal; }
+
+  & .base-home-operations {
+    grid-template-columns: auto minmax(145px, .7fr) minmax(255px, 1.2fr) minmax(155px, .62fr);
+    align-items: center;
+    gap: 18px;
+    padding: 13px clamp(30px, 5vw, 90px);
+    border: 0;
+    border-top: 2px solid #ca889f;
+    background: var(--base-folio-sheet);
+    clip-path: none;
+  }
+
+  & .base-home-operations > h3 {
+    padding-inline-end: 16px;
+    border-inline-end: 1px solid #6953636b;
+    font-size: clamp(23px, 2.1vw, 35px);
+    letter-spacing: .07em;
+    white-space: nowrap;
+  }
+
+  & .base-home-ready-facts {
+    grid-template-columns: auto;
+    justify-content: start;
+    gap: 4px;
+    border: 0;
+    padding-block: 0;
+  }
+
+  & .base-home-mode button { min-height: 38px; }
+  & .base-home-mode p { margin-top: 3px; }
+  & #btnDeploy { min-height: 57px; padding-inline: 12px; }
+
+  & .base-home-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 8px clamp(30px, 5vw, 90px) 12px;
+    background: #242435;
+  }
+
+  & .base-home-affairs,
+  & .base-home-services { padding: 0; }
+  & .base-home-affairs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; }
+  & .base-home-affairs h3 { margin: 0; font-size: var(--base-type-label); }
+  & .base-home-affair { width: auto; border: 0; padding: 3px 6px; }
+  & .base-home-affair-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  & .base-home-affair-copy small { color: #d5c9d0; }
+}
+
+@media (max-width: 880px) {
+  #overlay#overlay#overlay #hubMain.pg.hub.base-camp.base-frame-v7[data-page="deploy"] {
+    & .base-home-v7 { grid-template-rows: minmax(430px, 1fr) auto auto; }
+    & .base-home-operations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    & .orbital-room { min-width: 108px; min-height: 45px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-building .orbital-room::before,
+  .orbital-building .orbital-room::after,
+  .orbital-building .orbital-prop { transition: none !important; }
+}
+
+body.reduce-motion .orbital-building .orbital-room::before,
+body.reduce-motion .orbital-building .orbital-room::after,
+body.reduce-motion .orbital-building .orbital-prop { transition: none !important; }

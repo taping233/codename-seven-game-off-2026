@@ -1,0 +1,275 @@
+body.cardlib-open:has(.studio-contact-sheet) {
+  --photo-night: #32140e;
+  --photo-control: #691e13;
+  --photo-paper: #ecdbb9;
+  --photo-chalk: #fff1d0;
+  --photo-ink: #351c17;
+  --photo-red: #bc3421;
+  --photo-gold: #fec861;
+  --photo-grain: url('../assets/ui/settings/orbital-city-paper.webp');
+  --photo-plate: url('../assets/ui/planar-fables/home-completed-joins.webp');
+  --photo-exposure: url('../assets/ui/settings/planar-exposure-hd.webp');
+  --photo-stock:
+    radial-gradient(ellipse at 37% 41%, #fffaf0d9 7%, #f1e6d273 68%, transparent),
+    repeating-linear-gradient(7deg, #625e5712 0 1px, transparent 1px 5px),
+    var(--photo-grain) center / 192px,
+    var(--photo-paper);
+  --photo-cut: polygon(12px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 12px);
+}
+
+body.cardlib-open #overlay .studio-archive.studio-contact-sheet {
+  --collection-ink: var(--photo-chalk);
+  --collection-muted: #e7c8a8;
+  --collection-accent: var(--photo-gold);
+  --collection-line: #fff7e652;
+  --collection-header-bg: transparent;
+  --studio-room-image: none;
+  --studio-selection-ink: var(--photo-red);
+  --su-ink: var(--photo-chalk);
+  --su-muted: #e7c8a8;
+  isolation: isolate;
+  background: var(--photo-night) !important;
+
+  &::before { content: none; }
+
+  & .studio-darkroom-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      linear-gradient(79deg, #47150e 0, #812b16de 58%, #d94e20a8 79%, #f5a43c72),
+      var(--photo-plate) 49% 39% / cover no-repeat;
+    background-blend-mode: multiply;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+    }
+
+    &::before {
+      inset: -18% -8% auto auto;
+      width: 51%;
+      height: 108%;
+      background: var(--photo-exposure) right center / auto 100% no-repeat;
+      filter: sepia(1) saturate(2.45) hue-rotate(343deg) contrast(1.12);
+      mix-blend-mode: screen;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+      opacity: .83;
+      transform-origin: 74% 36%;
+    }
+
+    &::after {
+      inset: 0;
+      background:
+        var(--photo-grain) center / 210px,
+        linear-gradient(137deg, #e64223 7%, #b92819 17%, #e86e27 46%, #ffd87a 96%);
+      background-blend-mode: multiply;
+      clip-path: polygon(0 14%, 17% 0, 21% 0, 19% 2%, 29% 0, 15% 8%, 18% 6%, 0 21%, 0 89%, 9% 93%, 6% 92%, 18% 97%, 8% 94%, 23% 100%, 0 100%, 0 89%, 100% 91%, 91% 94%, 93% 92%, 78% 100%, 88% 100%, 87% 99%, 100% 94%);
+      opacity: .8;
+    }
+  }
+
+  & > .collection-page-header {
+    padding: 0 clamp(18px, 3.5vw, 64px);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  & .collection-titlebar {
+    min-height: 49px;
+    padding-block: 4px;
+    border: 0;
+  }
+
+  & .collection-navigation { border-bottom: 1px solid var(--collection-line); }
+  & .studio-category-tabs { overflow-x: auto; overflow-y: hidden; gap: 4px; }
+
+  & .studio-category-tabs .type-tab {
+    min-height: 43px;
+    color: var(--photo-chalk) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  & .studio-category-tabs .type-tab.on {
+    color: var(--photo-ink) !important;
+    background:
+      linear-gradient(132deg, transparent 88%, var(--photo-gold) 88% 93%, var(--photo-red) 93%),
+      var(--photo-stock) !important;
+    clip-path: var(--photo-cut);
+  }
+
+  & .clib-main {
+    padding: clamp(16px, 2.1vw, 34px) clamp(18px, 3.5vw, 64px) 28px !important;
+    gap: clamp(18px, 2.2vw, 42px) !important;
+    grid-template-columns: minmax(0, 2.4fr) minmax(290px, 1fr) !important;
+  }
+
+  & .clib-main:has(.studio-preview-empty) { grid-template-columns: minmax(0, 1fr) !important; }
+  & .studio-catalog { gap: 10px; }
+  & .studio-filterbar { border-color: var(--collection-line); background: transparent; }
+
+  & :is(.studio-search, .studio-select-shell, .studio-choice-menu) {
+    color: var(--photo-chalk) !important;
+    background: var(--photo-night) !important;
+    border-color: #dfaa72 !important;
+    box-shadow: none !important;
+  }
+
+  & :is(.studio-choice-trigger, .studio-choice-option, #cardSearch) {
+    color: var(--photo-chalk) !important;
+  }
+
+  & .studio-choice-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+    background: var(--photo-control) !important;
+  }
+
+  & #cardSearch::placeholder { color: var(--collection-muted); }
+  & .studio-active-filters button { background: var(--photo-paper) !important; }
+
+  & #libGrid {
+    width: 100%;
+    margin: 0;
+    align-content: start;
+    padding: 16px clamp(10px, 1.4vw, 22px) 24px !important;
+    gap: clamp(12px, 1.4vw, 24px) !important;
+    background:
+      repeating-linear-gradient(90deg, #fff7e614 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(0deg, #fff7e614 0 1px, transparent 1px 22px),
+      linear-gradient(140deg, #602417bf, #32140edb 70%) !important;
+    border: 1px solid var(--collection-line);
+    --studio-scroll-top: #e2b77f;
+    --studio-scroll-bottom: #a95533;
+    --studio-scroll-perf: transparent;
+  }
+
+  & #libGrid.is-empty { align-content: center; }
+  & .lib-item { padding: 0; }
+
+  & .studio-thumbnail-stamp[data-studio-rarity] {
+    padding: 1px 5px;
+    transform: none;
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .studio-thumbnail-stamp::after { content: none; }
+
+  & .library-inspector {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    padding: clamp(18px, 2vw, 34px) !important;
+    box-shadow: none !important;
+  }
+
+  & .library-inspector:has(.library-preview.has-preview)::before {
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    background: linear-gradient(var(--photo-red), var(--photo-gold) 32%, transparent 80%);
+  }
+
+  & .studio-zoom {
+    color: var(--photo-chalk) !important;
+    background: var(--photo-control) !important;
+    box-shadow: none !important;
+    border: 1px solid var(--photo-control) !important;
+  }
+
+  & .studio-zoom:is(:hover, :focus-visible) {
+    color: var(--photo-ink) !important;
+    background: var(--photo-paper) !important;
+  }
+}
+
+body.cardlib-open:has(.studio-contact-sheet) :is(.studio-contact-sheet, #cardZoom.cz-photo) [data-photo-mount] {
+  --mount-art: none;
+  --mount-overlay-art: none;
+  --mount-corner-art: none;
+  --mount-thumbnail-art: none;
+  --mount-stroke: 1px;
+  --mount-depth: 2px;
+}
+
+body.cardlib-open:has(.studio-contact-sheet) :is(.studio-contact-sheet, #cardZoom.cz-photo) .studio-mount-mark {
+  display: none !important;
+}
+
+body.cardlib-open #overlay .studio-contact-sheet .studio-photo-paper[data-photo-mount],
+body.cardlib-open:has(.studio-contact-sheet) #cardZoom.cz-photo .cz-photo-main .cz-photo-paper[data-photo-mount] {
+  background: var(--photo-stock) !important;
+  box-shadow: inset 0 0 0 1px var(--mount-metal), 0 2px 0 #12132199 !important;
+}
+
+body.cardlib-open #overlay .studio-contact-sheet .lib-item.selected .studio-photo-paper[data-photo-mount] {
+  box-shadow: inset 0 0 0 2px var(--photo-red), 0 0 0 1px var(--photo-gold) !important;
+}
+
+body.cardlib-open #overlay .studio-contact-sheet .library-inspector,
+body.cardlib-open:has(.studio-contact-sheet) #cardZoom.cz-photo :is(.cz-photo-info, .cz-note) {
+  background:
+    radial-gradient(ellipse at 96% 100%, #f1d7a855, #ecdbb9fa 55%),
+    repeating-radial-gradient(ellipse at 100% 100%, transparent 0 20px, #86512a35 20px 21px),
+    linear-gradient(130deg, #fff1dc 20%, #d9783480),
+    var(--photo-stock) !important;
+  color: var(--photo-ink) !important;
+  border: 1px solid #fff7e699 !important;
+}
+
+body.cardlib-open #overlay .studio-contact-sheet .library-inspector {
+  clip-path: var(--photo-cut);
+}
+
+body.cardlib-open:has(.studio-contact-sheet) #cardZoom.cz-photo .cz-photo-title {
+  padding-inline-end: 46px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.cardlib-open:not(.reduce-motion) #overlay .studio-contact-sheet {
+    & .studio-darkroom-art { animation: studio-darkroom-reveal 760ms ease-out both; }
+    & .studio-darkroom-art::before { animation: studio-exposure-drift 1180ms cubic-bezier(.2,.74,.21,1) both; }
+    & .library-inspector { animation: studio-dossier-seat 420ms 130ms cubic-bezier(.2,.74,.21,1) both; }
+  }
+
+  body.cardlib-open:not(.reduce-motion):has(.studio-contact-sheet) #cardZoom.cz-photo:not(.cz-photo-closing) .cz-photo-info {
+    animation: studio-dossier-seat 380ms 110ms cubic-bezier(.2,.74,.21,1) backwards;
+  }
+}
+
+@keyframes studio-darkroom-reveal {
+  from { opacity: .28; }
+  to { opacity: 1; }
+}
+
+@keyframes studio-exposure-drift {
+  from { opacity: .1; transform: translate(10%, -5%) scale(1.1); }
+  to { opacity: .83; transform: none; }
+}
+
+@keyframes studio-dossier-seat {
+  from { opacity: 0; translate: 24px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 880px) {
+  body.cardlib-open #overlay .studio-archive.studio-contact-sheet .clib-main {
+    grid-template-columns: minmax(0, 1fr) minmax(215px, .55fr) !important;
+  }
+}
+
+@media (max-width: 620px) {
+  body.cardlib-open #overlay .studio-archive.studio-contact-sheet .clib-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.cardlib-open #overlay .studio-archive.studio-contact-sheet .library-inspector {
+    display: none !important;
+  }
+}

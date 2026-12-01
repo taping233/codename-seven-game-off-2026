@@ -1,0 +1,109 @@
+@import url('./card-face-details.css');
+
+/* 页面结构和尺寸；基础卡面见 card-layout-selected.css，币值和传说光效见 card-face-details.css。 */
+.hs-card{
+& { position:relative; width:13.08em; font-size:14px; box-sizing:border-box; user-select:none; }
+&.sm { font-size:12px; }
+&.lg { font-size:24px; }
+&.xl { font-size:30px; }}
+/* 抽牌、注能、回复、护甲仍保留交互提示与语义色。 */
+  /* 注能变体（注能前后效果不同）：水蓝高亮提醒 */
+
+  /* ============ 卡牌大页面（收藏 / 制作坊） ============ */
+  /* 宽版弹窗限高内部滚动：内容超高（如商店含出售区）时不再被居中裁掉顶部 */
+  #overlay .card.wide { width: min(680px, 94%); text-align: left; max-height: calc(var(--game-layout-height, 100vh) * 0.94); overflow-y: auto; }
+#overlay .card.page{
+  & { width: min(1220px, 96%); height: min(880px, 94%); padding: 0;
+    text-align: left; overflow: hidden; display: flex; background-color: #121212; }
+  & h2 { display: none; }
+  /* .pg 外层还有 #ovBody：page 模式下让它撑满卡片 */
+  & #ovBody { flex: 1; min-width: 0; min-height: 0; display: flex; }
+  & #ovBody .pg { flex: 1; }}
+  .pg { display: flex; flex-direction: column; width: 100%; min-height: 0; position: relative; isolation: isolate;
+    background:
+      radial-gradient(1200px 500px at 50% -160px, rgba(128,128,128,.12), transparent 70%),
+      linear-gradient(180deg, #1d1d1d, #121212); }
+.pg-head{
+  & { display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 14px 64px 12px 20px;
+    border-bottom: 1px solid #353535; border-radius:0 0 0;
+    background: linear-gradient(180deg, rgba(97,97,97,.30), rgba(20,20,20,0)); }
+  & h2 { font-size: 20px; margin: 0; color: #dadada; letter-spacing: 2px; white-space: nowrap; }
+  & h2 .ic { width: 18px; height: 18px; vertical-align: -0.22em; }
+  & .sub { color: #8b8b8b; font-size: 12px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; }}
+  .pg-spacer { flex: 1; }
+.pg-select{
+  & { background: #121212; border: 1px solid #424242; border-radius:0; color: #d5d5d5;
+    padding: 7px 8px; font-size: 12.5px; outline: none; cursor: pointer; }
+  &:focus { border-color: #a1a1a1; }}
+
+  /* 黄铜按钮 */
+.hs-btn{
+  & { padding: 8px 15px; font-size: 12.5px; font-weight: 600; border-radius:0; cursor: pointer;
+    border: 1px solid #4c4c4c; background: linear-gradient(180deg, #2f2f2f, #1c1c1c);
+    color: #d5d5d5; white-space: nowrap;
+    transition: background-color .14s, color .14s, border-color .14s, box-shadow .14s, filter .14s, opacity .14s;
+    box-shadow: inset 0 1px 0 rgba(240,240,240,.06); }
+  &:hover { filter: brightness(1.28); border-color: #6f6f6f; }
+  &:active { transform: translateY(0); }
+  &.gold { border-color: #6d6d6d; background: linear-gradient(180deg, #515151, #2c2c2c);
+    color: #d9d9d9; }
+  &.gold:hover { box-shadow: 0 0 12px rgba(196,196,196,.35); }
+  &.danger { border-color: #3d3d3d; background: #1c1c1c; color: #c4c4c4; }
+  &.danger:hover { border-color: #5c5c5c; }
+  &.sm { padding: 4px 11px; font-size: 11.5px; border-radius:0; }
+  &.round { width: 34px; height: 34px; min-width: 34px; padding: 0; border-radius: 50%;
+    font-size: 16px; line-height: 1; }
+  &.arm { border-color: #5c5c5c; background: #2c2c2c; color: #ffffff;
+    box-shadow: 0 0 10px rgba(113,113,113,.5); }}
+
+  /* 收藏页：类型页签 + 预览 + 卡格 */
+.type-tab{
+  & { padding: 5px 12px; font-size: 12px; border-radius:0; cursor: pointer;
+    border: 1px solid #424242; background: #1f1f1f; color: #999999;
+    transition: background-color .13s, color .13s, border-color .13s, box-shadow .13s; }
+  &:hover { color: #dadada; border-color: #595959; }
+  &.on { color: #eaeaea; border-color: #a1a1a1; background: linear-gradient(180deg, #414141, #212121);
+    box-shadow: 0 0 9px rgba(161,161,161,.28); }
+  & i { font-style: normal; margin-right: 3px; }
+  & .ic { width: 13px; height: 13px; vertical-align: -0.16em; }
+  & em { font-style: normal; font-size: 10px; color: inherit; opacity: .62; margin-left: 4px; }}
+.lib-cardwrap:where(:not(.studio-photo)){
+  & { position: relative; cursor: pointer; border-radius: .9em;
+    transition: transform .16s ease, filter .16s ease; }
+  &:hover { z-index: 6;
+    filter: drop-shadow(0 0 15px var(--gem, #a1a1a1)); }}
+
+  /* 制作坊：左舞台（3D 转卡）+ 右表单 */
+  .cdes-main { flex: 1; display: flex; min-height: 0; }
+  /* 费用宝石选择 */
+  /* 稀有度选择（菱形宝石） */
+  /* 伤害词条步进器 */
+  /* 制作坊：表单分区标题 */
+  /* 机制词条按钮组 */
+  /* 描述字数统计 */
+
+  /* ---------------- 商店（卡牌 8 栏位） ---------------- */
+.shop-slot{
+  & { display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transition: transform .15s ease; }}
+  .shop-empty { width: 140px; height: 196px; border: 1.5px dashed #3f3f3f; border-radius:0;
+    display: flex; align-items: center; justify-content: center; color: #5d5d5d; font-size: 12px; }
+  .shop-slot.sold .shop-empty { text-decoration: line-through; color: #606060; }
+.mini-btn.ok{
+  & { border-color: #5b5b5b; background: #303030; color: #e3e3e3; }
+  &:disabled { opacity: 0.4; cursor: default; }
+  &:hover:not(:disabled) { filter: brightness(1.3); }}
+
+  /* 商店出售区：只有带「可出售」备注的持有卡牌 */
+  .shop-sell { display: flex; flex-wrap: wrap; gap: 10px; max-height: calc(var(--game-layout-height, 100vh) * 0.3); overflow-y: auto;
+    padding: 2px 2px 4px; }
+  .shop-sell-empty { color: #797979; font-size: 12px; padding: 8px 2px; }
+
+  /* 背包卡牌区 */
+.set-h{
+  & { font-size: 12px; color: #959595; letter-spacing: 2px; margin: 12px 0 6px;
+    text-align: left; font-weight: 600; }
+  & .ic { width: 13px; height: 13px; vertical-align: -0.16em; }}
+
+/* 窄档：制作坊表单列 min-width:400px 无收窄档，改为上下堆叠 */

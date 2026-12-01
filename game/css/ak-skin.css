@@ -1,0 +1,205 @@
+/* ============================================================
+ * 罗德岛终端皮肤 · 最后加载的全局美术层
+ * 几何：切角（非圆角）、细线框、角标；配色：石墨黑 / 纯白 / 天蓝 / 信号黄
+ * 字型：中文 HarmonyOS 粗体 + 宽字距，西文数字 Oxanium / Rajdhani
+ * 动效：短距平移入场、位移+亮边反馈，不用弹跳与发光糖水
+ * ============================================================ */
+
+/* ---------- 全局控件 ---------- */
+button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+#overlay :focus-visible { outline: 2px solid var(--ak-blue); outline-offset: 2px; }
+#overlay:focus-visible { outline: 2px solid var(--ak-blue); outline-offset: -4px; }
+input[type="range"],
+input[type="checkbox"], input[type="radio"] { accent-color: var(--ak-blue); }
+select { background: var(--ak-graphite); color: var(--ak-text); border: 1px solid var(--ak-line-hi); border-radius: 0; }
+input[type="text"], input[type="search"], input[type="number"], input:not([type]), textarea {
+  background: rgba(6,7,9,.7); color: var(--ak-white); border: 1px solid var(--ak-line-hi); border-radius: 0; }
+input:focus, textarea:focus, select:focus { border-color: var(--ak-blue); box-shadow: 0 0 0 1px var(--ak-blue); }
+::placeholder { color: var(--ak-dim); letter-spacing: 1px; }
+h1, h2, h3 { font-family: var(--font-ui); }
+
+/* ---------- 弹层 / 对话框：切角面板 + 左上白标 + 底部细蓝线 ---------- */
+#overlay{
+& { background: rgba(5,6,8,.82); backdrop-filter: blur(6px) saturate(.8); }
+&.opaque,
+&.room-view, &.bag-full { background: var(--ak-ink); }}
+#overlay .card:where(:not(.ui-dialog-panel)){
+& {
+  background: var(--ak-tex-noise), var(--ak-tex-grid) 0 0 / 32px 32px, linear-gradient(180deg, #23272b, #14161a);
+  border: 1px solid var(--ak-line-hi); border-radius: 0; clip-path: var(--ak-clip);
+  box-shadow: var(--ak-bevel); animation: akCardIn .26s var(--ease-entrance); }
+&::before { content: ''; position: absolute; top: 0; left: 0; right: auto; width: 56px; height: 3px;
+  background: var(--ak-white); }
+&::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--ak-blue) 0 72px, var(--ak-line) 72px); }}
+@keyframes akCardIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+#overlay{
+&.room-view .card.room, & .card.bag-page, & .card.page {
+  clip-path: none; background: var(--ak-tex-grid) 0 0 / 32px 32px, radial-gradient(ellipse at 88% -8%, rgba(31,178,255,.13), transparent 55%), linear-gradient(180deg, #181b1e, #0b0c0e 80%); }
+&.room-view .card.room::before, &.room-view .card.room::after,
+& .card.bag-page::before, & .card.bag-page::after, & .card.page::after { display: none; }
+& h2:where(:not(.settings-page *):not(.beginner-guide *):not(.ui-dialog-panel *)) { color: var(--ak-white); font-weight: 800; font-size: 20px; letter-spacing: .28em; text-shadow: none;
+  display: inline-block; padding-left: 14px; border-left: 5px solid var(--ak-blue); line-height: 1.15; }
+& h2:where(:not(.settings-page *):not(.beginner-guide *):not(.ui-dialog-panel *)).bad { color: var(--ak-red); border-left-color: var(--ak-red); text-shadow: none; }
+& .card > h2, & .card h2:first-child { display: block; text-align: left; margin-bottom: 16px; }}
+.ov-stats b, .gold, .ov-stats b.gold { color: var(--ak-yellow); font-family: var(--font-num); }
+
+/* ---------- 按钮：切角白底黑字主动作，描边次动作 ---------- */
+.hs-btn, .menu-btn {
+  position: relative; border-radius: 0; font-weight: 700; letter-spacing: .18em; text-transform: none;
+  color: var(--ak-white); background: linear-gradient(180deg, #2b2f34, #191c1f);
+  border: 1px solid var(--ak-line-hi); clip-path: var(--ak-clip-sm); box-shadow: var(--ak-bevel);
+  transition: background .14s var(--ease-pop), color .14s, transform .14s var(--ease-pop), border-color .14s; overflow: hidden; }
+.hs-btn::after, .menu-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: translateX(-130%) skewX(-20deg); pointer-events: none; }
+.hs-btn:hover:not(:disabled)::after, .menu-btn:hover:not(:disabled)::after { animation: akSweep .55s var(--ease-snap); }
+.hs-btn:hover:not(:disabled), .menu-btn:hover:not(:disabled) {
+  filter: none; background: var(--ak-white); color: #0b0c0e; border-color: #fff; }
+.hs-btn:active:not(:disabled), .menu-btn:active:not(:disabled) { transform: translateX(1px) scale(.985); }
+.hs-btn.ok, .menu-btn.primary { background: var(--ak-yellow); color: #14120a; border-color: var(--ak-yellow); }
+.hs-btn.ok:hover:not(:disabled), .menu-btn.primary:hover:not(:disabled) { background: #fff3b0; color: #14120a; }
+.hs-btn:disabled, .menu-btn:disabled { opacity: .38; background: repeating-linear-gradient(135deg, #202326 0 6px, #1a1c1f 6px 12px); color: var(--ak-dim); }
+.rv0 { --gem: #8c949a; } .rv1 { --gem: #6fd08a; } .rv2 { --gem: #4fb4ff; } .rv3 { --gem: #b48cff; }
+.rv4 { --gem: #ffc933; } .rv6 { --gem: #f5f6f3; } .rv7 { --gem: #ffb7e0; }
+
+/* ---------- 通用动效：界面级入场统一为「扫入」 ---------- */
+
+/* ---------- 浮层提示 ---------- */
+[data-tip]:hover::after, .tooltip, #tooltip { border-radius: 0; }
+#tooltip, .tooltip { background: rgba(8,9,11,.96); border: 1px solid var(--ak-line-hi); border-left: 3px solid var(--ak-blue);
+  color: var(--ak-text); box-shadow: 0 10px 28px rgba(0,0,0,.6); }
+
+/* ============================================================
+ * 界面级签名：基地 / 选人 / 商店 / 部署 / 设置 / 存档 / 事件 / 战斗 / 图鉴
+ * 统一语法：标题块（蓝竖条 + 宽字距）、页签（斜切 + 黄下划线）、卡片（切角 + 顶部白标）
+ * ============================================================ */
+
+/* —— 页头 —— */
+#overlay{
+& :is(.hub-head, .pg-head:where(:not(.settings-page *):not(.beginner-guide *)), .library-head, .bag-head, .data-pg-head) h2 {
+  font-weight: 800; letter-spacing: .3em; color: var(--ak-white); border-left: 5px solid var(--ak-blue); padding-left: 14px; text-shadow: none; }
+& :is(.hub-head, .pg-head:where(:not(.settings-page *):not(.beginner-guide *)), .library-head, .data-pg-head) { border-bottom: 1px solid var(--ak-line);
+  background: linear-gradient(90deg, rgba(31,178,255,.07), transparent 40%); position: relative; }
+& :is(.hub-head, .pg-head:where(:not(.settings-page *):not(.beginner-guide *)), .library-head):not(.event-themed *)::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 96px; height: 2px; background: var(--ak-blue); }}
+#overlay :is(.hub-back, .pg-back, .ag-back){
+& { background: var(--ak-white); color: #0b0c0e; border: 0; border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); font-weight: 800; letter-spacing: .2em; transition: background .14s, transform .14s var(--ease-pop); }
+&:hover { background: var(--ak-yellow); }}
+
+/* —— 页签 —— */
+#overlay .hub-tabs { gap: 2px; border-bottom: 1px solid var(--ak-line); }
+#overlay .hub-tab{
+& { position: relative; border-radius: 0; background: rgba(255,255,255,.03); color: var(--ak-sub); border: 0;
+  clip-path: var(--ak-clip-tab); padding-right: 26px; font-weight: 700; letter-spacing: .18em; transition: background .16s, color .16s, transform .16s var(--ease-pop); }
+&:hover { background: rgba(255,255,255,.1); color: var(--ak-white); }
+&.on, &[aria-selected="true"], &.active { background: var(--ak-white); color: #0b0c0e; }
+&.on::after, &[aria-selected="true"]::after, &.active::after {
+  content: ''; position: absolute; left: 0; right: 12px; bottom: 0; height: 3px; background: var(--ak-yellow); }}
+#overlay{
+& .hub-res { font-family: var(--font-num); color: var(--ak-yellow); letter-spacing: .05em; font-weight: 700; }
+
+/* —— 卡片面板（基地各页内的 hub-card / dep-card / 设置分组） —— */
+& :is(.hub-card, .dep-card, .slot-card, .node-panel, .shop-board, .library-inspector) {
+  border-radius: 0; background: var(--ak-tex-noise), linear-gradient(180deg, rgba(40,44,49,.92), rgba(20,22,25,.94));
+  border: 1px solid var(--ak-line); border-top: 2px solid var(--ak-line-hi); box-shadow: var(--ak-bevel), 0 10px 26px rgba(0,0,0,.4);
+  clip-path: var(--ak-clip-sm); }
+& :is(.hub-card, .dep-card, .slot-card, .shop-slot, .lib-item, .evt-opt):hover { border-top-color: var(--ak-blue); }
+& :is(.slot-card, .shop-slot, .lib-item, .evt-opt, .dep-card) { transition: transform .18s var(--ease-pop), border-color .18s, box-shadow .18s; }
+& :is(.slot-card, .shop-slot, .evt-opt):hover { box-shadow: 0 16px 34px rgba(0,0,0,.55); }
+& .hub-card h3, & .set-h { font-weight: 800; letter-spacing: .24em; color: var(--ak-white); }
+ & .node-kicker { font-family: var(--font-label); font-weight: 700;
+  letter-spacing: .38em; text-transform: uppercase; color: var(--ak-yellow); font-size: 11px; }
+& .dep-n { font-family: var(--font-num); font-weight: 700; color: var(--ak-yellow); }}
+
+/* —— 存档位 —— */
+.slot-page::before { background: var(--ak-tex-hex) 0 0 / 56px 97px; opacity: .55; }
+.slot-card-cta { background: var(--ak-yellow); color: #14120a; font-weight: 800; letter-spacing: .3em; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
+
+/* —— 选人 —— */
+#overlay{
+& .cls2-page { background: var(--ak-tex-grid) 0 0 / 32px 32px, linear-gradient(180deg, #14171a, #08090b); }
+& .cls2-name { font-weight: 800; letter-spacing: .26em; color: var(--ak-white); text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+& .cls2-panel { border-radius: 0; background: linear-gradient(90deg, rgba(10,12,14,.9), rgba(10,12,14,.55)); border: 0; border-left: 4px solid var(--ak-white); clip-path: var(--ak-clip-sm); }
+& .cls2-confirm { background: var(--ak-yellow); color: #14120a; border: 0; border-radius: 0; font-weight: 800; letter-spacing: .4em;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); transition: transform .16s var(--ease-pop), background .16s; }
+& .cls2-confirm:hover { background: #fff3b0; }
+& .cls2-strip > * { border-radius: 0; transition: transform .16s var(--ease-pop), filter .16s; }
+& .cls2-stats { font-family: var(--font-num); letter-spacing: .06em; }
+
+/* —— 设置 —— */
+
+/* —— 事件 / 节点 —— */
+& .node-pg:not(.event-themed) .node-panel::before { background: linear-gradient(90deg, var(--ak-yellow) 0 64px, var(--ak-line) 64px); height: 3px; left: 0; right: 0; top: 0; width: auto; }
+& .evt-opt { border-radius: 0; }
+& .evt-opt:hover { border-left-color: var(--ak-blue); }
+
+/* —— 战斗（杀戮尖塔式布局 + 方舟配色） —— */
+
+/* —— 图鉴 / 工坊 —— */
+& .lib-item.on, & .lib-item.selected { outline: 2px solid var(--ak-blue); outline-offset: 2px; }
+& .library-inspector { border-left: 3px solid var(--ak-yellow); }}
+
+/* —— 加载 —— */
+.page-loading { background: var(--ak-tex-grid) 0 0 / 32px 32px, var(--ak-ink); }
+.page-loading-copy{
+& { font-family: var(--font-label); letter-spacing: .5em; text-transform: uppercase; color: var(--ak-white); }
+&::after { content: ''; display: block; height: 3px; margin-top: 12px; background: linear-gradient(90deg, var(--ak-blue) 30%, var(--ak-line) 30%); background-size: 200% 100%; animation: akLoad 1.2s var(--ease-snap) infinite; }}
+@keyframes akLoad { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ============================================================
+ * 参考图落地（主界面终端 / 干员卡 / 集成战略式 HUD 与叙事选项）
+ * 次强调色：绯红 --ak-crimson，用于事件、危险、BOSS；蓝/黄仍是功能色
+ * ============================================================ */
+:root { --ak-crimson: #d4283c; --ak-teal: #18c9b0; }
+
+/* —— 顶部 HUD：蓝标签条 + 黄/青资源条（对应参考「目标生命值 / 指挥等级 / 源石锭」） —— */
+#resHud .chip-mini{
+& { height: 34px; border-left: 0; background: linear-gradient(90deg, rgba(14,16,18,.9), rgba(30,33,37,.78)); padding-left: 0; gap: 0; }
+& .res-ic { width: 38px; height: 34px; padding: 7px; box-sizing: border-box; flex: none; filter: none; }}
+#resHud{
+& .res-gold .res-ic { background: linear-gradient(180deg, #e2b61c, #a8800a); }
+& .res-atk .res-ic { background: linear-gradient(180deg, #e0463a, #8f231b); }
+& .chip-mini b { font-size: 20px; font-style: italic; }}
+#hpHud { clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); background: linear-gradient(90deg, #12161a, rgba(32,36,40,.9)); }
+.hp-hud-label { color: #04121b; background: var(--ak-blue) !important; padding: 2px 10px 2px 8px !important; margin-bottom: 2px; }
+#hpHud #hpText { font-style: italic; }
+
+/* —— 底部栏（参考「收藏品 / 干员 / 编队」黑色矿块） —— */
+#sidebar{
+& { background: #0b0c0e; border-top: 1px solid var(--ak-line-hi); box-shadow: inset 0 3px 0 var(--ak-blue); }
+& .panel, & #bagBtn { clip-path: none; border: 0; background: linear-gradient(180deg, #202327, #121416); box-shadow: inset 0 0 0 1px var(--ak-line); }
+& .panel::before { width: 3px; height: 100%; background: var(--ak-white); }}
+#bagBtn{
+& { background: var(--ak-tex-hatch), linear-gradient(180deg, #2a2e33, #15171a); }
+& .bag-label::after { content: 'COLLECTION'; display: block; font: 700 9px var(--font-label); letter-spacing: .3em; color: var(--ak-dim); margin-top: 2px; }}
+
+/* —— 干员卡（参考：斜切竖卡，底部黑色斜带 + 等级环 + 名字右下） —— */
+#overlay .cls2-strip > *, .cls2-face { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 14px) 100%, 0 100%); position: relative; overflow: hidden; }
+#overlay .cls2-strip > *{
+&::after { content: ''; position: absolute; left: -4%; right: -4%; bottom: 0; height: 34%; background: linear-gradient(0deg, #0a0b0c 62%, transparent); transform: skewY(-6deg); transform-origin: 100% 100%; pointer-events: none; }
+&.on, &.active, &[aria-selected="true"] { box-shadow: 0 0 0 2px var(--ak-yellow); transform: translateY(-6px); }}
+
+/* —— 叙事选项条（参考「以开端铸造钥匙」：暗色横条，淡出左缘，右侧骰面） —— */
+#overlay .evt-opt{
+& { clip-path: none; border: 0; border-top: 1px solid var(--ak-line-hi); border-left: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.0), rgba(10,11,13,.92) 14%, rgba(10,11,13,.92) 100%); padding: 16px 70px 16px 40px; position: relative; text-align: left; }
+&::before { content: ''; position: absolute; left: 14px; top: 50%; width: 10px; height: 10px; background: var(--ak-white); transform: translateY(-50%) rotate(45deg); }
+&::after { content: ''; position: absolute; right: 18px; top: 50%; width: 38px; height: 38px; transform: translateY(-50%);
+  background: var(--ak-chevrons) center / 100% no-repeat; opacity: .25; transition: opacity .16s, transform .16s var(--ease-pop); }
+&:hover { background: linear-gradient(90deg, rgba(31,178,255,.0), rgba(31,178,255,.18) 14%, rgba(10,11,13,.94) 100%); }
+&:hover::before { background: var(--ak-blue); }
+&:hover::after { opacity: .9; transform: translateY(-50%) translateX(6px); }
+& b { font-size: 17px; font-weight: 800; letter-spacing: .14em; color: var(--ak-white); }
+& span { display: block; margin-top: 5px; font-size: 13px; color: var(--ak-sub); }
+&.bad::before, &.danger::before { background: var(--ak-crimson); }}
+#overlay{
+& .node-panel { border-top: 0; }
+& .node-pg:not(.event-themed) .node-kicker::before { content: ''; display: inline-block; width: 28px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--ak-crimson); }}
+
+/* —— 主页：右侧选项盘增加红青双色细边（参考主界面「编队 / 干员 / 采购」的暗红底） —— */
+#title.home-composed{
+& .home-secondary .home-plate { --plate-fill: linear-gradient(270deg, rgba(90,15,26,.55), rgba(12,14,17,.86) 55%); }
+& .home-library { --plate-accent: var(--ak-teal); }
+& .home-settings { --plate-accent: var(--ak-blue); }
+& .home-brand::after { content: ''; display: block; height: 2px; margin-top: 10px; width: 70%; background: linear-gradient(90deg, var(--ak-yellow) 0 56px, var(--ak-line-hi) 56px); }}
