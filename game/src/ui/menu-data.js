@@ -1,3 +1,4 @@
+import { uiText } from './game-language.js';
 import { linkedBackHTML } from './home-linked-interactions.js';
 
 /** Add page navigation only to the data renderer that owns this opening. */
@@ -20,14 +21,14 @@ export function createMenuDataPage({ UI, openDataPage, document, readIcons }) {
         pg.classList.add('data-tuned');
         const head = document.createElement('header');
         head.className = 'pg-head data-pg-head';
-        let title = '对局数据';
-        try { title = readIcons().rich('[[icon:chart]] 对局数据'); } catch { /* 图标宏失败退纯文字 */ }
+        let title = uiText('对局数据', 'Run Data');
+        try { title = readIcons().rich(uiText('[[icon:chart]] 对局数据', '[[icon:chart]] Run Data')); } catch { /* 图标宏失败退纯文字 */ }
         head.innerHTML = `<h2>${title}</h2><span class="pg-spacer"></span>`;
         pg.prepend(head);
       }
       if (!/** @type {import("./ui.dom.types.js").UIElement} */ (pg.querySelector('.ak-back-tl'))) {
         const template = document.createElement('template');
-        template.innerHTML = linkedBackHTML('dataPageBack', '返回', 'ak-back-tl', 'button', { cancel:true });
+        template.innerHTML = linkedBackHTML('dataPageBack', uiText('返回', 'Back'), 'ak-back-tl', 'button', { cancel:true });
         const btn = /** @type {HTMLButtonElement} */ (template.content.firstElementChild);
         btn.addEventListener('click', () => {
           if (!page.isCurrent()) return false;

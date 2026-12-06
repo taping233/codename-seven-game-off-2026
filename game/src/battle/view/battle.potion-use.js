@@ -1,3 +1,5 @@
+import { uiText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 // @ts-check
 import '../../../css/battle-potion-use.css';
 import { isInteractiveBattlePage } from './battle.page-activity.js';
@@ -91,7 +93,7 @@ export function createBattlePotionUse({ UI, getSnapshot, commands }) {
     useOrigin = null;
     if (!live || inspection || !inspect(origin.uid, true)) return;
     const hint = bar?.querySelector('.bt-potion-use-hint');
-    if (hint && live.usable !== false) hint.textContent = '药水已保留，可重试或取消。';
+    if (hint && live.usable !== false) hint.textContent = uiText("药水已保留，可重试或取消。", "Your potion was kept. Try again or cancel.");
     const button = bar?.querySelector(live.usable === false ? '.bt-potion-use-cancel' : '.bt-potion-use-confirm');
     if (button instanceof HTMLElement) button.focus({ preventScroll: true });
   }
@@ -120,7 +122,7 @@ export function createBattlePotionUse({ UI, getSnapshot, commands }) {
     panel.className = `bt-potion-use${pinned ? '' : ' is-preview'}`;
     panel.dataset.potionUse = String(uid);
     panel.setAttribute('role', pinned ? 'dialog' : 'status');
-    panel.setAttribute('aria-label', `${shown.name}道具详情`);
+    panel.setAttribute('aria-label', uiText(`${shown.name}道具详情`, `${shown.name} item details`));
     const heading = document.createElement('strong');
     heading.className = 'bt-potion-use-name';
     heading.textContent = `${shown.name}${live.count > 1 ? ` ×${live.count}` : ''}`;
@@ -129,16 +131,16 @@ export function createBattlePotionUse({ UI, getSnapshot, commands }) {
     description.textContent = shown.desc;
     const hint = document.createElement('p');
     hint.className = 'bt-potion-use-hint';
-    hint.textContent = live.usable === false ? `当前无法使用：${live.why}`
-      : pinned ? (live.aim === 'enemy' ? '确认使用；有多名敌人时再选择目标。也可从道具栏拖向敌人。' : '确认使用后立即生效。')
-        : live.aim === 'enemy' ? '点击查看使用入口；也可拖到敌人身上使用。' : '点击查看道具和使用入口。';
+    hint.textContent = live.usable === false ? uiText(`当前无法使用：${live.why}`, `Cannot use this item: ${battleText(live.why)}`)
+      : pinned ? (live.aim === 'enemy' ? uiText("确认使用；有多名敌人时再选择目标。也可从道具栏拖向敌人。", "Confirm use, then choose a target if there are multiple enemies. You can also drag the item onto an enemy.") : uiText("确认使用后立即生效。", "The item takes effect as soon as you confirm."))
+        : live.aim === 'enemy' ? uiText("点击查看使用入口；也可拖到敌人身上使用。", "Select to see how to use the item, or drag it onto an enemy.") : uiText("点击查看道具和使用入口。", "Select to view and use this item.");
     const actions = document.createElement('div');
     actions.className = 'bt-potion-use-actions';
     const use = document.createElement('button');
     use.type = 'button'; use.className = 'bt-potion-use-confirm';
-    use.textContent = '使用'; use.disabled = live.usable === false;
+    use.textContent = uiText("使用", "Use"); use.disabled = live.usable === false;
     const cancel = document.createElement('button');
-    cancel.type = 'button'; cancel.className = 'bt-potion-use-cancel'; cancel.textContent = '取消';
+    cancel.type = 'button'; cancel.className = 'bt-potion-use-cancel'; cancel.textContent = uiText("取消", "Cancel");
     actions.hidden = !pinned;
     actions.append(use, cancel); panel.append(heading, description, hint, actions);
     const opened = { uid, source, panel, pinned, submitted: false };

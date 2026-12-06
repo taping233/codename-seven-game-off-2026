@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { baseIcon } from './hub.visuals.js';
 
 const resourceShapes = {
@@ -17,7 +18,7 @@ export function resourceValueHTML(id, label, count, fallback = id) {
 }
 
 export function resourceStripHTML(base) {
-  const items = [['wood', '木材', base.data.wood || 0], ['rations', '口粮', base.data.rations || 0], ['key', '钥匙', base.data.keys || 0], ['coin', '储备币', base.data.coins || 0]];
-  if (base.data.nestUnlocked || base.data.runes?.length) items.push(['rune', '符文', base.data.runes?.length || 0]);
-  return `<dl class="base-resource-strip" aria-label="基地物资">${items.map(([id, label, count]) => `<div class="base-resource-value" tabindex="0" aria-label="${label} ${count}" data-resource-name="${label}"><dt class="base-resource-label">${resourceArt(id)}<span>${label}</span></dt><dd class="base-resource-number">${count}</dd></div>`).join('')}</dl>`;
+  const items = [['wood', uiText('木材', 'Wood'), base.data.wood || 0], ['rations', uiText('口粮', 'Rations'), base.data.rations || 0], ['key', uiText('钥匙', 'Keys'), base.data.keys || 0], ['coin', uiText('储备币', 'Reserve Coins'), base.data.coins || 0]];
+  if (base.data.nestUnlocked || base.data.runes?.length) items.push(['rune', uiText('符文', 'Runes'), base.data.runes?.length || 0]);
+  return `<dl class="base-resource-strip" aria-label="${uiText('基地物资', 'Base Resources')}">${items.map(([id, label, count]) => `<div class="base-resource-value" tabindex="0" aria-label="${label} ${count}" data-resource-name="${label}"><dt class="base-resource-label">${resourceArt(id)}<span>${label}</span></dt><dd class="base-resource-number">${count}</dd></div>`).join('')}</dl>`;
 }

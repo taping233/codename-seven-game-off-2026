@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 // 胜利反馈留在当前战场，完成后由原结算续流直接打开领奖页。
 import '../../../css/battle-scene-polish.css';
@@ -18,7 +19,7 @@ export function presentVictory(options = {}, isCurrent = () => true) {
     const notice = document.createElement('div');
     notice.className = 'battle-victory-feedback';
     notice.setAttribute('role', 'status');
-    notice.textContent = options.isBoss ? '首脑已击破' : '战斗胜利';
+    notice.textContent = options.isBoss ? uiText("首脑已击破", "Boss Defeated") : uiText("战斗胜利", "Victory");
     stage.inert = true;
     let done = false, animation, observer, deathTimer;
     const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');

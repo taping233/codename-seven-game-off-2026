@@ -10,12 +10,13 @@ import { captureSettingsNavigation, initSettingsNavigation, settingsLayoutHTML }
 import { captureOverlayReturnState, createOverlayReturn, restoreOverlayReturnState } from './overlay-return-state.js';
 import { linkedBackHTML } from './home-linked-interactions.js';
 import { captureOverlayPage } from './overlay-page.js';
+import { bindLanguageSettings, languageSettingsHTML, uiText } from './game-language.js';
 
 function settingsToggleHTML(label, id, checked, description = '') {
   return `<div class="settings-toggle"><label class="chk"><span class="settings-row-copy">${label}</span><input type="checkbox" role="switch" id="${id}" ${checked ? 'checked' : ''}${description ? ` aria-describedby="${id}Help"` : ''}></label>${description ? `<p class="hint settings-toggle-help" id="${id}Help">${description}</p>` : ''}</div>`;
 }
 function settingsVolumeHTML(label, id, readVolume) {
-  return `<label class="chk vol"><span>音量</span><input type="range" id="${id}" aria-label="${label}" min="0" max="100" value="${Math.round(readVolume() * 100)}"><b id="${id}Val">${Math.round(readVolume() * 100)}%</b></label>`;
+  return `<label class="chk vol"><span>${uiText('音量', 'Volume')}</span><input type="range" id="${id}" aria-label="${label}" min="0" max="100" value="${Math.round(readVolume() * 100)}"><b id="${id}Val">${Math.round(readVolume() * 100)}%</b></label>`;
 }
 
 /** Settings bind immediate preferences and delegate destructive actions to confirmation. */
@@ -32,82 +33,83 @@ export function createMenuSettingsPage({
     const groups = {
       input: inputSettingsHTML(),
       battle: `<section class="settings-group settings-battle">
-        <h4 class="set-h">战斗</h4>
-        ${settingsToggleHTML('长按确认结束回合', 'setEndTurnHold', storeGet('sdt-end-turn-hold') === '1', '按住「结束回合」按钮约 0.65 秒。按钮获得焦点时，也可按住 Enter 或空格。')}
+        <h4 class="set-h">${uiText('战斗', 'Combat')}</h4>
+        ${settingsToggleHTML(uiText('长按确认结束回合', 'Hold to end turn'), 'setEndTurnHold', storeGet('sdt-end-turn-hold') === '1', uiText('按住「结束回合」按钮约 0.65 秒。按钮获得焦点时，也可按住 Enter 或空格。', 'Hold End Turn for about 0.65 seconds. With the button focused, hold Enter or Space.'))}
         ${battleRestart}
         </section>`,
       general: `<section class="settings-group settings-general">
+        ${languageSettingsHTML()}
         <div class="settings-field">
-        <h4 class="set-h">地图与提示</h4>
-        ${settingsToggleHTML('显示地图节点编号', 'setIndex', game.toggles.index)}
-        ${settingsToggleHTML('显示底部操作提示', 'setHint', storeGet('sdt-hintbar') !== '0')}
-        ${settingsToggleHTML('显示环层横幅', 'setBanner', storeGet('sdt-banner') !== '0')}
+        <h4 class="set-h">${uiText('地图与提示', 'Map & Prompts')}</h4>
+        ${settingsToggleHTML(uiText('显示地图节点编号', 'Show map node numbers'), 'setIndex', game.toggles.index)}
+        ${settingsToggleHTML(uiText('显示底部操作提示', 'Show control hints'), 'setHint', storeGet('sdt-hintbar') !== '0')}
+        ${settingsToggleHTML(uiText('显示环层横幅', 'Show region banners'), 'setBanner', storeGet('sdt-banner') !== '0')}
         </div>
         <div class="settings-field">
-        <h4 class="set-h">阅读</h4>
-        ${settingsToggleHTML('大字阅读', 'setReadingLarge', storeGet('sdt-reading-large') === '1', '放大卡牌详情、词条提示、日志和确认弹窗中的说明文字。')}
+        <h4 class="set-h">${uiText('阅读', 'Reading')}</h4>
+        ${settingsToggleHTML(uiText('大字阅读', 'Larger text'), 'setReadingLarge', storeGet('sdt-reading-large') === '1', uiText('放大卡牌详情、词条提示、日志和确认弹窗中的说明文字。', 'Enlarge text in card details, tooltips, logs and confirmation dialogs.'))}
         </div>
         </section>`,
       display: `<section class="settings-group settings-display">
         <div class="settings-field">
-        <h4 class="set-h">画布渲染</h4>
+        <h4 class="set-h">${uiText('画布渲染', 'Rendering')}</h4>
         ${performanceSettingsHTML()}
         </div>
         <div class="settings-field">
-        <h4 class="set-h">动效反馈</h4>
-        ${settingsToggleHTML('播放开场动画', 'setHomeOpening', storeGet(HOME_OPENING_PREFERENCE) !== '0', '关闭后，下次启动直接进入主菜单。')}
-        ${settingsToggleHTML('屏幕震动', 'setShake', !(storeGet('sdt-reduce-shake') === '1'))}
-        ${settingsToggleHTML('减少动态效果', 'setReduceMotion', storeGet('sdt-reduce-motion') === '1', '简化页面切换和部分游戏动画。')}
+        <h4 class="set-h">${uiText('动效反馈', 'Motion')}</h4>
+        ${settingsToggleHTML(uiText('播放开场动画', 'Play opening cinematic'), 'setHomeOpening', storeGet(HOME_OPENING_PREFERENCE) !== '0', uiText('关闭后，下次启动直接进入主菜单。', 'Turn off to go straight to the main menu next time.'))}
+        ${settingsToggleHTML(uiText('屏幕震动', 'Screen shake'), 'setShake', !(storeGet('sdt-reduce-shake') === '1'))}
+        ${settingsToggleHTML(uiText('减少动态效果', 'Reduce motion'), 'setReduceMotion', storeGet('sdt-reduce-motion') === '1', uiText('简化页面切换和部分游戏动画。', 'Simplify page transitions and some game animations.'))}
         </div>
         </section>`,
       audio: `<section class="settings-group settings-audio">
         <div class="settings-audio-master">
-          ${settingsToggleHTML('全局静音', 'setMasterMute', !!readSound().muted, '保留背景音乐和音效的开关与音量。')}
+          ${settingsToggleHTML(uiText('全局静音', 'Mute all audio'), 'setMasterMute', !!readSound().muted, uiText('保留背景音乐和音效的开关与音量。', 'Keep your music and sound effects settings.'))}
         </div>
         <div class="settings-field">
-        ${settingsToggleHTML('背景音乐', 'setMusic', !(readSound().musicMuted))}
-        ${settingsVolumeHTML('背景音乐音量', 'setMusicVol', () => readSound().musicVolume)}
+        ${settingsToggleHTML(uiText('背景音乐', 'Music'), 'setMusic', !(readSound().musicMuted))}
+        ${settingsVolumeHTML(uiText('背景音乐音量', 'Music volume'), 'setMusicVol', () => readSound().musicVolume)}
         <div class="settings-music-recovery">
           <p class="hint" id="setMusicStatus" role="status" aria-live="polite"></p>
-          <button class="mini-btn" type="button" id="setMusicRetry" hidden>重试加载音乐</button>
+          <button class="mini-btn" type="button" id="setMusicRetry" hidden>${uiText('重试加载音乐', 'Retry music')}</button>
         </div>
         </div>
         <div class="settings-field">
-        ${settingsToggleHTML('音效', 'setSfx', !(readSound().sfxMuted))}
-        ${settingsVolumeHTML('音效音量', 'setSfxVol', () => readSound().sfxVolume)}
-        <div class="settings-sfx-recovery"><p class="hint" id="setSfxStatus" role="status" aria-live="polite"></p><button class="mini-btn" type="button" id="setSfxRetry" hidden>重试加载音效</button></div>
+        ${settingsToggleHTML(uiText('音效', 'Sound effects'), 'setSfx', !(readSound().sfxMuted))}
+        ${settingsVolumeHTML(uiText('音效音量', 'Sound effects volume'), 'setSfxVol', () => readSound().sfxVolume)}
+        <div class="settings-sfx-recovery"><p class="hint" id="setSfxStatus" role="status" aria-live="polite"></p><button class="mini-btn" type="button" id="setSfxRetry" hidden>${uiText('重试加载音效', 'Retry sound effects')}</button></div>
         </div>
         </section>`,
       credits: `<section class="settings-group settings-credits">
-        <h4 class="set-h">素材致谢</h4>
-        <p class="hint"><strong>图标</strong><span>game-icons.net · Lorc、Delapouite、Carl Olsen、Caro Asercion<br><span class="license">CC-BY 3.0</span></span></p>
-        <p class="hint"><strong>战斗音效</strong><span>rubberduck、Tinysized、Kenney 等创作者<br><span class="license">CC0</span></span></p>
+        <h4 class="set-h">${uiText('素材致谢', 'Asset Credits')}</h4>
+        <p class="hint"><strong>${uiText('图标', 'Icons')}</strong><span>${uiText('game-icons.net · Lorc、Delapouite、Carl Olsen、Caro Asercion', 'game-icons.net · Lorc, Delapouite, Carl Olsen, Caro Asercion')}<br><span class="license">CC-BY 3.0</span></span></p>
+        <p class="hint"><strong>${uiText('战斗音效', 'Combat sound effects')}</strong><span>${uiText('rubberduck、Tinysized、Kenney 等创作者', 'rubberduck, Tinysized, Kenney and others')}<br><span class="license">CC0</span></span></p>
         </section>`,
       developer: `<section class="settings-group settings-developer">
-        <h4 class="set-h">调试工具</h4>
-        ${settingsToggleHTML('开发者模式', 'setDev', game.devMode, '显示实时帧率并开放测试工具。')}
+        <h4 class="set-h">${uiText('调试工具', 'Debug Tools')}</h4>
+        ${settingsToggleHTML(uiText('开发者模式', 'Developer mode'), 'setDev', game.devMode, uiText('显示实时帧率并开放测试工具。', 'Show live frame rate and enable testing tools.'))}
         </section>`,
       records: `<section class="settings-group settings-records">
-        <div class="btn-row"><button class="mini-btn" data-act="openInbox">打开历史留言信箱</button></div>
-        <div class="btn-row"><button class="mini-btn" data-act="openDataPageUi">查看对局数据</button></div>
+        <div class="btn-row"><button class="mini-btn" data-act="openInbox">${uiText('打开历史留言信箱', 'Open archived feedback')}</button></div>
+        <div class="btn-row"><button class="mini-btn" data-act="openDataPageUi">${uiText('查看对局数据', 'View run data')}</button></div>
         </section>`,
       danger: `<section class="settings-group settings-danger">
         <div class="btn-row">
-          <button class="mini-btn danger" data-act="wipeNotes">清空格子备注</button>
-          <button class="mini-btn danger" data-act="wipeCards">清空自定义卡牌库</button>
+          <button class="mini-btn danger" data-act="wipeNotes">${uiText('清空格子备注', 'Clear tile notes')}</button>
+          <button class="mini-btn danger" data-act="wipeCards">${uiText('清空自定义卡牌库', 'Clear custom cards')}</button>
         </div>
         <div class="btn-row danger-row">
-          <button class="mini-btn danger danger-max" data-act="wipeSave">删除全部 5 个档位的存档</button>
+          <button class="mini-btn danger danger-max" data-act="wipeSave">${uiText('删除全部 5 个档位的存档', 'Delete all five saves')}</button>
         </div>
-        <p class="hint">清除后无法恢复。删除存档会移除所有档位的基地与对局进度。</p>
+        <p class="hint">${uiText('清除后无法恢复。删除存档会移除所有档位的基地与对局进度。', 'This action is permanent. Deleting saves removes base and run progress from all five slots.')}</p>
         </section>`,
     };
     const settingsHTML = `
       <div class="pg settings-page settings-tabbed ui-scale-system" data-settings-category="general">
         <!-- 2026-09-07 留言：右上叉号去掉。2026-09-25 老板：返回键统一 = 主页左上退出键
              （ak-sq ak-exit）同款同位，底部大返回钮取消，Esc 仍可关 -->
-        ${linkedBackHTML('closeSettings', '返回', 'ak-back-tl')}
-        <header class="pg-head"><h2>设置</h2><span class="pg-spacer"></span></header>
+        ${linkedBackHTML('closeSettings', uiText('返回', 'Back'), 'ak-back-tl')}
+        <header class="pg-head"><h2>${uiText('设置', 'Settings')}</h2><span class="pg-spacer"></span></header>
         ${settingsLayoutHTML(groups)}
       </div><!-- /.pg -->`;
     const finishOverlay = beginRuntimeStage('settings-overlay-sync');
@@ -124,6 +126,13 @@ export function createMenuSettingsPage({
       && settingsRoot.isConnected && settingsRoot === UI.el.ovBody.querySelector('.settings-page');
     if (settingsCurrent() && typeof options.onPage === 'function') options.onPage(settingsCurrent);
     try { initSettingsNavigation(settingsRoot, navigationState); } finally { finishNavigation(); }
+    bindLanguageSettings(settingsRoot, () => {
+      if (!settingsCurrent()) return;
+      const navigation = captureSettingsNavigation(settingsRoot);
+      const nextRoot = openSettings(options, navigation, prev);
+      const languageSelect = nextRoot.querySelector('#setGameLanguage');
+      if (languageSelect instanceof HTMLSelectElement) languageSelect.focus({ preventScroll: true });
+    });
     bindPerformanceSettings(UI.el.ovBody);
     bindBattleRestart({ isCurrentContext: contextCurrent,
       page: /** @type {import("./ui.dom.types.js").UIElement} */ (UI.el.ovBody.querySelector('.settings-page')) });
@@ -131,21 +140,27 @@ export function createMenuSettingsPage({
       if (UI.el.tglIndex) UI.el.tglIndex.checked = game.toggles.index;
       runtime.syncDevVisibility();
     };
-    UI.act('wipeNotes', () => UI.confirmAction({ title:'清空全部格子备注？', message:'将删除所有格子备注，清空后无法恢复。', confirmLabel:'清空格子备注', onConfirm:() => {
-      if (readNotes().clearAll() === false) { UI.log('备注清空失败，原内容已保留', 'warn'); return false; }
-      runtime.rebuildNotes(); UI.log('已清空全部格子备注', 'warn'); return true;
+    UI.act('wipeNotes', () => UI.confirmAction({ title:uiText('清空全部格子备注？', 'Clear all tile notes?'), message:uiText('将删除所有格子备注，清空后无法恢复。', 'All tile notes will be permanently deleted.'), confirmLabel:uiText('清空格子备注', 'Clear tile notes'), onConfirm:() => {
+      if (readNotes().clearAll() === false) { UI.log(uiText('备注清空失败，原内容已保留', 'Could not clear tile notes. Your notes were kept.'), 'warn'); return false; }
+      runtime.rebuildNotes(); UI.log(uiText('已清空全部格子备注', 'All tile notes cleared.'), 'warn'); return true;
     } }));
-    UI.act('wipeCards', () => UI.confirmAction({ title:'清空自定义卡牌库？', message:'清空后无法恢复。', confirmLabel:'清空自定义卡牌库', onConfirm:() => {
+    UI.act('wipeCards', () => UI.confirmAction({ title:uiText('清空自定义卡牌库？', 'Clear custom cards?'), message:uiText('清空后无法恢复。', 'Custom cards will be permanently deleted.'), confirmLabel:uiText('清空自定义卡牌库', 'Clear custom cards'), onConfirm:() => {
       const result = readCards().clearAll(); if (result === false) return false;
-      UI.log('已清空自定义卡牌库', 'warn'); return true;
+      UI.log(uiText('已清空自定义卡牌库', 'Custom cards cleared.'), 'warn'); return true;
     } }));
-    UI.act('wipeSave', () => UI.confirmAction({ title:'删除全部 5 个档位的存档？', message:'将删除全部 5 个档位的基地与对局存档。删除后无法恢复，可先导出备份。', confirmLabel:'删除全部 5 个档位的存档', onConfirm:async () => {
+    UI.act('wipeSave', () => UI.confirmAction({ title:uiText('删除全部 5 个档位的存档？', 'Delete all five saves?'), message:uiText('将删除全部 5 个档位的基地与对局存档。删除后无法恢复，可先导出备份。', 'This permanently deletes base and run progress in all five slots. You can export backups first.'), confirmLabel:uiText('删除全部 5 个档位的存档', 'Delete all five saves'), onConfirm:async () => {
       const cleared = await clearAllSlots();
       if (cleared === false || cleared?.ok === false) {
-        const message = (cleared?.results || []).filter(result => !result.ok).map(result => `档位 ${result.slot} ${result.message}`).join('；');
-        UI.log(`${message || '部分档位删除未完成'}，尚未清空全部存档`, 'warn'); return false;
+        const failures = (cleared?.results || []).filter(result => !result.ok);
+        const failedSlots = failures.map(result => result.slot).join(', ');
+        const details = failures.map(result => `档位 ${result.slot} ${result.message}`).join('；');
+        UI.log(uiText(
+          `${details || '部分档位删除未完成'}，尚未清空全部存档`,
+          failedSlots ? `Could not delete saves in slots ${failedSlots}.` : 'Could not delete all saves.',
+        ), 'warn');
+        return false;
       }
-      UI.log('已删除全部 5 个档位的存档。', 'warn'); return true;
+      UI.log(uiText('已删除全部 5 个档位的存档。', 'All five saves deleted.'), 'warn'); return true;
     } }));
     // 设置页入口固定为「返回设置」语义：UI 点击委托会把按钮 dataset 对象当作首参传入，
     // 直接挂函数引用时 fromTitle=!!dataset 恒为真，返回键误回标题页（09-30 深审 WORLD-004）
@@ -174,7 +189,7 @@ export function createMenuSettingsPage({
             });
           },
           onFailure:() => {
-            if (childCurrent()) UI.log('返回设置未完成，请重试。', 'warn');
+            if (childCurrent()) UI.log(uiText('返回设置未完成，请重试。', 'Could not return to Settings. Try again.'), 'warn');
           },
           restore:targetCurrent => restoreOverlayReturnState(targetRoot, snapshot, {
             isCurrent:() => targetCurrent() && contextCurrent() && !!targetRoot?.isConnected,
@@ -203,7 +218,7 @@ export function createMenuSettingsPage({
           return true;
         });
       },
-      onFailure:() => { if (settingsCurrent()) UI.log('返回未完成，请重试。', 'warn'); },
+      onFailure:() => { if (settingsCurrent()) UI.log(uiText('返回未完成，请重试。', 'Could not go back. Try again.'), 'warn'); },
       restore:targetCurrent => {
         if (typeof options.restoreReturn === 'function') options.restoreReturn(targetCurrent);
       },

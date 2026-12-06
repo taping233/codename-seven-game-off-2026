@@ -6,6 +6,7 @@ import { transitionFrame, transitionPause } from './transition-handoff.js';
 import { lingangEntryFrame, LINGANG_ENTRY_SPEED, LINGANG_PASSAGE_MAP_SECONDS } from '../core/lingang-map-entrance.js';
 import { ease } from '../core/motion-primitives.js';
 import { getPerformanceSettings } from '../core/performance-settings.js';
+import { uiText } from './game-language.js';
 
 const boundaryEffects = ['sand', 'flame', 'ink'];
 const departureFadeMs = 560;
@@ -61,7 +62,7 @@ export function showLingangLayerPassage(game, from, to, { reduced = false, turbo
   layer.className = 'lingang-map-passage';
   layer.dataset.phase = 'departing';
   layer.setAttribute('role', 'status');
-  layer.setAttribute('aria-label', `第 ${from + 1} 层 → 第 ${to + 1} 层`);
+  layer.setAttribute('aria-label', uiText(`第 ${from + 1} 层 → 第 ${to + 1} 层`, `Floor ${from + 1} → Floor ${to + 1}`));
   Object.assign(layer.style, {
     position: 'absolute', inset: '0', width: '100%', height: '100%', zIndex: '20',
     pointerEvents: 'none', overflow: 'hidden',
@@ -172,7 +173,7 @@ export function showLingangLayerPassage(game, from, to, { reduced = false, turbo
     });
     const text = document.createElement('span');
     text.className = 'lg-map-plaque-label';
-    text.textContent = `您已到达第${to + 1}层`;
+    text.textContent = uiText(`您已到达第${to + 1}层`, `Arrived on Floor ${to + 1}`);
     if (Number.isFinite(layout.height)) text.style.fontSize = 'min(6.8cqw, 28cqh)';
     if (stagedEntrance) text.style.opacity = '0';
     notice.append(image, text); layer.append(notice);

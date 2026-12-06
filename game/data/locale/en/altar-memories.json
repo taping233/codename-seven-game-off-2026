@@ -1,0 +1,217 @@
+{
+  "wu": {
+    "intro": "Wu is Section Nine’s finest field agent. She has never failed a mission, whether espionage or assassination. She kills to save the world, believing only in the love and justice that drip from a blade. Few know that before she joined Section Nine, her sword school fell apart because of her.",
+    "whisper": "Wu, you studied forbidden arts in secret, drove your master to his death, and let your school’s two manuals fall into Section Nine’s hands. Your peers call you a traitor to your master and your lineage. Section Nine makes you its attack dog. With blood dripping from your blade, what right have you to speak of righteousness? Those two books were your offering to buy your way into Section Nine, weren’t they?",
+    "memories": [
+      {
+        "title": "The Void and the Sword Manuals",
+        "paragraphs": [
+          "Wu was her school’s most gifted pupil and her master’s chosen successor. He pressed her to choose between guiding many swords at once and devoting herself to a single blade. She appeared to accept his terms, then secretly practiced his arts of concealment and breaking stealth at night. He saw the half-hearted sword forms she showed him and said only, “Give me your answer tomorrow.” She could not give him the answer he wanted. Neither sword manual stirred her the way stepping into the Void did."
+        ]
+      },
+      {
+        "title": "The Blade and the Trust",
+        "paragraphs": [
+          "During a sparring match, Wu slipped behind her master and stopped her blade at his throat. Furious, he unleashed a hundred swords and swept her out of the Void. An old illness took hold and left him bedridden. She knelt by his bed and heard him say, “The art wasn’t what you stole. It was my trust.” That night she went down the mountain in search of medicine, leaving her sword tassel behind as a pledge."
+        ]
+      },
+      {
+        "title": "White at the School Gates",
+        "paragraphs": [
+          "She returned with the medicine to find white mourning cloth hanging at the gate. Her master was dead, her fellow disciples had scattered, and Boundless Immortal Sword and Demonbane Heavenblade were missing. A senior disciple thrust Into the Void into her hands. “Master left one instruction. Don’t let Wu look for those two books.” This time, too, she disobeyed him."
+        ]
+      },
+      {
+        "title": "Section Nine’s Gift",
+        "paragraphs": [
+          "After joining Section Nine, Wu kept looking for the two manuals. The agency’s first “gift” to her was the pair of books that had been missing for years. The dossier read: case of the fallen sword school, suspect — Wu. As her fingers touched the spines, an old god whispered in her ear."
+        ]
+      }
+    ],
+    "choices": {
+      "accept-void": {
+        "label": "Face the Void and Accept Responsibility",
+        "detail": "I won’t defend myself. My master died because of me, and the two manuals were lost because of me. Those are facts. But the Void will always call to me. And now I’ve found you.",
+        "awakening": "Shadow of the White Plum"
+      },
+      "sever-guilt": {
+        "label": "Set Down Your Guilt and Devote Yourself to One Blade",
+        "detail": "I only ever wanted to be the child my master was proudest of. I never wanted to be his successor. Setting aside my guilt doesn’t mean forgetting him. It means his hopes for me no longer stand in judgment over me. Before the Heavenblade can slay demons, I have to face my own.",
+        "awakening": "Demonbane Heavenblade"
+      },
+      "wield-many": {
+        "label": "Take Responsibility for Every Sword",
+        "detail": "A single thought gives rise to ten thousand blades. Divide your attention, but never lose your presence of mind. Mercy has made me hesitate to strike, and I’ve seen small acts of kindness from people guilty of terrible things. That is precisely why I must know what I’m drawing my sword for. The blade borrows my hand, and I borrow its heart.",
+        "awakening": "Boundless Immortal Sword"
+      }
+    }
+  },
+  "heixiang": {
+    "intro": "Heixiang works alongside Wu. Before joining Section Nine, he spent years commanding a frontier garrison. Sword drawn and mounted, he fought as though ten thousand men couldn’t stop him. One snowy night his force was all but wiped out. Of 360 soldiers, only he came home. Whether riding out or holding the gate, he follows wherever his blade points. Few know that his real name is still carved on the first line of a monument to the fallen: killed in service to his country.",
+    "whisper": "Three hundred and sixty men lie buried beyond the pass, and you went home. Section Nine took your revenge, and the dead gave you your name. You guarded a gate that became a grave, then let someone else settle the score as a passing favor. What have you ever protected? Guard my gate instead. Take up your blade and let your hatred have its fill of killing.",
+    "memories": [
+      {
+        "title": "Commander of White Horse Pass",
+        "paragraphs": [
+          "Heixiang guarded White Horse Pass for five years. The post was small, the soldiers were old, and the grain stores were running dry. Every month the court said reinforcements were on their way. He had his own way of holding the pass. They held the walls by day. At night he led raids to burn fodder and seize arrows. A garrison couldn’t hold by sitting still, he said. You had to make the enemy hurt. On the eve of battle the armorer swore they had enough arrows. Heixiang chose eighty veteran riders and prepared to start another fire. It was eerily still beyond the gate that night. Even the birds were quiet. He thought it was only the cold."
+        ]
+      },
+      {
+        "title": "A Snowy Night Beyond the Pass",
+        "paragraphs": [
+          "The fire never caught. As the riders entered the valley, an ambush sprang up all around them. It was as if the enemy knew the route and precisely when they would take it. Only when arrows fell did he see that his own quiver was half full. The eighty riders fought until morning. He cut his way out of the valley alone and looked back at White Horse Pass. The gate had already fallen. He rode back and fought through to the wall, where the bodies of his comrades lay piled on top of one another. An avalanche brought down the wall and buried them, and him, beneath it. After a long while he sat up in the endless grave of snow. Of 360 people, only he was still breathing. The enemy had long since left. He thought of dying at his post. When he looked back, there was nothing between heaven and earth but bewildering white snow."
+        ]
+      },
+      {
+        "title": "The Memorial Stone",
+        "paragraphs": [
+          "He tucked the bloodstained muster roll into his coat and walked home. The court bulletin was already out. The entire White Horse Pass garrison had died, all 360 loyal to the end. His name stood on the first line of the memorial. He stood before it for a long time, then left without a word. He became a ghost in the countryside. He couldn’t sleep. The moment he closed his eyes he would start calling the roll, and when he reached his own name, no one answered. He quietly investigated the old armory records. Two witnesses died, and another fire took the files. In the third winter, Section Nine came to his door. A man who was already dead was just what they needed."
+        ]
+      },
+      {
+        "title": "Three Hundred and Sixty Names",
+        "paragraphs": [
+          "On the day he joined Section Nine, he received a “gift.” Inside a wooden box lay the armorer’s head. He felt relief, gratitude, and then a sense of loss. Someone else had taken revenge for him. Even the right to end it with his own hands had been taken away. He placed the head beside the muster roll and called 360 names."
+        ]
+      }
+    ],
+    "choices": {
+      "hold-the-gate": {
+        "label": "Stand as the Gate and Protect Those Behind It",
+        "detail": "I won’t spend my life besieged inside my own head, and I don’t need the living to give me a title. I still owe 360 names an answer. White Horse Pass fell because I couldn’t hold it. But the people behind it are still here. I will stand in front of them. I will not fall back. Not one step.",
+        "awakening": "Oath of the Holy Sword"
+      },
+      "strike-first": {
+        "label": "Take the Offensive and Cut Off Their Advance",
+        "detail": "Holding the gate means waiting for the enemy to reach it. I can’t afford to wait. Anyone who means to break through goes through my blade first. Let the invaders hear what happens to those who cross with a sword, and let the raiders be too afraid to come.",
+        "awakening": "Azure Dragon Incarnate"
+      }
+    }
+  },
+  "xingyue": {
+    "intro": "Xingyue is Section Nine’s medical officer and the director’s only daughter. No one in the division can match her healing moonlight. She heals, never kills, and believes that moonlight must never be stained with blood. At some point she began dreaming of a lullaby every night. She has seen the woman who sang it only once, across the rim of a coffin.",
+    "whisper": "Xingyue, your moonlight was stolen. You stole it from your mother’s life. Every person you heal takes a little more from her. Every night you light the road, her memories fade a little further. Your father made you into a lamp to hide his darkness. Section Nine’s purest healer has my blood in her veins. Why pretend to be holy? Snuff out the lamp and offer me the wick.",
+    "memories": [
+      {
+        "title": "The Holy Emblem and the Lullaby",
+        "paragraphs": [
+          "Xingyue grew up in the infirmary, where everyone treated her like a flower under glass. She set bones, kept night watch, and lit the way for agents returning after dark. She never asked what they’d been out doing. The director let her accompany teams on missions but forbade her to touch the more sensitive files. She learned not to ask about missions, about her mother, or about where her moonlight came from. Her mother left her only one thing, a holy emblem, and the moonlight flowed from it. At night she often dreamed of a lullaby and woke in tears, unable to remember the melody. She thought her mother was watching over her."
+        ]
+      },
+      {
+        "title": "Healing Moonlight",
+        "paragraphs": [
+          "As a sweep was winding down, an older agent was brought to the infirmary with a wound from a mutant creature. The usual cleansing failed. For the first time, Xingyue took matters into her own hands and made the moonlight shine as brightly as it could. The wound closed, but the agent grabbed her arm and shook as if he recognized something. “So … this is where it is.” That night she burned with fever, and for the first time the lullaby in her dreams had words. She made her rounds as usual in the morning. Now there was another voice inside her, gentle, polite, and cold as a knife. “Your moonlight was stolen.”"
+        ]
+      },
+      {
+        "title": "The Woman in the Mirror",
+        "paragraphs": [
+          "Xingyue began staying awake late into the night and talking to her mirror. The woman looking back smiled gently, politely, cold as a knife. She was in no hurry to do harm. She only asked, “Have you ever seen someone who died of illness buried in iron shackles?” Xingyue recalled a sliver of iron at the edge of the coffin and felt a chill down her back. She thought of her mother’s file. There was only a single word in the field: sealed. She went on healing wounds during the day. Patients said her moonlight was brighter than it used to be, bright enough to feel cold. This time she did not argue with the voice in the mirror. She turned the emblem over and laid it face down on the table."
+        ]
+      },
+      {
+        "title": "Dreaming into Moonlight",
+        "paragraphs": [
+          "The remnant took root inside her and began feeding her fragments of her mother’s memories. The lullaby in her dreams grew longer, until she could almost remember her mother’s face. Dreams began to bleed into waking life, and she could just make out her mother’s figure in the moonlight. A current moved at the edge of the light, or perhaps it was a ring of waiting tendrils. She could no longer tell."
+        ]
+      }
+    ],
+    "choices": {
+      "return-the-light": {
+        "label": "Return the Moonlight and Let the Remnant Fade",
+        "detail": "You say the moonlight was stolen. Then I will give it back. To my mother so she can rest, and to my father so he no longer has to hide this alone. I won’t ask the lullaby for answers or let these nightmares keep their hold on me. I will always be their beloved daughter. But before anything else, I am Xingyue.",
+        "awakening": "Song on the Wind"
+      },
+      "keep-the-shadow": {
+        "label": "Keep the Shadow and Command Both Light and Dark",
+        "detail": "I am the wick, and the flame is mine. If you’ve made a home in my shadow, then stay there. Moonlight heals and shadows kill. I decide when to shine and when to go dark. And nobody gets to decide who dies without going through me first.",
+        "awakening": "Forbidden Arts Unleashed"
+      }
+    }
+  },
+  "changwuyu": {
+    "intro": "Chang Wuyu is a dark mage skilled in fire and forbidden magic, and the Mages’ Guild’s most wanted fugitive. He has spent his life craving destructive power, unaware that something mysterious has been watching him in turn. The day the Eye of Chaos surfaced, he slipped into the plague city without a moment’s hesitation.",
+    "whisper": "Poor creature, so besotted with power. An ant is still an ant. The strength you spent a lifetime chasing and still cannot command is no more than a flick of a god’s finger. Beg for mercy and I’ll make it quick.",
+    "memories": [
+      {
+        "title": "The Sanctuary Fire Court",
+        "paragraphs": [
+          "Chang Wuyu was an altar boy at the Fire Court, drawn to fire from birth. Other pupils learned to control a flame. He learned to become one with it. It passed through his palms without burning him, and it felt like coming home. The elders wanted him to serve the sacred flame and live a quiet life in their little corner of the world. In fragments of the forbidden archive he learned two secrets. The sanctuary’s fire was only a remnant of the pure flame that came from an old god banished to the edge of the world, and the Abyss held secrets of its own. When he asked his master about the Ember and the seals on the Abyss, the man whipped him and called his questions superstitious nonsense. From then on Chang Wuyu remembered one thing. Every cage in the world is afraid of being called by its name."
+        ]
+      },
+      {
+        "title": "Demonfire in the City",
+        "paragraphs": [
+          "A strange illness struck the city that year. The sick grew scales and howled at night. The sanctuary closed its doors and dragged the patients into the square to “purify them with flame.” Chang Wuyu watched people weep and beg in the fire, then suddenly laughed. That night he turned a forbidden rite against the altar and woke the Ember. It burrowed down his throat and burned him from the inside until he could barely stand it. For a moment he almost thought he was a god. The demonfire escaped his control and consumed the city. He stopped trying to master it and stood in the blaze, reveling in the light and heat all around him. The fire burned for three days. No trace of Chang Wuyu remained among the ruins. The Mages’ Guild ordered his death, and he began his mad search for ultimate power."
+        ]
+      },
+      {
+        "title": "In Pursuit of the Old Gods",
+        "paragraphs": [
+          "For seven years he stole forbidden books from across the world and fought off more pursuers than he could count. His fires grew more malevolent, and the curse seared itself into the blood and bone of his right arm. He uncovered the secrets of three old gods one by one. The god of fire left its Ember offspring in the world, waiting for a body to carry it. The god of the Abyss was sealed beneath the sea, promising every forbidden power to whoever set it free at the cost of their soul and a final descent into darkness. The Eye of Chaos was his way in, a legendary vessel where Discord lay hidden. The whispers of the old gods could give him every answer."
+        ]
+      },
+      {
+        "title": "Burn or Bargain",
+        "paragraphs": [
+          "Chang Wuyu entered the plague city. Section Nine’s agents and medics were all over the streets, treating the sick and clearing out mutations as if this were an ordinary outbreak. He understood and said nothing. The source Section Nine was searching for was the very gem that housed Discord. The seal of the Abyss called to him from the dark. The Ember inside him was growing hotter. Would he burn his own body to seek the Way, or sell his soul outright and strike a forbidden bargain? For the first time, he hesitated at the thought of greater power."
+        ]
+      }
+    ],
+    "choices": {
+      "become-the-fire": {
+        "label": "Let the Fire Consume You and Seek the Way in Flame",
+        "detail": "Shut your mouth, filth! You used to scurry away like a rat, and now you dare call yourself a god.",
+        "awakening": "Demonfire Burns the Sky"
+      },
+      "unseal-the-abyss": {
+        "label": "Unseal the Abyss and Reclaim Dominion",
+        "detail": "I knew you would choose me in the end. If you dare sully this perfect vessel of mine, I will tear you apart!",
+        "awakening": "Lord of the Abyss"
+      }
+    }
+  },
+  "baita": {
+    "intro": "Baita is an elite mage of the Mages’ Guild, trained in elemental magic and summoning and known for her composure. When the Guild sent her after its most wanted fugitive, Chang Wuyu, she tracked him south with measured determination. She was following orders, but she had a private reason as well. She wanted to know where forbidden creatures with minds of their own really came from.",
+    "whisper": "Healing the injured and punishing the wicked are your clumsiest excuses. You and Chang Wuyu both held back in that fight. He slipped away in the steam, and those lowly Ember creatures carried off your attention. You’ve spent all these years playing house with a pile of puppet toys, yet even a trace of power left in an old god’s offspring could leave you spellbound. Life is only an accessory to dominion. Kneel, and I will give you the power to awaken living beings and witness the strength of creation itself.",
+    "memories": [
+      {
+        "title": "Obedient Puppets",
+        "paragraphs": [
+          "Baita studied with the Mages’ Guild for years, but everything she knew about summoning began and ended with elemental constructs. Shaped from magic, they had no minds or souls. They never felt joy or anger, never stepped out of line, and could do little beyond carrying loads and keeping watch as ordered. The elders liked to say that magic was only real when you could control it, and anything else could only end in disaster. Baita took them at their word. Elements obeyed and puppets did the work. That was the limit of magic as she understood it, until she accepted the order to capture the renegade Chang Wuyu."
+        ]
+      },
+      {
+        "title": "Where Fire Meets Water",
+        "paragraphs": [
+          "By the time Baita led her team onto the wasteland, the mages who had attacked Chang Wuyu first were all down. The two met in the dust. He said little, raised his hand, and a roaring tornado of flame rose at once. Baita threw herself between it and the wounded, formed a seal, and raised a barrier that poured like a waterfall. It barely held against the scorching wind. Water struck fire with a blast that filled the sky with steam. When the mist lifted, Chang Wuyu was gone. His attack had been terrifying, but it was not meant to kill. Baita could have raised a binding circle when the water fell. She held her hand, partly for the wounded, partly because a glimpse of the creatures in the flame had shaken her. They were far stronger than elemental constructs, and there was something close to intelligence and awareness in their eyes. For the first time, Baita felt a doubt she could not quiet."
+        ]
+      },
+      {
+        "title": "The Trail into the Plague City",
+        "paragraphs": [
+          "After seeing to the wounded, Baita volunteered to continue the pursuit. The Guild praised her devotion to duty, unaware that curiosity was driving her on just as fiercely. Watching the elemental constructs plod through their work, she found their silence suffocating for the first time. She followed the scorch marks and forbidden sigils Chang Wuyu left until she reached the plague city where the Eye of Chaos had surfaced. Mutations ran rampant and Section Nine’s agents hurried through the streets. Baita saw only the circles he had left behind. With every sigil she dismantled, she saw more of the mystery and danger in the power that brought these otherworldly things to life. She found it harder and harder to look away."
+        ]
+      },
+      {
+        "title": "The Gate to the Void",
+        "paragraphs": [
+          "The fog in the plague city was thick as night. Chaos stirred the Void, and the line between the world and what lay beyond began to give way. Baita sat at the center of a circle, raising a barrier to protect survivors in the safe zone. As chaos circled her barrier and she sank into thought, a vision took her. Behind her stood the Guild’s rules and good name. Ahead, a gate flickered in and out of sight, with an overwhelming sense of life spilling through it. No one could say whether it held a blessing or a calamity. Under some unknown impulse, her right hand shook as if urging her to step closer. The crystal on her staff trembled between flowing water and dark light, then shattered. Baita woke with a start."
+        ]
+      }
+    ],
+    "choices": {
+      "restore-order": {
+        "label": "Seal the Otherworldly Gate and Keep Order",
+        "detail": "I don’t know whether Ember creatures or other beings from beyond have the will to become fully alive, and I no longer want to know. They will only bring destruction. Letting them into our world would bring disaster beyond our control. The Guild entrusted me to protect humanity. My obsession ends here. Let every art return to its place. The order of this world must hold.",
+        "awakening": "Mastery of All Arts"
+      },
+      "accept-the-door": {
+        "label": "Open the Unknown Gate and Embrace the Forbidden",
+        "detail": "We will never reach the limits of magic by sealing everything away out of fear. Chang Wuyu tore open the first crack. Now I will take on all of that forbidden power. Whatever fortune or ruin it brings, I will accept it. Even elemental constructs should be able to live, if only I can untangle the wards that bind them.",
+        "awakening": "Elemental Tide"
+      }
+    }
+  }
+}

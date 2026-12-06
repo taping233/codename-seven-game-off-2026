@@ -1,6 +1,6 @@
 # Codename Seven | 代号柒
 
-A single-player tactical card expedition through a ruined winter city. Choose a character, fight through a route of encounters, and decide when to extract with your loot. The game interface is in Simplified Chinese.
+A single-player tactical card expedition through a ruined winter city. Choose a character, fight through a route of encounters, and decide when to extract with your loot. The game interface is available in Simplified Chinese and English.
 
 - [Play on itch.io](https://taping233.itch.io/codename-seven)
 - [Browser build](https://taping233.github.io/codename-seven-game-off-2026/)

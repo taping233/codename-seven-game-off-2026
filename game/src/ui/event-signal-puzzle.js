@@ -1,6 +1,8 @@
 import '../../css/event-signal-puzzle.css';
+import { uiText } from './game-language.js';
 
 const DIRECTIONS = ['上', '右', '下', '左'];
+const DIRECTIONS_EN = ['up', 'right', 'down', 'left'];
 const ports = rotation => [rotation, (rotation + 1) % 4];
 
 // Presentation-only variants. Never read or advance the run's random service.
@@ -25,17 +27,17 @@ export function signalPuzzleConnected(state) {
 function screenHTML(state) {
   const firstY = state.variant ? 154 : 66, secondY = 220 - firstY;
   const sign = state.variant ? -1 : 1;
-  return `<summary class="signal-puzzle-entry">看看信号屏 <small>可选</small><span aria-hidden="true"></span></summary>
+  return `<summary class="signal-puzzle-entry">${uiText('看看信号屏', 'Inspect Signal Screen')} <small>${uiText('可选', 'Optional')}</small><span aria-hidden="true"></span></summary>
     <div class="signal-puzzle-screen">
-      <p class="signal-puzzle-rule">转动两块线路，把终端连到无人机。</p>
+      <p class="signal-puzzle-rule">${uiText('转动两块线路，把终端连到无人机。', 'Rotate both circuit tiles to connect the terminal to the drone.')}</p>
       <div class="signal-puzzle-board">
         <svg viewBox="0 0 320 220" class="signal-puzzle-wires" aria-hidden="true" focusable="false">
           <path class="signal-wire" d="M30 ${firstY}H92 M124 ${firstY + sign * 32}V${secondY - sign * 32} M156 ${secondY}H272"/>
           <path class="signal-port-arrow" d="M69 ${firstY - 5}l7 5-7 5 M247 ${secondY - 5}l7 5-7 5"/>
           <g class="signal-terminal" transform="translate(8 ${firstY - 13})"><rect width="23" height="21" rx="2"/><path d="M4 5h15M6 12h11M8 25h8M12 21v4"/></g>
           <g class="signal-drone" transform="translate(274 ${secondY - 13})"><path d="M5 9h22v15H5zM0 3h12m8 0h12M6 3v6m20-6v6M11 24v4m10-4v4"/><circle class="signal-drone-lamp" cx="16" cy="16" r="3"/></g>
-          <text x="24" y="${firstY + 45}" text-anchor="middle">终端</text>
-          <text x="289" y="${secondY + 45}" text-anchor="middle">无人机</text>
+          <text x="24" y="${firstY + 45}" text-anchor="middle">${uiText('终端', 'Terminal')}</text>
+          <text x="289" y="${secondY + 45}" text-anchor="middle">${uiText('无人机', 'Drone')}</text>
         </svg>
         ${[firstY, secondY].map((y, index) => `<button type="button" class="signal-puzzle-tile" data-signal-tile="${index}" style="--signal-y:${y / 220 * 100}%">
           <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 0V32H64"/><circle cx="32" cy="2" r="2"/><circle cx="62" cy="32" r="2"/></svg>
@@ -80,10 +82,15 @@ export function mountEventSignalPuzzle(scene, state, current = () => true) {
       const rotation = state.rotations[index];
       tile.style.setProperty('--signal-angle', `${rotation * 90}deg`);
       tile.dataset.rotation = String(rotation);
-      tile.setAttribute('aria-label', `第${index + 1}块线路，线口朝${ports(rotation).map(port => DIRECTIONS[port]).join('和')}，按回车旋转`);
+      const openings = ports(rotation);
+      tile.setAttribute('aria-label', uiText(
+        `第${index + 1}块线路，线口朝${openings.map(port => DIRECTIONS[port]).join('和')}，按回车旋转`,
+        `Tile ${index + 1}, ports face ${openings.map(port => DIRECTIONS_EN[port]).join(' and ')}. Press Enter to rotate.`,
+      ));
       tile.setAttribute('aria-disabled', String(connected));
     });
-    status.textContent = connected ? '信号已连通' : '点线路旋转 · 可直接领取补给';
+    status.textContent = connected ? uiText('信号已连通', 'Signal Connected')
+      : uiText('点线路旋转 · 可直接领取补给', 'Select a tile to rotate it. You can claim supplies now.');
   };
   const rotate = index => {
     if (!live() || !panel.open || signalPuzzleConnected(state)) return;

@@ -1,3 +1,5 @@
+import { uiText, translateGameText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 /* 指向施法：鼠标起拖，单体过线停靠、群体跟随；松空转点击确认，取消回手牌布局。
  * 点击选目标，展开手牌直接阅读；拖拽释放到合法目标直接提交。 */
@@ -27,7 +29,7 @@ import { commands, getSnapshot, getBattleLiveness, findEffectiveCard as findCard
   }
   function cardPlayBlockedReason(uid, side, forceDirect = false) {
     const availability = commands.getCardPlayAvailability(uid, side, forceDirect);
-    return availability.status === 'rejected' ? availability.reason?.message || '当前无法打出这张牌' : '';
+    return availability.status === 'rejected' ? battleText(availability.reason?.message) || uiText("当前无法打出这张牌", "This card cannot be played right now") : '';
   }
 import { showThoughtBubble, clearThoughtBubble } from './battle.hover.js';
 import { createTargetSession, isTargetableEnemy } from '../core/battle.target-session.js';
@@ -109,7 +111,9 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       && (live.phase === BATTLE_PHASES.PLAYER || live.phase === BATTLE_PHASES.TARGETING);
   }
 
+  let aimCanvas = null;
   function aimCanvasEnsure() {
+    if (aimCanvas?.parentElement === UI.el.overlay) return aimCanvas;
     let canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('aimArrow'));
     if (!canvas) {
       canvas = document.createElement('canvas');
@@ -117,15 +121,21 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       canvas.setAttribute('aria-hidden', 'true');
       UI.el.overlay.appendChild(canvas);
     }
-    return canvas;
+    aimCanvas = canvas;
+    aimArrowCache = null;
+    aimArrowBounds = null;
+    return aimCanvas;
   }
   function aimArrowRemove() {
-    const s = document.getElementById('aimArrow');
-    if (s) s.remove();
+    aimCanvas?.remove();
+    aimCanvas = null;
     aimArrowCache = null;
+    aimArrowBounds = null;
   }
   // 箭头重绘缓存（F9）：坐标/颜色/画布尺寸全等时跳过 clear+全量重绘（拖拽停顿帧不再空转）
   let aimArrowCache = null;
+  /** @type {[number, number, number, number] | null} */
+  let aimArrowBounds = null;
   // 更新弯曲箭头：Canvas 绘制二次贝塞尔上弓与箭头，避免矢量 DOM 资源。
   // vr 可传入调用方缓存的 overlay rect（拖拽高频路径避免每次 pointermove 强制读布局）
   function aimArrowUpdate(x1, y1, x2, y2, color, vr, locked) {
@@ -144,6 +154,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
       canvas.width = pixelWidth;
       canvas.height = pixelHeight;
+      aimArrowBounds = null;
     }
     if (canvas.style.width !== `${width}px`) canvas.style.width = `${width}px`;
     if (canvas.style.height !== `${height}px`) canvas.style.height = `${height}px`;
@@ -153,7 +164,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (aimArrowBounds) ctx.clearRect(...aimArrowBounds);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const unit = Math.min(1, length / 60);
     const bend = Math.min(30, length * .16);
@@ -164,6 +175,13 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     const wing = (locked ? 7 : 5) * unit;
     const neckX = x2 - ux * head, neckY = y2 - uy * head;
     const half = (locked ? 3.2 : 2.2) * unit;
+    // The curve lies inside its control hull. Pad for wings, stroke and antialiasing.
+    const pad = 12;
+    const left = Math.floor((Math.min(x1, x2, cx, neckX) - pad) * ratio);
+    const top = Math.floor((Math.min(y1, y2, cy, neckY) - pad) * ratio);
+    const right = Math.ceil((Math.max(x1, x2, cx, neckX) + pad) * ratio);
+    const bottom = Math.ceil((Math.max(y1, y2, cy, neckY) + pad) * ratio);
+    aimArrowBounds = [left, top, right - left, bottom - top];
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.quadraticCurveTo(cx + wx * half, cy + wy * half, neckX + wx * half, neckY + wy * half);
@@ -201,10 +219,10 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       || (!sourceAction?.contains(hit) && reading(hit));
   }
   function aimHoverAt(x, y, session) {
-    const surface = document.elementFromPoint?.(x, y);
+    const surface = document.elementFromPoint?.(x, y) ?? null;
     if (aimReadingSurface(surface) && (!aim?.follow || !surface.closest('.bt-foe, #btSelf'))) return null;
     if (aim?.follow && surface?.closest('button,input,select,textarea,a,[data-act]')) return null;
-    const hit = session?.hitAt(x, y) || null;
+    const hit = session?.hitAt(x, y, surface) || null;
     if (hit?.kind === 'any' && (surface?.closest('.sts-hand, .bt-slot, .bt-card, .sts-hand-tools, [data-act]')
       || !surface?.closest('.bt-foe, #btSelf') && surface?.closest('.battle-skill-help, [data-ui-tip]'))) return null;
     return hit;
@@ -369,7 +387,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     const pendingItemSide = snapshot.pendingItem && snapshot.pendingItem.card ? itemTargetSideFor(snapshot.pendingItem.card) : null;
     const cardTargetsSelf = selfCardUid != null && commands.getCardPlayAvailability(selfCardUid, 'self').status !== 'rejected';
     const self = document.getElementById('btSelf');
-    setTargetable(self, cardTargetsSelf || pendingItemSide === 'self', '自己，按 Enter 确认目标');
+    setTargetable(self, cardTargetsSelf || pendingItemSide === 'self', uiText("自己，按 Enter 确认目标", "Self, press Enter to confirm target"));
     const foes = /** @type {NodeListOf<BattleElement>} */ (document.querySelectorAll('.bt-foe[data-eidx]'));
     let firstFoe;
     foes.forEach(el => {
@@ -377,7 +395,8 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       const foe = snapshot.foes[idx];
       const cardTargetsEnemy = enemyCardUid != null && commands.getCardPlayAvailability(enemyCardUid, idx).status !== 'rejected';
       const targetable = !!(isTargetableEnemy(foe, idx, snapshot.pendingTarget?.excludedTargetIndex) && (cardTargetsEnemy || pendingItemSide === 'enemy' || snapshot.slamPending || snapshot.dartPending));
-      setTargetable(el, targetable, `${foe?.name || '敌人'}，按 Enter 确认目标`);
+      const name = foe?.name || '敌人';
+      setTargetable(el, targetable, uiText(`${name}，按 Enter 确认目标`, `${translateGameText(name)}, press Enter to confirm target`));
       if (targetable) firstFoe ??= el;
     });
 
@@ -478,8 +497,9 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     if (!entry) { cancelClickSelection(); return false; }
     const need = targetSide(entry.card);
     if (need !== side && !(need == null && side === 'any')) {
-      UI.log(`[[icon:cross]] 【${esc(entry.card.name)}】不能对这个目标使用`, 'warn');
-      showThoughtBubble(`【${entry.card.name}】不能对这个目标使用`);
+      const name = translateGameText(entry.card.name);
+      UI.log(uiText(`[[icon:cross]] 【${esc(name)}】不能对这个目标使用`, `[[icon:cross]] ${esc(name)} cannot target this unit`), 'warn');
+      showThoughtBubble(uiText(`【${name}】不能对这个目标使用`, `${name} cannot target this unit`));
       // W3-03（2026-09-27 R2）：误指反馈贴操作点——气泡挂在 #btSelf（英雄侧），
       // 被点的敌人本身零反馈，紧张局里玩家感知不到「点错了哪里」（评审死亡局实录×4）。
       // 呈现层追加：被点敌人红框+抖动一次；拒绝逻辑/log/气泡原样不动。
@@ -604,6 +624,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     if (aimReadingPointer(e)) {
       a.readingPointerId = e.pointerId;
       a.targetSession.setHover(null);
+      ensureMotionFrame();
       return;
     }
     a.readingPointerId = null;
@@ -612,7 +633,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       aimPlayedAt = Date.now();
       consumedPointerPress = { pointerId:a.pointerId };
       completeCardTarget(a, e);
-    }
+    } else ensureMotionFrame();
   }
   function aimCtxSuppress(e) { if (aim) e.preventDefault(); }
   function cardLayoutBase(el) {
@@ -711,6 +732,13 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       }
     }
     const directed = a.mode === 'target' || a.mode === 'clickTarget';
+    const canTarget = a.readingPointerId == null && (!a.follow || eY < a.playY
+      && (directed || a.mode === 'multi' && a.fieldPlayable && a.side === 'enemy'));
+    const last = a.aimPoint;
+    // Resolve the field before writing this frame's card transform.
+    if (last?.x !== eX || last.y !== eY || last.canTarget !== canTarget) {
+      a.targetSession.setHover(canTarget ? aimHoverAt(eX, eY, a.targetSession) : null);
+    }
     if (a.follow) {
       const base = a.motionBase;
       const desiredScale = a.moved || !a.leftDown ? HAND_NEUTRAL_DRAG_SCALE : a.gripScale;
@@ -722,17 +750,17 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       a.motion.y = eY + a.gripY * ratio;
       paintCardPose(a, base);
     }
-    if (a.aimPoint?.x !== eX || a.aimPoint?.y !== eY || a.aimPoint.reading !== a.readingPointerId) {
-      a.aimPoint = { x:eX, y:eY, reading:a.readingPointerId };
-      const targeting = !a.follow || eY < a.playY
-        && (directed || a.mode === 'multi' && a.fieldPlayable && a.side === 'enemy');
-      a.targetSession.setHover(targeting && a.readingPointerId == null ? aimHoverAt(eX, eY, a.targetSession) : null);
-    }
-
-    if (a.readingPointerId == null && (!a.follow || directed)) {
-      aimArrowUpdate(a.ax, a.ay, eX - vr.left, eY - vr.top,
-        a.hover ? AIM_COLOR[a.hover.kind] : '#d9c6a5', vr, !!a.hover);
-    } else aimArrowRemove();
+    const showArrow = a.readingPointerId == null && (!a.follow || directed);
+    const hoverKind = a.hover?.kind;
+    const dpr = window.devicePixelRatio;
+    if (showArrow) {
+      if (!last?.showArrow || last.x !== eX || last.y !== eY || last.hoverKind !== hoverKind
+        || last.dpr !== dpr || aimCanvas && aimCanvas.parentElement !== UI.el.overlay) {
+        aimArrowUpdate(a.ax, a.ay, eX - vr.left, eY - vr.top,
+          hoverKind ? AIM_COLOR[hoverKind] : '#d9c6a5', vr, !!hoverKind);
+      }
+    } else if (aimCanvas) aimArrowRemove();
+    a.aimPoint = { x:eX, y:eY, canTarget, showArrow, hoverKind, dpr };
     return following;
   }
   function restoreCardPose(a, returnToHand) {
@@ -827,12 +855,12 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
     let submission;
     try { submission = commands.submitCardPlay(uid, side, forceDirect); }
     catch (error) {
-      releaseSubmittedCard(ticket, true, '暂时无法打出，请重试');
+      releaseSubmittedCard(ticket, true, uiText("暂时无法打出，请重试", "Could not play the card. Try again."));
       console.error('[battle] 出牌提交异常', error);
       return null;
     }
     if (submission.status === 'rejected') {
-      releaseSubmittedCard(ticket, true, submission.reason?.message || '当前无法打出这张牌');
+      releaseSubmittedCard(ticket, true, submission.reason?.message || uiText("当前无法打出这张牌", "This card cannot be played right now"));
     } else if (submission.status === 'needs-input') {
       // The core has already opened its target/infusion/payment interaction.
       // Releasing the old pose must never cancel that newly created interaction.
@@ -848,14 +876,14 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
           if (!pose || !submissionStageIsCurrent(ticket)) releaseSubmittedCard(ticket);
           else syncSubmittedCardPoses();
         } else {
-          releaseSubmittedCard(ticket, true, result.status === 'rejected' ? result.reason?.message || '本次出牌未被接受' : '');
+          releaseSubmittedCard(ticket, true, result.status === 'rejected' ? result.reason?.message || uiText("本次出牌未被接受", "The card play was rejected") : '');
         }
       }).catch(error => {
-        if (submittedCards.get(uid) === ticket && !ticket.committed) releaseSubmittedCard(ticket, true, '本次出牌未完成');
+        if (submittedCards.get(uid) === ticket && !ticket.committed) releaseSubmittedCard(ticket, true, uiText("本次出牌未完成", "The card play did not complete"));
         console.error('[battle] 出牌回执异常', error);
       });
     } else {
-      releaseSubmittedCard(ticket, true, '出牌结果暂不可用，请重试');
+      releaseSubmittedCard(ticket, true, uiText("出牌结果暂不可用，请重试", "Card play result unavailable. Try again."));
     }
     return submission;
   }
@@ -885,6 +913,7 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
         if (a.mode === 'target') a.mode = 'clickTarget';
       }
       a.targetSession.setHover(null);
+      a.aimPoint = null;
       releaseAimCapture(a);
       ensureMotionFrame();
       return;

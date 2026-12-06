@@ -732,7 +732,7 @@ body #overlay .battle-decision.battle-decision-unified[data-boss][data-decision-
     background: #553b30;
   }
   &[data-discovery-busy="true"] .battle-decision-actions::before {
-    content: '正在确认选择…';
+    content: attr(data-confirming-label);
     display: block;
     margin-bottom: 8px;
     color: #e7d9b7;

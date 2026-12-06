@@ -211,7 +211,7 @@
     color: #435363;
     font: 600 17px/1.15 var(--font-ui,sans-serif);
   }
-  & .bt-slam-btn .battle-skill-fee::after { content: " 能量"; }
+  & .bt-slam-btn .battle-skill-fee::after { content: attr(data-unit); }
   & .sts-unit-actions .bt-slam-btn:is(:hover,:focus-visible):not(:disabled) { border-color: #fff1cd; box-shadow: inset 0 0 0 3px #fff1cda8; }
   & .sts-unit-actions .bt-slam-btn:disabled {
     background: linear-gradient(112deg,#34404a 33%,#707475 33% 34%,#c4c4b8 34%);

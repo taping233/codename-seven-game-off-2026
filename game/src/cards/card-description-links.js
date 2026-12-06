@@ -1,5 +1,6 @@
 import { richResolvedDescription } from './cards.view.js';
-import { displayCardDescription } from './card-description-text.js';
+import { displayCardName, localizedCardDescription } from './card-language.js';
+import { uiText } from '../ui/game-language.js';
 import { termKeyFor } from '../ui/term-tips.js';
 import { esc, escAttr } from '../core/shared.js';
 import '../../css/card-description-links.css';
@@ -45,7 +46,7 @@ export function createCardDescriptionRenderer(cards = []) {
     const id = String(card.id);
     if (byId.has(id)) continue;
     byId.set(id, card);
-    const name = String(card.name);
+    const name = String(displayCardName(card));
     const entries = byName.get(name) || [];
     if (!entries.some(entry => entry.id === card.id)) entries.push(card);
     byName.set(name, entries);
@@ -67,7 +68,7 @@ export function createCardDescriptionRenderer(cards = []) {
       const card = candidates[0];
       const token = prefix + letterKey(replacements.length) + '\uE001';
       const link = '<button type="button" class="card-description-ref" data-act="libCardReference" data-photo-zoom-source data-card-reference="' +
-        escAttr(card.id) + '" title="查看卡牌：' + escAttr(name) + '">' +
+        escAttr(card.id) + '" title="' + uiText('查看卡牌：', 'View Card: ') + escAttr(name) + '">' +
         highlightSearchText(name, query) + '</button>';
       replacements.push([token, link]);
       return token;
@@ -96,7 +97,7 @@ export function createCardDescriptionRenderer(cards = []) {
   return {
     getCard: id => byId.get(String(id)) || null,
     render(value, currentId, query = '', card = byId.get(String(currentId))) {
-      return renderResolved(displayCardDescription(value, currentId, card), currentId, query);
+      return renderResolved(localizedCardDescription(value, currentId, card), currentId, query);
     },
     renderResolved,
   };

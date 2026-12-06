@@ -1,10 +1,11 @@
+import { uiText } from '../../ui/game-language.js';
 import * as Combat from '../core/combat.js';
 import { buildEnemyActionPlan, findEnemyAttackGuard } from '../core/battle.enemy-plan.js';
 
 // 只读模拟当前防御；回合末触发与随机效果另有说明，不改变真实状态。
 export function forecastEnemyTurn(snapshot) {
   const hp = Number(snapshot.player?.hp || 0);
-  const note = '按当前状态估算；回合末触发、随从攻击与随机效果可能改变结果。';
+  const note = uiText("按当前状态估算；回合末触发、随从攻击与随机效果可能改变结果。", "Estimate based on the current state. End-of-turn effects, ally attacks and random outcomes may change the result.");
   // 额外回合分支直接进入新玩家回合，实际管线不结算本次中毒或敌方攻击。
   if (snapshot.endTurnContext?.extraTurn) return Object.freeze({damage:0,hpAfter:hp,lethal:false,note});
   const player = { hp, status: { ...snapshot.pstat?.status }, defense: { ...snapshot.pdef } };

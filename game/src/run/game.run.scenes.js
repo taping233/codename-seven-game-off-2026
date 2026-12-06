@@ -36,6 +36,7 @@ import { disposeEventChoiceSelection, wireEventChoiceSelection } from '../ui/eve
 import { invokeUiAction } from '../ui/action-dispatch.js';
 import { syncViewChildren } from '../ui/view-children-sync.js';
 import { eventSceneHTML } from '../ui/node-scene-view.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import '../../css/entry-events.css';
 import '../../css/expedition-transitions.css';
 /* ESM 垫片：window.SDT 命名空间的模块内引用（由 main.js 的加载顺序保证已存在） */
@@ -164,7 +165,7 @@ export function nodeShell(o) {
 }
 // 杀戮尖塔式选项条：主标题 + 后果说明（复用事件页 .evt-opt 样式）
 export function nodeOpt(act, label, detail, tone = '', extra = '') {
-  return `<button class="evt-opt ${tone}" data-act="${act}" ${extra}><b>${label}</b>${detail ? `<span>${detail}</span>` : ''}</button>`;
+  return `<button class="evt-opt ${tone}" data-act="${act}" ${extra}><b>${translateGameText(label)}</b>${detail ? `<span>${translateGameText(detail)}</span>` : ''}</button>`;
 }
 
 export function consumeCell(layerIdx = game.layerIdx, trackPos = game.trackPos) {
@@ -229,7 +230,8 @@ export function showRunTransition({ tone = 'battle', title, detail = '', present
     };
     UI.showOverlay('', `<div class="scene flow-transition city-run-transition black-transition black-transition-covered${holdVisual && !resumeVisual ? ' resume-hold' : ''} sc-${escAttr(tone)}"
       data-presentation="${presentation==='base-arrival' ? 'base-arrival' : 'city-cut'}" data-act="flowContinue" role="group"
-      aria-label="${escAttr(`${title || '进入区域'}。${detail}。点击跳过`)}"></div>`, 'scene');
+      aria-label="${escAttr(uiText(`${title || '进入区域'}。${detail}。点击跳过`,
+        `${translateGameText(title || '进入区域')}. ${translateGameText(detail)}. Click to skip.`))}"></div>`, 'scene');
     UI.act('flowContinue', () => finish(true));
     surface = UI.el.ovBody?.querySelector('.flow-transition');
     heldSurface = surface;
@@ -349,8 +351,9 @@ function finishNodeReturn(saved, handoff = null) {
     renderRetry:({ saved, run, isCurrent }) => {
       game.state = 'modal';
       nodeShell({ tone:'safe', icon:'[[icon:map]]', title:'返回地图',
-        sub:saved ? '进度已保存，继续返回地图。' : '本次操作已保留，保存后返回地图。',
-        body:nodeOpt('nodeReturnRetry', saved ? '继续返回地图' : '重试保存并返回地图', '', 'ok', 'data-cancel="default"') });
+        sub:saved ? uiText('进度已保存，继续返回地图。', 'Progress saved. Continue back to the map.')
+          : uiText('本次操作已保留，保存后返回地图。', 'The action is recorded. Save before returning to the map.'),
+        body:nodeOpt('nodeReturnRetry', saved ? uiText('继续返回地图', 'Continue to Map') : uiText('重试保存并返回地图', 'Retry Save and Return to Map'), '', 'ok', 'data-cancel="default"') });
       setBagReturnHook(null);
       for (const name of ['nodeReturnRetry', 'eventExit']) UI.act(name, () => isCurrent() ? run() : false);
     },
@@ -504,11 +507,11 @@ export function buildEncounter(layerIdx) {
 export function openBlankSafePage() {
   game.state = 'modal';
   nodeShell({
-    tone: 'safe', icon: '[[icon:check]]', title: '安全地带',
-    sub: '风雪暂歇，前方仍有路可走。',
+    tone: 'safe', icon: '[[icon:check]]', title: uiText('安全地带', 'Safe Area'),
+    sub: uiText('风雪暂歇，前方仍有路可走。', 'The snow lets up. The road continues ahead.'),
     body: `<div class="blank-safe-gain">
-      <p class="gain-big">无事发生</p>
-      <p class="ov-note">没有埋伏或拾获，可整理背包后继续前行。</p>
+      <p class="gain-big">${uiText('无事发生', 'Nothing Happened')}</p>
+      <p class="ov-note">${uiText('没有埋伏或拾获，可整理背包后继续前行。', 'No ambush or supplies here. Organize your backpack before moving on.')}</p>
     </div>`,
     foot: `<button class="ov-btn ok fire-done-btn" data-act="blankSafeDone" data-cancel="default"><svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 继续探索</button>`,
   });

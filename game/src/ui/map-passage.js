@@ -6,6 +6,7 @@ import '../../css/map-passage.css';
 import { createSilentNodeCut, prepareSilentFilm, silentFilmRemaining } from './silent-node-film.js';
 import { layerPassageProfile } from './layer-passage-profiles.js';
 import { showLingangLayerPassage } from './lingang-map-passage.js';
+import { uiText } from './game-language.js';
 
 let active = null;
 const passageDuration = 3600;
@@ -42,7 +43,7 @@ export function showLayerPassage(game, from, to) {
   const layer = document.createElement('div');
   layer.className = 'map-layer-passage';
   layer.setAttribute('role', 'status'); layer.setAttribute('aria-live', 'polite');
-  layer.setAttribute('aria-label', `第 ${from + 1} 层 → 第 ${to + 1} 层`);
+  layer.setAttribute('aria-label', uiText(`第 ${from + 1} 层 → 第 ${to + 1} 层`, `Floor ${from + 1} → Floor ${to + 1}`));
   const film=createSilentNodeCut('passage', { duration: passageDuration });
   // This illustrated entrance owns its staging independently of short node cuts.
   const scenery = /** @type {HTMLElement} */ (film.querySelector('.silent-film-scenery'));
@@ -58,9 +59,9 @@ export function showLayerPassage(game, from, to) {
   const caption = document.createElement('div');
   caption.className = 'layer-passage-caption';
   const cue = document.createElement('small');
-  cue.textContent = to > from ? '继续深入' : '返回上层';
+  cue.textContent = to > from ? uiText('继续深入', 'Continue Deeper') : uiText('返回上层', 'Return Upstairs');
   const heading = document.createElement('h2');
-  heading.textContent = `第 ${to + 1} 层`;
+  heading.textContent = uiText(`第 ${to + 1} 层`, `Floor ${to + 1}`);
   const region = document.createElement('p');
   region.textContent = game.layerData?.[to]?.name || '';
   caption.append(cue, heading, region);

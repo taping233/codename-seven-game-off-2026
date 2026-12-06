@@ -3,6 +3,7 @@ import { findMapTravelPath } from '../run/map-travel-path.js';
 import { entrySupplyAt, entrySupplyGate, nodeContentEndedAt } from '../run/node-reward-state.js';
 import { mapNodeStatus } from './map-node-state.js';
 import { mapNodeInfo } from './node-info.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 
 /** Live display for the locked destination. */
 export function lingangMapPreview(game, node, routeTo = target => findMapTravelPath(game, target)) {
@@ -19,7 +20,8 @@ export function lingangMapPreview(game, node, routeTo = target => findMapTravelP
   let actionLabel = current ? '查看地点' : '前往';
   if (current && supply) {
     actionLabel = '领取补给';
-    notes.push(`还有 ${supply.cardIds.length - supply.taken.length} 张补给待领，领完才能出发`);
+    const remaining = supply.cardIds.length - supply.taken.length;
+    notes.push(uiText(`还有 ${remaining} 张补给待领，领完才能出发`, `Claim the ${remaining} remaining supply cards before departing.`));
   } else if (current && status.id === 'pending') {
     actionLabel = status.label === '待休整' ? '继续休整' : '继续领取';
   } else if (current && door) {
@@ -30,8 +32,11 @@ export function lingangMapPreview(game, node, routeTo = target => findMapTravelP
     notes.push(supply ? '先在脚下领取全部入城补给' : '没有可连续通行的已知路线');
   }
   if (door) {
-    const target = game.layerData[door.toLayer]?.name || `第 ${door.toLayer + 1} 层`;
-    notes.push(`${door.reverse ? '经闸门返回' : '经闸门进入'}${target}`);
+    const targetLayer = game.layerData[door.toLayer];
+    const target = targetLayer?.name || `第 ${door.toLayer + 1} 层`;
+    const englishTarget = targetLayer?.nameEn || `Floor ${door.toLayer + 1}`;
+    notes.push(uiText(`${door.reverse ? '经闸门返回' : '经闸门进入'}${target}`,
+      `${door.reverse ? 'Return to' : 'Enter'} ${englishTarget} through the gate.`));
   } else if (!nodeContentEndedAt(game, node.li, node.idx)) {
     if (type === 'boss' && !game.altarActivated && !game.altarSkipped && !game.bossKilled) {
       notes.push('首脑封印中，需先激活污染祭坛');
@@ -41,7 +46,8 @@ export function lingangMapPreview(game, node, routeTo = target => findMapTravelP
       if (node.li === 2) {
         const cards = game.ownedCards?.filter(item => canSacrificeCard(item)).length;
         const payment = emergencyExitPaymentState(cards);
-        notes.push(`撤离需献祭 ${payment.required} 张背包卡牌（可用 ${payment.available} 张）`);
+        notes.push(uiText(`撤离需献祭 ${payment.required} 张背包卡牌（可用 ${payment.available} 张）`,
+          `Sacrifice ${payment.required} backpack cards to extract (${payment.available} eligible).`));
       } else {
         notes.push('只有第三层的紧急撤离信标仍在运作');
       }
@@ -60,5 +66,5 @@ export function lingangMapPreview(game, node, routeTo = target => findMapTravelP
     const { abandonment } = mapNodeStatus(game, source);
     if (abandonment) notes.push(abandonment);
   }
-  return { preview: node, name: mapNodeInfo(game, node, status)[0], canEnter, actionLabel, notes, endedLabel };
+  return { preview: node, name: mapNodeInfo(game, node, status)[0], canEnter, actionLabel, notes: notes.map(translateGameText), endedLabel };
 }

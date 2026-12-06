@@ -1,9 +1,10 @@
 import { registerScreenOwner } from './screen-owner.js';
 import { isAvailableControl } from './action-dispatch.js';
 import { escAttr, esc } from '../core/shared.js';
+import { uiText } from './game-language.js';
 import '../../css/discovery-selection.css';
 
-export function discoveryActionsHTML({ confirmAct, cancelAct, cancelLabel = '取消', confirmLabel = '确认' }) {
+export function discoveryActionsHTML({ confirmAct, cancelAct, cancelLabel = uiText('取消', 'Cancel'), confirmLabel = uiText('确认', 'Confirm') }) {
   return `<div class="ov-btns discovery-selection-actions"><button type="button" class="ov-btn" data-act="${escAttr(cancelAct)}" data-cancel="true">${esc(cancelLabel)}</button><button type="button" class="ov-btn ok" data-act="${escAttr(confirmAct)}" data-cancel="false" disabled>${esc(confirmLabel)}</button></div>`;
 }
 
@@ -39,7 +40,7 @@ export function bindDiscoverySelection(ports) {
       const frame = document.createElement('span'); frame.className = 'discovery-selection-frame'; frame.setAttribute('aria-hidden', 'true'); button.append(frame);
     }
     if (!button.querySelector(':scope > .discovery-selection-mark')) {
-      const mark = document.createElement('span'); mark.className = 'discovery-selection-mark'; mark.textContent = '✓ 已选中'; mark.setAttribute('aria-hidden', 'true'); button.append(mark);
+      const mark = document.createElement('span'); mark.className = 'discovery-selection-mark'; mark.textContent = uiText('✓ 已选中', '✓ Selected'); mark.setAttribute('aria-hidden', 'true'); button.append(mark);
     }
   });
   const live = () => !disposed && root.isConnected && !root.closest('[inert], [hidden], .closing, [data-ui-closing]') && isCurrent();
@@ -75,10 +76,12 @@ export function bindDiscoverySelection(ports) {
   const showStatus = message => {
     state.message = message; refresh();
   };
-  const reportError = (error, operation) => {
+  const confirmFailure = uiText('确认未完成，请重试。', 'Confirmation failed. Try again.');
+  const cancelFailure = uiText('取消未完成，请重试。', 'Cancellation failed. Try again.');
+  const reportError = (error, message) => {
     const binding = currentBinding();
     if (!binding?.live()) return;
-    showStatus(`${operation}未完成，请重试。`);
+    showStatus(message);
     try { binding.onError?.(error); } catch { /* The primary failure is already visible. */ }
   };
   const select = button => {
@@ -101,9 +104,9 @@ export function bindDiscoverySelection(ports) {
     try {
       const result = await onConfirm(button.dataset, button);
       if (result !== false) state.submitted = true;
-      else showStatus('确认未完成，请重试。');
+      else showStatus(confirmFailure);
       return result !== false;
-    } catch (error) { reportError(error, '确认'); return false; }
+    } catch (error) { reportError(error, confirmFailure); return false; }
     finally {
       state.busy = false; refresh();
       if (!state.submitted) restoreActionFocus(confirmAct, hadFocus);
@@ -117,7 +120,7 @@ export function bindDiscoverySelection(ports) {
       if (currentBinding()?.live() && available(returnFocus)) returnFocus.focus({preventScroll:true});
       return true;
     }
-    showStatus('取消未完成，请重试。');
+    showStatus(cancelFailure);
     restoreActionFocus(cancelAct, hadFocus);
     return false;
   };
@@ -128,10 +131,10 @@ export function bindDiscoverySelection(ports) {
     try {
       const result = onCancel();
       if (result && typeof /** @type {{then?:unknown}} */ (result).then === 'function') {
-        return Promise.resolve(result).then(value => finishCancel(value, hadFocus), error => { reportError(error, '取消'); return finishCancel(false, hadFocus); });
+        return Promise.resolve(result).then(value => finishCancel(value, hadFocus), error => { reportError(error, cancelFailure); return finishCancel(false, hadFocus); });
       }
       return finishCancel(result, hadFocus);
-    } catch (error) { reportError(error, '取消'); return finishCancel(false, hadFocus); }
+    } catch (error) { reportError(error, cancelFailure); return finishCancel(false, hadFocus); }
   };
   // The battle keeps its final domain handler; DOM capture only stages candidates.
   if (selectAct) UI.act(selectAct, data => select(options.find(button => button.dataset.i === String(data?.i))));

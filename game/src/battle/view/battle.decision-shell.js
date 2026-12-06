@@ -1,3 +1,5 @@
+import { uiText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 import { bindDiscoverySelection } from '../../ui/discovery-selection.js';
 import { cancelDiscover as cancelBattleDiscovery } from '../core/battle.engine.js';
 import { getBattleRenderGuard } from './battle.stage-view.js';
@@ -31,7 +33,7 @@ return function showBattleDecision(title, body, mode, snapshot = getSnapshot()) 
   const content = document.createElement('div');
   content.innerHTML = body;
   const discoveryCancel = content.querySelector('[data-act="btDiscoverCancel"]');
-  if (discoveryCancel) discoveryCancel.textContent = snapshot.discovering?.cancelLabel || '取消';
+  if (discoveryCancel) discoveryCancel.textContent = battleText(snapshot.discovering?.cancelLabel || uiText("取消", "Cancel"));
   const explicitKind = /** @type {BattleElement} */ (content.querySelector('[data-decision-content]'))?.dataset.decisionContent;
   const kind = explicitKind || (/** @type {BattleElement} */ (content.querySelector('[data-act="btRulesBack"]')) ? 'rules' : /** @type {BattleElement} */ (content.querySelector('[data-act="btDiscover"]')) ? 'discover' : /** @type {BattleElement} */ (content.querySelector('[data-act="btPickHand"]')) ? 'hand-select' : /** @type {BattleElement} */ (content.querySelector('.choice-list')) ? 'choice' : /** @type {BattleElement} */ (content.querySelector('[data-act="bossGo"]')) ? 'formation' : /** @type {BattleElement} */ (content.querySelector('.battle-pile-card, .bt-gy-list')) ? 'pile' : /** @type {BattleElement} */ (content.querySelector('.bt-settings')) ? 'settings' : 'other');
   const choiceKey = JSON.stringify([kind, kind === 'discover' ? [snapshot.discovering?.roundId, content.querySelector('[data-battle-discover]')?.getAttribute('data-discover-page')]
@@ -62,10 +64,13 @@ return function showBattleDecision(title, body, mode, snapshot = getSnapshot()) 
   summary?.remove();
   const compact = kind === 'rules' || /** @type {BattleElement} */ (content.querySelector('.bt-settings'));
   const pileTotal = /** @type {BattleElement} */ (content.querySelector('[data-battle-pile-view]'))?.dataset.pileTotal || '0';
-  const phaseLabel = kind === 'pile' ? `${pileTotal} 张` : kind === 'formation' ? '开战前准备' : `${snapshot.turn ? `第 ${snapshot.turn} 回合 · ` : ''}能量 ${snapshot.energy ?? R().battleEnergy}/${snapshot.maxEnergy ?? R().battleEnergy}`;
+  const turn = snapshot.turn ? uiText(`第 ${snapshot.turn} 回合 · `, `Turn ${snapshot.turn} · `) : '';
+  const energy = `${snapshot.energy ?? R().battleEnergy}/${snapshot.maxEnergy ?? R().battleEnergy}`;
+  const phaseLabel = kind === 'pile' ? uiText(`${pileTotal} 张`, `${pileTotal} cards`) : kind === 'formation' ? uiText('开战前准备', 'Prepare for Battle') : `${turn}${uiText('能量', 'Energy')} ${energy}`;
   const scene = /** @type {BattleElement} */ (UI.el?.ovBody?.querySelector('.battle-stage'));
   const floating = kind !== 'formation' && !!scene && scene._battleToken === snapshot.battleToken;
-  const html = `<section class="battle-decision battle-decision-unified${floating ? ' battle-secondary-panel sdt-feedback-theme' : ''}${compact ? ' battle-decision-compact' : ''}" data-decision-kind="${kind}" data-boss="${snapshot.opts?.isBoss ? '1' : '0'}"><header class="battle-decision-head"><h3>${title}</h3><span${kind === 'pile' ? ' class="battle-pile-total"' : ''}>${phaseLabel}</span></header>${summaryHTML ? `<div class="battle-decision-summary">${summaryHTML}</div>` : ''}<div class="battle-decision-content">${content.innerHTML}</div>${actions ? `<footer class="battle-decision-actions">${actions}</footer>` : ''}</section>`;
+  const confirmingLabel = uiText('正在确认选择…', 'Confirming your selection…');
+  const html = `<section class="battle-decision battle-decision-unified${floating ? ' battle-secondary-panel sdt-feedback-theme' : ''}${compact ? ' battle-decision-compact' : ''}" data-decision-kind="${kind}" data-boss="${snapshot.opts?.isBoss ? '1' : '0'}"><header class="battle-decision-head"><h3>${title}</h3><span${kind === 'pile' ? ' class="battle-pile-total"' : ''}>${phaseLabel}</span></header>${summaryHTML ? `<div class="battle-decision-summary">${summaryHTML}</div>` : ''}<div class="battle-decision-content">${content.innerHTML}</div>${actions ? `<footer class="battle-decision-actions" data-confirming-label="${confirmingLabel}">${actions}</footer>` : ''}</section>`;
   if (floating && !mountCombatOverlay(UI, title, html, mode, scene, { localSettings:kind === 'settings' })) return;
   else if (!floating) UI.showOverlay(title, html, mode);
   if (!isCurrent() || UI.el.ovBody !== bodyOwner) return;

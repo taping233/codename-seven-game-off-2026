@@ -1,3 +1,5 @@
+import { gameLanguage, uiText } from './game-language.js';
+
 // Shared toolbar health presentation. Never writes game state or queues gameplay actions.
 const mounted = new WeakMap();
 
@@ -21,7 +23,7 @@ export function mountMapHealthHud(root) {
   const abort = new doc.defaultView.AbortController();
   const label = doc.createElement('span');
   label.className = 'map-health-heading';
-  label.innerHTML = '<span>生命</span><span class="map-health-state"></span>';
+  label.innerHTML = `<span>${uiText('生命', 'Health')}</span><span class="map-health-state"></span>`;
   body.prepend(label);
   const delta = doc.createElement('span');
   delta.className = 'map-health-delta';
@@ -49,7 +51,7 @@ export function mountMapHealthHud(root) {
       // Cached state may outlive a legacy text rewrite. Repair only the owned
       // number nodes before the fast path; tooltip and feedback stay untouched.
       renderHealthNumbers(root, current, maximum);
-      const nextSnapshot = `${current}/${maximum}/${nextActive}`;
+      const nextSnapshot = `${current}/${maximum}/${nextActive}/${gameLanguage()}`;
       if (snapshot === nextSnapshot && !instant) return;
       snapshot = nextSnapshot;
       const pct = maximum > 0 ? Math.min(1, current / maximum) : 0;
@@ -58,8 +60,12 @@ export function mountMapHealthHud(root) {
       active = nextActive;
       root.dataset.healthActive = String(active);
       root.classList.toggle('health-low', low);
-      label.lastElementChild.textContent = current === 0 ? '耗尽' : low ? '偏低' : '';
-      root.setAttribute('aria-label', `生命 ${current}，上限 ${maximum}${low ? '，生命偏低' : ''}`);
+      label.firstElementChild.textContent = uiText('生命', 'Health');
+      label.lastElementChild.textContent = current === 0 ? uiText('耗尽', 'Depleted') : low ? uiText('偏低', 'Low') : '';
+      root.setAttribute('aria-label', uiText(
+        `生命 ${current}，上限 ${maximum}${low ? '，生命偏低' : ''}`,
+        `Health ${current} of ${maximum}${low ? ', low health' : ''}`,
+      ));
       const bar = /** @type {HTMLElement} */ (root.querySelector('#hpBar'));
       if (bar) bar.style.width = `${(pct * 100).toFixed(1)}%`;
       if (!active || instant) clearFeedback();

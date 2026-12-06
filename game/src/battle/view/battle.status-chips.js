@@ -1,14 +1,19 @@
 import { esc, escAttr } from '../../core/shared.js';
 import { STATUS_ICONS } from '../../ui/status-icons.js';
+import { uiText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 import '../../../css/battle-status-chips.css';
 
-const SHORT_NAMES = { atkUp:'强攻', spellUp:'强法', immune:'免伤', swordForm:'剑仙', natureForm:'满月', cosmosForm:'宇宙', atkDown:'弱攻' };
+const SHORT_NAMES = {
+  atkUp: ['强攻', 'ATK Up'], spellUp: ['强法', 'Spell Up'], immune: ['免伤', 'Immune'],
+  swordForm: ['剑仙', 'Sword Sage'], natureForm: ['满月', 'Full Moon'], cosmosForm: ['宇宙', 'Cosmos'], atkDown: ['弱攻', 'ATK Down'],
+};
 const readingRegions = new WeakSet();
 
 function currentAmount(key, value, meta, curse) {
   if (meta.flag) return '';
-  if (meta.timed || (curse && !meta.stack)) return `${value}回合`;
-  if (curse || key === 'dodge') return `${value}${key === 'dodge' ? '次' : '层'}`;
+  if (meta.timed || (curse && !meta.stack)) return `${value}${uiText('回合', ' turns')}`;
+  if (curse || key === 'dodge') return `${value}${key === 'dodge' ? uiText('次', ' uses') : uiText('层', ' stacks')}`;
   return `${value}`;
 }
 
@@ -19,11 +24,13 @@ export function statusChipsHTML(status = {}, combat, { compact = false } = {}) {
     const amount = currentAmount(key, status[key], meta, curse);
     const amountValue = amount ? String(status[key]) : '';
     const amountUnit = amount.slice(amountValue.length);
-    const name = compact ? SHORT_NAMES[key] || meta.name : meta.name;
+    const fullName = battleText(meta.name);
+    const short = SHORT_NAMES[key];
+    const name = compact && short ? uiText(short[0], short[1]) : fullName;
     const icon = STATUS_ICONS[key] ? `[[icon:${STATUS_ICONS[key]}]]` : meta.icon || '';
-    const label = `${meta.name}${amount ? ` ${amount}` : ' · 生效中'}`;
-    const note = amount ? `当前：${label}` : '当前生效';
-    return `<span class="${curse ? 'bt-curse c-' : 'bt-buff b-'}${escAttr(key)} status-chip${compact ? ' status-chip-compact' : ''}" data-status-key="${curse ? 'curse' : 'buff'}:${escAttr(key)}" data-term="${escAttr(key)}" tabindex="0" aria-label="${escAttr(label)}" data-ui-tip data-ui-tip-title="${escAttr(meta.name)}" data-ui-tip-text="${escAttr(meta.desc || '')}" data-ui-tip-note="${escAttr(note)}"><span class="status-icon" aria-hidden="true">${icon}</span><span class="status-name">${esc(name)}</span>${amount ? `<span class="status-amount"><span class="status-value">${esc(amountValue)}</span>${amountUnit ? `<span class="status-unit">${esc(amountUnit)}</span>` : ''}</span>` : ''}</span>`;
+    const label = `${fullName}${amount ? ` ${amount}` : uiText(' · 生效中', ' · Active')}`;
+    const note = amount ? uiText(`当前：${label}`, `Current: ${label}`) : uiText('当前生效', 'Active');
+    return `<span class="${curse ? 'bt-curse c-' : 'bt-buff b-'}${escAttr(key)} status-chip${compact ? ' status-chip-compact' : ''}" data-status-key="${curse ? 'curse' : 'buff'}:${escAttr(key)}" data-term="${escAttr(key)}" tabindex="0" aria-label="${escAttr(label)}" data-ui-tip data-ui-tip-title="${escAttr(fullName)}" data-ui-tip-text="${escAttr(battleText(meta.desc || ''))}" data-ui-tip-note="${escAttr(note)}"><span class="status-icon" aria-hidden="true">${icon}</span><span class="status-name">${esc(name)}</span>${amount ? `<span class="status-amount"><span class="status-value">${esc(amountValue)}</span>${amountUnit ? `<span class="status-unit">${esc(amountUnit)}</span>` : ''}</span>` : ''}</span>`;
   });
   return family(combat.BUFFS, combat.BUFF_META, false).concat(family(combat.CURSES, combat.CURSE_META, true)).join('');
 }
@@ -82,9 +89,10 @@ export function reconcileStatusChips(container, html, rich = value => value) {
     container.append(summary);
   }
   container.setAttribute('role', 'group');
-  container.setAttribute('aria-label', `状态与标记，共${desired.length}项。超出区域可上下滚动，或按 Tab 逐项查看。`);
+  container.setAttribute('aria-label', uiText(`状态与标记，共${desired.length}项。超出区域可上下滚动，或按 Tab 逐项查看。`,
+    `Statuses and markers, ${desired.length} total. Scroll or press Tab to inspect each item.`));
   for (const key of ['uiTip', 'uiTipTitle', 'uiTipText', 'uiTipNote']) delete container.dataset[key];
-  const caption = `${desired.length}项↕`;
+  const caption = uiText(`${desired.length}项↕`, `${desired.length} ↕`);
   if (summary.textContent !== caption) summary.textContent = caption;
   const keep = new Set(desired);
   for (const child of [...list.childNodes]) if (!keep.has(child)) child.remove();

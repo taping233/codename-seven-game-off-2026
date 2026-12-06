@@ -1,6 +1,7 @@
 // Presentation preview: no random draw, storage write or rule mutation.
 import { createDepartureStackLookup, departureStackKey, findDepartureStack } from './base-departure.commands.js';
 import { bagCapacityState, resourceContainerSlots } from '../core/card-capacity.js';
+import { uiText } from '../ui/game-language.js';
 import { formatBagCapacity } from '../core/bag-render-derivation.js';
 
 // 推荐只预览，不抽牌、不写预设、不扣仓；既有选择始终保留。
@@ -44,13 +45,13 @@ export function departurePickAvailabilities(options, findStack = createDeparture
 
 function pickAvailability(options, key, findStack) {
   const stack = findStack(key);
-  if (!stack) return { canAdd:false, reason:'仓库卡堆身份已变化，请重新选择。' };
-  if (stack.card.rarity === '职业') return { canAdd:false, reason:'职业卡不能带入对局。' };
+  if (!stack) return { canAdd:false, reason:uiText('仓库卡堆身份已变化，请重新选择。', 'The warehouse stack has changed. Select it again.') };
+  if (stack.card.rarity === '职业') return { canAdd:false, reason:uiText('职业卡不能带入对局。', 'Class cards cannot be brought into an expedition.') };
   const selected = Math.max(0, Math.floor(Number(options.picks?.[key]) || 0));
-  if (selected >= stack.count) return { canAdd:false, reason:'该卡牌库存已全部选入。' };
+  if (selected >= stack.count) return { canAdd:false, reason:uiText('该卡牌库存已全部选入。', 'All copies of this card are already selected.') };
   const next = projectDeparture({ ...options, picks:{ ...options.picks, [key]:selected + 1 } }, findStack);
   return next.capacityOk ? { canAdd:true, reason:'' } : { canAdd:false,
-    reason:next.ordinarySlots > next.baseCapacity ? '普通格空间不足，资源专用格仅能放资源卡。' : '背包空间不足，请先移出卡牌或扩建背包。' };
+    reason:next.ordinarySlots > next.baseCapacity ? uiText('普通格空间不足，资源专用格仅能放资源卡。', 'No regular slots remain. Resource-only slots can hold only resource cards.') : uiText('背包空间不足，请先移出卡牌或扩建背包。', 'The backpack is full. Remove cards or upgrade it first.') };
 }
 
 function projectDeparture({ starterCount, starterCard, fireball, pet, picks, capacity, stackCapOf }, findStack) {

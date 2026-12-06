@@ -3,6 +3,7 @@ import { isTurbo } from '../core/turbo.js';
 import { LINGANG_NODE_CLICK_SPEED } from '../core/lingang-map-markers.js';
 import { Art } from '../core/art.js';
 import { characterFor } from '../core/characters.js';
+import { translateGameText, uiText } from './game-language.js';
 
 import '../../css/lingang-map-hud.css';
 import '../../css/lingang-map-hud-light.css';
@@ -50,7 +51,7 @@ const PANEL_DESIGNS = [
   { width: 680, height: 158 },
   { width: 672, height: 157 },
 ];
-const floorPositionText = floor => `当前位置：第${floor}层`;
+const floorPositionText = floor => uiText(`当前位置：第${floor}层`, `Current Location: Floor ${floor}`);
 
 /** @param {Element} element @param {string} name @param {string} value */
 function updateAttribute(element, name, value) {
@@ -257,13 +258,13 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
         <span class="lg-hud-avatar-frame" aria-hidden="true"><img alt="" draggable="false" hidden></span>
         <span class="lg-hud-avatar"><img alt="" draggable="false" hidden></span>
         <div class="lg-health-empty" aria-hidden="true"></div>
-        <span class="lg-health-number" role="meter" aria-label="生命值" aria-valuemin="0"><span class="lg-health-caption" aria-hidden="true"></span><span class="lg-health-current"></span><span class="lg-health-separator"> / </span><span class="lg-health-max"></span></span>
+        <span class="lg-health-number" role="meter" aria-label="${uiText('生命值', 'Health')}" aria-valuemin="0"><span class="lg-health-caption" aria-hidden="true"></span><span class="lg-health-current"></span><span class="lg-health-separator"> / </span><span class="lg-health-max"></span></span>
       </div>
       <div class="lg-hud-tools">
         <span class="lg-hud-backing" aria-hidden="true"></span>
-        <div class="lg-dev-floors" role="group" aria-label="开发者楼层跳转" hidden>
-          <button type="button" data-action="dev-layer-prev">上一层</button>
-          <button type="button" data-action="dev-layer-next">下一层</button>
+        <div class="lg-dev-floors" role="group" aria-label="${uiText('开发者楼层跳转', 'Developer Floor Navigation')}" hidden>
+          <button type="button" data-action="dev-layer-prev">${uiText('上一层', 'Previous Floor')}</button>
+          <button type="button" data-action="dev-layer-next">${uiText('下一层', 'Next Floor')}</button>
         </div>
       </div>
       <div class="lg-floor-marker"><img alt="" draggable="false"><span class="lg-map-plaque-label"></span></div>
@@ -318,8 +319,8 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
     }
     button.className = 'lg-hud-icon';
     button.dataset.asset = icon.asset;
-    button.setAttribute('aria-label', icon.label);
-    button.title = icon.label;
+    button.setAttribute('aria-label', translateGameText(icon.label));
+    button.title = translateGameText(icon.label);
     artworkPosition(button, icon);
     const image = document.createElement('img');
     image.alt = '';
@@ -330,7 +331,7 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
       face.className = 'lg-coin-face';
       const coins = document.createElement('span');
       coins.className = 'lg-coins';
-      coins.setAttribute('aria-label', '金币');
+      coins.setAttribute('aria-label', uiText('金币', 'Gold'));
       face.append(image, coins);
       button.append(face);
     } else {
@@ -580,7 +581,7 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
       if (frameImage.hidden === usePlanarFrame) frameImage.hidden = !usePlanarFrame;
       if (avatarUrl) updateAttribute(avatarImage, 'src', avatarUrl);
       if (avatarImage.hidden !== !avatarUrl) avatarImage.hidden = !avatarUrl;
-      updateAttribute(avatarImage, 'alt', character ? `${character.name}的Q版头像` : '');
+      updateAttribute(avatarImage, 'alt', character ? uiText(`${character.name}的Q版头像`, `Portrait of ${character.id === 'wu' ? 'Wu' : translateGameText(character.name)}`) : '');
       const geometry = measureViewport(game.cam);
       const { scaleX, scaleY } = geometry;
       updateStyle(root, '--lg-screen-unit', String(scaleX));
@@ -598,9 +599,9 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
       }
       updateAttribute(healthText, 'aria-valuenow', String(hp));
       updateAttribute(healthText, 'aria-valuemax', String(maximum));
-      updateAttribute(healthText, 'aria-valuetext', `生命 ${hp}，上限 ${maximum}`);
+      updateAttribute(healthText, 'aria-valuetext', uiText(`生命 ${hp}，上限 ${maximum}`, `${hp} of ${maximum} HP`));
       paintNumber(coinsText, game.coins, animateNumbers);
-      updateAttribute(coinsText, 'aria-label', `金币 ${game.coins}`);
+      updateAttribute(coinsText, 'aria-label', uiText(`金币 ${game.coins}`, `Gold: ${game.coins}`));
       if (backpack.disabled !== (game.state !== 'idle')) backpack.disabled = game.state !== 'idle';
       if (activeLayer !== game.layerIdx) {
         activeLayer = game.layerIdx;
@@ -629,15 +630,17 @@ export function createLingangMapHud(viewport, { onAction, artwork = 'planar' }) 
       const panelUrl = lingangAssetUrl(layerIndex, scene.nodePanel.url);
       if (panelImage.getAttribute('src') !== panelUrl) panelImage.src = panelUrl;
       updateAttribute(panel, 'data-panel-floor', String(layerIndex + 1));
-      const nodeName = name || preview.def.name;
+      const nodeName = translateGameText(name || preview.def.name);
       if (nameText.textContent !== nodeName) nameText.textContent = nodeName;
-      if (endedText.textContent !== endedLabel) endedText.textContent = endedLabel;
+      const end = translateGameText(endedLabel);
+      if (endedText.textContent !== end) endedText.textContent = end;
       if (endedText.hidden !== !endedLabel) endedText.hidden = !endedLabel;
       updateAttribute(nameText, 'title', nameText.textContent);
-      const label = canEnter ? `${actionLabel} →` : actionLabel;
+      const action = translateGameText(actionLabel);
+      const label = canEnter ? `${action} →` : action;
       if (enter.textContent !== label) enter.textContent = label;
-      updateAttribute(enter, 'aria-label', `${actionLabel} · ${nodeName}`);
-      const note = notes.join(' · ');
+      updateAttribute(enter, 'aria-label', `${action} · ${nodeName}`);
+      const note = notes.map(translateGameText).join(' · ');
       updateAttribute(enter, 'title', note);
       updateAttribute(enter, 'aria-description', note);
       if (paperLayout?.geometry !== geometry || paperLayout.design !== design

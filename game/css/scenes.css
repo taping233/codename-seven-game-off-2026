@@ -118,7 +118,7 @@
   /* U1（2026-09-19 走查）：整页背景大图首载期间的「正在进入…」微提示——
      bg-loading 类由 ui.js showOverlay 的背景就绪检测挂/摘，图到齐即消失。 */
   .node-pg.bg-loading::after, .scene.bg-loading::after {
-    content: "正在进入…"; position: absolute; right: 22px; bottom: 18px; z-index: 2;
+    content: var(--game-copy-entering, "正在进入…"); position: absolute; right: 22px; bottom: 18px; z-index: 2;
     color: #aaafb2; font: 12px/1 var(--font-ui, sans-serif); letter-spacing: 3px;
     padding: 8px 14px; border: 1px solid rgba(170,175,178,.25); border-radius: 999px;
     background: rgba(15,16,17,.55); pointer-events: none;

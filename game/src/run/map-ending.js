@@ -5,6 +5,7 @@ import { isTurbo } from '../core/turbo.js';
 import { bindDialogSurface } from '../ui/dialog-surface.js';
 import { currentScreenOwner } from '../ui/screen-owner.js';
 import { watchSurfaceActivity } from '../ui/surface-activity.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import '../../css/map-ending.css';
 
 // Seam coordinates on the original 1344 × 768 comics. Shared gutters split adjoining panels.
@@ -55,11 +56,12 @@ export function playMapEnding(characterId, { onDone } = {}) {
   root.className = 'map-ending';
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', `${character.name}结局`);
+  const name = character.id === 'wu' ? uiText('无', 'Wu') : translateGameText(character.name);
+  root.setAttribute('aria-label', uiText(`${name}结局`, `${name}'s Ending`));
   const image = assetUrl(`assets/scenes/map-ending/${character.id}.webp`);
   root.innerHTML = `
     <div class="map-ending__layout">
-      <header class="map-ending__header"><h1>${character.name}</h1><span>临港 · 终局撤离</span></header>
+      <header class="map-ending__header"><h1>${name}</h1><span>${uiText('临港 · 终局撤离', 'Lingang · Final Extraction')}</span></header>
       <div class="map-ending__comic" aria-hidden="true">
         ${frames.map(frame => `
           <div class="map-ending__panel" style="clip-path:${panelMask(frame.seam)}" data-motion="${frame.motion}" hidden>
@@ -68,9 +70,9 @@ export function playMapEnding(characterId, { onDone } = {}) {
       </div>
       <div class="map-ending__controls">
         <p class="map-ending__caption" aria-live="polite"></p>
-        <span class="map-ending__progress" aria-label="分镜进度"></span>
-        <button class="map-ending__advance" type="button">下一格</button>
-        <button class="map-ending__skip" type="button">跳过</button>
+        <span class="map-ending__progress" aria-label="${uiText('分镜进度', 'Comic Progress')}"></span>
+        <button class="map-ending__advance" type="button">${uiText('下一格', 'Next Panel')}</button>
+        <button class="map-ending__skip" type="button">${uiText('跳过', 'Skip')}</button>
       </div>
     </div>`;
   document.body.append(root);
@@ -90,9 +92,9 @@ export function playMapEnding(characterId, { onDone } = {}) {
     stopAutoPlay();
     const frame = frames[index];
     panels[index].hidden = false;
-    caption.textContent = frame.text;
+    caption.textContent = translateGameText(frame.text);
     progress.textContent = `${index + 1} / ${frames.length}`;
-    next.textContent = index === frames.length - 1 ? '继续' : '下一格';
+    next.textContent = index === frames.length - 1 ? uiText('继续', 'Continue') : uiText('下一格', 'Next Panel');
     SDT.Sound?.sfx(frame.cue);
     scheduleAutoPlay();
   };

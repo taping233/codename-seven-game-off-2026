@@ -1,3 +1,5 @@
+import { displayCardName } from '../cards/card-language.js';
+import { uiText, translateGameText } from '../ui/game-language.js';
 /* 由 game.hub.js 拆出（2026-09-22 六文件重构批3）：出发页与出征整备流
  * （hubDeployHTML / openDepartPrep / renderDepartPrep + deployPick 暂存态）。
  * renderHub 回调经 game.hub.bridge.js 的 slots 间接调用，本文件不 import 壳。 */
@@ -146,13 +148,13 @@ function renderDepartureCard(card) {
           return !stack || stack.count < count;
         })) {
           deploySubmitting = false;
-          setDeployHint('[[icon:cross]] 仓库库存或卡堆身份已变化，请重新检查携带选择后出发。');
+          setDeployHint(uiText('[[icon:cross]] 仓库库存或卡堆身份已变化，请重新检查携带选择后出发。', '[[icon:cross]] Your warehouse or card stacks changed. Review your selection before departing.'));
           deployJustOpened = true; renderDepartPrep();
           return false;
         }
         if (!deployRecovery && !departurePreview().capacityOk) {
           deploySubmitting = false;
-          setDeployHint('普通卡牌占用基础格，额外容量仅放资源。请移出超出容量的卡牌后出发。');
+          setDeployHint(uiText('普通卡牌占用基础格，额外容量仅放资源。请移出超出容量的卡牌后出发。', 'Regular cards use standard slots. The extra slots only hold resources. Remove excess cards before departing.'));
           renderDepartPrep();
           return false;
         }
@@ -177,8 +179,8 @@ function renderDepartureCard(card) {
           const button = document.querySelector('#depMain [data-act="confirmDeploy"]');
           if (button) /** @type {HTMLButtonElement} */ (button).disabled = false;
           setDeployHint(deployRecovery
-            ? '[[icon:cross]] 本次出征已开始保存，原人物与携带已固定；请继续本次出征，或返回选档恢复。'
-            : '[[icon:cross]] 出征存档尚未完成，携带选择已保留；可调整后重试。');
+            ? uiText('[[icon:cross]] 本次出征已开始保存，原人物与携带已固定；请继续本次出征，或返回选档恢复。', '[[icon:cross]] Expedition saving has started and your loadout is locked. Continue the expedition or recover it from Save Selection.')
+            : uiText('[[icon:cross]] 出征存档尚未完成，携带选择已保留；可调整后重试。', '[[icon:cross]] Could not finish saving. Your loadout was kept. Adjust it or try again.'));
           renderDepartPrep();
           return false;
         }
@@ -193,7 +195,7 @@ function renderDepartureCard(card) {
             if (!base.data.ammoTaught) {
               const taught = await saveRunCheckpoint(() => base.markAmmoTaught?.());
               if (!current() || !ownsPage() || !runCurrent()) return false;
-              if (!taught) UI.log('教学记录未保存，远征已保留；下次进入时可重试。', 'warn');
+              if (!taught) UI.log(uiText('教学记录未保存，远征已保留；下次进入时可重试。', 'Tutorial progress could not be saved. Your expedition was kept. Try again next time.'), 'warn');
             }
           } catch (error) { console.warn('[departure] 出征已保存，教学提示未完成', error); }
           if (!current() || !ownsPage() || !runCurrent()) return false;
@@ -239,7 +241,7 @@ function renderDepartureCard(card) {
   function deployPickRowsHTML(options, availabilityByKey) {
     const stash = options.stash;
     if (!stash.length) {
-      return '<p class="ov-empty" style="margin:6px 0 0">仓库暂无可携带卡牌。撤离后把战利品入库，下次出征即可携带。</p>';
+      return `<p class="ov-empty" style="margin:6px 0 0">${uiText('仓库暂无可携带卡牌。撤离后把战利品入库，下次出征即可携带。', 'No eligible cards in the Warehouse. Store loot after extraction to bring it on your next expedition.')}</p>`;
     }
     // 玩家从仓库候选挑选携带牌。卡面显示库存剩余和已选数量。
     // 需求 #6：职业卡带出后无法带入——不显示在可带列表里
@@ -248,17 +250,17 @@ function renderDepartureCard(card) {
       const n = deployPick[key] || 0;
       const left = Math.max(0, s.count - n);
       const availability = availabilityByKey.get(key);
-      const description = availability.canAdd ? `还可带 ${left} 张` : `${availability.reason}；点击查看详情`;
+      const description = availability.canAdd ? uiText(`还可带 ${left} 张`, `${left} more available`) : `${availability.reason}${uiText('；点击查看详情', ' Click to view details.')}`;
       return `<div class="dep-card${n > 0 ? ' picked' : ''}${left <= 0 ? ' drained' : ''}${availability.canAdd ? '' : ' unavailable'}"${availability.canAdd ? ' draggable="true"' : ''} data-can-add="${availability.canAdd}" role="button" tabindex="0" aria-pressed="${n > 0 ? 'true' : 'false'}"
           data-act="pickAdd" data-name="${escAttr(s.card.name)}" data-stack-key="${escAttr(key)}"
-          aria-label="${escAttr(s.card.name)}，${escAttr(description)}"
-          title="${escAttr(s.card.name)} · ${escAttr(description)}">
+          aria-label="${escAttr(displayCardName(s.card))}${uiText('，', ', ')}${escAttr(description)}"
+          title="${escAttr(displayCardName(s.card))} · ${escAttr(description)}">
         <div class="dep-card-face">${renderDepartureCard(s.card)}</div>
-        <div class="dep-quantity"><span>剩余 <b class="dep-own">${left}</b></span><span>已带 <b class="dep-picked-count">${n}</b></span></div>
+        <div class="dep-quantity"><span>${uiText('剩余', 'Remaining')} <b class="dep-own">${left}</b></span><span>${uiText('已带', 'Selected')} <b class="dep-picked-count">${n}</b></span></div>
       </div>`;
     }).join('') +
       (stash.some(s => s.card.rarity === '职业')
-        ? '<p class="ov-empty" style="margin:4px 0 0">（职业卡不能带入对局——可在仓库归档培养或出售）</p>'
+        ? `<p class="ov-empty" style="margin:4px 0 0">${uiText('（职业卡不能带入对局——可在仓库归档培养或出售）', 'Class cards stay in the Warehouse. Archive them for training or sell them.')}</p>`
         : '');
   }
 
@@ -275,15 +277,15 @@ function renderDepartureCard(card) {
       if (!cell) return '<div class="bag-cell empty" aria-hidden="true"></div>';
       const { card, count, fixed, stackKey, fixedCount = 0, selectableCount = 0, sources = [] } = cell;
       const removable = selectableCount > 0 && !deployRecovery, removeKey = sources[0]?.stackKey;
-      const description = `${fixedCount ? `含固定初始牌 ${fixedCount} 张；` : ''}${removable ? '点击查看，拖回仓库移除 1 张自选卡' : '点击查看详情'}`;
+      const description = `${fixedCount ? uiText(`含固定初始牌 ${fixedCount} 张；`, `Includes ${fixedCount} starter cards. `) : ''}${removable ? uiText('点击查看，拖回仓库移除 1 张自选卡', 'Click to inspect. Drag to the Warehouse to remove one selected card.') : uiText('点击查看详情', 'Click to Inspect')}`;
       return `<div class="bag-cell ${fixed ? 'fixed' : 'filled'}"${removable ? ' draggable="true"' : ''} role="button" tabindex="0" data-act="bagZoom" data-name="${escAttr(card.name)}"${stackKey ? ` data-stack-key="${escAttr(stackKey)}"` : ''}${removeKey ? ` data-remove-key="${escAttr(removeKey)}"` : ''}
-        aria-label="${escAttr(card.name)} ×${count}，${escAttr(description)}" title="${escAttr(card.name)} ×${count} · ${escAttr(description)}">
+        aria-label="${escAttr(displayCardName(card))} ×${count}${uiText('，', ', ')}${escAttr(description)}" title="${escAttr(displayCardName(card))} ×${count} · ${escAttr(description)}">
         ${renderDepartureCard(card)}<b class="dep-n on">×${count}</b></div>`;
     };
-    const capacityHtml = `[[icon:bag]] ${esc(preview.capacityText)}${!preview.capacityOk ? ' · 请调整超出容量的卡牌' : ''}`;
+    const capacityHtml = `[[icon:bag]] ${esc(preview.capacityText)}${!preview.capacityOk ? uiText(' · 请调整超出容量的卡牌', ' · Remove excess cards to fit the backpack') : ''}`;
     const selectedPet = options.pet;
-    const petEffect = selectedPet ? esc(selectedPet.desc.replace(/^携带效果：/, '伙伴效果：')) : '未携带伙伴';
-    const summaryHtml = `<b>${esc(actionModeName(deployRecovery?.mode || B.data.selMode))}</b> · ${esc(preview.starter.name)} ×${preview.starterCount} · 额外 ${preview.extraCount} 张<br>${petEffect}${B.safeCap ? ` · 安全格 ${B.safeCap()} 格` : ''}${preview.resourceBonus ? ` · 珍珠盒额外 ${preview.resourceBonus} 格仅放资源卡` : ''}`;
+    const petEffect = selectedPet ? esc(translateGameText(selectedPet.desc).replace(/^携带效果：/, '伙伴效果：')) : uiText('未携带伙伴', 'No Companion Equipped');
+    const summaryHtml = `<b>${esc(actionModeName(deployRecovery?.mode || B.data.selMode))}</b> · ${esc(displayCardName(preview.starter))} ×${preview.starterCount} · ${uiText(`额外 ${preview.extraCount} 张`, `${preview.extraCount} extra cards`)}<br>${petEffect}${B.safeCap ? uiText(` · 安全格 ${B.safeCap()} 格`, ` · ${B.safeCap()} safe slots`) : ''}${preview.resourceBonus ? uiText(` · 珍珠盒额外 ${preview.resourceBonus} 格仅放资源卡`, ` · Pearl Box: ${preview.resourceBonus} resource-only slots`) : ''}`;
     const availability = deployRecovery ? new Map(options.stash.map(stack => {
       const key = departureStackKey(stack); return [key, pickAvailability(options, key)];
     })) : departurePickAvailabilities(options, findStack);
@@ -309,45 +311,45 @@ function renderDepartureCard(card) {
     const bagCells = Array.from({ length:Math.max(preview.capacity, preview.cells.length) }, (_, i) => renderCell(preview.cells[i])).join('');
     UI.showOverlay('', `
       <div class="pg hub departure-cover departure-glass camp-detail camp-depart-detail ui-scale-system" id="depMain" data-departure-view="cover-v3">
-        ${linkedBackHTML('depBack', '返回人物选择', 'ak-back-tl', 'button', { cancel:true })}
+        ${linkedBackHTML('depBack', uiText('返回人物选择', 'Back to Character Selection'), 'ak-back-tl', 'button', { cancel:true })}
         <header class="hub-head">
-          <div class="camp-detail-heading"><h2>出征整备</h2></div>
-          <nav class="camp-steps" aria-label="出征步骤"><button data-act="depMode">01 模式</button><button data-act="depBack">02 人物</button><b aria-current="step">03 整备</b></nav>
+          <div class="camp-detail-heading"><h2>${uiText('出征整备', 'Expedition Preparation')}</h2></div>
+          <nav class="camp-steps" aria-label="${uiText('出征步骤', 'Expedition Steps')}"><button data-act="depMode">${uiText('01 模式', '01 Mode')}</button><button data-act="depBack">${uiText('02 人物', '02 Character')}</button><b aria-current="step">${uiText('03 整备', '03 Loadout')}</b></nav>
           <span class="pg-spacer"></span>
         </header>
         <div class="dep-body${deployJustOpened ? ' page-in' : ''}">
           <section class="hub-card dep-storage" aria-labelledby="depStorageTitle">
             <header class="dep-source-heading">
-              <h3 id="depStorageTitle">仓库候选</h3>
+              <h3 id="depStorageTitle">${uiText('仓库候选', 'Warehouse Selection')}</h3>
               <div class="dep-filters">
-                <label>稀有度<select id="depFilterRarity" aria-label="按稀有度筛选仓库卡牌"></select></label>
-                <label>类型<select id="depFilterType" aria-label="按类型筛选仓库卡牌"></select></label>
-                <label>费用<select id="depFilterCost" aria-label="按费用筛选仓库卡牌"></select></label>
+                <label>${uiText('稀有度', 'Rarity')}<select id="depFilterRarity" aria-label="${uiText('按稀有度筛选仓库卡牌', 'Filter Warehouse Cards by Rarity')}"></select></label>
+                <label>${uiText('类型', 'Type')}<select id="depFilterType" aria-label="${uiText('按类型筛选仓库卡牌', 'Filter Warehouse Cards by Type')}"></select></label>
+                <label>${uiText('费用', 'Cost')}<select id="depFilterCost" aria-label="${uiText('按费用筛选仓库卡牌', 'Filter Warehouse Cards by Cost')}"></select></label>
                 <span id="depFilterCount" aria-live="polite"></span>
-                <button type="button" id="depFilterReset" aria-label="重置仓库筛选">重置</button>
+                <button type="button" id="depFilterReset" aria-label="${uiText('重置仓库筛选', 'Reset Warehouse Filters')}">${uiText('重置', 'Reset')}</button>
               </div>
             </header>
-            <div class="dep-cards" id="depPool">${deployPickRowsHTML(options, availability)}<p class="dep-no-results" id="depNoResults" hidden>没有匹配的卡牌</p></div>
+            <div class="dep-cards" id="depPool">${deployPickRowsHTML(options, availability)}<p class="dep-no-results" id="depNoResults" hidden>${uiText('没有匹配的卡牌', 'No Matching Cards')}</p></div>
           </section>
           <section class="hub-card dep-pack" aria-labelledby="depLoadTitle">
             <div class="dep-manifest">
-              <h3 id="depLoadTitle">本次携带</h3>
+              <h3 id="depLoadTitle">${uiText('本次携带', 'Expedition Loadout')}</h3>
               <p class="dep-summary" id="depSummary" aria-live="polite">${summaryHtml}</p>
-              <details class="dep-survival"${B.data.ammoTaught ? '' : ' open'}><summary>用过的牌去哪了？</summary><p>用过的卡牌进入<b>消耗区</b>，复原后可再次使用。出发后可在背包查看。</p></details>
+              <details class="dep-survival"${B.data.ammoTaught ? '' : ' open'}><summary>${uiText('用过的牌去哪了？', 'Where Do Used Cards Go?')}</summary><p>${uiText('用过的卡牌进入', 'Used cards enter the ')}<b>${uiText('消耗区', 'Spent Pile')}</b>${uiText('，复原后可再次使用。出发后可在背包查看。', '. Recover them to use them again. Check the Backpack after departing.')}</p></details>
             </div>
             <div class="dep-load-tray">
               <p class="dep-capacity" id="depCapacity" aria-live="polite">${capacityHtml}</p>
-              <div class="bag-grid${full ? ' full' : ''}" id="depBag" tabindex="0" aria-label="出征背包库位">${bagCells}</div>
-              ${petStrip ? `<div class="pet-strip"><span class="pet-strip-label">[[icon:paw]] 随行伙伴</span>${petStrip}</div>` : ''}
+              <div class="bag-grid${full ? ' full' : ''}" id="depBag" tabindex="0" aria-label="${uiText('出征背包库位', 'Expedition Backpack Slots')}">${bagCells}</div>
+              ${petStrip ? `<div class="pet-strip"><span class="pet-strip-label">${uiText('[[icon:paw]] 随行伙伴', '[[icon:paw]] Active Companion')}</span>${petStrip}</div>` : ''}
             </div>
           </section>
         </div>
         <footer class="dep-foot">
           <div class="dep-depart-notes">
             <p class="dep-status" id="depStatus" role="status"${deployHint ? '' : ' hidden'}>${deployHint}</p>
-            ${B.data.pocket.length ? `<span class="camp-depart-next warning">待复原卡牌 ${B.data.pocket.reduce((n, s) => n + s.count, 0)} 张 · 出发后清空</span>` : ''}
+            ${B.data.pocket.length ? `<span class="camp-depart-next warning">${uiText('待复原卡牌', 'Cards Awaiting Recovery')} ${B.data.pocket.reduce((n, s) => n + s.count, 0)}${uiText(' 张 · 出发后清空', ' · cleared on departure')}</span>` : ''}
           </div>
-          <button id="btnDeploy" class="ui-control" data-act="confirmDeploy">出发 <span aria-hidden="true">→</span></button>
+          <button id="btnDeploy" class="ui-control" data-act="confirmDeploy">${uiText('出发', 'Depart')} <span aria-hidden="true">→</span></button>
         </footer>
       </div>`, 'page');
     const stage = document.getElementById('depMain'), slot = B.slot, generation = departureGeneration, baseGeneration = B._selectionGeneration;
@@ -364,30 +366,30 @@ function renderDepartureCard(card) {
       const before = signature();
       let previewDeployment;
       try { ({ previewDeployment } = await import('./preparation.commands.js')); }
-      catch { if (current()) { setDeployHint('推荐预览暂不可用，可继续手动整备或再次预览。'); renderDepartPrep(); } return; }
+      catch { if (current()) { setDeployHint(uiText('推荐预览暂不可用，可继续手动整备或再次预览。', 'Recommendations are unavailable. Continue preparing manually or try again.')); renderDepartPrep(); } return; }
       if (!current() || before !== signature()) return;
       const plan = previewRecommendedDeparture({ ...departureOptions(), previewDeployment });
       deployRecommendation = { ...plan, signature: signature() };
       setDeployHint(plan.added.length ? `推荐补充：${plan.added.map(esc).join('、')}各 1 张。预览占 ${plan.summary.slots}/${plan.summary.capacity} 格；点击「应用预览」后仍可调整，当前未扣仓。`
-        : '当前库存或剩余容量没有可补充的推荐；已选卡牌保持不变。建议留 3 格接收战利品与入城职业卡。');
+        : uiText('当前库存或剩余容量没有可补充的推荐；已选卡牌保持不变。建议留 3 格接收战利品与入城职业卡。', 'No recommendations fit your inventory and free space. Leave three slots for loot and the class card granted on entry.'));
       renderDepartPrep();
     });
     act('depRecommendApply', () => {
       if (!deployRecommendation || deployRecommendation.signature !== signature()) {
-        setDeployHint('请先预览推荐；若库存或选择有变化，请重新预览。'); renderDepartPrep(); return;
+        setDeployHint(uiText('请先预览推荐；若库存或选择有变化，请重新预览。', 'Preview recommendations first. Preview again if your inventory or selection changes.')); renderDepartPrep(); return;
       }
       const before = { ...deployPick };
       replaceDeployPick({ ...deployRecommendation.picks });
       deployUndo = { before, after: JSON.stringify(deployPick) };
       deployRecommendation = null;
-      setDeployHint('已应用，尚未扣仓；可调整或撤销。'); renderDepartPrep();
+      setDeployHint(uiText('已应用，尚未扣仓；可调整或撤销。', 'Recommendation applied. Nothing was taken from the Warehouse. Adjust or undo your selections.')); renderDepartPrep();
     });
     act('depRecommendUndo', () => {
       if (!deployUndo || deployUndo.after !== JSON.stringify(deployPick)) {
-        setDeployHint('没有可撤销的推荐，或你已继续调整；保留当前选择。'); renderDepartPrep(); return;
+        setDeployHint(uiText('没有可撤销的推荐，或你已继续调整；保留当前选择。', 'There is no recommendation to undo. Your current selection was kept.')); renderDepartPrep(); return;
       }
       replaceDeployPick({ ...deployUndo.before }); deployUndo = null; deployRecommendation = null;
-      setDeployHint('已撤销推荐，恢复应用前的携带选择；仓库未扣卡。'); renderDepartPrep();
+      setDeployHint(uiText('已撤销推荐，恢复应用前的携带选择；仓库未扣卡。', 'Recommendation undone. Your previous selection was restored.')); renderDepartPrep();
     });
     bindDepartureFilters(stage, B.data.stash, {
       cells:preview.cells, renderCard:renderDepartureCard,
@@ -402,7 +404,7 @@ function renderDepartureCard(card) {
       if (!stack) return;
       key = departureStackKey(stack);
       if (stack.card.rarity === '职业') {
-        setDeployHint('[[icon:cross]] 职业卡不能带入对局——可在仓库归档培养或出售。');
+        setDeployHint(uiText('[[icon:cross]] 职业卡不能带入对局——可在仓库归档培养或出售。', '[[icon:cross]] Class cards stay in the Warehouse. Archive them for training or sell them.'));
         renderDepartPrep();
         return;
       }
@@ -427,7 +429,7 @@ function renderDepartureCard(card) {
       const before = departurePreview();
       const next = departureSummary({ ...departureOptions(), picks:{ ...deployPick, [key]:cur - 1 } });
       if (next.capacity < before.capacity && !next.capacityOk) {
-        setDeployHint('移出容器会减少资源专用格，请先移出超出的资源卡。');
+        setDeployHint(uiText('移出容器会减少资源专用格，请先移出超出的资源卡。', 'Removing the container reduces resource slots. Remove excess resource cards first.'));
         renderDepartPrep();
         return false;
       }
@@ -495,8 +497,8 @@ function renderDepartureCard(card) {
           scope:petScope, throwCommandErrors:true,
           run:() => B.setPet(d.id), isCurrent:current,
           notice:noticePet,
-          pending:'正在保存伙伴选择…', success:() => `已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`,
-          failure:'伙伴选择未保存，请重试。',
+          pending:uiText('正在保存伙伴选择…', 'Saving companion selection…'), success:() => `已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`,
+          failure:uiText('伙伴选择未保存，请重试。', 'Could not save the selected companion. Try again.'),
           onSuccess:() => { Sfx.tick(); UI.log(`[[icon:paw]] 本局携带伙伴<b>「${esc(pet.name)}」</b>：${esc(pet.desc)}`, 'ok'); },
           refresh:renderDepartPrep,
         });
@@ -631,8 +633,8 @@ function renderDepartureCard(card) {
         if (!current() || deployStart !== startChoice) return;
         deploySubmitting = false;
         if (button?.isConnected) button.disabled = false;
-        setDeployHint(deployRecovery ? '[[icon:cross]] 原人物与携带已固定，请继续本次出征。'
-          : '[[icon:cross]] 出发未完成，携带选择已保留；请重试。');
+        setDeployHint(deployRecovery ? uiText('[[icon:cross]] 原人物与携带已固定，请继续本次出征。', '[[icon:cross]] The character and loadout are locked. Continue this expedition.')
+          : uiText('[[icon:cross]] 出发未完成，携带选择已保留；请重试。', '[[icon:cross]] Could not depart. Your loadout was kept. Try again.'));
         renderDepartPrep();
       };
       startDepartureHandoff(async () => current() && await startChoice() === true, stage, 'departure', { useMapPrelude:true })
@@ -653,7 +655,7 @@ function renderDepartureCard(card) {
     const confirm = root.querySelector('[data-act="confirmDeploy"]');
     if (confirm) {
       confirm.disabled = deploySubmitting || root.dataset.petSaving === 'true' || (!deployRecovery && !(preview || departurePreview()).capacityOk);
-      const label = deployRecovery ? '继续本次出征' : '出发';
+      const label = deployRecovery ? '继续本次出征' : uiText('出发', 'Depart');
       if (confirm.textContent.trim().replace(/\s*→$/, '') !== label) confirm.innerHTML = `${label} <span aria-hidden="true">→</span>`;
     }
     root.querySelectorAll('[data-act="depBack"], [data-act="depMode"], [data-act="depPet"]').forEach(button => {
@@ -678,7 +680,7 @@ function renderDepartureCard(card) {
     return departureSummary(departureOptions());
   }
   function pickAvailability(options, key) {
-    return deployRecovery ? { canAdd:false, reason:'本次出征已开始保存，原携带已固定' }
+    return deployRecovery ? { canAdd:false, reason:uiText('本次出征已开始保存，原携带已固定', 'Expedition saving has started. Your loadout is locked.') }
       : departurePickAvailability(options, key);
   }
   function departureOptions() {

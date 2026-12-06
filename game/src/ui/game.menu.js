@@ -1,3 +1,4 @@
+import { uiText } from './game-language.js';
 import { beginRuntimeStage, captureRuntimeStageContext, withRuntimeStageContext } from '../core/runtime-trace-stages.local.js';
 import { beginPageEntryCancellation, cancelPendingPageEntries, releasePageEntryCancellation } from './page-entry-cancellation.js';
 import { captureBattleContext, invalidateBattleContext } from '../battle/battle-loader.js';
@@ -132,9 +133,9 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
     menuPageLoading = true;
     beginPageEntryCancellation('menu', cancelPendingMenuPageOpen);
     const loading = runPageLoading({
-      title: method === 'startNewGame' ? '进入城市' : '正在打开页面',
+      title: method === 'startNewGame' ? uiText('进入城市', 'Enter the City') : uiText('正在打开页面', 'Opening Page'),
       presentation: method === 'startNewGame' ? 'city-entry' : undefined,
-      detail: method === 'startNewGame' ? '正在准备城市档案' : '正在准备菜单内容', signal: controller.signal,
+      detail: method === 'startNewGame' ? uiText('正在准备城市档案', 'Preparing city saves') : uiText('正在准备菜单内容', 'Preparing menu content'), signal: controller.signal,
       open: async () => {
         const finishModule = method === 'openSettings' && !pageController ? beginRuntimeStage('settings-module-wait', traceContext) : () => {};
         let page;
@@ -153,7 +154,7 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
       },
     });
     entry.promise = loading.catch(error => {
-      if (isCurrent()) UI.log(`[[icon:cross]] 页面加载失败，请重试：${String(error?.message || error)}`, 'warn');
+      if (isCurrent()) UI.log(uiText(`[[icon:cross]] 页面加载失败，请重试：${String(error?.message || error)}`, '[[icon:cross]] Could not open the page. Try again.'), 'warn');
       return false;
     }).finally(() => {
       if (currentEntry === entry) {
@@ -217,7 +218,7 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
       storeSet('sdt-rmb-hint', '1');
       const tip = document.createElement('div');
       tip.className = 'rmb-hint-toast';
-      tip.textContent = '提示：任意界面点击右键，可以给制作者留言';
+      tip.textContent = uiText('提示：任意界面点击右键，可以给制作者留言', 'Tip: Right-click anywhere to leave feedback for the developers.');
       document.body.appendChild(tip);
       setTimeout(() => tip.classList.add('out'), 5200);
       setTimeout(() => tip.remove(), 5900);
@@ -247,7 +248,7 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
     // Desktop keeps its native exit; the browser saves before the shared farewell handoff.
     /** @type {HTMLButtonElement} */ (document.getElementById('btnTitleExit'))?.addEventListener('click', () => {
       if (window.sdtDesktop?.isDesktop) window.sdtDesktop.quit();
-      else void quitGame().catch(error => UI.log(`退出未完成，请重试：${String(error?.message || error)}`, 'warn'));
+      else void quitGame().catch(error => UI.log(uiText(`退出未完成，请重试：${String(error?.message || error)}`, 'Could not exit. Try again.'), 'warn'));
     });
     // 右键游戏任意界面 → 针对该位置打开写给 Friday 的建议（自动附上位置信息）
     // 绑定在 document 上一次全局生效；建议层是独立 DOM，叠加在 overlay 页面之上不破坏原界面。
@@ -365,7 +366,7 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
     const base = latest?.base || null, run = latest?.run || null;
     const latestTotal = Math.max(base?.stats?.playSeconds || 0, run?.elapsed || 0);
     set('akSlotNo', latest ? `0${latest.slot}` : '--');
-    set('akPlaytime', latest ? (latestTotal > 0 ? `游玩 ${fmtPlayTime(latestTotal)}` : '新档案 · 尚无对局') : '尚无档案');
+    set('akPlaytime', latest ? (latestTotal > 0 ? uiText(`游玩 ${fmtPlayTime(latestTotal)}`, `Played ${fmtPlayTime(latestTotal)}`) : uiText('新档案 · 尚无对局', 'New Save · No Runs Yet')) : uiText('尚无档案', 'No Saves'));
     const achN = base ? SDT.Meta.ACHIEVEMENTS.filter(a => SDT.Meta.isUnlocked(a, base)).length : 0;
     set('akAchTag', `${achN}/${SDT.Meta.ACHIEVEMENTS.length}`);
     set('akCollect', String(Object.keys(base?.collection || {}).length));
@@ -379,7 +380,7 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
   function fmtPlayTime(seconds) {
     const sec = Math.max(0, Math.floor(+seconds || 0));
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
-    return h > 0 ? `${h} 小时 ${String(m).padStart(2, '0')} 分` : `${m} 分钟`;
+    return h > 0 ? uiText(`${h} 小时 ${String(m).padStart(2, '0')} 分`, `${h}h ${String(m).padStart(2, '0')}m`) : uiText(`${m} 分钟`, `${m}m`);
   }
 
   async function exitToTitle() {

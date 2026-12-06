@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 // In-place hand-selection draft. Only pickHandSelect applies the chosen effect.
 import { cardInstanceUidKey } from '../../ui/card-instance-dom-identity.js';
 export const isHandMaterialSelection = snapshot => !!snapshot?.handSelecting;
@@ -14,7 +15,7 @@ function selectionFor(state, owner) {
   // Free plays resolve one at a time, allowing each card's nested choices to finish.
   const need = state.act === 'play' ? 1 : state.n;
   const card = state.payment?.card || state.srcCard || {
-    id:'hand-material-effect', name:state.sourceCardName || '消耗手牌', type:'武术', cost:0, desc:'选择手牌消耗',
+    id:'hand-material-effect', name:state.sourceCardName || uiText("消耗手牌", "Consume Cards"), type:'武术', cost:0, desc:uiText("选择手牌消耗", "Choose cards to consume"),
   };
   return { uid, card, need, picked:[...owner.picked.keys()], selectionId:owner.serial, targetIndex:null };
 }
@@ -37,9 +38,9 @@ export function createHandMaterialSelection({ getSnapshot, commands, findCard, r
     const live = new Map([...new Set([...candidates, ...owner.picked.keys()])]
       .map(uid => [uid, hand.has(uid) ? findCard(uid) : null]));
     const reason = uid => !candidates.has(uid) || !live.get(uid)
-      ? '这张牌已不在当前可选手牌中'
+      ? uiText("这张牌已不在当前可选手牌中", "This card is no longer eligible")
       : owner.picked.has(uid) && owner.picked.get(uid).face !== faceKey(live.get(uid).card)
-        ? '卡牌已变化，请撤回后重新选择' : '';
+        ? uiText("卡牌已变化，请撤回后重新选择", "The card changed. Deselect it and choose again.") : '';
     const entries = [...live].map(([uid, entry]) => entry || owner.picked.get(uid)?.entry).filter(Boolean);
     const isCurrent = now => !submitting && draft === owner && identity(now) === owner.key
       && progress(now.handSelecting) === owner.progress;
@@ -85,7 +86,7 @@ export function createHandMaterialSelection({ getSnapshot, commands, findCard, r
     };
     return { selection, entries, reason, isCurrent, current, toggle, confirm, cancel,
       canCancel:state.canCancel === true, canConfirm:selection.picked.length === selection.need && !selection.picked.some(reason),
-      label:({ payment:'选择消耗代价', consume:'选择消耗手牌', play:'选择免费施放的手牌', copy:'选择复制的手牌', zero:'选择变为零费的手牌' })[state.act] || '选择手牌', confirmLabel:'确定' };
+      label:({ payment:uiText("选择消耗代价", "Choose Cards to Pay the Cost"), consume:uiText("选择消耗手牌", "Choose Cards to Consume"), play:uiText("选择免费施放的手牌", "Choose Cards to Play for Free"), copy:uiText("选择复制的手牌", "Choose Cards to Copy"), zero:uiText("选择变为零费的手牌", "Choose Cards to Make Free") })[state.act] || uiText("选择手牌", "Select Cards"), confirmLabel:uiText("确定", "Confirm") };
   }
   return { project, isSubmitting:() => submitting };
 }

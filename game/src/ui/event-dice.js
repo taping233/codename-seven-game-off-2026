@@ -1,3 +1,4 @@
+import { translateGameText, uiText } from './game-language.js';
 import { esc } from '../core/shared.js';
 import { Random } from '../core/random.js';
 import { eventDieHTML, animateEventDie } from './event-dice-visual.js';
@@ -39,20 +40,20 @@ export function createEventDiceController({ UI, SDT, save, show, bind, onLeave, 
     function render(notice = '') {
       if (token !== sequence || continued || !context()) return;
       const result = selected();
-      show({ title, sub:'当前节点可返回重进，投骰结果不变；前往下一节点后事件结束。',
+      show({ title, sub:uiText('当前节点可返回重进，投骰结果不变；前往下一节点后事件结束。', 'You can return to this location and keep the same roll. Traveling to another location ends this encounter.'),
         body:`<div class="event-dice-panel">${eventDieHTML(step.sides, result ? step.result : null)}
-          <p class="event-dice-result" role="status">${result ? `${step.result} 点 · ${esc(result.label)}` : `D${step.sides} · 等待投骰`}</p>
-          <details class="event-dice-rules" open><summary>点数与结果</summary>${step.outcomes.map((o,i) => {
+          <p class="event-dice-result" role="status">${result ? uiText(`${step.result} 点 · ${esc(result.label)}`, `Rolled ${step.result} · ${esc(translateGameText(result.label))}`) : uiText(`D${step.sides} · 等待投骰`, `D${step.sides} · Awaiting Roll`)}</p>
+          <details class="event-dice-rules" open><summary>${uiText('点数与结果', 'Roll Outcomes')}</summary>${step.outcomes.map((o,i) => {
             if (step.outcomes[i - 1]?.label === o.label && step.outcomes[i - 1]?.value === o.value) return '';
             let end = i + 1;
             while (step.outcomes[end]?.label === o.label && step.outcomes[end]?.value === o.value) end++;
             const from = Math.ceil(i * step.sides / step.outcomes.length) + 1;
             const to = Math.ceil(end * step.sides / step.outcomes.length);
-            return `<p><b>${from === to ? from : `${from}～${to}`} 点</b><span>${esc(o.label)}</span></p>`;
+            return `<p><b>${uiText(`${from === to ? from : `${from}～${to}`} 点`, from === to ? String(from) : `${from}–${to}`)}</b><span>${esc(translateGameText(o.label))}</span></p>`;
           }).join('')}</details><p role="status">${esc(notice)}</p>
-          <button type="button" class="ov-btn ok" data-act="eventDiceRoll"${result ? ' hidden' : ''}>投掷骰子</button>
-          <button type="button" class="ov-btn ok" data-act="eventDiceContinue"${result ? '' : ' hidden'}>确认结果，继续</button>
-          <button type="button" class="ov-btn" data-act="eventDiceLeave" data-cancel="default">返回地图</button></div>` });
+          <button type="button" class="ov-btn ok" data-act="eventDiceRoll"${result ? ' hidden' : ''}>${uiText('投掷骰子', 'Roll Dice')}</button>
+          <button type="button" class="ov-btn ok" data-act="eventDiceContinue"${result ? '' : ' hidden'}>${uiText('确认结果，继续', 'Confirm and Continue')}</button>
+          <button type="button" class="ov-btn" data-act="eventDiceLeave" data-cancel="default">${uiText('返回地图', 'Back to Map')}</button></div>` });
       const active = bind('eventDiceRoll');
       const current = () => token === sequence && !continued && context() && active();
       setReturn?.(commit => token === sequence && !continued && !rolling && context() ? commit(() => render()) : false);
@@ -65,24 +66,24 @@ export function createEventDiceController({ UI, SDT, save, show, bind, onLeave, 
         const saved = await persist();
         rolling = false;
         if (!current()) return;
-        if (!saved) { render('保存未成功，请重试确认；本次结果不会改变。'); return; }
+        if (!saved) { render(uiText('保存未成功，请重试确认；本次结果不会改变。', 'Could not save. Confirm again to retry. The result stays the same.')); return; }
         continued = true;
         if (await done(selected().value) === false) {
           continued = false;
           // 下游可能已打开保存重试页；只重绘仍由本次骰子持有的页面。
-          if (current()) render('奖励尚未承接，请重试确认；本次结果不会改变。');
+          if (current()) render(uiText('奖励尚未承接，请重试确认；本次结果不会改变。', 'Reward is still pending. Confirm again to retry. The result stays the same.'));
         }
       });
       UI.act('eventDiceRoll', async () => {
         if (!current() || rolling || step.result != null) return;
         rolling = true;
-        if (!await beforeRoll()) { rolling = false; if (current()) render('当前无法投骰，请检查货币。'); return; }
+        if (!await beforeRoll()) { rolling = false; if (current()) render(uiText('当前无法投骰，请检查货币。', 'Cannot roll. Check your Gold.')); return; }
         if (!current()) { rolling = false; return; }
         step.result = 1 + Math.floor(Random.random('event') * step.sides);
         // Persist payment and roll together before revealing the outcome.
         if (!await persist()) {
           rolling = false;
-          if (current()) render('保存未成功，结果已保留在本局；请先重试保存。');
+          if (current()) render(uiText('保存未成功，结果已保留在本局；请先重试保存。', 'Could not save. The result is kept in this run. Retry saving first.'));
           return;
         }
         if (!current()) { rolling = false; return; }

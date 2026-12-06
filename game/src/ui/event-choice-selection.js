@@ -1,3 +1,5 @@
+import { translateGameText, uiText } from './game-language.js';
+
 // 事件选中是阅读状态；真正结算仍交给原有 data-act 回调。
 let eventChoiceSelection = null;
 const bindings = new WeakMap();
@@ -44,15 +46,16 @@ export function wireEventChoiceSelection(root, key, owner = key, dispatch = null
       item.classList.toggle('is-selected', index === selected);
       item.setAttribute('aria-pressed', String(index === selected));
     });
-    name.textContent = option?.querySelector('b')?.textContent || '未选择';
-    detail.textContent = option?.querySelector('span')?.textContent || (option ? '结果未知' : '');
+    name.textContent = option?.querySelector('b')?.textContent || uiText('未选择', 'No Selection');
+    detail.textContent = option?.querySelector('span')?.textContent || (option ? uiText('结果未知', 'Outcome Unknown') : '');
     confirm.disabled = !option || option.disabled || executing;
     clear.disabled = !option || executing;
     root.setAttribute('aria-busy', String(executing));
     root.dataset.eventChoiceBusy = String(executing);
     const label = confirm.querySelector('small');
-    if (label) label.textContent = executing ? '正在处理…' : '确认选择';
-    confirm.setAttribute('aria-label', option ? `确认选择：${option.querySelector('b')?.textContent || ''}` : '确认选择');
+    const confirmText = uiText('确认选择', 'Confirm Selection');
+    if (label) label.textContent = executing ? uiText('正在处理…', 'Working…') : confirmText;
+    confirm.setAttribute('aria-label', option ? `${confirmText}${uiText('：', ': ')}${option.querySelector('b')?.textContent || ''}` : confirmText);
     (option?.closest('.illustrated-choice-unit') || stateHome)?.append(state);
   };
   const choose = index => {
@@ -92,18 +95,18 @@ export function wireEventChoiceSelection(root, key, owner = key, dispatch = null
       };
       try {
         const action = dispatch(option);
-        if (!action.ok) { retry('操作尚未完成，请重试。'); return; }
+        if (!action.ok) { retry(uiText('操作尚未完成，请重试。', 'Could not complete the action. Try again.')); return; }
         const result = await action.value;
         if (!current()) return;
         if (result === false || (result && typeof result === 'object' && 'ok' in result && result.ok === false)) {
           const message = result && typeof result === 'object' && 'message' in result && typeof result.message === 'string'
-            ? result.message : '操作尚未完成，请重试。';
+            ? translateGameText(result.message) : uiText('操作尚未完成，请重试。', 'Could not complete the action. Try again.');
           retry(message);
           return;
         }
         if (eventChoiceSelection === submittedSelection) eventChoiceSelection = null;
       } catch (error) {
-        retry(error instanceof Error ? error.message : '操作尚未完成，请重试。');
+        retry(error instanceof Error ? translateGameText(error.message) : uiText('操作尚未完成，请重试。', 'Could not complete the action. Try again.'));
       }
       return;
     }

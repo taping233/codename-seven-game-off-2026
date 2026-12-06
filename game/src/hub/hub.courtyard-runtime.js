@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { getPerformanceSettings, getQualityPreset, onPerformanceSettingsChange } from '../core/performance-settings.js';
 import { assetUrl } from '../core/asset-url.js';
 import { Random } from '../core/random.js';
@@ -27,7 +28,7 @@ export function mountCourtyardV3(root, preferenceStore) {
   const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const reducedMotion = () => !!media?.matches || document.body.classList.contains('reduce-motion');
   if (!canvas.getContext('2d')) {
-    status.textContent = '当前浏览器无法显示庭院';
+    status.textContent = uiText('当前浏览器无法显示庭院', 'The courtyard cannot be displayed in this browser.');
     controls.querySelectorAll('button').forEach(button => { button.disabled = true; });
     return () => {};
   }
@@ -100,11 +101,11 @@ export function mountCourtyardV3(root, preferenceStore) {
   engine.setPalette(preferences.palette);
   const syncRainControls = () => {
     rainCanvas.hidden = !rain;
-    rainButton.textContent = rain ? '关闭雨' : '开启雨'; rainButton.setAttribute('aria-pressed', String(rain));
+    rainButton.textContent = rain ? uiText('关闭雨', 'Turn Rain Off') : uiText('开启雨', 'Turn Rain On'); rainButton.setAttribute('aria-pressed', String(rain));
     soundButton.disabled = !rain;
     const intensityButton = controls.querySelector('[data-courtyard-control="interact"]');
     intensityButton.disabled = !rain;
-    intensityButton.textContent = settings.intensity === 80 ? '雨势：大雨' : '雨势：细雨';
+    intensityButton.textContent = settings.intensity === 80 ? uiText('雨势：大雨', 'Rain: Heavy') : uiText('雨势：细雨', 'Rain: Drizzle');
     controls.querySelectorAll('[data-palette]').forEach(button => {
       button.disabled = !rain;
       button.setAttribute('aria-pressed', String(button.dataset.palette === preferences.palette));
@@ -112,16 +113,16 @@ export function mountCourtyardV3(root, preferenceStore) {
   };
   const savePreferences = () => {
     preferences.rain = rain; preferences.intensity = settings.intensity;
-    if (!preferenceStore.write(preferences)) status.textContent = '环境设置本次生效，暂未保存到本机';
+    if (!preferenceStore.write(preferences)) status.textContent = uiText('环境设置本次生效，暂未保存到本机', 'Environment settings applied for this visit. Could not save them locally.');
   };
   syncRainControls();
   koi = createKoiPond(canvas, { onProgress: ({ found, total, eaten }) => {
-    controls.querySelector('[data-pond-found]').textContent = found === total ? `已找到全部 ${total} 条锦鲤` : `发现锦鲤 ${found} / ${total}`;
-    controls.querySelector('[data-pond-eaten]').textContent = `吃食 ${eaten} 次`;
+    controls.querySelector('[data-pond-found]').textContent = found === total ? uiText(`已找到全部 ${total} 条锦鲤`, `Found all ${total} koi`) : uiText(`发现锦鲤 ${found} / ${total}`, `Koi discovered ${found} / ${total}`);
+    controls.querySelector('[data-pond-eaten]').textContent = uiText(`吃食 ${eaten} 次`, `Feedings ${eaten}`);
   } });
   engine.resize(canvas.width, canvas.height);
   const backdropRecovery = createVisualResourceRecovery({ host:scene, floating:true,
-    source:assetUrl('assets/scenes/courtyard-pond-v4.webp'), label:'庭院背景暂未加载',
+    source:assetUrl('assets/scenes/courtyard-pond-v4.webp'), label:uiText('庭院背景暂未加载', 'Courtyard background is still loading'),
     isCurrent:() => !disposed && !departed(),
     apply:loaded => { image = loaded; drawBackdrop(); draw(); },
   });
@@ -134,7 +135,7 @@ export function mountCourtyardV3(root, preferenceStore) {
     rainGain?.disconnect(); rainFilter?.disconnect(); rainGain = rainFilter = null;
     const oldAudio = audio; audio = null;
     oldAudio?.close().catch(() => {});
-    soundEnabled = false; soundButton.textContent = '声音：关'; soundButton.setAttribute('aria-pressed', 'false');
+    soundEnabled = false; soundButton.textContent = uiText('声音：关', 'Sound: Off'); soundButton.setAttribute('aria-pressed', 'false');
   };
   const soundState = () => {
     if (!audio) return;
@@ -153,7 +154,7 @@ export function mountCourtyardV3(root, preferenceStore) {
     if (!rain) return;
     if (audio) { stopSound(); preferences.sound = false; if (remember) savePreferences(); return; }
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) { soundButton.textContent = '声音不可用'; soundButton.disabled = true; return; }
+    if (!Audio) { soundButton.textContent = uiText('声音不可用', 'Sound unavailable'); soundButton.disabled = true; return; }
     try {
       audio = new Audio();
       const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
@@ -165,11 +166,11 @@ export function mountCourtyardV3(root, preferenceStore) {
       rainGain = audio.createGain(); rainGain.gain.value = 0;
       syncRainSound();
       noise.connect(rainFilter); rainFilter.connect(rainGain); rainGain.connect(audio.destination); noise.start();
-      soundEnabled = true; soundButton.textContent = '声音：开'; soundButton.setAttribute('aria-pressed', 'true');
+      soundEnabled = true; soundButton.textContent = uiText('声音：开', 'Sound: On'); soundButton.setAttribute('aria-pressed', 'true');
       status.textContent = '';
       soundState();
       if (remember) { preferences.sound = true; savePreferences(); }
-    } catch { stopSound(); status.textContent = '声音暂不可用'; }
+    } catch { stopSound(); status.textContent = uiText('声音暂不可用', 'Sound is temporarily unavailable.'); }
   };
   const loop = time => {
     frame = 0;
@@ -192,7 +193,7 @@ export function mountCourtyardV3(root, preferenceStore) {
     const reduced = reducedMotion();
     lastReduced = reduced;
     host.classList.toggle('is-still', reduced || paused || !surfaceActive);
-    pauseButton.textContent = reduced ? '静态' : paused ? '继续' : '暂停';
+    pauseButton.textContent = reduced ? uiText('静态', 'Still') : paused ? uiText('继续', 'Resume') : uiText('暂停', 'Pause');
     pauseButton.disabled = reduced; pauseButton.setAttribute('aria-pressed', String(paused));
     if (running()) frame = requestAnimationFrame(loop);
     else draw();
@@ -203,7 +204,7 @@ export function mountCourtyardV3(root, preferenceStore) {
     const accepted = rain ? engine.tap(x, y) : true;
     koi.tap(x, y);
     koi.pointer(x, y);
-    status.textContent = accepted === false ? '轻点水面投喂' : rain ? '已投喂 · 雨圈散开' : '已投喂 · 等锦鲤来吃';
+    status.textContent = accepted === false ? uiText('轻点水面投喂', 'Tap the pond to feed the koi.') : rain ? uiText('已投喂 · 雨圈散开', 'Fed · Watch the Ripples') : uiText('已投喂 · 等锦鲤来吃', 'Fed · Wait for the Koi');
     clearTimeout(feedbackTimer); feedbackTimer = setTimeout(() => { if (!disposed) status.textContent = ''; }, 1400);
     draw();
   };
@@ -243,7 +244,7 @@ export function mountCourtyardV3(root, preferenceStore) {
       rain = !rain;
       syncRainControls();
       if (!rain) { stopSound(); preferences.sound = false; }
-      status.textContent = rain ? '雨落池塘' : '雨已停 · 仍可投喂和寻找锦鲤';
+      status.textContent = rain ? uiText('雨落池塘', 'Rain is falling on the pond.') : uiText('雨已停 · 仍可投喂和寻找锦鲤', 'Rain has stopped. You can still feed and discover koi.');
       savePreferences(); draw();
     }
     if (action === 'sound') void toggleSound();
@@ -255,7 +256,7 @@ export function mountCourtyardV3(root, preferenceStore) {
     }
     if (action === 'interact' && rain) {
       settings.intensity = settings.intensity === 40 ? 80 : 40;
-      event.target.closest('button').textContent = settings.intensity === 40 ? '雨势：细雨' : '雨势：大雨';
+      event.target.closest('button').textContent = settings.intensity === 40 ? uiText('雨势：细雨', 'Rain: Drizzle') : uiText('雨势：大雨', 'Rain: Heavy');
       engine.setIntensity(settings.intensity); syncRainSound(); savePreferences(); draw();
     }
   };

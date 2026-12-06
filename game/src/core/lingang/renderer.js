@@ -270,6 +270,7 @@ export class MapRenderer {
     this.blending = null;
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     this.programs = []; this.buffers = []; this.textures = new Map();
+    this.attributeLocations = new WeakMap();
 
     this.target = null; this.baseTexture = null; this.picture = null; this.basePicture = null;
     this.previousBackdrop = null; this.blendBackdrop = null; this.tryBackdropCache = true;
@@ -948,7 +949,14 @@ export class MapRenderer {
 
   attribute(program, name, size, stride, offset) {
 
-    const gl = this.gl, location = gl.getAttribLocation(program, name);
+    const gl = this.gl;
+    let locations = this.attributeLocations.get(program);
+    if (!locations) {
+      locations = new Map();
+      this.attributeLocations.set(program, locations);
+    }
+    if (!locations.has(name)) locations.set(name, gl.getAttribLocation(program, name));
+    const location = locations.get(name);
 
     gl.enableVertexAttribArray(location); gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride, offset);
 

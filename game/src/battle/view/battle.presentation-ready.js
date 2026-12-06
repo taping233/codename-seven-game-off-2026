@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 import { syncCommittedRunTopBar } from '../../ui/run-top-bar.js';
 // 每个挂载的舞台等待真正的解码/首帧结果；简化显示选择按场次保留。
@@ -44,13 +45,13 @@ export function createBattleEntryGate({ timeoutMs = 8000 } = {}) {
     // 顶栏常驻，遭遇信息会随回合替换；提示跟随本场次，不能被该局部更新吞掉。
     const host = /** @type {BattleElement} */ (stage.querySelector('.sts-topbar')) || /** @type {BattleElement} */ (stage.querySelector('.sts-encounter'));
     if (host && !/** @type {BattleElement} */ (stage.querySelector('.battle-entry-note'))) {
-      const note = document.createElement('span'); note.className = 'battle-entry-note'; note.textContent = '部分美术未就绪 · 简化显示';
+      const note = document.createElement('span'); note.className = 'battle-entry-note'; note.textContent = uiText("部分美术未就绪 · 简化显示", "Some artwork is unavailable · Simplified display");
       note.setAttribute('role', 'status'); host.insertBefore(note, /** @type {BattleElement} */ (host.querySelector(':scope > .sts-options')));
     }
     /** @type {NodeListOf<HTMLImageElement>} */ (stage.querySelectorAll('.sts-figure img')).forEach(image => {
       if (image.complete && image.naturalWidth) return;
       image.hidden = true;
-      const figure = /** @type {BattleElement} */ (image.closest('.sts-figure')); figure.dataset.fallbackLabel = image.alt || '立绘暂不可用';
+      const figure = /** @type {BattleElement} */ (image.closest('.sts-figure')); figure.dataset.fallbackLabel = image.alt || uiText("立绘暂不可用", "Portrait unavailable");
       figure.classList.add('battle-figure-fallback');
     });
   };
@@ -84,7 +85,7 @@ export function createBattleEntryGate({ timeoutMs = 8000 } = {}) {
     const status = document.createElement('div');
     status.className = 'battle-entry-status'; status.hidden = true;
     status.setAttribute('role', 'status');
-    status.innerHTML = '<h2>正在准备战场</h2><p>正在准备场景与参战单位…</p><button type="button" hidden>以简化画面继续</button>';
+    status.innerHTML = uiText("<h2>正在准备战场</h2><p>正在准备场景与参战单位…</p><button type=\"button\" hidden>以简化画面继续</button>", "<h2>Preparing the Battlefield</h2><p>Loading the battlefield and combatants…</p><button type=\"button\" hidden>Continue with Simplified Graphics</button>");
     let resolveReady;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const record = { stage, token, overlay, status, wasInert: !!stage.inert, started: false, ready, resolveReady };
@@ -112,8 +113,8 @@ export function createBattleEntryGate({ timeoutMs = 8000 } = {}) {
     if (reason === 'error') clearTimeout(record.timer);
     record.stage.dataset.battleEntry = 'waiting';
     record.status.hidden = false;
-    /** @type {BattleElement} */ (record.status.querySelector('h2')).textContent = reason === 'timeout' ? '资源准备仍未完成' : '部分画面资源加载失败';
-    /** @type {BattleElement} */ (record.status.querySelector('p')).textContent = '可以继续等待，或使用简化画面继续战斗。';
+    /** @type {BattleElement} */ (record.status.querySelector('h2')).textContent = reason === 'timeout' ? uiText("资源准备仍未完成", "Assets Are Still Loading") : uiText("部分画面资源加载失败", "Some Artwork Failed to Load");
+    /** @type {BattleElement} */ (record.status.querySelector('p')).textContent = uiText("可以继续等待，或使用简化画面继续战斗。", "Keep waiting or continue the battle with simplified graphics.");
     /** @type {HTMLButtonElement} */ (record.status.querySelector('button')).hidden = false;
   }
   /** @param {HTMLElement} stage @param {number} token @param {Promise<unknown>[]} dependencies @param {{cancelImages?: () => void, onFallback?: () => void}} [options] */

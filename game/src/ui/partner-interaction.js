@@ -1,5 +1,6 @@
 import { escAttr } from '../core/shared.js';
 import { motionReduced } from './motion-presets.js';
+import { translateGameText, uiText } from './game-language.js';
 
 const reactions = ['tilt', 'hop', 'nuzzle'];
 const replies = {
@@ -10,10 +11,18 @@ const replies = {
   fire: ['小火苗歪了歪。', '噗，跳了一下。', '暖乎乎地靠过来。'],
   penguin: ['歪头瞧了瞧。', '摇摇摆摆。', '挨着你坐一会儿。'],
 };
+const englishReplies = {
+  dog: ['Tilts its head at you.', 'Wags happily.', 'Scoots a little closer.'],
+  falcon: ['Looks over at you.', 'Ruffles its wings.', 'Keeps you quiet company.'],
+  cat: ['Hm?', 'Gives a tiny stretch.', 'Narrows its eyes.'],
+  robot: ['Beep. Acknowledged.', 'Its antenna wobbles.', 'Companion mode engaged.'],
+  fire: ['The flame leans to one side.', 'It hops with a puff.', 'It moves closer, radiating warmth.'],
+  penguin: ['Tilts its head to look.', 'Waddles side to side.', 'Sits beside you for a while.'],
+};
 
 // portrait is the existing, trusted partnerPortrait markup; only UI text is added.
 export function partnerInteractionHTML(portrait, { id, name }) {
-  return `<div class="partner-play" data-partner-play="${escAttr(id)}"><button type="button" class="partner-play-target" aria-label="逗一逗${escAttr(name)}">${portrait}</button><span class="partner-play-hint" aria-hidden="true">逗一逗</span><span class="partner-play-reply" role="status" aria-live="polite" aria-atomic="true"></span></div>`;
+  return `<div class="partner-play" data-partner-play="${escAttr(id)}"><button type="button" class="partner-play-target" aria-label="${escAttr(uiText(`逗一逗${name}`, `Play with ${translateGameText(name)}`))}">${portrait}</button><span class="partner-play-hint" aria-hidden="true">${uiText('逗一逗', 'Play')}</span><span class="partner-play-reply" role="status" aria-live="polite" aria-atomic="true"></span></div>`;
 }
 
 // Display-only and deliberately independent of Base, session, commands and RNG.
@@ -34,7 +43,8 @@ export function mountPartnerInteraction(root) {
     if (!root.isConnected) { dispose(); return; }
     reset();
     const index = next++ % reactions.length;
-    reply.textContent = (replies[root.dataset.partnerPlay] || replies.dog)[index];
+    const companion = root.dataset.partnerPlay;
+    reply.textContent = uiText((replies[companion] || replies.dog)[index], (englishReplies[companion] || englishReplies.dog)[index]);
     if (!motionReduced()) root.dataset.reaction = reactions[index];
     timer = setTimeout(() => { if (root.isConnected) reset(); else dispose(); }, 1400);
   };

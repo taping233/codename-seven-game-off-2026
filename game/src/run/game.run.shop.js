@@ -1,5 +1,6 @@
+import { gameLanguage, uiText } from '../ui/game-language.js';
 import { createShopTradeMotion } from '../ui/shop-trade-motion.js';
-import { createShopView } from '../ui/shop-view.js';
+import { createShopView, shopCoinText, shopItemTitle, shopSellHint } from '../ui/shop-view.js';
 import { beginRoomSave } from '../ui/room-footer.js';
 import { createRoomActions } from '../ui/room-actions.js';
 import { createShopInspection } from '../ui/shop-inspection.js';
@@ -8,6 +9,7 @@ import { createOperationNotice } from '../ui/operation-notice.js';
 import { Random } from '../core/random.js';
 import { esc } from '../core/shared.js';
 import { descRich } from '../cards/cards.view.js';
+import { displayCardName, localizedCardDescription } from '../cards/card-language.js';
 import { captureShopBrowseState, restoreShopBrowseState } from './shop-browse-state.js';
 import { openShopCommission } from './shop-commission.js';
 import { saveRunCheckpoint } from '../core/run-checkpoint.js';
@@ -28,7 +30,14 @@ let shopOnClose = null;
 const shopNotice = createOperationNotice();
 let shopPage = 'main';   // 'main' | 'sell'：从背包返回时回到离开前的那一页
 let selectedShopIndex = null;
-const merchantLines = ['我很看好你哦', '这是上一个人卖给我的，想知道他后来怎么样吗', '赊账？下次我考虑一下', '消费是世界进步的源泉', '想要变得更强吗'];
+const merchantLines = [
+  ['我很看好你哦', 'I like your chances.'],
+  ['这是上一个人卖给我的，想知道他后来怎么样吗', 'The last traveler sold me this. Want to know what happened to them?'],
+  ['赊账？下次我考虑一下', 'On credit? Ask me again next time.'],
+  ['消费是世界进步的源泉', 'Spending is what keeps the world moving.'],
+  ['想要变得更强吗', 'Want to get stronger?'],
+];
+const merchantLine = index => uiText(merchantLines[index][0], merchantLines[index][1]);
 
 function createShopController({
   UI,
@@ -57,12 +66,16 @@ function createShopController({
     reduceMotion:() => SDT.Motion?.reduceMotion?.() || motionReduced(),
     isSaving:() => transacting,
   });
-  const shopBagCapacityText = () => game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} 格`;
+  const shopBagCapacityText = () => game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} ${uiText('格', 'slots')}`;
+  const shortOnCoins = price => {
+    const missing = price - game.coins;
+    return uiText(`还差 ${missing} 币`, `Need ${shopCoinText(missing)} more`);
+  };
   const currentSession = session => session && session === shopSession && session.current()
     && game.state === 'modal' && game.shopStock === session.stock;
   const canReceive = card => game.canReceiveCard ? game.canReceiveCard(card)
     : game.canAcceptCard ? game.canAcceptCard(card) : true;
-  const cardLocation = owned => owned.safe ? '安全格' : '随身背包';
+  const cardLocation = owned => owned.safe ? uiText('安全格', 'Safe Slots') : uiText('随身背包', 'Backpack');
   const publish = notify => { try { notify(); } catch { /* UI feedback cannot undo an accepted transaction. */ } };
   async function persistShop(session) {
     const previous = transacting;
@@ -75,8 +88,8 @@ function createShopController({
   function tradeReceipt(session, notice, saved) {
     if (!currentSession(session)) return;
     if (saved) shopNotice.clear();
-    else shopNotice.set(notice + ' · 本局已成交，保存未成功，请重试保存后离开', 'warn');
-    if (!saved) publish(() => UI.log('[[icon:cross]] 本局已成交，币、背包与货架已同步更新；保存未成功，离店时可重试保存。', 'warn'));
+    else shopNotice.set(notice + uiText(' · 本局已成交，保存未成功，请重试保存后离开', ' · Trade complete. Save failed. Retry before leaving.'), 'warn');
+    if (!saved) publish(() => UI.log(uiText('[[icon:cross]] 本局已成交，币、背包与货架已同步更新；保存未成功，离店时可重试保存。', '[[icon:cross]] Trade complete. Coins, backpack and stock have been updated. Saving failed and can be retried when you leave.'), 'warn'));
   }
   const trades = createShopCommands({ state:game, canReceive, newUid,
     isSellable:card => SDT.Cards.isSellable(card), sellPrice:card => SDT.Cards.sellPrice(card),
@@ -91,7 +104,7 @@ function createShopController({
       const queue = restored ? [...restored.queue, {kind:'small', reward}] : [{kind:'small', reward}];
       const snapshot = serializeChestReward(game, queue, restored?.index || 1, restored?.current || reward,
         restored?.context || {onCell:true}, {screen:restored?.screen || 'cards'});
-      if (!snapshot) throw new Error('附赠奖励无法保存');
+      if (!snapshot) throw new Error(uiText('附赠奖励无法保存', 'Could not save the bonus reward'));
       const rewards = game.nodeChestRewards || {}, key = `${game.layerIdx},${game.trackPos}`;
       return { snapshot, commit:() => { game.nodeChestRewards = rewards; rewards[key] = snapshot; } };
     },
@@ -214,13 +227,16 @@ function createShopController({
     const hasMoney = game.coins >= slot.price;
     const fits = exhausted || (slot.card && canReceive(slot.card));
     const state = exhausted ? 'sold' : !hasMoney ? 'short' : !fits ? 'full' : 'ready';
-    const label = exhausted ? (slot.shaReplenish != null ? '补充已售罄' : '已售出')
-      : !hasMoney ? `还差 ${slot.price - game.coins} 币` : !fits ? '背包装不下' : slot.free ? '可免费领取' : '可购买';
+    const label = exhausted ? (slot.shaReplenish != null ? uiText('补充已售罄', 'Refills Sold Out') : uiText('已售出', 'Sold'))
+      : !hasMoney ? shortOnCoins(slot.price) : !fits ? uiText('背包装不下', 'Backpack Full') : slot.free ? uiText('可免费领取', 'Free to Claim') : uiText('可购买', 'Available');
     return { exhausted, hasMoney, fits, state, label };
   }
   function slotPreviewLabel(slot, availability) {
-    const title = slot.mystery && !slot.sold ? '神秘货箱' : slot.card?.name || slot.label || '商品';
-    return `查看${title}详情，${slot.free ? '免费' : `${slot.price} 金币`}，${availability.label}`;
+    const title = shopItemTitle(slot);
+    return uiText(
+      `查看${title}详情，${slot.free ? '免费' : `${slot.price} 金币`}，${availability.label}`,
+      `View ${title}, ${slot.free ? 'free' : shopCoinText(slot.price)}, ${availability.label}`,
+    );
   }
 
   function countOwnedByName(name) {
@@ -248,12 +264,13 @@ function createShopController({
     if (slot.empty) return view.emptySlotHTML(slot.label);
     const availability = slotAvailability(slot);
     const { exhausted, hasMoney, state, label } = availability;
-    const title = slot.mystery && !slot.sold ? '神秘货箱' : slot.card?.name || slot.label || '商品';
+    const title = shopItemTitle(slot);
     const image = view.slotArtHTML(slot);
     const owned = !exhausted && (slot.shaReplenish != null || !slot.mystery)
       ? countOwned(slot.card?.name) : 0;
-    const status = exhausted ? (slot.shaReplenish != null ? '本站已补满' : slot.mystery ? '已购入 · 已揭晓' : '')
-      : slot.shaReplenish != null ? `持有 ${owned} · 余 ${slot.shaReplenish}` : slot.mystery ? '购买后揭晓' : owned > 0 ? `已持有 ${owned}` : '';
+    const status = exhausted ? (slot.shaReplenish != null ? uiText('本站已补满', 'No Refills Remaining') : slot.mystery ? uiText('已购入 · 已揭晓', 'Purchased · Revealed') : '')
+      : slot.shaReplenish != null ? uiText(`持有 ${owned} · 余 ${slot.shaReplenish}`, `Owned: ${owned} · In stock: ${slot.shaReplenish}`)
+        : slot.mystery ? uiText('购买后揭晓', 'Revealed After Purchase') : owned > 0 ? uiText(`已持有 ${owned}`, `Owned: ${owned}`) : '';
     return view.slotHTML({ slot, index,
       get selected() { return selectedShopIndex === index; },
       exhausted, hasMoney, state, label, title, image, status,
@@ -264,15 +281,19 @@ function createShopController({
     const slot = game.shopStock[selectedShopIndex];
     if (!slot || slot.empty) return '';
     const { exhausted, hasMoney, fits } = slotAvailability(slot);
-    const moneyStatus = !hasMoney ? `还差 ${slot.price - game.coins} 币` : '';
-    const capacityStatus = !fits ? `当前卡牌放不下：${shopBagCapacityText()}` : '';
-    const status = exhausted ? (slot.mystery ? `已购入「${slot.card?.name || '卡牌'}」，已放入本次远征背包` : '本站已售出')
+    const moneyStatus = !hasMoney ? shortOnCoins(slot.price) : '';
+    const capacityStatus = !fits ? `${uiText('当前卡牌放不下：', 'This card will not fit: ')}${shopBagCapacityText()}` : '';
+    const status = exhausted ? (slot.mystery
+      ? uiText(`已购入「${shopItemTitle(slot)}」，已放入本次远征背包`, `Purchased “${shopItemTitle(slot)}” and added it to the expedition backpack`)
+      : uiText('本站已售出', 'Sold at This Shop'))
       : [moneyStatus, capacityStatus].filter(Boolean).join(' · ');
     const unavailable = !hasMoney || !fits;
     const buyAct = slot.shaReplenish != null ? 'buySha' : 'buyCard';
-    const rules = slot.mystery && !slot.sold ? '随机卡牌 ×1牌；本次查看不会提前揭晓。'
-      : descRich(slot.card?.desc || '', slot.card?.id) || '此卡暂无规则描述。';
-    const hasLongRules = String(slot.card?.desc || '').replace(/<[^>]*>/g, '').length > 80;
+    const rules = slot.mystery && !slot.sold ? uiText('随机卡牌 ×1牌；本次查看不会提前揭晓。', 'Contains 1 random card. It stays hidden until purchase.')
+      : descRich(slot.card?.desc || '', slot.card?.id, slot.card) || uiText('此卡暂无规则描述。', 'This card has no rules description.');
+    const description = gameLanguage() === 'en' && slot.card
+      ? localizedCardDescription(slot.card.desc, slot.card.id, slot.card) : slot.card?.desc;
+    const hasLongRules = String(description || '').replace(/<[^>]*>/g, '').length > 80;
     return view.detailHTML({ slot, get index() { return selectedShopIndex; }, exhausted, hasMoney, fits,
       moneyStatus, capacityStatus, status, unavailable, buyAct, rules, hasLongRules });
   }
@@ -283,7 +304,7 @@ function createShopController({
       return () => currentSession(session);
     },
     reduceMotion: () => SDT.Motion?.reduceMotion?.(),
-    renderCard: card => SDT.Cards.cardHTML ? SDT.Cards.cardHTML(card, 'sm') : esc(card.name || ''),
+    renderCard: card => SDT.Cards.cardHTML ? SDT.Cards.cardHTML(card, 'sm') : esc(card.name ? displayCardName(card) : ''),
   });
   // 拒绝交易时先更新提示和货位，再重启该货位的抖动反馈。
   function denySlotFeedback(index, reason) {
@@ -322,7 +343,7 @@ function createShopController({
       get coins() { return game.coins; },
       get usedSlots() { return usedSlots(); },
       get bagCap() { return bagCap(); },
-      get merchantLine() { return merchantLines[session.merchantLine]; },
+      get merchantLine() { return merchantLine(session.merchantLine); },
       get detailHidden() { return selectedShopIndex == null; },
       detailHTML:shopDetailHTML,
       noticeHTML:() => shopNotice.html({ className:'shop-live', tag:'span', elementId:'shopLive', keepEmpty:true }),
@@ -422,7 +443,7 @@ function createShopController({
     }
     const sellHint = document.querySelector('.shop-market .sellpost-hint');
     const sellableCount = game.ownedCards.filter(owned => SDT.Cards.isSellable(owned.card) && !owned.stored).length;
-    if (sellHint) sellHint.textContent = sellableCount ? `${sellableCount} 张可出售` : '暂无可出售卡牌';
+    if (sellHint) sellHint.textContent = shopSellHint(sellableCount);
     document.querySelectorAll('.shop-board-grid .shop-slot').forEach((slot, stockIndex) => {
       const stock = game.shopStock[stockIndex];
       if (!stock || stock.empty) return;
@@ -447,13 +468,13 @@ function createShopController({
       const line = root.querySelector('.shop-merchant-line');
       if (!line) return false;
       session.merchantLine = (session.merchantLine + 1) % merchantLines.length;
-      line.textContent = `“${merchantLines[session.merchantLine]}”`;
+      line.textContent = `“${merchantLine(session.merchantLine)}”`;
     });
     const registerTrade = (name, handler) => register(name, async data => {
       transacting = true;
       let finishSave = () => {};
       try {
-        finishSave = beginRoomSave(root, root.querySelector('.shop-live'));
+        finishSave = beginRoomSave(root, root.querySelector('.shop-live'), uiText('正在保存…', 'Saving…'));
         return await handler(data);
       } finally {
         transacting = false;
@@ -500,15 +521,25 @@ function createShopController({
       const slot = quotedSlot(data.i, replenish);
       if (!slot || (replenish && (!Number.isInteger(slot.shaReplenish) || slot.shaReplenish <= 0))) return false;
       if (game.coins < slot.price) {
-        UI.log('币不够，买不起', 'warn');
+        UI.log(uiText('币不够，买不起', 'You do not have enough coins.'), 'warn');
         SDT.Sound.sfx('error');
-        denySlotFeedback(+data.i, `币不够——${replenish ? '补一张初始攻击要' : '这张要'} ${slot.price} 币，身上只有 ${game.coins} 币`);
+        denySlotFeedback(+data.i, uiText(
+          `币不够——${replenish ? '补一张初始攻击要' : '这张要'} ${slot.price} 币，身上只有 ${game.coins} 币`,
+          `${replenish ? 'A Basic Attack refill' : 'This card'} costs ${shopCoinText(slot.price)}. You have ${shopCoinText(game.coins)}.`,
+        ));
         return false;
       }
       if (!canReceive(slot.card)) {
-        UI.log(`[[icon:bag]] 当前卡牌放不下（${shopBagCapacityText()}；${replenish ? '初始攻击每格最多叠 3 张，堆满后另占一格' : '装备每张占 1 格，其他同名每格最多叠 3 张，堆满后另占一格'}）`, 'warn');
+        const capacity = shopBagCapacityText();
+        UI.log(uiText(
+          `[[icon:bag]] 当前卡牌放不下（${capacity}；${replenish ? '初始攻击每格最多叠 3 张，堆满后另占一格' : '装备每张占 1 格，其他同名每格最多叠 3 张，堆满后另占一格'}）`,
+          `[[icon:bag]] This card will not fit (${capacity}). ${replenish ? 'Each slot holds up to 3 Basic Attacks.' : 'Equipment takes 1 slot per card. Other cards with the same name stack up to 3 per slot.'}`,
+        ), 'warn');
         SDT.Sound.sfx('error');
-        denySlotFeedback(+data.i, `${replenish ? '请先整理，再补充' : '请先整理，再购买'}（${shopBagCapacityText()}）`);
+        denySlotFeedback(+data.i, uiText(
+          `${replenish ? '请先整理，再补充' : '请先整理，再购买'}（${capacity}）`,
+          `Make room before ${replenish ? 'refilling' : 'buying'} (${capacity}).`,
+        ));
         return false;
       }
       const result = await trades.buy({ index:Number(data.i), quote:offers[Number(data.i)], replenish, current:live });
@@ -516,26 +547,31 @@ function createShopController({
       // here, including when a menu replaced this page while saving.
       if (result.ok && result.bonusReward) session.bonusPending = true;
       if (!result.ok) return result;
-      const price = result.price, name = replenish ? '' : result.entry.card.name;
+      const price = result.price, name = displayCardName(result.entry.card);
       // The receipt belongs to this shop session across menu/backpack rebuilds.
       // Page-specific feedback still belongs to the original mounted page.
-      publish(() => tradeReceipt(session, replenish
-        ? `已补充初始攻击 ×1 · 已入本次远征背包 · 支出 ${price} 币 · 剩余 ${game.coins} 币`
-        : `${price === 0 ? '免费领取' : '已购入'}「${name}」 · 已入本次远征背包 · ${price === 0 ? '未扣币' : `支出 ${price} 币`} · 剩余 ${game.coins} 币`, result.saved));
+      publish(() => tradeReceipt(session, uiText(
+        replenish ? `已补充初始攻击 ×1 · 已入本次远征背包 · 支出 ${price} 币 · 剩余 ${game.coins} 币`
+          : `${price === 0 ? '免费领取' : '已购入'}「${name}」 · 已入本次远征背包 · ${price === 0 ? '未扣币' : `支出 ${price} 币`} · 剩余 ${game.coins} 币`,
+        `${price === 0 ? 'Claimed for free' : 'Purchased'} “${name}” · Added to backpack · ${price === 0 ? 'No charge' : `Paid ${shopCoinText(price)}`} · ${shopCoinText(game.coins)} remaining`,
+      ), result.saved));
       if (!live()) return result;
       publish(() => SDT.Sound.sfx('tradeBuy'));
-      publish(() => UI.log(replenish
-        ? `[[icon:bag]] 补充初始攻击 ×1（- ${price} 币，剩 ${game.coins} · 本站还可补 ${slot.shaReplenish} 张）`
-        : `[[icon:bag]] 购买卡牌【<b>${esc(name)}</b>】（- ${price} 币，剩 ${game.coins}）`, 'coin'));
+      publish(() => UI.log(uiText(
+        replenish ? `[[icon:bag]] 补充初始攻击 ×1（- ${price} 币，剩 ${game.coins} · 本站还可补 ${slot.shaReplenish} 张）`
+          : `[[icon:bag]] 购买卡牌【<b>${esc(name)}</b>】（- ${price} 币，剩 ${game.coins}）`,
+        replenish ? `[[icon:bag]] Refilled <b>${esc(name)}</b> ×1 (−${shopCoinText(price)}, ${shopCoinText(game.coins)} remaining; refills left: ${slot.shaReplenish})`
+          : `[[icon:bag]] ${price === 0 ? 'Claimed' : 'Purchased'} <b>${esc(name)}</b> (−${shopCoinText(price)}, ${shopCoinText(game.coins)} remaining)`,
+      ), 'coin'));
       publish(() => tradeMotion.play(document.querySelectorAll('.shop-board-grid .shop-slot')[+data.i], slot));
       publish(() => refreshShopSlot(+data.i));
       if (!replenish && result.bonusReward) {
         if (!result.saved) {
-          publish(() => shopNotice.set('本次已成交，附赠卡已保留；点击返回地图重试保存，成功后继续领取附赠', 'warn'));
+          publish(() => shopNotice.set(uiText('本次已成交，附赠卡已保留；点击返回地图重试保存，成功后继续领取附赠', 'Trade complete and bonus card retained. Select Back to Map to retry saving, then claim the bonus.'), 'warn'));
           return result;
         }
         session.bonusPending = false;
-        publish(() => UI.log('阿猫的礼物：附赠卡已保留，可在当前节点继续领取。', 'loot'));
+        publish(() => UI.log(uiText('阿猫的礼物：附赠卡已保留，可在当前节点继续领取。', 'Apollo’s Gift: The bonus card is still here. You can claim it at this location.'), 'loot'));
         publish(() => SDT.Chests?.restore(game, result.bonusReward, () => {
           game.state = 'idle'; UI.refresh(game);
         }));
@@ -553,7 +589,8 @@ function createShopController({
       const quote = saleEntries.get(uid);
       if (!quote || quote.owned !== owned || quote.card !== owned.card || game.ownedCards.filter(item => item.uid === uid).length !== 1) return false;
       if (!SDT.Cards.isSellable(owned.card)) {
-        UI.log(`卡牌【${esc(owned.card.name)}】不可出售`, 'warn');
+        const name = esc(displayCardName(owned.card));
+        UI.log(uiText(`卡牌【${name}】不可出售`, `“${name}” cannot be sold.`), 'warn');
         return false;
       }
       if (owned.stored) return false;   // 珍珠盒存放中的卡不可出售（G-2，2026-09-29 夜班：与收购台渲染过滤同口径，直调 act 不再放行）
@@ -564,10 +601,17 @@ function createShopController({
       const result = await trades.sell({ uid, quote, current:live });
       if (!result.ok) return result;
       const price = result.price;
-      publish(() => tradeReceipt(session, `已从${source}出售「${owned.card.name}」×1 · 收入 ${price} 币 · 当前 ${game.coins} 币`, result.saved));
+      const name = displayCardName(owned.card);
+      publish(() => tradeReceipt(session, uiText(
+        `已从${source}出售「${name}」×1 · 收入 ${price} 币 · 当前 ${game.coins} 币`,
+        `Sold “${name}” ×1 from ${source} · Received ${shopCoinText(price)} · Balance: ${shopCoinText(game.coins)}`,
+      ), result.saved));
       if (!live()) return result;
       publish(() => SDT.Sound.sfx('tradeSell'));
-      publish(() => UI.log(`[[icon:coin]] 从${source}出售卡牌【<b>${esc(owned.card.name)}</b>】×1（+ ${price} 币，现有 ${game.coins}）`, 'coin'));
+      publish(() => UI.log(uiText(
+        `[[icon:coin]] 从${source}出售卡牌【<b>${esc(name)}</b>】×1（+ ${price} 币，现有 ${game.coins}）`,
+        `[[icon:coin]] Sold <b>${esc(name)}</b> ×1 from ${source} (+${shopCoinText(price)}, balance: ${shopCoinText(game.coins)})`,
+      ), 'coin'));
       publish(() => {
         if (!renderSellPage()) return;
         const restoredRoot = document.querySelector('.shop-exchange');
@@ -603,11 +647,11 @@ function createShopController({
       let finishSave = () => {};
       let cb, bonusReward;
       try {
-        finishSave = beginRoomSave(root, root.querySelector('.shop-live'));
+        finishSave = beginRoomSave(root, root.querySelector('.shop-live'), uiText('正在保存…', 'Saving…'));
         const saved = !session.unsaved || await persistShop(session);
         if (!live()) return false;
         if (!saved) {
-          publish(() => shopNotice.set('本局已成交，保存仍未成功；请再次点击返回地图重试保存', 'warn'));
+          publish(() => shopNotice.set(uiText('本局已成交，保存仍未成功；请再次点击返回地图重试保存', 'Trade complete, but saving still failed. Select Back to Map again to retry.'), 'warn'));
           publish(() => UI.log(shopNotice.text, 'warn'));
           return false;
         }

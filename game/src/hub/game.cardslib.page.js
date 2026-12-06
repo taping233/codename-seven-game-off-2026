@@ -1,3 +1,4 @@
+import { uiText, translateGameText, gameLanguage } from '../ui/game-language.js';
 /* 照相馆（卡牌收藏页）：筛选/窗口挂载网格/选片台/放大查看（拆分自原四合一 game.cardslib.js）。
  * 制作坊兼容入口 → game.cardslib.designer.js（工厂注入）；
  * 共享件（Sfx/cardHTML/navigation/写入口开关）→ game.cardslib.common.js；
@@ -34,7 +35,7 @@ if (import.meta.env.DEV) {
 
 import { esc, escAttr } from '../core/shared.js';
 import { createCardDescriptionRenderer, highlightSearchText } from '../cards/card-description-links.js';
-import { displayCardDescription } from '../cards/card-description-text.js';
+import { displayCardName, localizedCardDescription } from '../cards/card-language.js';
 import { termKeyFor } from '../ui/term-tips.js';
 import { DRAW_EXPLANATION, hasDrawExplanation } from '../cards/card-draw-explanation.js';
 import { createCardRenderContext } from '../cards/card-render-context.js';
@@ -64,6 +65,10 @@ const STUDIO_SHUTTER_ICON = '<svg class="studio-shutter" viewBox="0 0 24 24" fil
 
 const RARITIES = SDT.Cards.RARITIES;
 const compareChinese = new Intl.Collator('zh').compare;
+const compareEnglish = new Intl.Collator('en').compare;
+const compareCardNames = (a, b) => gameLanguage() === 'en'
+  ? compareEnglish(displayCardName(a), displayCardName(b))
+  : compareChinese(String(a.name), String(b.name));
 const TYPES = SDT.Cards.TYPES;
 const DMG_TYPES = SDT.Cards.DMG_TYPES;
 let cardPagePrevState = null;  // 打开库/制作坊前的游戏状态（从标题界面打开时关回 'title'）
@@ -96,15 +101,15 @@ function libAct(name, callback) {
 
 const libModel = createCollectionModel({
   keyOf:card => card.id, exclude:card => card.id === 'tt-token-color',
-  searchOf:card => `${card.name || ''}\n${displayCardDescription(card.desc,card.id,card)}`,
+  searchOf:card => `${displayCardName(card)}\n${localizedCardDescription(card.desc, card.id, card)}`,
   matches:(card,filter,skip) => (skip === 'tab' || filter.tab === '全部' || card.type === filter.tab)
     && (filter.rar === '全部' || cardRarityCategories(card, libRarityOf(card)).includes(filter.rar))
     && (filter.cls === '全部' || (filter.cls === '通用' ? !card.cls : card.cls === filter.cls)),
   compare:(a,b,filter) => {
-    if (filter.sort === 'name') return compareChinese(String(a.name),String(b.name));
-    if (filter.sort === 'cost') return (a.cost - b.cost) || compareChinese(String(a.name),String(b.name));
+    if (filter.sort === 'name') return compareCardNames(a, b);
+    if (filter.sort === 'cost') return (a.cost - b.cost) || compareCardNames(a, b);
     return RARITIES.indexOf(libRarityOf(b)) - RARITIES.indexOf(libRarityOf(a))
-      || compareChinese(String(a.type),String(b.type)) || compareChinese(String(a.name),String(b.name));
+      || compareChinese(String(a.type),String(b.type)) || compareCardNames(a, b);
   },
 });
 function libCategoryCounts() {
@@ -138,6 +143,7 @@ function refreshLibRenderContext(catalog) {
 }
 
 const libCatalogCache = createPhotoCatalogCache();
+let libCatalogLanguage = gameLanguage();
 const encounterEnemyIds = new Set([
   ...mapData.encounters.flatMap(encounter => [
     ...encounter.entries.map(entry => entry.id),
@@ -154,7 +160,8 @@ const photoBossCards = mapData.altar.bosses.filter(boss => photoBossIds.has(boss
   desc: `攻击力 ${boss.atk} 点，生命 ${boss.hp} 点。首脑。${boss.desc}`,
 }));
 function refreshLibCatalog() {
-  libCatalogCache.update(SDT.Cards.all(), SDT.Art?.cardIcon, catalog => {
+  const language = gameLanguage();
+  const catalogueChanged = libCatalogCache.update(SDT.Cards.all(), SDT.Art?.cardIcon, catalog => {
     const existing = new Set(catalog.map(card => card.id));
     libCatalog = [...catalog, ...photoBossCards.filter(card => !existing.has(card.id))].filter(card =>
       !card.id.startsWith('foe-') || encounterEnemyIds.has(card.id.slice(4))
@@ -167,6 +174,11 @@ function refreshLibCatalog() {
     libDescriptionRenderer = createCardDescriptionRenderer(libCatalog);
     libTileHTMLByCard = new WeakMap();
   });
+  if (!catalogueChanged && language !== libCatalogLanguage) {
+    libCards = libModel.replace(libCatalog);
+    libTileHTMLByCard = new WeakMap();
+  }
+  libCatalogLanguage = language;
 }
 
 function libRarityOf(card) {
@@ -221,7 +233,7 @@ let _libShellGeneration = 0;
 let libEntryPending = false;
 
 function libDossierDescription(c, showDamage, damage) {
-  let description = displayCardDescription(c.desc, c.id, c);
+  let description = localizedCardDescription(c.desc, c.id, c);
   // Remove only a matching leading damage shorthand; preserve all conditions and effects.
   const leading = description.match(/^([+-]?\d+(?:\.\d+)?)[ \t]*[′'][ \t]*[，,；;]?[ \t]*/);
   if (showDamage && leading && Number(leading[1]) === damage) description = description.slice(leading[0].length);
@@ -249,15 +261,25 @@ function studioCategoryBadgeHTML(type) {
 function libReferenceOptions(card) {
   return {
     presentation: 'photo', photoNumber: photoNo(card.id),
-    note: photoNoteFor(card), noteLabel: '备注', noteEditable: false,
+    note: photoNoteFor(card), noteLabel: uiText('备注', 'Notes'), noteEditable: false,
     descriptionRenderer: libDescriptionRenderer, descriptionQuery: libFilter.q,
     createReferenceOptions: libReferenceOptions,
   };
 }
 
 function studioPrintHTML(c) {
-  return SDT.Art?.cardIcon?.(c) ||
+  return SDT.Art?.cardIcon?.(c, { alt: displayCardName(c) }) ||
     SDT.Icons.img(SDT.Cards.TYPE_ART[c.type] || 'question');
+}
+
+function photoMetricLabel(label) {
+  if (gameLanguage() !== 'en') return label;
+  const labels = {
+    抽牌: 'Draw', 注能: 'Infuse', 回复生命: 'Heal', 护甲: 'Armor',
+    攻击伤害: 'Attack Damage', 法术伤害: 'Spell Damage',
+    固定伤害: 'Fixed Damage', 真实伤害: 'True Damage', 伤害: 'Damage',
+  };
+  return labels[label] || translateGameText(label);
 }
 
 function libPreviewDetailsHTML(c) {
@@ -275,14 +297,14 @@ function libPreviewDetailsHTML(c) {
   const note = photoNoteFor(c);
   const cost = c.cost == null ? 0 : c.cost;
   const rarity = libRarityOf(c);
-  const rarityLabel = cardRarityCategories(c, rarity).join(' · ');
+  const rarityLabel = cardRarityCategories(c, rarity).map(translateGameText).join(' · ');
   const description = libDossierDescription(c, showDamage, damage);
-  return `    <header class="studio-dossier-title">${studioCategoryBadgeHTML(c.type)}<h3 class="studio-dossier-name">${highlightSearchText(c.name || '未命名卡牌', libFilter.q)}</h3></header>
-    <p class="pv-meta studio-dossier-meta"><span class="studio-file-field"><b class="pv-chip">${esc(c.type)}</b></span><span class="studio-file-field"><b class="pv-chip studio-rarity-stamp" data-studio-rarity="${escAttr(rarity)}" aria-label="稀有度：${escAttr(rarityLabel)}">${esc(rarityLabel)}</b></span><span class="studio-file-field"><small class="pv-label">费用</small><b class="pv-cost">${cost}</b></span></p>
-    ${metrics.length ? `<dl class="pv-terms studio-effect-metrics${metrics.length === 1 ? ' is-single' : ''}" aria-label="效果词条">${metrics.map(([label, value, detail]) => `<div><dt${termKeyFor(label) ? ` data-term="${termKeyFor(label)}"` : ''}>${highlightSearchText(label, libFilter.q)}</dt><dd><b>${highlightSearchText(String(value), libFilter.q)}</b>${detail ? `<small>${esc(detail)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
+  return `    <header class="studio-dossier-title">${studioCategoryBadgeHTML(c.type)}<h3 class="studio-dossier-name">${highlightSearchText(displayCardName(c), libFilter.q)}</h3></header>
+    <p class="pv-meta studio-dossier-meta"><span class="studio-file-field"><b class="pv-chip">${esc(translateGameText(c.type))}</b></span><span class="studio-file-field"><b class="pv-chip studio-rarity-stamp" data-studio-rarity="${escAttr(rarity)}" aria-label="${uiText('稀有度：', 'Rarity: ')}${escAttr(rarityLabel)}">${esc(rarityLabel)}</b></span><span class="studio-file-field"><small class="pv-label">${uiText('费用', 'Cost')}</small><b class="pv-cost">${cost}</b></span></p>
+    ${metrics.length ? `<dl class="pv-terms studio-effect-metrics${metrics.length === 1 ? ' is-single' : ''}" aria-label="${uiText('效果词条', 'Card Effects')}">${metrics.map(([label, value, detail]) => `<div><dt${termKeyFor(label) ? ` data-term="${termKeyFor(label)}"` : ''}>${highlightSearchText(photoMetricLabel(label), libFilter.q)}</dt><dd><b>${highlightSearchText(String(value), libFilter.q)}</b>${detail ? `<small>${esc(detail)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
     ${description ? `<p class="pv-desc">${description}</p>` : ''}
-    ${hasDrawExplanation(c, drawN) ? `<p class="studio-draw-explanation">${esc(DRAW_EXPLANATION)}</p>` : ''}
-    ${note ? `<div class="pv-note"><b>备注</b>${esc(note)}</div>` : ''}`;
+    ${hasDrawExplanation(c, drawN) ? `<p class="studio-draw-explanation">${esc(uiText(DRAW_EXPLANATION, 'In standard battles, cards are drawn only through card effects. Drawing stops when the deck is empty.'))}</p>` : ''}
+    ${note ? `<div class="pv-note"><b>${uiText('备注', 'Notes')}</b>${esc(note)}</div>` : ''}`;
 }
 
 function libPreviewPosition(id) {
@@ -293,15 +315,15 @@ function libPreviewPosition(id) {
 }
 
 function libPreviewHTML(c) {
-  if (!c) return `<div class="studio-preview-empty"><div class="pv-empty">${STUDIO_SHUTTER_ICON}</div><p class="pv-hint">请选择卡牌</p></div>`;
+  if (!c) return `<div class="studio-preview-empty"><div class="pv-empty">${STUDIO_SHUTTER_ICON}</div><p class="pv-hint">${uiText('请选择卡牌', 'Select a Card')}</p></div>`;
   const { count, idx, pos } = libPreviewPosition(c.id);
   return `<div class="studio-preview-copy"><div class="studio-dossier-scroll">
     <div class="studio-focus-stage">
-      <button class="studio-focus-open" type="button" data-act="libInspect" data-photo-zoom-source data-card="${escAttr(c.id)}" aria-label="查看大图与背签">
+      <button class="studio-focus-open" type="button" data-act="libInspect" data-photo-zoom-source data-card="${escAttr(c.id)}" aria-label="${uiText('查看大图与背签', 'View Full Image and Notes')}">
         <span class="studio-focus-viewport"><span class="studio-focus-print">${studioPrintHTML(c)}</span></span>
-        <span class="studio-focus-caption">${STUDIO_SHUTTER_ICON}<span>背签</span></span>
+        <span class="studio-focus-caption">${STUDIO_SHUTTER_ICON}<span>${uiText('背签', 'Notes')}</span></span>
       </button>
-    <div class="studio-preview-actions"><div class="studio-browse-controls"${count <= 1 ? ' hidden' : ''}><div class="pv-nav"><button type="button" class="pv-navbtn" data-act="libPrev" aria-label="上一张" title="上一张"${idx <= 0 ? ' disabled' : ''}><span aria-hidden="true">‹</span></button><button type="button" class="studio-locate" data-act="libLocate" aria-label="定位当前照片" title="定位当前照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><span class="pv-pos" aria-label="当前筛选结果中的第 ${idx + 1} 张，共 ${count} 张">${pos}</span><button type="button" class="pv-navbtn" data-act="libNext" aria-label="下一张" title="下一张"${idx < 0 || idx >= count - 1 ? ' disabled' : ''}><span aria-hidden="true">›</span></button></div></div></div>
+    <div class="studio-preview-actions"><div class="studio-browse-controls"${count <= 1 ? ' hidden' : ''}><div class="pv-nav"><button type="button" class="pv-navbtn" data-act="libPrev" aria-label="${uiText('上一张', 'Previous Card')}" title="${uiText('上一张', 'Previous Card')}"${idx <= 0 ? ' disabled' : ''}><span aria-hidden="true">‹</span></button><button type="button" class="studio-locate" data-act="libLocate" aria-label="${uiText('定位当前照片', 'Locate Current Print')}" title="${uiText('定位当前照片', 'Locate Current Print')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><span class="pv-pos" aria-label="${uiText(`当前筛选结果中的第 ${idx + 1} 张，共 ${count} 张`, `Card ${idx + 1} of ${count} filtered results`)}">${pos}</span><button type="button" class="pv-navbtn" data-act="libNext" aria-label="${uiText('下一张', 'Next Card')}" title="${uiText('下一张', 'Next Card')}"${idx < 0 || idx >= count - 1 ? ' disabled' : ''}><span aria-hidden="true">›</span></button></div></div></div>
     </div>
     <div class="studio-dossier-mount"><div class="studio-dossier-text">
     ${libPreviewDetailsHTML(c)}</div>
@@ -318,13 +340,13 @@ function libActiveFiltersHTML() {
   // 分类已由页签表达；全局条件逐项可移除，空行由 CSS 隐藏。
   const visibleFilters = filters.filter(([key]) => key !== 'tab');
   if (!visibleFilters.length) return '';
-  return `${visibleFilters.map(([key, label]) => `<button type="button" data-act="libRemoveFilter" data-filter="${key}" aria-label="移除筛选：${escAttr(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`).join('')}`;
+  return `${visibleFilters.map(([key, label]) => `<button type="button" data-act="libRemoveFilter" data-filter="${key}" aria-label="${uiText('移除筛选：', 'Remove filter: ')}${escAttr(translateGameText(label))}">${esc(translateGameText(label))} <span aria-hidden="true">×</span></button>`).join('')}`;
 }
 
 // 卡面按钮（瓦片内层）：整瓦片 photoTileHTML 与壳注入 mountLibTile 共用
 function libSearchPhotoHTML(html, card) {
   if (!libFilter.q.trim()) return html;
-  const name = card.name || '未命名卡牌';
+  const name = displayCardName(card);
   return html.replace('<b>' + esc(name) + '</b>', '<b>' + highlightSearchText(name, libFilter.q) + '</b>');
 }
 
@@ -332,13 +354,13 @@ function photoTileInnerHTML(c) {
   const cached = libTileHTMLByCard.get(c);
   if (cached) return libSearchPhotoHTML(c.id === libSelectedId ? cached.replace('aria-current="false"', 'aria-current="true"') : cached, c);
   const rarity = libRarityOf(c);
-  const art = (SDT.Art && SDT.Art.cardIcon && SDT.Art.cardIcon(c, { ...LIB_ART, defer: true })) ||
+  const art = (SDT.Art && SDT.Art.cardIcon && SDT.Art.cardIcon(c, { ...LIB_ART, alt: displayCardName(c), defer: true })) ||
     SDT.Icons.img(SDT.Cards.TYPE_ART[c.type] || 'question');
   const focus = photoFocus(c);
-  const html = `<button type="button" class="lib-cardwrap studio-photo" data-act="libSelect" data-card="${escAttr(c.id)}" aria-label="选择卡牌：${escAttr(c.name || '未命名卡牌')}，${escAttr(rarity)}" aria-current="false" title="${escAttr(c.name || '未命名卡牌')} · ${escAttr(rarity)}">
+  const html = `<button type="button" class="lib-cardwrap studio-photo" data-act="libSelect" data-card="${escAttr(c.id)}" aria-label="${uiText('选择卡牌：', 'Select card: ')}${escAttr(displayCardName(c))}${uiText('，', ', ')}${escAttr(translateGameText(rarity))}" aria-current="false" title="${escAttr(displayCardName(c))} · ${escAttr(translateGameText(rarity))}">
       <span class="studio-photo-paper">
         <span class="studio-photo-art"${focus ? ` style="--photo-focus:${focus}"` : ''}>${art}</span>
-        <span class="studio-photo-caption"><b>${esc(c.name || '未命名卡牌')}</b></span>
+        <span class="studio-photo-caption"><b>${esc(displayCardName(c))}</b></span>
       </span>
     </button>`;
   libTileHTMLByCard.set(c, html);
@@ -360,8 +382,8 @@ function libGridContentsHTML(all = libFiltered()) {
     const filtered = libCards.length > 0 &&
       (libFilter.tab !== '全部' || libFilter.rar !== '全部' || libFilter.cls !== '全部' || libFilter.q.trim() !== '');
     return `<div class="clib-empty"><div class="clib-empty-icon">${STUDIO_SHUTTER_ICON}</div>
-      <p>${libCards.length ? '没有匹配的卡牌' : (game.devMode ? '卡牌库为空。可在编辑模式中制作卡牌。' : '暂无卡牌')}</p>
-      ${filtered ? '<button class="hs-btn sm" data-act="libClearFilter">重置筛选</button>' : '<button class="hs-btn sm" data-act="closeCardPage" data-cancel="default">返回</button>'}</div>`;
+      <p>${libCards.length ? uiText('没有匹配的卡牌', 'No Matching Cards') : (game.devMode ? uiText('卡牌库为空。可在编辑模式中制作卡牌。', 'The card library is empty. Create cards in Edit Mode.') : uiText('暂无卡牌', 'No Cards'))}</p>
+      ${filtered ? `<button class="hs-btn sm" data-act="libClearFilter">${uiText('重置筛选', 'Reset Filters')}</button>` : `<button class="hs-btn sm" data-act="closeCardPage" data-cancel="default">${uiText('返回', 'Back')}</button>`}</div>`;
   }
   // 09-29 二期：壳常驻 + IO 双向窗口化；无 IntersectionObserver 的降级环境（jsdom 测试）一次性全量
   if (!libWindowed) { _libShellQueue = []; return all.map((card, offset) => photoTileHTML(card, offset)).join(''); }
@@ -380,7 +402,7 @@ function libGridContentsHTML(all = libFiltered()) {
 function libGridHTML() {
   const all = libFiltered();
   // 09-24 改回上下滚动：分页条已随分页机制一并移除（2026-09-25 休眠代码清理）
-  return `<div class="lib-grid${all.length ? '' : ' is-empty'}" id="libGrid" role="tabpanel" aria-label="馆藏卡牌">${libGridContentsHTML(all)}</div>`;
+  return `<div class="lib-grid${all.length ? '' : ' is-empty'}" id="libGrid" role="tabpanel" aria-label="${uiText('馆藏卡牌', 'Card Collection')}">${libGridContentsHTML(all)}</div>`;
 }
 
 let libCardNodeById = new Map();
@@ -603,7 +625,7 @@ function setLibSelection(id, playSound = false, refreshPreview = false, directio
         syncViewChildren(reading, details.content);
         const position = actions.querySelector('.pv-pos');
         position.textContent = pos;
-        position.setAttribute('aria-label', `当前筛选结果中的第 ${idx + 1} 张，共 ${count} 张`);
+        position.setAttribute('aria-label', uiText(`当前筛选结果中的第 ${idx + 1} 张，共 ${count} 张`, `Card ${idx + 1} of ${count} filtered results`));
         reading.scrollTop = changedPrint ? 0 : oldReading;
         if (changedPrint) {
           libMotion.playPrint(print.querySelector('img'), direction);
@@ -720,7 +742,7 @@ function syncLibTabs(tab, counts = null) {
     tabButton.setAttribute('aria-pressed', String(active));
     tabButton.setAttribute('aria-selected', String(active));
     tabButton.tabIndex = active ? 0 : -1;
-    if (counts) tabButton.setAttribute('aria-label', `${type}，${counts[type] || 0} 张`);
+    if (counts) tabButton.setAttribute('aria-label', uiText(`${type}，${counts[type] || 0} 张`, `${translateGameText(type)}, ${counts[type] || 0} cards`));
     if (active) document.getElementById('libGrid')?.setAttribute('aria-labelledby', tabButton.id);
   }
   syncStudioTabMarker();
@@ -789,8 +811,8 @@ function renderCardLibrary() {
   stopLibTileObserver();
   const counts = libCategoryCounts();
   const tabs = ['全部'].concat(TYPES).map((t, index) =>
-    `<button type="button" id="libType${index}" role="tab" aria-label="${t}，${counts[t] || 0} 张" aria-controls="libGrid" aria-selected="${libFilter.tab === t}" tabindex="${libFilter.tab === t ? 0 : -1}" class="type-tab${libFilter.tab === t ? ' on' : ''}" data-act="libTab" data-t="${t}" aria-pressed="${libFilter.tab === t}">
-    ${studioCategoryBadgeHTML(t)}${t}
+    `<button type="button" id="libType${index}" role="tab" aria-label="${uiText(`${t}，${counts[t] || 0} 张`, `${translateGameText(t)}, ${counts[t] || 0} cards`)}" aria-controls="libGrid" aria-selected="${libFilter.tab === t}" tabindex="${libFilter.tab === t ? 0 : -1}" class="type-tab${libFilter.tab === t ? ' on' : ''}" data-act="libTab" data-t="${t}" aria-pressed="${libFilter.tab === t}">
+    ${studioCategoryBadgeHTML(t)}${translateGameText(t)}
     </button>`).join('');
   const first = libFiltered()[0] || null;
   const restoredBrowse = libBrowseHistory.restore(libFilter, libFiltered());
@@ -800,14 +822,14 @@ function renderCardLibrary() {
   UI.showOverlay('', `
     <div class="pg card-library-page photo-studio-v3 studio-index-layout studio-unified studio-archive studio-exhibition">
       <div class="studio-exhibition-art" aria-hidden="true"></div>
-      ${collectionHeaderHTML({back:linkedBackHTML('closeCardPage','关闭照相馆','studio-exit'),navigation:`<nav class="studio-category-tabs" role="tablist" aria-label="按卡牌类型筛选">${tabs}</nav>`})}
+      ${collectionHeaderHTML({back:linkedBackHTML('closeCardPage',uiText('关闭照相馆', 'Close Photo Studio'),'studio-exit'),navigation:`<nav class="studio-category-tabs" role="tablist" aria-label="${uiText('按卡牌类型筛选', 'Filter by Card Type')}">${tabs}</nav>`})}
       <div class="clib-main">
-        <section class="studio-catalog" aria-label="馆藏卡牌">
-          ${collectionToolbarHTML({search:`<label class="studio-field studio-query"><span class="studio-search"><input id="cardSearch" class="clib-search" aria-label="搜索卡牌" placeholder="搜索卡牌" value="${escAttr(libFilter.q)}"></span></label>`,filters:`<label class="studio-field studio-quick studio-quick-rarity"><span class="studio-select-shell"><select id="libRar" class="pg-select library-select" aria-label="按稀有度筛选"><option value="全部">不限稀有度</option>${RARITIES.map(r => `<option value="${r}"${libFilter.rar === r ? ' selected' : ''}>${r}</option>`).join('')}</select></span></label><label class="studio-field studio-quick studio-quick-sort"><span class="studio-select-shell"><select id="libSort" class="pg-select" aria-label="卡牌排序"><option value="rarity"${libFilter.sort === 'rarity' ? ' selected' : ''}>稀有度</option><option value="cost"${libFilter.sort === 'cost' ? ' selected' : ''}>费用</option><option value="name"${libFilter.sort === 'name' ? ' selected' : ''}>名称</option></select></span></label><label class="studio-field studio-quick studio-quick-person"><span class="studio-select-shell"><select id="libCls" class="pg-select library-select" aria-label="按人物筛选"><option value="全部">不限人物</option><option value="通用"${libFilter.cls === '通用' ? ' selected' : ''}>通用</option>${[...new Set(libCards.map(c => c.cls).filter(c => c && c !== '通用'))].sort().map(c => `<option value="${escAttr(c)}"${libFilter.cls === c ? ' selected' : ''}>${esc(characterName(c))}</option>`).join('')}</select></span></label>`,results:`<span class="lib-show"${libFiltered().length === libCards.length ? ' hidden' : ''}><b id="libResultCount">${libFiltered().length}</b> 张</span><button type="button" class="studio-clear" data-act="libClearFilter">重置筛选</button>`,className:'studio-filterbar',label:'搜索与筛选'})}
+        <section class="studio-catalog" aria-label="${uiText('馆藏卡牌', 'Card Collection')}">
+          ${collectionToolbarHTML({search:`<label class="studio-field studio-query"><span class="studio-search"><input id="cardSearch" class="clib-search" aria-label="${uiText('搜索卡牌', 'Search Cards')}" placeholder="${uiText('搜索卡牌', 'Search Cards')}" value="${escAttr(libFilter.q)}"></span></label>`,filters:`<label class="studio-field studio-quick studio-quick-rarity"><span class="studio-select-shell"><select id="libRar" class="pg-select library-select" aria-label="${uiText('按稀有度筛选', 'Filter by Rarity')}"><option value="全部">${uiText('不限稀有度', 'All Rarities')}</option>${RARITIES.map(r => `<option value="${r}"${libFilter.rar === r ? ' selected' : ''}>${translateGameText(r)}</option>`).join('')}</select></span></label><label class="studio-field studio-quick studio-quick-sort"><span class="studio-select-shell"><select id="libSort" class="pg-select" aria-label="${uiText('卡牌排序', 'Sort Cards')}"><option value="rarity"${libFilter.sort === 'rarity' ? ' selected' : ''}>${uiText('稀有度', 'Rarity')}</option><option value="cost"${libFilter.sort === 'cost' ? ' selected' : ''}>${uiText('费用', 'Cost')}</option><option value="name"${libFilter.sort === 'name' ? ' selected' : ''}>${uiText('名称', 'Name')}</option></select></span></label><label class="studio-field studio-quick studio-quick-person"><span class="studio-select-shell"><select id="libCls" class="pg-select library-select" aria-label="${uiText('按人物筛选', 'Filter by Character')}"><option value="全部">${uiText('不限人物', 'All Characters')}</option><option value="通用"${libFilter.cls === '通用' ? ' selected' : ''}>${uiText('通用', 'Any Character')}</option>${[...new Set(libCards.map(c => c.cls).filter(c => c && c !== '通用'))].sort().map(c => `<option value="${escAttr(c)}"${libFilter.cls === c ? ' selected' : ''}>${esc(translateGameText(characterName(c)))}</option>`).join('')}</select></span></label>`,results:`<span class="lib-show"${libFiltered().length === libCards.length ? ' hidden' : ''}><b id="libResultCount">${libFiltered().length}</b>${uiText(' 张', ' cards')}</span><button type="button" class="studio-clear" data-act="libClearFilter">${uiText('重置筛选', 'Reset Filters')}</button>`,className:'studio-filterbar',label:uiText('搜索与筛选', 'Search and Filters')})}
           <div class="studio-active-filters" id="libActiveFilters">${libActiveFiltersHTML()}</div>
           ${libGridHTML()}
         </section>
-        <aside class="library-inspector" aria-label="选中卡牌详情"><div class="library-preview${selectedPreview ? ' has-preview' : ''}" id="libPreview" aria-live="polite">${libPreviewHTML(selectedPreview)}</div></aside>
+        <aside class="library-inspector" aria-label="${uiText('选中卡牌详情', 'Selected Card Details')}"><div class="library-preview${selectedPreview ? ' has-preview' : ''}" id="libPreview" aria-live="polite">${libPreviewHTML(selectedPreview)}</div></aside>
       </div>
     </div>`, 'page');
   const page = document.querySelector('.card-library-page');
@@ -896,7 +918,7 @@ function renderCardLibrary() {
         photoNumber: photoNo(card.id),
         note: photoNoteEditorValue(card),
         notePending: photoNotePending(card),
-        noteLabel: '备注',
+        noteLabel: uiText('备注', 'Notes'),
         noteEditable: true,
         notePlaceholder: PHOTO_NOTE_PLACEHOLDER,
         onNoteSave: value => {
@@ -905,7 +927,7 @@ function renderCardLibrary() {
             const preview = document.getElementById('libPreview');
             const oldNote = preview?.querySelector('.pv-note');
             const note = photoNoteFor(card);
-            const noteHTML = note ? `<div class="pv-note"><b>备注</b>${esc(note)}</div>` : '';
+            const noteHTML = note ? `<div class="pv-note"><b>${uiText('备注', 'Notes')}</b>${esc(note)}</div>` : '';
             if (oldNote) oldNote.outerHTML = noteHTML;
             else if (noteHTML) preview?.querySelector('.studio-dossier-text')?.insertAdjacentHTML('beforeend', noteHTML);
           }

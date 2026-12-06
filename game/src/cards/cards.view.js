@@ -7,8 +7,11 @@
  * ============================================================ */
 import SDT from '../core/sdt-facade.js';
 import { termKeyFor } from '../ui/term-tips.js';
+import { ENGLISH_TERM_KEYWORDS } from '../ui/term-definitions.js';
 import { esc, escAttr } from '../core/shared.js';
-import { displayCardDescription, spellDamageBonus } from './card-description-text.js';
+import { spellDamageBonus } from './card-description-text.js';
+import { displayCardName, localizedCardDescription } from './card-language.js';
+import { gameLanguage, translateGameText, uiText } from '../ui/game-language.js';
 import { cardFramePresentation } from './card-frame-presentation.js';
 import { liveCardOptions, readDisplayNumber, isDisplayNumberUnavailable } from './card-state-presentation.js';
 
@@ -19,7 +22,8 @@ import { liveCardOptions, readDisplayNumber, isDisplayNumberUnavailable } from '
 // （09-23 自 buildCardHTML 体内上移模块顶层并导出——选片台描述复用，卡面行为不变。）
 const DESC_TERMS = ['对战开始时', '回合开始时', '回合结束时', '攻击伤害', '法术伤害', '固定伤害', '真实伤害', '冰冻', '冻结', '中毒', '流血', '破甲', '护甲', '法伤', '招式', '潜行', '生命', '伤害', '诅咒', '净化', '沉默', '禁疗', '充能', '注能', '发现', '限定', '主动技能', '消耗', '装备', '牌库', '回合', '弃牌', '抽牌', '能量'];
 // 词表与数值规则只编译一次；matchAll 复制正则状态，反复渲染不共享游标。
-const DESC_TOKEN_RE = new RegExp('(' + DESC_TERMS.join('|') + ')|([⁺⁻+-]?[0-9]+(?:\\.[0-9]+)?)', 'g');
+const englishTerms = Object.keys(ENGLISH_TERM_KEYWORDS).sort((a, b) => b.length - a.length);
+const DESC_TOKEN_RE = new RegExp('(' + DESC_TERMS.join('|') + '|\\b(?:' + englishTerms.join('|') + ')\\b)|([⁺⁻+-]?[0-9]+(?:\\.[0-9]+)?)', 'gi');
 function richDescriptionFragment(text) {
   let html = '', offset = 0;
   for (const match of text.matchAll(DESC_TOKEN_RE)) {
@@ -44,7 +48,7 @@ const RICH_DESCRIPTION_MAX_LENGTH = 2048;
  * @param {import('./card-state-presentation.js').CardDisplayContext | null} [context]
  */
 export function descRich(desc, cardId, card, battleValues, context) {
-  return richResolvedDescription(displayCardDescription(desc, cardId, card, battleValues, context));
+  return richResolvedDescription(localizedCardDescription(desc, cardId, card, battleValues, context));
 }
 
 // 已解析的纯文本只做转义与富文本标记；调用方不应再次套用战斗数值加成。
@@ -101,10 +105,10 @@ export function cardHTML(c, cls, opts) {
     opts = Object.create(Object.getPrototypeOf(opts), descriptors);
   }
   opts = liveCardOptions(c, opts, context);
-  const description = displayCardDescription(c.desc, c.id, c, opts?.battleValues, context);
+  const description = localizedCardDescription(c.desc, c.id, c, opts?.battleValues, context);
   let key;
   try {
-    key = (cls || '') + '|' + JSON.stringify(opts || null, (_name, value) => {
+    key = gameLanguage() + '|' + (cls || '') + '|' + JSON.stringify(opts || null, (_name, value) => {
       // A reference back to the original options could expose its context again.
       if (sourceOptions && value === sourceOptions) throw new TypeError('Circular card options');
       if (isDisplayNumberUnavailable(value)) throw new TypeError('Unavailable display cost');
@@ -181,7 +185,8 @@ const drawN = readDisplayNumber(c.draw || 0, 'unary'), infN = readDisplayNumber(
   const kwHTML = kwArr.length ? `<div class="hsc-kw">${kwArr.join('')}</div>` : '';
   // 卡面插画按卡牌语义映射到统一位图家族。
   // opts.low：低倍率场景（卡牌库网格/悬停预览）取 448 宽缩略图，见 art.js cardIcon。
-  const artHTML = (window.SDT.Art && window.SDT.Art.cardIcon && window.SDT.Art.cardIcon(c, opts)) ||
+  const artOptions = gameLanguage() === 'en' ? { ...opts, alt: displayCardName(c) } : opts;
+  const artHTML = (window.SDT.Art && window.SDT.Art.cardIcon && window.SDT.Art.cardIcon(c, artOptions)) ||
     SDT.Icons.img(SDT.Icons.TYPE_ART[c.type] || 'question');
   const ruleLength = description.length;
   const ruleDensity = ruleLength > 90 ? 'very-dense' : ruleLength > 55 ? 'dense' : ruleLength > 30 ? 'long' : 'normal';
@@ -204,10 +209,10 @@ const drawN = readDisplayNumber(c.draw || 0, 'unary'), infN = readDisplayNumber(
     ${isPrism ? '<i class="rv-beam" aria-hidden="true"></i>' : ''}
     ${ro === '传说' ? '<i class="hsc-gold-beam" aria-hidden="true"></i>' : ''}
     <div class="hsc-art">${artHTML}</div>
-    <div class="hsc-type"><span class="hsc-type-label"><span class="hsc-type-primary">${c.type === '能力卡' ? '<span data-term="ability">能力卡</span>' : esc(c.type || '?')}</span><span class="hsc-type-secondary">${esc(ro === '职业' ? c.cls || ro : ro)}</span></span></div>
+    <div class="hsc-type"><span class="hsc-type-label"><span class="hsc-type-primary">${c.type === '能力卡' ? `<span data-term="ability">${uiText('能力卡', 'Ability')}</span>` : esc(translateGameText(c.type || '?'))}</span><span class="hsc-type-secondary">${esc(translateGameText(ro === '职业' ? c.cls || ro : ro))}</span></span></div>
     <div class="hsc-copy">
-    <div class="hsc-name"><span>${esc(c.name || '未命名卡牌')}</span></div>
-    <div class="hsc-desc${descLenCls(description)}"${ruleDensity === 'dense' || ruleDensity === 'very-dense' ? ' tabindex="0" aria-label="完整卡牌规则，可滚动阅读"' : ''}>${description ? `<span>${richResolvedDescription(description)}</span>` : ''}</div>
+    <div class="hsc-name"><span>${esc(displayCardName(c))}</span></div>
+    <div class="hsc-desc${descLenCls(description)}"${ruleDensity === 'dense' || ruleDensity === 'very-dense' ? ` tabindex="0" aria-label="${uiText('完整卡牌规则，可滚动阅读', 'Full card rules, scroll to read')}"` : ''}>${description ? `<span>${richResolvedDescription(description)}</span>` : ''}</div>
     ${kwHTML}</div></div>
     <img class="hsc-frame" src="${escAttr(frame.src)}" width="${frame.width}" height="${frame.height}" alt="" aria-hidden="true" decoding="async"${opts?.defer ? ' loading="lazy"' : ''}>
     ${showDmg ? `<div class="hsc-dmg${dmgUp ? ' dmg-up' : ''}" title="${escAttr(dmgUp

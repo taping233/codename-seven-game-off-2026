@@ -1,3 +1,5 @@
+import { displayCardName } from '../cards/card-language.js';
+import { uiText, translateGameText } from '../ui/game-language.js';
 /* 背包 v2 玻璃界面 · 纯渲染切片（2026-10-15 WF-bag-redesign-1015 实装，绝区零方向老板拍板）。
    只拼 HTML 字符串：不含流程、动作注册与存取；数据组装与 act 注册在壳 game.bag.js。
    架构约束（tests/bag-architecture.test.js）：切片不得 import 壳，互调只经桥。 */
@@ -34,15 +36,19 @@ function supplyIcon(name) {
   return (Object.hasOwn(SUPPLY_ICONS, name) && SUPPLY_ICONS[name]) || RESOURCE_GLYPH;
 }
 export function tileHTML(t, resourceCards = null) {
+  const name = t.card ? displayCardName(t.card) : translateGameText(t.name);
   const rc = t.supply ? '#aebfc9' : (RARITY_TINT[t.rarity] || '#9fb0ba');
-  const select = t.supply ? '' : ` role="button" aria-label="${escAttr(`查看「${t.name}」，${t.count} 张${t.zone === 'pocket' ? '，已消耗' : ''}`)}" data-act="inspectStack" data-name="${escAttr(t.name)}" data-safe="${t.safe ? 1 : 0}"${t.zone === 'pocket' ? ' data-pocket="1"' : ''}`;
-  const stackTitle = `${t.name}${t.count > 1 ? ` ×${t.count}` : ''}`;
+  const select = t.supply ? '' : ` role="button" aria-label="${escAttr(uiText(`查看「${name}」，${t.count} 张${t.zone === 'pocket' ? '，已消耗' : ''}`, `Inspect ${name}, ${t.count} cards${t.zone === 'pocket' ? ', spent' : ''}`))}" data-act="inspectStack" data-name="${escAttr(t.name)}" data-safe="${t.safe ? 1 : 0}"${t.zone === 'pocket' ? ' data-pocket="1"' : ''}`;
+  const stackTitle = `${name}${t.count > 1 ? ` ×${t.count}` : ''}`;
+  const supplyTier = t.tier || 'C';
+  const supplyValue = (t.value || 0) * (t.count || 1);
+  const supplyTitle = uiText(`${stackTitle} · ${supplyTier} 级物资 · 价值 ${supplyValue}`, `${stackTitle} · Grade ${supplyTier} supply · Value ${supplyValue}`);
   const identity = t.supply && t.paneKey ? ` data-pane-key="${escAttr(t.paneKey)}"`
     : Array.isArray(t.uids) ? ` data-pane-key="${escAttr(JSON.stringify(t.uids))}" data-uid="${escAttr(t.uids[0] ?? '')}"${typeof t.uids[0] === 'number' ? ' data-uid-kind="number"' : ''}`
     : Number.isInteger(t.pocketIndex) ? ` data-pocket-index="${t.pocketIndex}"` : '';
   const stack = t.supply ? ` data-supply="${escAttr(t.name)}"` : ` data-stack="${escAttr(t.name)}"`;
   const spent = t.zone === 'pocket' ? ' spent' : '';
-  const state = t.zone === 'safe' ? '安全格' : t.zone === 'pocket' ? (['道具', '装备'].includes(t.type) ? '火堆不可复原' : '火堆可复原') : (t.type === '道具' ? (t.useStatus?.badge || { map: '可用', battle: '战斗使用' }[bagUseLocation(t.card)] || '查看用法') : '');
+  const state = t.zone === 'safe' ? uiText('安全格', 'Safe Slots') : t.zone === 'pocket' ? (['道具', '装备'].includes(t.type) ? uiText('火堆不可复原', 'Cannot Recover at Campfires') : uiText('火堆可复原', 'Recover at Campfires')) : (t.type === '道具' ? (translateGameText(t.useStatus?.badge) || { map: uiText('可用', 'Available'), battle: uiText('战斗使用', 'Use in Combat') }[bagUseLocation(t.card)] || uiText('查看用法', 'View Usage')) : '');
   if (t.card) {
     // 真实卡面（2026-10-15 老板反馈：格子接入现行卡面样式）；卡面自带名称与费用，
     // 点击开基地同款 inventory-zoom 看卡操作台
@@ -50,7 +56,7 @@ export function tileHTML(t, resourceCards = null) {
       style="--tint:${rc}1c;--glow:${rc}30"
       title="${escAttr(stackTitle)}">
       ${SDT.Cards.cardHTML(t.card, '', { hideCost: false }).replace(/\s+tabindex="0"/g, '')}
-      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(t.useStatus.reason)}"` : ''}>${esc(state)}</span>` : ''}
+      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(translateGameText(t.useStatus.reason))}"` : ''}>${esc(state)}</span>` : ''}
       ${t.count > 1 ? `<span class="bag-tct">×${esc(t.count)}</span>` : ''}
     </div>`;
   }
@@ -63,18 +69,18 @@ export function tileHTML(t, resourceCards = null) {
   if (supplyCard) {
     return `<div class="bag-tile bag-slot card-face${spent}" data-supply="${escAttr(t.name)}"${identity} tabindex="0"
       style="--tint:${rc}1c;--glow:${rc}30"
-      title="${escAttr(`${stackTitle} · ${t.tier || 'C'} 级物资 · 价值 ${(t.value || 0) * (t.count || 1)}`)}">
+      title="${escAttr(supplyTitle)}">
       ${SDT.Cards.cardHTML({ ...supplyCard, value:Number(t.value) || 0 }, '', { hideCost: false })}
-      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(t.useStatus.reason)}"` : ''}>${esc(state)}</span>` : ''}
+      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(translateGameText(t.useStatus.reason))}"` : ''}>${esc(state)}</span>` : ''}
       ${t.count > 1 ? `<span class="bag-tct">×${esc(t.count)}</span>` : ''}
     </div>`;
   }
   return `<div class="bag-tile bag-slot${spent}"${stack}${identity} tabindex="0"
       style="--tint:rgba(174,191,201,.09);--glow:rgba(174,191,201,.18)"
-      title="${escAttr(`${stackTitle} · ${t.tier || 'C'} 级物资 · 价值 ${(t.value || 0) * (t.count || 1)}`)}">
+      title="${escAttr(supplyTitle)}">
       <span class="bag-tico">${svgIcon(supplyIcon(t.name), rc)}</span>
-      <span class="bag-tnm">${esc(t.name)}</span>
-      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(t.useStatus.reason)}"` : ''}>${esc(state)}</span>` : ''}
+      <span class="bag-tnm">${esc(name)}</span>
+      ${state ? `<span class="bag-tstate"${t.useStatus?.reason ? ` title="${escAttr(translateGameText(t.useStatus.reason))}"` : ''}>${esc(state)}</span>` : ''}
       ${t.count > 1 ? `<span class="bag-tct">×${esc(t.count)}</span>` : ''}
     </div>`;
 }
@@ -84,26 +90,26 @@ function supplyPagerHTML(model) {
   const { page, pageCount, totalSlots, start, end } = model.pager;
   const owner = ` data-supply-owner="${escAttr(model.token)}"`;
   const button = (suffix, label, disabled) => `<button type="button" class="bag-pill" data-act="bagSupply${suffix}"${owner}${disabled ? ' disabled' : ''}>${label}</button>`;
-  return `<nav class="bag-supply-pager"${owner} aria-label="物资分页">
-    ${button('First', '首页', page === 0n)}${button('Previous', '上一页', page === 0n)}
-    <span data-supply-status role="status" aria-live="polite">物资格 ${start + 1n}–${end} / ${totalSlots} · 物资页 ${page + 1n} / ${pageCount}</span>
-    ${button('Next', '下一页', page + 1n >= pageCount)}${button('Last', '末页', page + 1n >= pageCount)}
-    <label>物资页号 <input type="text" inputmode="numeric" data-supply-page${owner} value="${page + 1n}" size="12"></label>
-    ${button('Jump', '跳转', false)}
+  return `<nav class="bag-supply-pager"${owner} aria-label="${uiText('物资分页', 'Supply Pages')}">
+    ${button('First', uiText('首页', 'First'), page === 0n)}${button('Previous', uiText('上一页', 'Previous'), page === 0n)}
+    <span data-supply-status role="status" aria-live="polite">${uiText(`物资格 ${start + 1n}–${end} / ${totalSlots} · 物资页 ${page + 1n} / ${pageCount}`, `Supply slots ${start + 1n}–${end} / ${totalSlots} · Page ${page + 1n} / ${pageCount}`)}</span>
+    ${button('Next', uiText('下一页', 'Next'), page + 1n >= pageCount)}${button('Last', uiText('末页', 'Last'), page + 1n >= pageCount)}
+    <label>${uiText('物资页号', 'Supply Page Number')} <input type="text" inputmode="numeric" data-supply-page${owner} value="${page + 1n}" size="12"></label>
+    ${button('Jump', uiText('跳转', 'Go'), false)}
   </nav>`;
 }
 
 /* 整页：m = { bagZone, bagFilter, bagSortKey, cap, baseCap, total, safeUsedN, sCap, pkN, pkCountText, used, coins, fragments, tiles } */
-export function pageHTML(m) {  const zoneNames = { bag: '随身背包', safe: '安全格', pocket: '消耗区' };
+export function pageHTML(m) {  const zoneNames = { bag: uiText('随身背包', 'Backpack'), safe: uiText('安全格', 'Safe Slots'), pocket: uiText('消耗区', 'Spent Pile') };
   const pkCountText = m.pkCountText ?? m.pkN;
   // Share only within this render so catalog edits are visible on the next visit.
   const resourceCards = m.tiles.some(tile => !tile.card) ? (window.SDT.Cards.all?.() || []).filter(card => card.type === '资源') : [];
   const railBtn = (z, badge) => `
-      <button class="bag-rz${m.bagZone === z ? ' on' : ''}" data-act="bagZone" data-zone="${z}" title="${zoneNames[z]}" aria-label="${escAttr(`${zoneNames[z]}，${z === 'pocket' ? `${pkCountText} 张` : z === 'safe' ? `${m.safeUsedN}/${m.sCap} 格` : `${m.used}/${m.cap} 格`}`)}" aria-pressed="${m.bagZone === z}">
-        ${svgIcon(RAIL_ICONS[z], 'currentColor')}<span class="bag-rlabel">${z === 'bag' ? '背包' : zoneNames[z]}</span><span class="bag-bdg">${esc(badge)}</span>
+      <button class="bag-rz${m.bagZone === z ? ' on' : ''}" data-act="bagZone" data-zone="${z}" title="${zoneNames[z]}" aria-label="${escAttr(`${zoneNames[z]}${uiText('，', ', ')}${z === 'pocket' ? `${pkCountText}${uiText(' 张', ' cards')}` : `${z === 'safe' ? badge : `${m.used}/${m.cap}`}${uiText(' 格', ' slots')}`}`)}" aria-pressed="${m.bagZone === z}">
+        ${svgIcon(RAIL_ICONS[z], 'currentColor')}<span class="bag-rlabel">${z === 'bag' ? uiText('背包', 'Backpack') : zoneNames[z]}</span><span class="bag-bdg">${esc(badge)}</span>
       </button>`;
   const pills = [['all', '全部'], ['move', '招式'], ['装备', '装备'], ['道具', '道具'], ['资源', '资源']]
-    .map(([f, label]) => `<button class="bag-pill${m.bagFilter === f ? ' on' : ''}" data-act="bagFilter" data-f="${f}" aria-pressed="${m.bagFilter === f}">${label}</button>`).join('');
+    .map(([f, label]) => `<button class="bag-pill${m.bagFilter === f ? ' on' : ''}" data-act="bagFilter" data-f="${f}" aria-pressed="${m.bagFilter === f}">${translateGameText(label)}</button>`).join('');
   const ext = Math.max(0, m.cap - m.baseCap);
   const zoneUsed = m.bagZone === 'safe' ? m.safeUsedN : m.bagZone === 'pocket' ? m.pkN : m.used;
   const zoneCap = m.bagZone === 'safe' ? m.sCap : m.bagZone === 'pocket' ? null : m.cap;
@@ -112,30 +118,30 @@ export function pageHTML(m) {  const zoneNames = { bag: '随身背包', safe: '�
   const head = `
       <header class="bag-head2">
         <div class="bag-title"><h2>${zoneNames[m.bagZone]}</h2></div>
-        <div class="bag-capchip" aria-label="${zoneCap == null ? '消耗区卡牌数量' : '占格与卡牌张数'}">
-          <span class="bag-capk">${zoneCap == null ? '卡牌' : '占格'}</span>${zoneCap == null ? '' : `<span class="bag-capbar" aria-hidden="true"><i style="width:${pct}%"></i></span>`}
-          <b>${esc(zoneCap == null ? pkCountText : zoneUsed)}</b><small>${zoneCap == null ? ' 张 · 不限容量' : `/${zoneCap} 格`}${m.bagZone === 'bag' && ext ? ` · ${m.capacityText ? esc(m.capacityText) : `扩展+${ext}`}` : ''}${m.bagZone === 'bag' && ext ? ` · 盒内 ${m.pearlStoredN || 0}/${ext} 张（不占格）` : ''}</small>
-          ${zoneCap == null ? '' : `<span class="bag-count-summary">卡牌 <strong>${esc(cardCount)}</strong> 张${m.bagZone === 'bag' && m.supplyN ? ` · 散装物资 ${esc(m.supplyN)} 件` : ''}</span>`}
+        <div class="bag-capchip" aria-label="${zoneCap == null ? uiText('消耗区卡牌数量', 'Spent Card Count') : uiText('占格与卡牌张数', 'Used Slots and Card Count')}">
+          <span class="bag-capk">${zoneCap == null ? uiText('卡牌', 'Cards') : uiText('占格', 'Slots Used')}</span>${zoneCap == null ? '' : `<span class="bag-capbar" aria-hidden="true"><i style="width:${pct}%"></i></span>`}
+          <b>${esc(zoneCap == null ? pkCountText : zoneUsed)}</b><small>${zoneCap == null ? uiText(' 张 · 不限容量', ' cards · unlimited') : `/${zoneCap}${uiText(' 格', ' slots')}`}${m.bagZone === 'bag' && ext ? ` · ${m.capacityText ? esc(m.capacityText) : uiText(`扩展+${ext}`, `+${ext} capacity`)}` : ''}${m.bagZone === 'bag' && ext ? uiText(` · 盒内 ${m.pearlStoredN || 0}/${ext} 张（不占格）`, ` · Pearl Box ${m.pearlStoredN || 0}/${ext} cards (no slots used)`) : ''}</small>
+          ${zoneCap == null ? '' : `<span class="bag-count-summary">${uiText('卡牌', 'Cards')} <strong>${esc(cardCount)}</strong>${uiText(' 张', '')}${m.bagZone === 'bag' && m.supplyN ? uiText(` · 散装物资 ${esc(m.supplyN)} 件`, ` · ${esc(m.supplyN)} loose supplies`) : ''}</span>`}
         </div>
       </header>`;
-  const sortName = m.bagSortKey === 'rarity' ? '稀有度' : '种类';
-  const nextSortName = m.bagSortKey === 'rarity' ? '种类' : '稀有度';
+  const sortName = m.bagSortKey === 'rarity' ? uiText('稀有度', 'Rarity') : uiText('种类', 'Type');
+  const nextSortName = m.bagSortKey === 'rarity' ? uiText('种类', 'Type') : uiText('稀有度', 'Rarity');
   const canSort = cardCount > 0 || m.safeCardN > 0;
   const sortDisabled = canSort ? '' : ' disabled';
   const tools = m.bagZone === 'bag' ? `
       <div class="bag-tools">
         ${pills}<span class="bag-tgap"></span>
-        <button class="bag-icbtn ui-control-icon" data-act="bagSortCycle" aria-label="按${nextSortName}排序，当前${sortName}" title="${canSort ? `按${nextSortName}排序（当前${sortName}）` : '暂无卡牌可排序'}"${sortDisabled}>${svgIcon(RAIL_ICONS.sort, 'currentColor')}</button>
-        <button class="bag-icbtn gold ui-control-icon" data-act="bagTidy" aria-label="按稀有度整理背包" title="${canSort ? '按稀有度整理' : '暂无卡牌可整理'}"${sortDisabled}>${svgIcon(RAIL_ICONS.tidy, 'currentColor')}</button>
+        <button class="bag-icbtn ui-control-icon" data-act="bagSortCycle" aria-label="${uiText(`按${nextSortName}排序，当前${sortName}`, `Sort by ${nextSortName}, currently by ${sortName}`)}" title="${canSort ? uiText(`按${nextSortName}排序（当前${sortName}）`, `Sort by ${nextSortName} (currently ${sortName})`) : uiText('暂无卡牌可排序', 'No Cards to Sort')}"${sortDisabled}>${svgIcon(RAIL_ICONS.sort, 'currentColor')}</button>
+        <button class="bag-icbtn gold ui-control-icon" data-act="bagTidy" aria-label="${uiText('按稀有度整理背包', 'Organize Backpack by Rarity')}" title="${canSort ? uiText('按稀有度整理', 'Organize by Rarity') : uiText('暂无卡牌可整理', 'No Cards to Organize')}"${sortDisabled}>${svgIcon(RAIL_ICONS.tidy, 'currentColor')}</button>
       </div>` : '';
   const board = `
       <div class="bag-board">
         ${m.receiptHTML || ''}
         ${supplyPagerHTML(m.supplyWindow)}
         <div class="bag-grid" data-zone="${m.bagZone}">${m.tiles.map(tile => tileHTML(tile, resourceCards)).join('')}</div>
-        ${m.tiles.length ? '' : `<p class="bag-empty2">${m.bagZone === 'bag' && m.bagFilter !== 'all' ? '暂无此类卡牌<button class="bag-pill" data-act="bagFilter" data-f="all">显示全部</button>' : '暂无物品'}</p>`}
+        ${m.tiles.length ? '' : `<p class="bag-empty2">${m.bagZone === 'bag' && m.bagFilter !== 'all' ? `${uiText('暂无此类卡牌', 'No Cards of This Type')}<button class="bag-pill" data-act="bagFilter" data-f="all">${uiText('显示全部', 'Show All')}</button>` : uiText('暂无物品', 'No Items')}</p>`}
       </div>`;
-  const exit = linkedBackHTML('closeBag', '关闭背包', '', 'button', { shortcut:'B / Esc' });
+  const exit = linkedBackHTML('closeBag', uiText('关闭背包', 'Close Backpack'), '', 'button', { shortcut:'B / Esc' });
   return `<div class="bag-view bag-v2 ui-design-system bag-art-v3">
       <img class="bag-bg" src="assets/scenes/map-nodes/map-atmosphere-is7-1012.webp" alt="" aria-hidden="true">
       <div class="bag-shell">

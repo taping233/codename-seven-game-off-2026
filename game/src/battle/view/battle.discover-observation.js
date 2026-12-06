@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 // Keep the decision DOM mounted while the player inspects its retained battlefield.
 export function bindDiscoverObservation({ page, isCurrent, onRestore }) {
   const layer = page?.closest('.battle-secondary-layer');
@@ -5,12 +6,12 @@ export function bindDiscoverObservation({ page, isCurrent, onRestore }) {
   const observe = document.createElement('button');
   observe.type = 'button';
   observe.className = 'ov-btn battle-discover-observe';
-  observe.textContent = '查看战场';
-  observe.setAttribute('aria-label', '暂时隐藏发现界面，查看战场');
+  observe.textContent = uiText("查看战场", "View Battlefield");
+  observe.setAttribute('aria-label', uiText("暂时隐藏发现界面，查看战场", "Temporarily hide Discover and view the battlefield"));
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'ov-btn battle-discover-return';
-  back.textContent = '返回发现';
+  back.textContent = uiText("返回发现", "Back to Discover");
   back.hidden = true;
   layer.append(observe, back);
   let observing = false, focus;

@@ -602,15 +602,16 @@ body:not(.card-cosmic-preview) .hs-card[data-card-layout="split"][data-frame] {
     margin: 0;
     padding: .5cqw .8cqw;
     color: #f3f4f6;
-    font-size: 5.5cqw;
-    line-height: 1.34;
+    font-size: 7cqw;
+    line-height: 1.45;
+    font-weight: 500;
+    background: #080d1880;
+    border-radius: 1cqw;
     text-align: center;
     text-shadow: 0 .18cqw .45cqw #080d18b8;
     pointer-events: auto;
   }
   & .hsc-desc:empty { display: none; }
-  &[data-rule-density="dense"] .hsc-desc,
-  &[data-rule-density="very-dense"] .hsc-desc { margin: 0; font-size: 5.2cqw; }
   & .hsc-desc :is(.d-num, .bt-rulehint) { color: #ffe1a8; }
   & .hsc-kw { position: absolute; inset: auto 9cqw 10cqw 10cqw; }
 

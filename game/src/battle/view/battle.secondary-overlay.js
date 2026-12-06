@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 import '../../ui/feedback-theme.js';
 import { beginRuntimeStage } from '../../core/runtime-trace-stages.local.js';
@@ -20,7 +21,7 @@ function mountLocalSettings(UI, html, scene) {
   if (!panel) return false;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
-  panel.setAttribute('aria-label', panel.querySelector('h3')?.textContent || '战斗设置');
+  panel.setAttribute('aria-label', panel.querySelector('h3')?.textContent || uiText("战斗设置", "Battle Settings"));
   scene.setAttribute('inert', '');
   scene.setAttribute('aria-hidden', 'true');
   clearTurnFeedback();

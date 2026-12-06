@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { createLegacyBagUse } from './bag-legacy-use.js';
 import { readCardInstanceUid } from '../ui/card-instance-dom-identity.js';
 import { createBagContainerPages } from './bag-container-pages.js';
@@ -395,7 +396,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     if (safeFlag) btns.push(safeTransferButton(card.name, false, 'zoomMoveToBag'));
     else if (!isSha) btns.push(safeTransferButton(card.name, true, 'zoomMoveToSafe'));
     if (!isSha) btns.push('<button class="ov-btn danger" data-act="detailDiscard">丢弃 1 张</button>');
-    const zoneLabel = safeFlag ? '安全格' : '随身背包';
+    const zoneLabel = safeFlag ? uiText('安全格', 'Safe Slots') : uiText('随身背包', 'Backpack');
     const material = SDT.Base.materialInfo?.(card);
     const locks = game.ownedCards.filter(owned => st.uids.includes(owned.uid) && owned.heroRoadBattles > 0)
       .map(owned => `还需赢 ${owned.heroRoadBattles} 场`);
@@ -408,7 +409,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
       ...browse,
       presentation: 'inventory',
       from: source, returnFocus: focus,
-      footer: `<div class="camp-detail camp-card-actions"><div class="inspect-meta"><span class="inspect-count">持有 <b>×${esc(st.count)}</b> 张</span><span class="inspect-collection-state">${zoneLabel}</span></div>${lockHint ? `<p class="inspect-collection-hint">${esc(lockHint)}</p>` : ''}${hint ? `<p class="inspect-collection-hint">${esc(hint)}</p>` : ''}${btns.length ? `<div class="ov-btns">${btns.join('')}</div>` : ''}${bagNotice.html({ className:'bag-receipt', keepEmpty:true })}</div>`,
+      footer: `<div class="camp-detail camp-card-actions"><div class="inspect-meta"><span class="inspect-count">${uiText('持有', 'Owned')} <b>×${esc(st.count)}</b> 张</span><span class="inspect-collection-state">${zoneLabel}</span></div>${lockHint ? `<p class="inspect-collection-hint">${esc(lockHint)}</p>` : ''}${hint ? `<p class="inspect-collection-hint">${esc(hint)}</p>` : ''}${btns.length ? `<div class="ov-btns">${btns.join('')}</div>` : ''}${bagNotice.html({ className:'bag-receipt', keepEmpty:true })}</div>`,
     });
     zoom = /** @type {import('../ui/ui.dom.types.js').CardZoomElement} */ (document.getElementById('cardZoom'));
     const detailAct = (action, handler, mutation = true) => bagAct(action, data => {
@@ -431,7 +432,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
   }
   function showBackpack(refreshOnly) {
     if (game.battleActive) {
-      UI.log('[[icon:lock]] 战斗中无法打开背包；战斗结束后可回地图整理', 'warn');
+      UI.log(uiText('[[icon:lock]] 战斗中无法打开背包；战斗结束后可回地图整理', '[[icon:lock]] The Backpack is unavailable during combat. Open it from the map when combat ends.'), 'warn');
       return;
     }
     // 卡牌特写浮层挂在 body（overlay 之外）：此时按 B / 点背包按钮 = 先收回特写，
@@ -444,7 +445,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     // 选人页开着（myClass 为空）时背包会覆盖选人页，关闭时把状态还原成 idle——
     // 选角就此被跳过，能不选人物直接走进战斗格。直接禁掉（2026-09-09 老板实测）
     if (!game.myClass) {
-      UI.log('[[icon:medal]] 先选择本局角色，再整理背包', 'warn');
+      UI.log(uiText('[[icon:medal]] 先选择本局角色，再整理背包', '[[icon:medal]] Choose a character before using the Backpack.'), 'warn');
       return;
     }
     // 2026-09-09 留言 #13：搜刮界面也能打开背包整理 / 丢弃卡牌——
@@ -496,7 +497,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
       tiles: bagZoneTiles(renderState, supplyWindow), supplyWindow,
     });
     if (!patchBackpackPane(UI, SDT, markup, bagZone, refreshOnly)) {
-      UI.showOverlay('[[icon:bag]] 背包', markup, 'bagpage');
+      UI.showOverlay(uiText('[[icon:bag]] 背包', '[[icon:bag]] Backpack'), markup, 'bagpage');
       if (bagReturnPosition?.current() && bagReturnPosition.cards === game.ownedCards) {
         restoreBackpackPosition(UI.el.ovBody, bagReturnPosition.position);
       }

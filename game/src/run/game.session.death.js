@@ -5,8 +5,11 @@
  * 本模块不 import 任何 game.session.* 模块。 */
 const SDT = window.SDT;
 const UI = window.SDT.UI;
+import { gameLanguage, translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 import { runTerminalSettlement } from '../ui/terminal-settlement.js';
 import { collectRescueCards } from '../hub/run-rescue-cards.js';
+import { cardPackCount } from '../cards/card-packs.js';
 import { cardStacksForZone } from '../core/bag-render-derivation.js';
 import { characterName } from '../core/characters.js';
 import { firstExploreMoves } from '../hub/extraction.commands.js';
@@ -37,7 +40,7 @@ function resourceNames(entries) {
   entries.forEach(entry => {
     if (entry.card?.type === '资源') counts.set(entry.card.name, (counts.get(entry.card.name) || 0) + (entry.count || 1));
   });
-  return [...counts].map(([name,count]) => `${esc(name)} ×${count}`).join('、');
+  return [...counts].map(([name,count]) => `${esc(translateGameText(name))} ×${count}`).join(uiText('、', ', '));
 }
 function snapshotBattleReview(summary, isBoss) {
   if (!summary || !Number.isInteger(summary.round) || summary.round < 1) return null;
@@ -46,13 +49,23 @@ function snapshotBattleReview(summary, isBoss) {
     hits:(summary.damageTaken || []).map(hit => ({source:String(hit.source || '未命名来源'),damage:Math.max(0,Number(hit.damage) || 0)})),
     coverage:String(summary.damageCoverage || '记录敌方直接攻击与回合末中毒；其他卡牌或反噬伤害未归因。') };
 }
+function displayEndReason(reason) {
+  const labels = {
+    '你主动选择撤离，按失败结算': 'You chose to withdraw. This run counts as a defeat.',
+    '战斗中生命归零': 'You ran out of HP in combat.',
+    '生命归零；未提供具体受伤来源': 'You ran out of HP. No damage source was recorded.',
+    '非战斗生命损失': 'HP lost outside combat',
+  };
+  const localized = translateGameText(reason);
+  return gameLanguage() === 'en' ? labels[reason] || (/\p{Script=Han}/u.test(localized) ? 'You ran out of HP.' : localized) : reason;
+}
 function battleReviewHTML(token) {
   const review = token.battleReview;
-  if (!review) return `<section class="settlement-review" aria-label="本次结束原因"><b>结束原因</b><p>${esc(token.endReason)}</p><small>本次没有战斗摘要，不推算敌人状态或承伤来源。</small></section>`;
+  if (!review) return `<section class="settlement-review" aria-label="${uiText('本次结束原因', 'Cause of Defeat')}"><b>${uiText('结束原因', 'Cause of Defeat')}</b><p>${esc(displayEndReason(token.endReason))}</p><small>${uiText('本次没有战斗摘要，不推算敌人状态或承伤来源。', 'No battle summary was recorded. Enemy status and damage sources are unavailable.')}</small></section>`;
   const sources = new Map();
   review.hits.forEach(hit => sources.set(hit.source,(sources.get(hit.source) || 0) + hit.damage));
-  const damage = [...sources].sort((a,b) => b[1]-a[1]).map(([name,n]) => `${esc(name)} ${n}`).join('、');
-  return `<section class="settlement-review" aria-label="战斗复盘"><b>战斗复盘 · 最后第 ${review.round} 回合</b><p>${review.isBoss ? '首脑' : '敌方'}剩余：${review.foes.length ? review.foes.map(foe => `${esc(foe.name)} ${Math.max(0,foe.hp)}/${foe.maxHp} 生命`).join('、') : '无存活敌人'}</p>${uiDisclosure({label:'承伤来源与记录范围',className:'settlement-damage-details',content:`<p>已归因承伤：${damage || '未记录到已覆盖来源的生命伤害'}</p><small>${esc(review.coverage)}</small>`})}</section>`;
+  const damage = [...sources].sort((a,b) => b[1]-a[1]).map(([name,n]) => `${esc(translateGameText(name))} ${n}`).join(uiText('、', ', '));
+  return `<section class="settlement-review" aria-label="${uiText('战斗复盘', 'Battle Review')}"><b>${uiText(`战斗复盘 · 最后第 ${review.round} 回合`, `Battle Review · Final Turn ${review.round}`)}</b><p>${review.isBoss ? uiText('首脑剩余：', 'Remaining Boss: ') : uiText('敌方剩余：', 'Remaining Enemies: ')}${review.foes.length ? review.foes.map(foe => `${esc(translateGameText(foe.name))} ${Math.max(0,foe.hp)}/${foe.maxHp}${uiText(' 生命', ' HP')}`).join(uiText('、', ', ')) : uiText('无存活敌人', 'No surviving enemies')}</p>${uiDisclosure({label:uiText('承伤来源与记录范围', 'Damage Sources and Coverage'),className:'settlement-damage-details',content:`<p>${uiText('已归因承伤：', 'Recorded Damage: ')}${damage || uiText('未记录到已覆盖来源的生命伤害', 'No HP damage recorded from tracked sources.')}</p><small>${esc(uiText(review.coverage, 'Tracks direct attacks and end-of-turn Poison. Other card or backlash damage is not attributed.'))}</small>`})}</section>`;
 }
 
 // 2026-10-03 老板（SYS-11）：死亡局也产「真实回执」——字段与 extraction.commands 的
@@ -102,10 +115,10 @@ export function createDeathSettlement({
    * @param {{deferFeedback?: (action: () => void) => void}} [options] */
   game.heal = function (n, { deferFeedback } = {}) {
     const feedback = action => deferFeedback ? deferFeedback(action) : action();
-    if (game.hp >= game.maxHp) { feedback(() => UI.log('[[icon:heart]] 生命值已满', 'dim')); return; }
+    if (game.hp >= game.maxHp) { feedback(() => UI.log(uiText('[[icon:heart]] 生命值已满', '[[icon:heart]] HP is full'), 'dim')); return; }
     const real = Math.min(n, game.maxHp - game.hp);
     game.hp += real;
-    const message = `[[icon:heart]] 恢复 <b>${real}</b> 点生命（${game.hp}/${game.maxHp}）`;
+    const message = uiText(`[[icon:heart]] 恢复 <b>${real}</b> 点生命（${game.hp}/${game.maxHp}）`, `[[icon:heart]] Restored <b>${real}</b> HP (${game.hp}/${game.maxHp})`);
     feedback(() => {
       SDT.Sound.sfx('heal');
       UI.log(message, 'heal');
@@ -120,7 +133,7 @@ export function createDeathSettlement({
     SDT.FX.feedback(p.x, p.y, {
       tier: n >= 10 ? 'large' : 'medium', sfx: 'strike',
     });
-    UI.log(`[[icon:heart]] ${reason ? reason : ''}损失 <b>${n}</b> 点生命（${Math.max(0, game.hp)}/${game.maxHp}）`, 'warn');
+    UI.log(uiText(`[[icon:heart]] ${reason ? reason : ''}损失 <b>${n}</b> 点生命（${Math.max(0, game.hp)}/${game.maxHp}）`, `[[icon:heart]] Lost <b>${n}</b> HP (${Math.max(0, game.hp)}/${game.maxHp})`), 'warn');
     if (game.hp <= 0) doDeath({ reason: reason || '非战斗生命损失' });
     UI.refresh(game);
   };
@@ -152,7 +165,7 @@ export function createDeathSettlement({
       safeSlotsUsed: battleSpend ? saved.length : safeUsed(),
       deathCause: battleSummary ? 'battle' : reason || game.surrenderedRun ? 'nonBattle' : 'unknown',
       partnerName: sourceBase?.carriedPet?.()?.name || '随行伙伴',
-      looseItems: game.inventory.filter(item => item.count > 0).map(item => `${esc(item.name)} ×${item.count}`).join('、'),
+      looseItems: game.inventory.filter(item => item.count > 0).map(item => `${esc(translateGameText(item.name))} ×${item.count}`).join(uiText('、', ', ')),
       lostResources: resourceNames(cardsAfterRescue(ownedCards, cards)),
       savedResources: resourceNames(cards),
       endReason: game.surrenderedRun ? '你主动选择撤离，按失败结算' : reason || (battleSummary ? '战斗中生命归零' : '生命归零；未提供具体受伤来源'),
@@ -191,7 +204,7 @@ export function createDeathSettlement({
         SDT.Sound.sfx('extractionFail');
         SDT.Sound.music('title');
         if (token.ephemeral) {
-          UI.log('[[icon:info]] 测试结算仅更新内存，没有写入基地存档', 'sys');
+          UI.log(uiText('[[icon:info]] 测试结算仅更新内存，没有写入基地存档', '[[icon:info]] Test settlement updated the current session only. Base progress was not saved.'), 'sys');
           announceLevelUps(levels);
         } else {
           announceLevelUps(levels);
@@ -202,6 +215,7 @@ export function createDeathSettlement({
       // 含珍珠盒中 stored 资源卡，每条 count:1）即 buildDeathReceipt 的 rescuedCards，页面
       // 「抢运回基地 N 张」与回执 netTake.cardsStashed 恒等；原 token.saved 是 cardStacks(true)
       // 的安全格堆叠口径，盒中卡入盒不入安全格，盒入安全格存卡时两式劈叉（页面 N < 回执 M）。
+      const packs = token.cards.reduce((total, stack) => total + (cardPackCount(stack.card.id) ? stack.count || 1 : 0), 0);
       const savedN = token.cards.reduce((a, b) => a + (b.count || 1), 0);
       // XP 快照仅覆盖本次失败结算，累计进度另列；不能据此反推整局经验来源。
       let xpRow = '';
@@ -211,45 +225,45 @@ export function createDeathSettlement({
         const pct = sumAfter.need ? Math.min(100, sumAfter.xp / sumAfter.need * 100) : 0;
         const gained = sumAfter.lv === token.lvBefore ? Math.max(0, sumAfter.xp - token.xpBefore)
           : sumAfter.lv === token.lvBefore + 1 && token.needBefore != null ? token.needBefore - token.xpBefore + sumAfter.xp : null;
-        const rewardCopy = gained == null ? '本次失败结算奖励已发放' : `本次失败结算 <b class="gold">+${gained} XP</b>`;
+        const rewardCopy = gained == null ? uiText('本次失败结算奖励已发放', 'Defeat rewards granted') : `${uiText('本次失败结算', 'Defeat reward')} <b class="gold">+${gained} XP</b>`;
         if (token.ephemeral) {
           const lvNow = token.lvBefore + (levels || 0);
-          if (levels > 0) xpRow = `<div class="settlement-xp"><p class="settlement-xp-h">熟练度提升！Lv.${token.lvBefore} → Lv.${lvNow}（测试投影 · 不写档）</p></div>`;
+          if (levels > 0) xpRow = `<div class="settlement-xp"><p class="settlement-xp-h">${uiText('熟练度提升！', 'Mastery increased! ')}Lv.${token.lvBefore} → Lv.${lvNow}${uiText('（测试投影 · 不写档）', ' (test run · not saved)')}</p></div>`;
         } else if (sumAfter.lv > token.lvBefore) {
-          xpRow = `<div class="settlement-xp settlement-xp-up"><p class="settlement-xp-h">熟练度提升！Lv.${token.lvBefore} → Lv.${sumAfter.lv}</p><div class="settlement-xp-bar" aria-label="熟练度 ${pct.toFixed(0)}%"><i style="width:${pct.toFixed(1)}%"></i></div><p class="settlement-xp-note">${rewardCopy} · 当前累计进度 Lv.${sumAfter.lv}：${sumAfter.xp}/${sumAfter.need}</p></div>`;
+          xpRow = `<div class="settlement-xp settlement-xp-up"><p class="settlement-xp-h">${uiText('熟练度提升！', 'Mastery increased! ')}Lv.${token.lvBefore} → Lv.${sumAfter.lv}</p><div class="settlement-xp-bar" aria-label="${uiText('熟练度', 'Mastery')} ${pct.toFixed(0)}%"><i style="width:${pct.toFixed(1)}%"></i></div><p class="settlement-xp-note">${rewardCopy} · ${uiText('当前累计进度', 'Current progress')} Lv.${sumAfter.lv}${uiText('：', ': ')}${sumAfter.xp}/${sumAfter.need}</p></div>`;
         } else {
-          xpRow = `<div class="settlement-xp"><p class="settlement-xp-h">熟练度成长</p><div class="settlement-xp-bar" aria-label="熟练度 ${pct.toFixed(0)}%"><i style="width:${pct.toFixed(1)}%"></i></div><p class="settlement-xp-note">${rewardCopy} · 当前累计进度 Lv.${sumAfter.lv}：${sumAfter.xp}/${sumAfter.need} · 差 <b>${sumAfter.need - sumAfter.xp}</b> 点升级</p></div>`;
+          xpRow = `<div class="settlement-xp"><p class="settlement-xp-h">${uiText('熟练度成长', 'Mastery Progress')}</p><div class="settlement-xp-bar" aria-label="${uiText('熟练度', 'Mastery')} ${pct.toFixed(0)}%"><i style="width:${pct.toFixed(1)}%"></i></div><p class="settlement-xp-note">${rewardCopy} · ${uiText('当前累计进度', 'Current progress')} Lv.${sumAfter.lv}${uiText('：', ': ')}${sumAfter.xp}/${sumAfter.need} · ${uiText('差', 'Requires')} <b>${sumAfter.need - sumAfter.xp}</b>${uiText(' 点升级', ' XP to level up')}</p></div>`;
         }
       }
       UI.log(savedN
         // A5-DEATH-02：savedN 为回执口径（token.cards，含珍珠盒 stored 卡），不说「安全格中」
-        ? `<b>[[icon:skull]] ${token.why}……</b>[[icon:lock]] ${esc(token.partnerName)}抢运回基地的 <b>${savedN}</b> 张卡牌（含珍珠盒内的卡），其余全部丢失`
-        : `<b>[[icon:skull]] ${token.why}……</b>没有可抢运的物资卡，全部战利品丢失`, 'warn');
+        ? uiText(`<b>[[icon:skull]] ${token.why}……</b>[[icon:lock]] ${esc(token.partnerName)}抢运回基地的 <b>${savedN}</b> 张卡牌（含珍珠盒内的卡），其余全部丢失`, `<b>[[icon:skull]] ${token.why === '你选择了撤离' ? 'You withdrew.' : 'You fell.'}</b> [[icon:lock]] ${esc(translateGameText(token.partnerName))} recovered <b>${savedN}</b> cards, including cards in the Pearl Box. All other loot was lost.`)
+        : uiText(`<b>[[icon:skull]] ${token.why}……</b>没有可抢运的物资卡，全部战利品丢失`, `<b>[[icon:skull]] ${token.why === '你选择了撤离' ? 'You withdrew.' : 'You fell.'}</b> No supply cards could be recovered. All loot was lost.`), 'warn');
       // Counts retain the receipt's separate owned-card and consumed-pocket categories.
       const deathLoss = token.receipt?.losses;
-      const lossDetails = `${deathLoss?.lostNotable?.length ? `<p class="ov-note">丢失的关键卡牌：${deathLoss.lostNotable.map(c => `【${esc(c.name)}】`).join('、')}</p>` : ''}${token.lostResources ? `<p class="ov-note">丢失的资源卡：${token.lostResources}</p>` : ''}`;
-      UI.showOverlay('撤离失败', settlementReportHTML({
+      const lossDetails = `${deathLoss?.lostNotable?.length ? `<p class="ov-note">${uiText('丢失的关键卡牌：', 'Notable Cards Lost: ')}${deathLoss.lostNotable.map(c => uiText(`【${esc(c.name)}】`, esc(translateGameText(c.name)))).join(uiText('、', ', '))}</p>` : ''}${token.lostResources ? `<p class="ov-note">${uiText('丢失的资源卡：', 'Resource Cards Lost: ')}${token.lostResources}</p>` : ''}`;
+      UI.showOverlay(uiText('撤离失败', 'Extraction Failed'), settlementReportHTML({
         variant:'defeat',
-        title:'撤离失败', subtitle:`${token.endReason} · 远征到此为止`, banner:RUN_FAIL_BANNER,
-        actions:[{ action:'goBase', label:'返回基地', cancel:'default' }, { action:'again', label:'再出发', primary:true }],
+        title:uiText('撤离失败', 'Extraction Failed'), subtitle:`${displayEndReason(token.endReason)} · ${uiText('远征到此为止', 'The expedition ends here')}`, banner:RUN_FAIL_BANNER,
+        actions:[{ action:'goBase', label:uiText('返回基地', 'Return to Base'), cancel:'default' }, { action:'again', label:uiText('再出发', 'Depart Again'), primary:true }],
         content:`
-          ${token.ephemeral ? '<p class="ov-note">本次为测试对局，奖励不会写入档位。</p>' : ''}
-          <div class="defeat-accounts"><section class="defeat-loss-register" aria-label="丢失记录"><header><span>01 / 断裂的一侧</span><h3>丢失记录</h3></header>
-          ${uiDecisionFacts([['丢失卡牌', `${deathLoss?.lostCount || 0} 张`]])}
-          <dl class="defeat-loss-lines"><div><dt>消耗区丢失</dt><dd>${deathLoss?.pocketLost || 0} 张</dd></div><div><dt>散装物资估值损失</dt><dd>${token.lost.toLocaleString()}</dd></div>${Number.isInteger(token.receipt?.runCoins) ? `<div><dt>丢失的金币</dt><dd>${token.receipt.runCoins} 金币</dd></div>` : ''}</dl>
+          ${token.ephemeral ? `<p class="ov-note">${uiText('本次为测试对局，奖励不会写入档位。', 'This was a test run. Rewards will not be saved.')}</p>` : ''}
+          <div class="defeat-accounts"><section class="defeat-loss-register" aria-label="${uiText('丢失记录', 'Loss Record')}"><header><span>${uiText('01 / 断裂的一侧', '01 / What Was Lost')}</span><h3>${uiText('丢失记录', 'Loss Record')}</h3></header>
+          ${uiDecisionFacts([[uiText('丢失卡牌', 'Cards Lost'), `${deathLoss?.lostCount || 0}${uiText(' 张', ' cards')}`]])}
+          <dl class="defeat-loss-lines"><div><dt>${uiText('消耗区丢失', 'Lost from the Spent Pile')}</dt><dd>${deathLoss?.pocketLost || 0}${uiText(' 张', ' cards')}</dd></div><div><dt>${uiText('散装物资估值损失', 'Value of Loose Supplies Lost')}</dt><dd>${token.lost.toLocaleString()}</dd></div>${Number.isInteger(token.receipt?.runCoins) ? `<div><dt>${uiText('丢失的金币', 'Coins Lost')}</dt><dd>${token.receipt.runCoins}${uiText(' 金币', ' coins')}</dd></div>` : ''}</dl>
           ${battleReviewHTML(token)}
-          ${uiDisclosure({label:'物资明细与保留规则',className:'settlement-details',content:`
+          ${uiDisclosure({label:uiText('物资明细与保留规则', 'Supplies and Recovery Rules'),className:'settlement-details',content:`
             <div class="settlement-details-body">
               ${lossDetails}
-              <p class="ov-note settlement-material-note">散装物资估值损失：<b>${token.lost.toLocaleString()}</b>（不含卡牌）。<br>丢失的散装物资：${token.looseItems || '无'}。资源卡按卡牌清单计数。${token.savedResources ? `<br>已抢运资源卡：${token.savedResources}。` : ''}</p>
-              <p class="ov-note">木材、口粮、钥匙资源卡入基地仓库后，需在仓库使用后才计入基地储备。散装木材和口粮在成功撤离时直接计入。</p>
+              <p class="ov-note settlement-material-note">${uiText('散装物资估值损失：', 'Value of loose supplies lost: ')}<b>${token.lost.toLocaleString()}</b>${uiText('（不含卡牌）。', ' (excluding cards).')}<br>${uiText('丢失的散装物资：', 'Loose supplies lost: ')}${token.looseItems || uiText('无', 'None')}${uiText('。资源卡按卡牌清单计数。', '. Resource cards are counted in the card list.')}${token.savedResources ? `<br>${uiText('已抢运资源卡：', 'Resource cards recovered: ')}${token.savedResources}${uiText('。', '.')}` : ''}</p>
+              <p class="ov-note">${uiText('木材、口粮、钥匙资源卡入基地仓库后，需在仓库使用后才计入基地储备。散装木材和口粮在成功撤离时直接计入。', 'Use deposited Timber, Rations and Key cards in the Warehouse to add them to Base Supplies. Loose timber and rations are added automatically after successful extraction.')}</p>
             </div>`})}
-          </section><section class="defeat-rescue-register" aria-label="抢运交割"><header><span>02 / 袋口留下的</span><h3>抢运回执</h3></header>
-          ${uiDecisionFacts([['抢运回基地', `${savedN} 张`]])}
-          <div class="settlement-notes"><p>安全格占用 ${token.safeSlotsUsed}/${safeCap()}</p><p>${esc(token.partnerName)}的抢运清单${token.ephemeral ? '（仅内存投影）' : '已计入基地仓库'}。清单包含珍珠盒中带回的卡牌。</p></div>
-          ${token.cards.length ? `<div class="settlement-loot"><p class="settlement-loot-h">${esc(token.partnerName)}抢运回基地</p><div class="settlement-cards">${token.cards.slice(0,6).map((s,i) => `<button type="button" class="settlement-card defeat-card-read" data-act="deathCard" data-i="${i}" aria-label="查看${esc(s.card.name)}详情">${SDT.Cards.cardHTML(s.card,'sm')}</button>`).join('')}</div>${token.cards.length > 6 ? `<p class="settlement-more">还有 ${savedN - 6} 张；完整名单见下方清单。</p>` : ''}<details class="defeat-rescue-list"><summary>完整抢运清单 · ${savedN} 张</summary><ul>${token.cards.map(s => `<li><span>${esc(s.card.name)}</span><b>×${s.count || 1}</b></li>`).join('')}</ul></details></div>` : `<p class="defeat-rescue-empty">本次没有抢运卡牌。${token.hadCards ? '把卡存进背包安全格（基地用口粮升级），倒下时才抢得回来。' : '本次没有携带卡牌。'}</p>`}
+          </section><section class="defeat-rescue-register" aria-label="${uiText('抢运交割', 'Recovery Receipt')}"><header><span>${uiText('02 / 袋口留下的', '02 / What Was Recovered')}</span><h3>${uiText('抢运回执', 'Recovery Receipt')}</h3></header>
+          ${uiDecisionFacts([[uiText('抢运回基地', 'Recovered to Base'), `${savedN}${uiText(' 张', ' cards')}`]])}
+          <div class="settlement-notes"><p>${uiText('安全格占用', 'Safe Slots Used')} ${token.safeSlotsUsed}/${safeCap()}</p><p>${uiText(`${esc(token.partnerName)}的抢运清单${token.ephemeral ? '（仅内存投影）' : '已计入基地仓库'}。清单包含珍珠盒中带回的物资。`, `${esc(translateGameText(token.partnerName))} recovered these items${token.ephemeral ? ' for this test run only' : ' to the Base Warehouse'}, including supplies recovered in the Pearl Box.`)}</p>${packs ? `<p>${uiText(`${packs} 个卡包已抢运。返回基地后，在后勤仓库开启。`, `${packs} card packs recovered. Open them at the Logistics Warehouse after returning to base.`)}</p>` : ''}</div>
+          ${token.cards.length ? `<div class="settlement-loot"><p class="settlement-loot-h">${uiText(`${esc(token.partnerName)}抢运回基地`, `Recovered to Base by ${esc(translateGameText(token.partnerName))}`)}</p><div class="settlement-cards">${token.cards.slice(0,6).map((s,i) => `<button type="button" class="settlement-card defeat-card-read" data-act="deathCard" data-i="${i}" aria-label="${uiText(`查看${esc(s.card.name)}详情`, `Inspect ${esc(displayCardName(s.card))}`)}">${SDT.Cards.cardHTML(s.card,'sm')}</button>`).join('')}</div>${token.cards.length > 6 ? `<p class="settlement-more">${uiText(`还有 ${savedN - 6} 张；完整名单见下方清单。`, `${savedN - 6} more cards. See the full list below.`)}</p>` : ''}<details class="defeat-rescue-list"><summary>${uiText(`完整抢运清单 · ${savedN} 张`, `Full Recovery List · ${savedN} cards`)}</summary><ul>${token.cards.map(s => `<li><span>${esc(displayCardName(s.card))}</span><b>×${s.count || 1}</b></li>`).join('')}</ul></details></div>` : `<p class="defeat-rescue-empty">${uiText('本次没有抢运卡牌。', 'No cards were recovered. ')}${token.hadCards ? uiText('把卡包或其他物资存入安全格，倒下时旺财才能抢运。', 'Store card packs and other supplies in safe slots so Wangcai can recover them if you fall.') : uiText('本次没有携带卡牌。', 'You did not bring any cards.') }</p>`}
           ${xpRow}</section></div>
-          ${token.receipt?.memento ? uiDisclosure({label:'本局远征记录',className:'defeat-memento',content:runMementoHTML(token.receipt.memento,{failed:true})}) : ''}
+          ${token.receipt?.memento ? uiDisclosure({label:uiText('本局远征记录', 'Expedition Record'),className:'defeat-memento',content:runMementoHTML(token.receipt.memento,{failed:true})}) : ''}
         ` }), 'doom');
       UI.act('deathCard', data => {
         if (!finishCurrent()) return false;

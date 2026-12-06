@@ -1,3 +1,4 @@
+import { uiText } from './game-language.js';
 import { bindDialogSurface } from './dialog-surface.js';
 import { esc } from '../core/shared.js';
 import { completeSurfaceMotion } from './motion-completion.js';
@@ -6,7 +7,7 @@ import { isAvailableControl } from './action-dispatch.js';
 import '../../css/interface-components.css';
 
 // A separate top layer keeps the source page, action closures and reading position.
-export function confirmAction({ title, message, confirmLabel = '确认', onConfirm }) {
+export function confirmAction({ title, message, confirmLabel = uiText('确认', 'Confirm'), onConfirm }) {
   if (document.getElementById('actionConfirmation')) return Promise.resolve(false);
   document.querySelectorAll('.action-confirmation.confirmation-leaving').forEach(node => node.remove());
   return new Promise(resolve => {
@@ -16,7 +17,7 @@ export function confirmAction({ title, message, confirmLabel = '确认', onConfi
     root.setAttribute('role', 'alertdialog'); root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-labelledby', 'actionConfirmationTitle');
     root.setAttribute('aria-describedby', 'actionConfirmationMessage');
-    root.innerHTML = `<section class="confirmation-panel ui-dialog-panel"><h2 id="actionConfirmationTitle">${esc(title)}</h2><p id="actionConfirmationMessage">${esc(message)}</p><p class="confirmation-status" role="status"></p><div class="confirmation-actions"><button type="button" class="ui-control" data-ui-action="secondary" data-confirm-cancel><span class="ui-control-label">取消</span></button><button type="button" class="ui-control danger" data-ui-action="danger" data-confirm-submit><span class="ui-control-label">${esc(confirmLabel)}</span></button></div></section>`;
+    root.innerHTML = `<section class="confirmation-panel ui-dialog-panel"><h2 id="actionConfirmationTitle">${esc(title)}</h2><p id="actionConfirmationMessage">${esc(message)}</p><p class="confirmation-status" role="status"></p><div class="confirmation-actions"><button type="button" class="ui-control" data-ui-action="secondary" data-confirm-cancel><span class="ui-control-label">${uiText('取消', 'Cancel')}</span></button><button type="button" class="ui-control danger" data-ui-action="danger" data-confirm-submit><span class="ui-control-label">${esc(confirmLabel)}</span></button></div></section>`;
     let busy = false, done = false;
     let release = () => {};
     const finish = value => {
@@ -47,15 +48,15 @@ export function confirmAction({ title, message, confirmLabel = '确认', onConfi
       const hadFocus = root.ownerDocument.activeElement === submit;
       busy = true; cancel.disabled = submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
-      root.querySelector('.confirmation-status').textContent = '正在处理…';
+      root.querySelector('.confirmation-status').textContent = uiText('正在处理…', 'Working…');
       try {
         const result = await onConfirm?.();
-        if (result === false || result?.ok === false) throw new Error(result?.message || '操作未完成，请重试。');
+        if (result === false || result?.ok === false) throw new Error(result?.message || uiText('操作未完成，请重试。', 'Could not complete the action. Try again.'));
         busy = false; finish(true);
       } catch (error) {
         busy = false; cancel.disabled = submit.disabled = false;
         submit.removeAttribute('aria-busy');
-        root.querySelector('.confirmation-status').textContent = error instanceof Error ? error.message : '操作未完成，请重试。';
+        root.querySelector('.confirmation-status').textContent = error instanceof Error ? error.message : uiText('操作未完成，请重试。', 'Could not complete the action. Try again.');
         if (hadFocus && root.isConnected && root.ownerDocument.activeElement === root.ownerDocument.body
           && isAvailableControl(submit)) submit.focus({ preventScroll:true });
       }

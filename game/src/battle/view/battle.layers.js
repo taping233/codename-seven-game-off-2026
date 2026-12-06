@@ -1,3 +1,6 @@
+import { uiText, translateGameText } from '../../ui/game-language.js';
+import { displayCardName } from '../../cards/card-language.js';
+import { battleText } from './battle-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 import { isTargetableEnemy } from '../core/battle.target-session.js';
 import { requiresInfusion } from '../effects/battle.infusion.js';
@@ -11,7 +14,7 @@ import { rect as uiRect, scale as uiScale } from '../../ui/ui-scale.js';
 import { characterFor, characterName } from '../../core/characters.js';
 import { esc, escAttr, finiteNumber } from '../../core/shared.js';
 import { assetUrl } from '../../core/asset-url.js';
-import { enemyPortraitProfile, planarEnemyPortrait } from '../../core/enemy-portrait-presentation.js';
+import { battleEnemyName, enemyPortraitProfile, planarEnemyPortrait } from '../../core/enemy-portrait-presentation.js';
 import { fanLayout } from '../core/battle.hand.js';
 import { createHandHitController } from './battle.hand-hit.js';
 import { handDisplayLayout as referenceHandLayout } from './battle.hand-layout.js';
@@ -44,7 +47,7 @@ function showIntentLegend({ devSample, battleToken }) {
   if (!host || /** @type {BattleElement} */ (host.querySelector('.sts-intent-legend'))) return false;
   const legend = document.createElement('div');
   legend.className = 'sts-intent-legend';
-  legend.textContent = '敌方意图 ⚔·数字 = 下回合将对你造成的伤害（冰晶=无法行动）';
+  legend.textContent = uiText("敌方意图 ⚔·数字 = 下回合将对你造成的伤害（冰晶=无法行动）", "Enemy intent: ⚔ and a number show next-turn damage. Ice means the enemy cannot act.");
   host.appendChild(legend);
   setTimeout(() => legend.remove(), 6000);
 
@@ -256,6 +259,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       : ctx.materialSelection ? unplayableReason(g.card, ctx.handRuleContext)
         : availability?.status === 'rejected' ? availability.reason.message : '';
     const blockedReason = blocked || '';
+    const blockedLabel = battleText(blockedReason);
     const rawSide = (!infusingNow && !blocked) ? targetSide(g.card) : null;
     // 2026-09-09 老板 #7：招式若无对敌方施加的效果，拖到敌我中间空地即可打出（side 'any'）
     const side = rawSide || (blocked || infusingNow ? null : 'any');
@@ -263,50 +267,63 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
     if (infusingNow) cls = isSelf ? ' infuse-self' : blocked ? ' off' : (pickedN ? ' sel' : '');
     else if (blocked) cls = ' off';
     else if (targeted) cls = ' targeting';
-    const costTip = effCost !== g.card.cost
-      ? (effCost === 0 ? `（[[icon:bolt]] 当前按 0 费打出）` : `（[[icon:sparkles]] 费用变化：按 ${effCost} 费打出）`)
-      : '';
+    const costTip = effCost === g.card.cost ? '' : effCost === 0
+      ? uiText('（[[icon:bolt]] 当前按 0 费打出）', ' ([[icon:bolt]] Play for free)')
+      : uiText(`（[[icon:sparkles]] 费用变化：按 ${effCost} 费打出）`, ` ([[icon:sparkles]] Current cost: ${effCost} Energy)`);
     const dynamic = g.card.rules?.triggers?.onPlay?.find(op => op.op === 'damage' && op.hits?.perPlayedMoves !== undefined);
     const hits = ctx.playedMovesThisTurn || 0;
     const amount = dynamic ? +(dynamic.amount ?? g.card.dmg ?? 0) : 0;
-    let ruleHint = dynamic ? `当前 ${hits} 段 × ${amount} 基础伤害，共 ${hits * amount}；目标防御与加成另计。` : cardRuleHint(g.card, mode);
+    let ruleHint = dynamic ? uiText(`当前 ${hits} 段 × ${amount} 基础伤害，共 ${hits * amount}；目标防御与加成另计。`, `${hits} hits × ${amount} base damage = ${hits * amount}, before target defenses and modifiers.`) : battleText(cardRuleHint(g.card, mode));
     const infN = infuseOf(g.card);
+    const materialsFull = infusingNow && infusing.picked.length >= infusing.need;
+    const canDeselect = pickedN && (pickedN === g.uids.length || materialsFull);
+    const materialStatus = canDeselect ? uiText(' · 再点取消1张', ' · Select again to remove 1')
+      : materialsFull ? uiText(' · 材料已选满', ' · All materials selected') : '';
+    const infusionPrompt = infN > 0 && requiresInfusion(g.card)
+      ? uiText('必须先注能；点「注能」按钮选材料', 'Infusion is required. Select Infuse to choose materials')
+      : uiText('点「注能」按钮选材料；也可拖拽使用', 'Select Infuse to choose materials, or drag the card to play it');
     const tip = infusingNow
-      ? (isSelf ? '正在注能的卡牌' : blocked || `点击选择注能材料 · 已选 ${pickedN}/${g.uids.length} 张 · 剩余 ${g.uids.length - pickedN} 张${pickedN && (pickedN === g.uids.length || infusing.picked.length >= infusing.need) ? ' · 再点取消1张' : infusing.picked.length >= infusing.need ? ' · 材料已选满' : ''}`)
+      ? (isSelf ? uiText('正在注能的卡牌', 'Card being infused') : blockedLabel || uiText(
+        `点击选择注能材料 · 已选 ${pickedN}/${g.uids.length} 张 · 剩余 ${g.uids.length - pickedN} 张${materialStatus}`,
+        `Select an infusion material · ${pickedN}/${g.uids.length} selected · ${g.uids.length - pickedN} remaining${materialStatus}`))
       : blockedReason
-        ? `无法打出：${blockedReason}`
+        ? uiText(`无法打出：${blockedReason}`, `Cannot Play: ${blockedLabel}`)
         : infN > 0
-        ? `费用 ${effCost}${costTip} · ${requiresInfusion(g.card) ? '必须先注能；点「注能」按钮选材料' : '点「注能」按钮选材料；也可拖拽使用'}；鼠标按卡面拿起，Esc 取消；聚焦卡面按 Enter 选材料`
+        ? uiText(`费用 ${effCost}${costTip} · ${infusionPrompt}；鼠标按卡面拿起，Esc 取消；聚焦卡面按 Enter 选材料`,
+          `Cost ${effCost}${costTip}. ${infusionPrompt}. Press Esc to cancel, or focus the card and press Enter to choose materials.`)
         : side === 'enemy'
-        ? `费用 ${effCost}${costTip} · 点击选择敌人；也可直接拖到${isAreaEffect(g.card) ? '战场空地或敌人身上' : '敌人身上'}使用`
+        ? uiText(`费用 ${effCost}${costTip} · 点击选择敌人；也可直接拖到${isAreaEffect(g.card) ? '战场空地或敌人身上' : '敌人身上'}使用`,
+          `Cost ${effCost}. Select an enemy or drag onto ${isAreaEffect(g.card) ? 'the battlefield or an enemy' : 'an enemy'} to play.`)
         : side === 'self'
-          ? `费用 ${effCost}${costTip} · 点击选择自己；也可直接拖到战场空地或左侧人物使用`
+          ? uiText(`费用 ${effCost}${costTip} · 点击选择自己；也可直接拖到战场空地或左侧人物使用`,
+            `Cost ${effCost}. Select yourself or drag onto the battlefield or player character to play.`)
           : side === 'any'
-            ? `费用 ${effCost}${costTip} · 拖至战场空地使用；拿起后 Esc 取消；聚焦卡面按 Enter 直接使用`
-            : `费用 ${effCost}${costTip} · 规则见卡面`;
+            ? uiText(`费用 ${effCost}${costTip} · 拖至战场空地使用；拿起后 Esc 取消；聚焦卡面按 Enter 直接使用`,
+              `Cost ${effCost}. Drag onto the battlefield, or focus the card and press Enter. Press Esc to cancel.`)
+            : uiText(`费用 ${effCost}${costTip} · 规则见卡面`, `Cost ${effCost}. See card rules.`);
     // 需求 #16：费用变动显示在卡牌左上角费用处——降低 = 绿字，提高 = 红字
     // （天狼长弓等「变为0费」的临时卡带 _baseCost：按原费用对比显示绿色 0）
     const baseCost = (g.card._baseCost != null) ? g.card._baseCost : g.card.cost;
     // 注能角标直接进入选材料，不消耗卡牌。
     const infChip = (!infusingNow && !blocked && infN > 0)
       ? `<button class="bt-infchip" data-act="btInfuseStart" data-uid="${escAttr(uid)}"${typeof uid === 'number' ? ' data-uid-kind="number"' : ''}
-          title="开始注能(${infN})，点击手牌选择材料">[[icon:infuse]] 注能${infN}</button>`
+          title="${uiText(`开始注能(${infN})，点击手牌选择材料`, `Start infusion (${infN}). Select materials from your hand.`)}">${uiText(`[[icon:infuse]] 注能${infN}`, `[[icon:infuse]] Infuse ${infN}`)}</button>`
       : '';
-    const cnt = g.uids.length > 1 ? `<span class="bt-count" title="同名卡 ${g.uids.length} 张堆叠为一叠">×${g.uids.length}</span>` : '';
+    const cnt = g.uids.length > 1 ? `<span class="bt-count" title="${uiText(`同名卡 ${g.uids.length} 张堆叠为一叠`, `${g.uids.length} copies of this card`)}">×${g.uids.length}</span>` : '';
     // 诅咒之刃（2026-09-10 需求）：卡面规则阅读区显示手牌招式（武术+法术）提供的全部诅咒
     // 诅咒名称与层数作为文字补充，不在插画上叠放图标。
     const curseChip = (g.card.id === 'cc-cursed-blade' && typeof handCurseSpecs === 'function')
       ? (() => {
           const specs = handCurseSpecs();
           if (!specs.length) {
-            ruleHint = [ruleHint, '当前手牌无可附加诅咒。'].filter(Boolean).join(' ');
+            ruleHint = [ruleHint, uiText("当前手牌无可附加诅咒。", "No curses can be added to the current hand.")].filter(Boolean).join(' ');
             return '';
           }
           const items = specs.map(s => {
             const meta = Combat.CURSE_META[s.key] || { name: s.key, icon: '', stack: false, desc: '' };
-            return `${meta.name}${meta.stack ? '×' + s.n : ''}`;
-          }).join('、');
-          ruleHint = [ruleHint, `当前附加：${items}。`].filter(Boolean).join(' ');
+            return `${battleText(meta.name)}${meta.stack ? '×' + s.n : ''}`;
+          }).join(uiText('、', ', '));
+          ruleHint = [ruleHint, uiText(`当前附加：${items}。`, `Currently applies: ${items}.`)].filter(Boolean).join(' ');
           return '';
         })()
       : '';
@@ -377,7 +394,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       if (!handLayer.classList.contains('sts-hand')) handLayer.classList.add('sts-hand');
     } else handLayer.className = 'bt-hand sts-hand';
     setHandAttribute(handLayer, 'role', 'group');
-    setHandAttribute(handLayer, 'aria-label', '当前手牌');
+    setHandAttribute(handLayer, 'aria-label', uiText("当前手牌", "Current Hand"));
     const changedBattle = token !== handBattleToken;
     if (changedBattle) {
       handHit.reset();
@@ -446,7 +463,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
         st.side = null;
         st.cls = st.blockedReason ? ' off' : picked ? ' hand-effect-selected' : '';
         st.handState = st.blockedReason ? 'blocked' : picked ? 'selected' : 'ready';
-        st.tip = st.blockedReason || (picked ? '已选中，再点撤选' : '点击选择这张手牌');
+        st.tip = battleText(st.blockedReason) || (picked ? uiText("已选中，再点撤选", "Selected. Click again to deselect.") : uiText("点击选择这张手牌", "Select this card"));
         st.inner = st.inner.replace(/<button class="bt-infchip"[\s\S]*?<\/button>/g, '');
       }
       // Keep card identity and shortcut assignment; close visual gaps after a card leaves.
@@ -487,15 +504,16 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       setHandAttribute(rec.card, 'data-hand-state', st.handState);
       setHandAttribute(rec.card, 'data-block-reason', st.blockedReason || null);
       rec.__tip = st.tip;
-      rec.__name = `${g.card.name} · ${st.effCost} 费`;
+      const cardName = displayCardName(g.card);
+      rec.__name = uiText(`${cardName} · ${st.effCost} 费`, `${cardName} · ${st.effCost} Energy`);
       setHandAttribute(rec.card, 'role', 'group');
       setHandAttribute(rec.card, 'tabindex', -1);
-      setHandAttribute(rec.card, 'aria-label', `${rec.__name}。${st.ruleHint ? st.ruleHint + ' ' : ''}${st.tip || '按回车或空格使用'}`);
+      setHandAttribute(rec.card, 'aria-label', `${rec.__name}${uiText('。', '. ')}${st.ruleHint ? st.ruleHint + ' ' : ''}${st.tip || uiText("按回车或空格使用", "Press Enter or Space to use")}`);
       // 操作提示由局面说明和可访问名称提供，原生 title 不再挂。
       setHandAttribute(rec.card, 'title', null);
       // 卡面外的角标（目标侧/费用变化/注能/诅咒）带 [[icon:]] 宏——写入时统一渲染，否则宏原文直接上屏
       // One reading hint: a current block takes priority over supplementary rules.
-      const readingHint = st.blockedReason ? `无法打出：${st.blockedReason}` : st.ruleHint;
+      const readingHint = st.blockedReason ? uiText(`无法打出：${st.blockedReason}`, `Cannot Play: ${battleText(st.blockedReason)}`) : st.ruleHint;
       if (rec.sig !== st.inner) {
         rec.card.innerHTML = SDT.Icons.rich(st.inner);
         rec.sig = st.inner;
@@ -543,9 +561,9 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
     // —— 空手牌提示（原模板 N=0 分支的等价物） ——
     const emptyHint = /** @type {BattleElement} */ (handLayer.querySelector('.ov-empty'));
     if (!ordered.length) {
-      const msg = snapshot.hand.length ? '本栏已空；切换其他栏继续使用手牌。' : extra.mode === 'boss'
-        ? (snapshot.drawPile.length ? '手牌已空，下回合开始从牌库抽牌。' : '手牌与牌库已空；消耗牌堆仅由卡牌效果取回。')
-        : '手牌已空；普通战不自动抽牌，消耗牌堆仅由卡牌效果取回。';
+      const msg = snapshot.hand.length ? uiText("本栏已空；切换其他栏继续使用手牌。", "This hand page is empty. Switch pages to play more cards.") : extra.mode === 'boss'
+        ? (snapshot.drawPile.length ? uiText("手牌已空，下回合开始从牌库抽牌。", "Hand empty. Draw cards at the start of your next turn.") : uiText("手牌与牌库已空；消耗牌堆仅由卡牌效果取回。", "Your hand and deck are empty. Only card effects retrieve consumed cards."))
+        : uiText("手牌已空；普通战不自动抽牌，消耗牌堆仅由卡牌效果取回。", "Hand empty. Standard battles have no automatic draws. Only card effects retrieve consumed cards.");
       const hint = emptyHint || handLayer.appendChild(Object.assign(document.createElement('p'), { className: 'ov-empty' }));
       if (hint.dataset.k !== msg) { hint.dataset.k = msg; hint.textContent = msg; }
     } else if (emptyHint) emptyHint.remove();
@@ -654,7 +672,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       selfUnit = document.createElement('div');
       selfUnit.className = 'sts-unit sts-me';
       selfUnit.id = 'btSelf';
-      selfUnit.title = '你自己——治疗 / 净化 / 护盾 / 格挡类卡牌拖到这里打出';
+      selfUnit.title = uiText("你自己——治疗 / 净化 / 护盾 / 格挡类卡牌拖到这里打出", "Self. Drop healing, cleanse, shield or block cards here.");
       selfUnit.addEventListener('click', (e) => {
         if (e.target.closest('.sts-equip, .sts-hand-tools')) return;
         const snap = getSnapshot();
@@ -742,7 +760,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       parts.actions = document.createElement('div');
       parts.actions.className = 'sts-unit-actions';
       parts.actions.setAttribute('role', 'group');
-      parts.actions.setAttribute('aria-label', '技能与装备');
+      parts.actions.setAttribute('aria-label', uiText("技能与装备", "Skills and Equipment"));
       parts.equips = document.createElement('div');
       parts.equips.className = 'sts-equips';
       parts.equips.style.display = 'none';
@@ -810,17 +828,20 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
     const playerIdentity = player.characterId || player.myClass;
     const portrait = characterFor(playerIdentity) && SDT.Art.classArt(playerIdentity);
     setSection(selfParts.fig, sig, 'fig', portrait || SDT.Icons.img('helmet'));
-    const playerName = characterName(playerIdentity);
+    const sourceName = characterName(playerIdentity);
+    const playerName = sourceName === '无' ? uiText('无', 'Wu') : translateGameText(sourceName);
     selfUnit.toggleAttribute('data-roster-art', !!portrait);
     setSection(selfParts.head, sig, 'head', playerIdentity ? esc(playerName) : '');
     setUnitAttribute(selfUnit, 'data-character-id', player.characterId || '');
     setUnitAttribute(selfParts.fig, 'role', 'img');
     setUnitAttribute(selfParts.fig, 'aria-label', playerName);
+    const playerImage = selfParts.fig.querySelector('img');
+    if (playerImage) setUnitAttribute(playerImage, 'alt', playerName);
     setUnitHP(selfParts, sig, player.hp, player.maxHp, sig.init ? undefined : instantBars);
     if (selfParts.armor.hidden !== !(pdef.armor > 0)) selfParts.armor.hidden = !(pdef.armor > 0);
-    const armorText = `甲 ${pdef.armor || 0}`;
+    const armorText = uiText(`甲 ${pdef.armor || 0}`, `Armor ${pdef.armor || 0}`);
     if (selfParts.armor.textContent !== armorText) selfParts.armor.textContent = armorText;
-    setUnitAttribute(selfParts.armor, 'aria-label', `护甲 ${pdef.armor || 0}`);
+    setUnitAttribute(selfParts.armor, 'aria-label', uiText(`护甲 ${pdef.armor || 0}`, `Armor ${pdef.armor || 0}`));
     // 常驻显示合计，强化来源可聚焦查看；护甲已在生命栏旁显示。
     setSection(selfParts.stats, sig, 'stats', playerCombatStatsHTML(player, pdef, pstat.status));
     setStatusSection(selfParts.chips, sig, curseChips(pstat.status) + (snapshot.playerEffects || []).map(effect =>
@@ -831,8 +852,8 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
     const clickCard = clickSelectedUid != null && findCard(clickSelectedUid);
     const cardTargetUid = pendingCard && targetSide(pendingCard.card) === 'self' ? ctx.pendingTarget.uid
       : clickCard && targetSide(clickCard.card) === 'self' ? clickSelectedUid : null;
-    setTargetable(selfUnit, cardTargetUid != null && commands.getCardPlayAvailability(cardTargetUid, 'self').status !== 'rejected', `${playerName}，自己，按 Enter 确认目标`);
-    if (!selfUnit.classList.contains('can-target')) selfUnit.setAttribute('aria-label', `${playerName}，自己`);
+    setTargetable(selfUnit, cardTargetUid != null && commands.getCardPlayAvailability(cardTargetUid, 'self').status !== 'rejected', uiText(`${playerName}，自己，按 Enter 确认目标`, `${playerName}, self, press Enter to confirm target`));
+    if (!selfUnit.classList.contains('can-target')) selfUnit.setAttribute('aria-label', uiText(`${playerName}，自己`, `${playerName}, self`));
     // 已穿戴装备（2026-09-09 老板 #9）：名称 + 说明 tooltip；带限定技能的可点击发动
     const equipsHTML = (equipped || []).map(e => equipmentInfoHTML(e, snapshot.busy, snapshot)).join('');
     setSection(selfParts.equips, sig, 'equips', equipsHTML);
@@ -885,14 +906,14 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       if (!rec) {   // 断连的旧槽位直接复用（末尾 appendChild 挂回），弹层返回后仍是同一节点
         const slot = document.createElement('div');
         slot.className = 'sts-unit sts-ally';
-        slot.title = '你的随从：优先替你承受伤害，每回合自动攻击敌人';
+        slot.title = uiText("你的随从：优先替你承受伤害，每回合自动攻击敌人", "Your ally takes damage for you and attacks automatically each turn.");
         rec = { slot, parts: makeUnitSkeleton(slot), sig: {}, key };
         allySlots.set(key, rec);
       }
       rec.slot.classList.toggle('dead', !!a.dead);
       rec.slot.dataset.allyI = i;
       setSection(rec.parts.fig, rec.sig, 'fig', allyFigure(a.name));
-      rec.slot.setAttribute('aria-label', `${a.name}，你的随从`);
+      rec.slot.setAttribute('aria-label', uiText(`${a.name}，你的随从`, `${a.name}, your ally`));
       rec.parts.fig.setAttribute('role', 'img');
       rec.parts.fig.setAttribute('aria-label', a.name);
       // 无攻血场面物件（封印肢体，同天国之门口径）：不显示血条与攻击力
@@ -902,7 +923,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
         setSection(rec.parts.stats, rec.sig, 'stats', '');
       } else {
         setUnitHP(rec.parts, rec.sig, a.hp, a.maxHp, rec.sig.init ? undefined : instantBars);
-        setSection(rec.parts.stats, rec.sig, 'stats', `[[icon:swords]] 攻 ${finiteNumber(a.atk) ?? '—'}`);
+        setSection(rec.parts.stats, rec.sig, 'stats', uiText(`[[icon:swords]] 攻 ${finiteNumber(a.atk) ?? '—'}`, `[[icon:swords]] ATK ${finiteNumber(a.atk) ?? '—'}`));
       }
       setSection(rec.parts.head, rec.sig, 'head', esc(a.name));
       setStatusSection(rec.parts.chips, rec.sig, curseChips(a.status || {}, {compact:true}));
@@ -938,7 +959,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
     const seen = {};
     foes.forEach((f, idx) => {
       const portrait = portraits[idx];
-      const displayName = 'name' in portrait ? portrait.name : f.name;
+      const displayName = translateGameText(battleEnemyName(f));
       const base = f.id || f.name || ('foe' + idx);
       seen[base] = (seen[base] || 0) + 1;
       const key = base + '#' + seen[base];
@@ -990,8 +1011,8 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       // 反馈1021·9：点选态判据取 itemTargetSideFor（usePotion 进点选的同一条规则），
       // targetSideFor 对只有 rules.bag.use 的药水恒 null → 一个敌人都不亮，点选永远收不了口。
       const itemTargetsEnemy = !!(ctx.pendingItem && ctx.pendingItem.card && itemTargetSideFor(ctx.pendingItem.card) === 'enemy');
-      setTargetable(slot, !!(cardTargetsEnemy || itemTargetsEnemy || ctx.slamPending || ctx.dartPending) && isTargetableEnemy(f, idx, ctx.pendingTarget?.excludedTargetIndex), `${displayName}，按 Enter 确认目标`);   // dartPending：血毒双镖二段点选也高亮（2026-09-17 留言）
-      if (!slot.classList.contains('can-target')) slot.setAttribute('aria-label', `${displayName}${f.dead ? '，已倒下' : '，敌方单位'}`);
+      setTargetable(slot, !!(cardTargetsEnemy || itemTargetsEnemy || ctx.slamPending || ctx.dartPending) && isTargetableEnemy(f, idx, ctx.pendingTarget?.excludedTargetIndex), uiText(`${displayName}，按 Enter 确认目标`, `${displayName}, press Enter to confirm target`));   // dartPending：血毒双镖二段点选也高亮（2026-09-17 留言）
+      if (!slot.classList.contains('can-target')) slot.setAttribute('aria-label', `${displayName}${f.dead ? uiText("，已倒下", ", defeated") : uiText("，敌方单位", ", enemy unit")}`);
       setUnitAttribute(slot, 'data-foe-id', f.id || f.name);
       setUnitVariable(slot, '--enemy-body-height', portrait.height);
       setUnitVariable(slot, '--enemy-body-width', portrait.height * portrait.aspect);
@@ -1008,14 +1029,15 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       slot.classList.toggle('fx-frozen', frozen);
       /** @type {{icon: string, label: string, damage?: number | null, kind: string, hits?: number, totalDamage?: number, bleedBonus?: number}[]} */
       const intents = frozen
-        ? [{ icon: '[[icon:status-freeze]]', label: '冰冻·无法行动', damage: null, kind: 'frozen' }]
+        ? [{ icon: '[[icon:status-freeze]]', label: uiText("冰冻·无法行动", "Frozen · Unable to Act"), damage: null, kind: 'frozen' }]
         // 意图伤害渲染时现算（U12-b/2026-09-29 夜班 F2）：foe.intent 仍是回合末快照
         // （快照序列化/读档/AI 顾问消费契约不动），角标按实时 foe.atk+玩家流血重算——
         // 玩家回合内挂 atkDown 后显示值与 playerTakeHit 实伤一致（STS2 RefreshIntents 的渲染层等价）。
-        : intentViewModel(calculateEnemyIntent(f, ctx.turn || 1, ctx.playerStatus));
+        : intentViewModel(calculateEnemyIntent(f, ctx.turn || 1, ctx.playerStatus))
+          .map(intent => ({ ...intent, label: translateGameText(intent.label) }));
       // All enemies share one visible name and one hover/focus explanation.
       slot.classList.toggle('is-elite', !!f.elite);
-      setSection(parts.head, sig, 'head', `${f.elite ? '<span class="battle-elite-label">精英</span>' : ''}${esc(displayName)}`);
+      setSection(parts.head, sig, 'head', `${f.elite ? uiText("<span class=\"battle-elite-label\">精英</span>", "<span class=\"battle-elite-label\">Elite</span>") : ''}${esc(displayName)}`);
       setUnitAttribute(parts.head, 'data-ui-tip-title', displayName);
       setUnitAttribute(parts.head, 'data-ui-tip-text', enemyDetails(f, intents, Combat, aff));
       if (!f.dead && intents.length) {
@@ -1026,7 +1048,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
             const actionText = intent.damage == null ? '' : `${intent.damage}${intent.hits > 1 ? `×${intent.hits}` : ''}`;
             return `<span class="bt-intent-part" data-intent-kind="${escAttr(intent.kind)}">${intent.icon}<span class="bt-intent-short"><span class="bt-intent-action">${esc(actionText)}</span></span></span>`;
           }).join(''));
-        setUnitAttribute(parts.intent, 'aria-label', `${displayName}的意图：${intentSummary(intents)}`);
+        setUnitAttribute(parts.intent, 'aria-label', uiText(`${displayName}的意图：${intentSummary(intents)}`, `${displayName}’s intent: ${intentSummary(intents)}`));
         if (parts.intent.style.display !== '') parts.intent.style.display = '';
         // W5-03（2026-09-27 R2，B-4）：一次性解释图例；QA/devSample 与玩家偏好隔离。
         try { showIntentLegend({ devSample: !!ctx.devSample, battleToken: ctx.battleToken }); }
@@ -1037,6 +1059,8 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       setStatusSection(parts.chips, sig, f.dead ? '' : curseChips(f.status || {}, { compact:true }));
       setUnitAttribute(parts.fig, 'role', 'img');
       setUnitAttribute(parts.fig, 'aria-label', displayName);
+      const foeImage = parts.fig.querySelector('img');
+      if (foeImage) setUnitAttribute(foeImage, 'alt', displayName);
       // Name and attack readout stay above the figure; HP stays at the feet.
       setUnitHP(parts, sig, f.hp, f.maxHp, reattached || !sig.init ? instantBars : undefined);
       sig.init = true;

@@ -1,6 +1,16 @@
 import '../../css/settings-navigation.css';
 import '../../css/home-ui-tokens.css';
 import { enterSurface } from './surface-motion.js';
+import { uiText } from './game-language.js';
+
+const ENGLISH_TITLES = {
+  general: 'Interface & Reading',
+  display: 'Graphics & Motion',
+  audio: 'Audio',
+  input: 'Controls & Combat',
+  data: 'Data & Saves',
+  about: 'About & Debugging',
+};
 
 /** @type {[string, string, string[], [number, number, number, number][]][]} */
 const CATEGORIES = [
@@ -23,10 +33,10 @@ const plateFacesHTML = '<span></span><span></span><span></span>';
 // checkbox reparenting. Callers supply trusted, freshly rendered control HTML.
 export function settingsLayoutHTML(groups) {
   const tabs = CATEGORIES.map(([key, title], index) =>
-    `<button type="button" class="settings-tab" id="settings-tab-${key}" data-chapter="${key}" role="tab" aria-controls="settings-panel-${key}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}"><span class="ui-control-label">${title}</span></button>`).join('');
+    `<button type="button" class="settings-tab" id="settings-tab-${key}" data-chapter="${key}" role="tab" aria-controls="settings-panel-${key}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}"><span class="ui-control-label">${uiText(title, ENGLISH_TITLES[key])}</span></button>`).join('');
   const panels = CATEGORIES.map(([key, title, names], index) => {
     const content = names.map(name => name === 'danger'
-      ? `<details class="settings-secondary" id="settings-extra-danger"><summary>清除数据</summary>${groups[name]}</details>`
+      ? `<details class="settings-secondary" id="settings-extra-danger"><summary>${uiText('清除数据', 'Clear Data')}</summary>${groups[name]}</details>`
       : groups[name]).join('');
     return `<section class="settings-panel" id="settings-panel-${key}" data-chapter="${key}" role="tabpanel" aria-labelledby="settings-tab-${key}"${index ? ' hidden' : ''}>
       <header class="settings-panel-head">
@@ -35,14 +45,14 @@ export function settingsLayoutHTML(groups) {
           <div class="settings-plates settings-plates-current" style="${plateGeometry[index]}">${plateFacesHTML}</div>
         </div>
         <span class="settings-chapter-emblem" aria-hidden="true"></span>
-        <h3>${title}</h3>
+        <h3>${uiText(title, ENGLISH_TITLES[key])}</h3>
       </header>
       <div class="settings-chapter-body">
         <div class="settings-paper-content">${content}</div>
       </div>
     </section>`;
   }).join('');
-  return `<div class="settings settings-layout"><nav class="settings-nav" role="tablist" aria-label="设置分类" aria-orientation="horizontal">${tabs}</nav><div class="settings-content">${panels}</div></div>`;
+  return `<div class="settings settings-layout"><nav class="settings-nav" role="tablist" aria-label="${uiText('设置分类', 'Settings categories')}" aria-orientation="horizontal">${tabs}</nav><div class="settings-content">${panels}</div></div>`;
 }
 
 const initialized = new WeakMap();

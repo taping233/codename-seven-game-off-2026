@@ -1,3 +1,5 @@
+import { displayCardName } from '../cards/card-language.js';
+import { uiText, translateGameText, gameLanguage } from '../ui/game-language.js';
 import { cardPackCount } from '../cards/card-packs.js';
 import { esc, escAttr } from '../core/shared.js';
 import { resourceValueHTML } from './hub.materials.js';
@@ -17,8 +19,8 @@ const sellableStack = (base, stack) => quantity(stack) > 0 && stack.card.id !== 
   && !cardPackCount(stack.card.id) && !base.materialInfo?.(stack.card);
 const goodCard = (cards, good) => good.material ? cards.all().find(card => card.id === MATERIAL_CARD_IDS[good.material])
   : good.id === 'sha' ? cards.SHA : cards.all().find(card => card.id === good.id);
-const illustration = (cards, card) => card ? cards.cardHTML(card, 'sm') : '<span class="trade-v5-no-art">暂无卡牌</span>';
-const coinHTML = amount => resourceValueHTML('coin', '储备币', amount, 'coin');
+const illustration = (cards, card) => card ? cards.cardHTML(card, 'sm') : `<span class="trade-v5-no-art">${uiText('暂无卡牌', 'No Cards')}</span>`;
+const coinHTML = amount => resourceValueHTML('coin', uiText('储备币', 'Reserve Coins'), amount, 'coin');
 
 export function createTradeShopState() { return { mode: 'buy', category: '', goodKey: '', sellKey: '' }; }
 const categoryOf = (base, card, material) => material || card && (card.type === '资源' || card.id === base.PET_EGG_ID || cardPackCount(card.id) > 0 || base.materialInfo?.(card)) ? 'supplies' : 'battle';
@@ -34,17 +36,17 @@ function synchronize(base, goods, state) {
 }
 
 function purchaseBlock(base, cards, good, resolveCard = item => goodCard(cards, item)) {
-  if (!good || !Number.isFinite(good.price) || good.price < 0 || !good.material && !resolveCard(good)) return '暂缺商品';
-  if (isSold(base, good)) return '售罄';
+  if (!good || !Number.isFinite(good.price) || good.price < 0 || !good.material && !resolveCard(good)) return uiText('暂缺商品', 'Item Unavailable');
+  if (isSold(base, good)) return uiText('售罄', 'Sold Out');
   const issues = [];
-  if (base.data.coins < good.price) issues.push(`还需 ${good.price - base.data.coins} 储备币`);
-  if (!good.material && base.stashRoom() <= 0) issues.push('仓库已满');
+  if (base.data.coins < good.price) issues.push(uiText(`还需 ${good.price - base.data.coins} 储备币`, `Need ${good.price - base.data.coins} more Reserve Coins`));
+  if (!good.material && base.stashRoom() <= 0) issues.push(uiText('仓库已满', 'Warehouse Full'));
   return issues.join(' · ');
 }
 
 function itemHTML({ key, selected, act, name, count, price, sold = false, protectedItem = false }) {
-  return `<button type="button" class="trade-v5-item${selected ? ' is-selected' : ''}${protectedItem ? ' is-protected' : ''}" data-act="${act}" data-view-key="${act}/${escAttr(key)}" data-key="${escAttr(key)}"${selected ? ' data-focus-fallback' : ''} aria-pressed="${selected}" aria-label="${escAttr(name)}，持有 ${count}，单价 ${price} 储备币${sold ? '，售罄' : ''}${protectedItem ? '，收藏保护' : ''}">
-    <span class="trade-v5-item-label"><b>${esc(name)}</b><span title="持有 ${count}">×${count}${protectedItem ? ' <span aria-hidden="true" title="收藏保护">[[icon:shield]]</span>' : ''}</span></span><span class="trade-v5-item-price">${sold ? '售罄' : coinHTML(price)}</span>
+  return `<button type="button" class="trade-v5-item${selected ? ' is-selected' : ''}${protectedItem ? ' is-protected' : ''}" data-act="${act}" data-view-key="${act}/${escAttr(key)}" data-key="${escAttr(key)}"${selected ? ' data-focus-fallback' : ''} aria-pressed="${selected}" aria-label="${escAttr(name)}${uiText('，持有', ', owned:')} ${count}${uiText('，单价', ', unit price:')} ${price} ${uiText('储备币', 'Reserve Coins')}${sold ? uiText('，售罄', ', sold out') : ''}${protectedItem ? uiText('，收藏保护', ', collection protected') : ''}">
+    <span class="trade-v5-item-label"><b>${esc(name)}</b><span title="${uiText('持有', 'Owned')} ${count}">×${count}${protectedItem ? uiText(' <span aria-hidden="true" title="收藏保护">[[icon:shield]]</span>', ' <span aria-hidden="true" title="Collection Protection">[[icon:shield]]</span>') : ''}</span></span><span class="trade-v5-item-price">${sold ? uiText('售罄', 'Sold Out') : coinHTML(price)}</span>
   </button>`;
 }
 
@@ -52,27 +54,27 @@ function deskHTML({ base, cards, goods, state, stacks, resolveCard, countOwned }
   const buying = state.mode === 'buy';
   const good = buying ? goods.find(item => GOOD_KEY(item) === state.goodKey) : null;
   const stack = buying ? null : stacks.find(item => STACK_KEY(item) === state.sellKey);
-  if (!good && !stack) return `<section class="trade-v5-desk trade-v5-empty"><h3>${buying ? '暂无在售商品' : '暂无可出售卡牌'}</h3>${buying ? '' : '<span>可在后勤仓库整理卡牌。</span>'}</section>`;
+  if (!good && !stack) return `<section class="trade-v5-desk trade-v5-empty"><h3>${buying ? uiText('暂无在售商品', 'Nothing for Sale') : uiText('暂无可出售卡牌', 'No Cards to Sell')}</h3>${buying ? '' : `<span>${uiText('可在后勤仓库整理卡牌。', 'Manage cards in the Warehouse.')}</span>`}</section>`;
   const card = buying ? resolveCard(good) : stack.card;
-  const name = buying && good.material ? good.name : card?.name || '未上架';
+  const name = buying && good.material ? translateGameText(good.name) : card ? displayCardName(card) : uiText('未上架', 'Unavailable');
   const count = buying ? countOwned(good) : quantity(stack);
   const price = buying ? good.price : salePrice(cards, card);
-  const blocked = buying ? purchaseBlock(base, cards, good, resolveCard) : protectedStack(base, stack) ? '收藏卡牌受保护' : '';
+  const blocked = buying ? purchaseBlock(base, cards, good, resolveCard) : protectedStack(base, stack) ? uiText('收藏卡牌受保护', 'This card is protected by your collection.') : '';
   const sold = buying && isSold(base, good);
   const material = buying && !!good.material;
   const unavailable = blocked ? ' disabled aria-describedby="trade-v5-block-reason"' : '';
-  return `<section class="trade-v5-desk${material ? ' trade-v5-desk--material' : ''}" aria-label="交易台">
-    <header class="trade-v5-desk-heading"><h3>${esc(name)}</h3><span>${material ? '基地物资' : esc([card && (cards.rarityOf?.(card) ?? card.rarity), card?.type].filter(Boolean).join(' · '))}</span></header>
+  return `<section class="trade-v5-desk${material ? ' trade-v5-desk--material' : ''}" aria-label="${uiText('交易台', 'Trading Counter')}">
+    <header class="trade-v5-desk-heading"><h3>${esc(name)}</h3><span>${material ? uiText('基地物资', 'Base Resources') : esc([card && (cards.rarityOf?.(card) ?? card.rarity), card?.type].filter(Boolean).map(translateGameText).join(' · '))}</span></header>
     <div class="trade-v5-reading">
-    <div class="trade-v5-art" aria-label="${escAttr(name)}卡面">${illustration(cards, card)}</div>
-    ${material && good.tip ? `<p class="trade-v5-description">${esc(good.tip)}</p>` : ''}</div>
-    <div class="trade-v5-settlement" aria-label="${buying ? '购入' : '出售'}明细">
-    <dl class="trade-v5-balance"><div class="trade-v5-total"><dt>单价</dt><dd>${price} 储备币</dd></div><div class="trade-v5-owned"><dt>当前持有</dt><dd><b>${count}</b>${material ? good.material === 'wood' ? ' 个' : ' 份' : ' 张'}</dd></div><div><dt>当前余额</dt><dd>${base.data.coins} 储备币</dd></div></dl>
+    <div class="trade-v5-art" aria-label="${escAttr(name)}${uiText('卡面', ' card art')}">${illustration(cards, card)}</div>
+    ${material && good.tip ? `<p class="trade-v5-description">${esc(translateGameText(good.tip))}</p>` : ''}</div>
+    <div class="trade-v5-settlement" aria-label="${buying ? uiText('购入明细', 'Purchase Details') : uiText('出售明细', 'Sale Details')}">
+    <dl class="trade-v5-balance"><div class="trade-v5-total"><dt>${uiText('单价', 'Unit Price')}</dt><dd>${price} ${uiText('储备币', 'Reserve Coins')}</dd></div><div class="trade-v5-owned"><dt>${uiText('当前持有', 'Currently Owned')}</dt><dd><b>${count}</b>${uiText(material ? good.material === 'wood' ? ' 个' : ' 份' : ' 张', '')}</dd></div><div><dt>${uiText('当前余额', 'Current Balance')}</dt><dd>${base.data.coins} ${uiText('储备币', 'Reserve Coins')}</dd></div></dl>
     ${blocked && !sold ? `<p id="trade-v5-block-reason" class="trade-v5-${buying ? 'shortfall' : 'protection'}">${esc(blocked)}</p>` : ''}
     <div class="trade-v5-checkout">${buying
-      ? `<button type="button" class="base-command base-command-primary" data-act="tradeShopBuy"${sold ? ' disabled' : unavailable}><span class="base-command-label">${sold ? '售罄' : `购入 ×1 · −${price} 储备币`}</span>${sold ? '' : '<span class="base-command-arrow" aria-hidden="true">→</span>'}</button>`
-      : `<button type="button" class="base-command base-command-primary" data-act="tradeShopSellOne"${unavailable}><span class="base-command-label">出售 ×1 · +${price} 储备币</span><span class="base-command-arrow" aria-hidden="true">→</span></button>${count > 1 ? `<button type="button" class="base-command" data-act="tradeShopSellAll"${unavailable}><span class="base-command-label">出售 ×${count} · +${price * count} 储备币</span><span class="base-command-arrow" aria-hidden="true">→</span></button>` : ''}`}</div>
-    ${buying && !sold && !material && base.stashRoom() <= 0 ? '<div class="trade-v5-capacity"><span>可在后勤仓库整理卡牌。</span><span>建设可扩充仓库容量。</span></div>' : ''}</div>
+      ? `<button type="button" class="base-command base-command-primary" data-act="tradeShopBuy"${sold ? ' disabled' : unavailable}><span class="base-command-label">${sold ? uiText('售罄', 'Sold Out') : `${uiText('购入', 'Buy')} ×1 · −${price} ${uiText('储备币', 'Reserve Coins')}`}</span>${sold ? '' : '<span class="base-command-arrow" aria-hidden="true">→</span>'}</button>`
+      : `<button type="button" class="base-command base-command-primary" data-act="tradeShopSellOne"${unavailable}><span class="base-command-label">${uiText('出售', 'Sell')} ×1 · +${price} ${uiText('储备币', 'Reserve Coins')}</span><span class="base-command-arrow" aria-hidden="true">→</span></button>${count > 1 ? `<button type="button" class="base-command" data-act="tradeShopSellAll"${unavailable}><span class="base-command-label">${uiText('出售', 'Sell')} ×${count} · +${price * count} ${uiText('储备币', 'Reserve Coins')}</span><span class="base-command-arrow" aria-hidden="true">→</span></button>` : ''}`}</div>
+    ${buying && !sold && !material && base.stashRoom() <= 0 ? `<div class="trade-v5-capacity"><span>${uiText('可在后勤仓库整理卡牌。', 'Manage cards in the Warehouse.')}</span><span>${uiText('建设可扩充仓库容量。', 'Upgrade the Warehouse in Facilities to increase capacity.')}</span></div>` : ''}</div>
   </section>`;
 }
 
@@ -101,14 +103,14 @@ export function tradeShopV5HTML({ base, cards, art, goods, state }) {
   const buying = state.mode === 'buy';
   const items = buying ? shownGoods.map(good => {
     const key = GOOD_KEY(good), card = resolveCard(good);
-    return itemHTML({ key, selected: key === state.goodKey, act: 'tradeShopSelectGood', name: good.material ? good.name : card?.name || '未上架', count: countOwned(good), price: good.price, sold: isSold(base, good) });
-  }) : stacks.map(stack => itemHTML({ key: STACK_KEY(stack), selected: STACK_KEY(stack) === state.sellKey, act: 'tradeShopSelectStack', name: stack.card.name, count: quantity(stack), price: salePrice(cards, stack.card), protectedItem: protectedStack(base, stack) }));
-  return `<div class="trade-v5 trade-v12" data-mode="${state.mode}"><header class="trade-v5-heading"><h2>交易所</h2><div class="trade-v5-wallet">${coinHTML(base.data.coins)}</div></header>
-    <div class="trade-v12-layout"><nav class="trade-v5-modes" aria-label="交易方式">${[['buy', '购入', 'bag'], ['sell', '出售', 'sell-cards']].map(([mode, label, icon]) => `<button type="button" class="base-link${state.mode === mode ? ' is-selected' : ''}" data-act="tradeShopMode" data-mode="${mode}"${!items.length && state.mode === mode ? ' data-focus-fallback' : ''} aria-pressed="${state.mode === mode}"><span aria-hidden="true">[[icon:${icon}]]</span><b>${label}</b></button>`).join('')}</nav>
+    return itemHTML({ key, selected: key === state.goodKey, act: 'tradeShopSelectGood', name: good.material ? translateGameText(good.name) : card ? displayCardName(card) : uiText('未上架', 'Unavailable'), count: countOwned(good), price: good.price, sold: isSold(base, good) });
+  }) : stacks.map(stack => itemHTML({ key: STACK_KEY(stack), selected: STACK_KEY(stack) === state.sellKey, act: 'tradeShopSelectStack', name: displayCardName(stack.card), count: quantity(stack), price: salePrice(cards, stack.card), protectedItem: protectedStack(base, stack) }));
+  return `<div class="trade-v5 trade-v12" data-mode="${state.mode}"><header class="trade-v5-heading"><h2>${uiText('交易所', 'Exchange')}</h2><div class="trade-v5-wallet">${coinHTML(base.data.coins)}</div></header>
+    <div class="trade-v12-layout"><nav class="trade-v5-modes" aria-label="${uiText('交易方式', 'Trade Mode')}">${[['buy', uiText('购入', 'Buy'), 'bag'], ['sell', uiText('出售', 'Sell'), 'sell-cards']].map(([mode, label, icon]) => `<button type="button" class="base-link${state.mode === mode ? ' is-selected' : ''}" data-act="tradeShopMode" data-mode="${mode}"${!items.length && state.mode === mode ? ' data-focus-fallback' : ''} aria-pressed="${state.mode === mode}"><span aria-hidden="true">[[icon:${icon}]]</span><b>${label}</b></button>`).join('')}</nav>
     <div class="trade-v12-index">
-      <section class="trade-v5-rail" aria-label="${buying ? '在售商品' : '仓库卡牌'}">
-        ${buying ? `<nav class="trade-v12-categories" aria-label="商品类别">${[['', '全部'], ['supplies', '补给'], ['battle', '战斗卡']].map(([category, label]) => `<button type="button" class="${state.category === category ? 'on' : ''}" data-act="tradeShopCategory" data-category="${category}" aria-pressed="${state.category === category}">${label}</button>`).join('')}</nav>` : ''}
-        <p class="trade-v12-shelf-heading">${items.length} 种</p>
+      <section class="trade-v5-rail" aria-label="${buying ? uiText('在售商品', 'Items for Sale') : uiText('仓库卡牌', 'Warehouse Cards')}">
+        ${buying ? `<nav class="trade-v12-categories" aria-label="${uiText('商品类别', 'Item Categories')}">${[['', uiText('全部', 'All')], ['supplies', uiText('补给', 'Supplies')], ['battle', uiText('战斗卡', 'Combat Cards')]].map(([category, label]) => `<button type="button" class="${state.category === category ? 'on' : ''}" data-act="tradeShopCategory" data-category="${category}" aria-pressed="${state.category === category}">${label}</button>`).join('')}</nav>` : ''}
+        <p class="trade-v12-shelf-heading">${items.length}${uiText(' 种', ' item types')}</p>
         <div class="trade-v5-list">${items.join('')}</div>
       </section>
     </div>
@@ -156,8 +158,8 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
     }
   };
   const failureMessage = (result, fallback) => {
-    const reasons = { poor: '储备币不足', full: '仓库已满', sold: '售罄', stock: '货架已刷新，请重新选择', collected: '收藏卡牌受保护', material: '材料不可出售', empty: '该卡牌已不在仓库', identity: '卡牌身份已变化，请重新选择', save: '基地存档未保存，请重试' };
-    return result?.msg || reasons[result?.why] || fallback;
+    const reasons = { poor: uiText('储备币不足', 'Not enough Reserve Coins'), full: uiText('仓库已满', 'Warehouse Full'), sold: uiText('售罄', 'Sold Out'), stock: uiText('货架已刷新，请重新选择', 'Stock changed. Select an item again.'), collected: uiText('收藏卡牌受保护', 'This card is protected by your collection.'), material: uiText('材料不可出售', 'Materials cannot be sold.'), empty: uiText('该卡牌已不在仓库', 'This card is no longer in the Warehouse.'), identity: uiText('卡牌身份已变化，请重新选择', 'The card changed. Select it again.'), save: uiText('基地存档未保存，请重试', 'Could not save base progress. Try again.') };
+    return (gameLanguage() === 'en' ? reasons[result?.why] : result?.msg || reasons[result?.why]) || fallback || uiText('交易未完成', 'Transaction could not be completed.')
   };
   const failure = (result, fallback) => {
     notice(failureMessage(result, fallback), 'warn');
@@ -187,16 +189,16 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
     const good = selectedGood(), blocked = purchaseBlock(base, cards, good);
     if (blocked) { failure(null, blocked); return; }
     const card = good.material ? null : goodCard(cards, good);
-    const name = good.material ? good.name : card.name;
+    const name = good.material ? translateGameText(good.name) : displayCardName(card);
     return operations.run(() => runHubOperation({
         scope:operations, throwCommandErrors:true,
         run: () => base.purchase({ price: good.price, material: good.material, card, offer }),
-        isCurrent: live, notice, pending: `正在购入${name}…`,
-        success: `已购入「${name}」×1 · −${good.price} 储备币`,
-        failure: result => failureMessage(result, '商品暂不可购入'),
+        isCurrent: live, notice, pending: uiText(`正在购入${name}…`, `Buying ${name}…`),
+        success: uiText(`已购入「${name}」×1 · −${good.price} 储备币`, `Bought ${name} ×1 · −${good.price} Reserve Coins`),
+        failure: result => failureMessage(result, uiText('商品暂不可购入', 'This item cannot be purchased right now.')),
         onSuccess: () => {
           sound.ding?.();
-          ui.log?.(`[[icon:coin]] 购入【${esc(name)}】×1`, 'loot');
+          ui.log?.(uiText(`[[icon:coin]] 购入【${esc(name)}】×1`, `[[icon:coin]] Bought ${esc(name)} ×1`), 'loot');
         },
         refresh: () => redraw(), refreshOnFailure: true,
       }), { controls:root.querySelectorAll('.trade-v5-checkout button') });
@@ -204,7 +206,7 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
   const sell = async all => {
     if (state.mode !== 'sell') return;
     const stack = currentStack();
-    if (!stack || !sellableStack(base, stack)) { failure(null, '该卡牌不可出售'); return; }
+    if (!stack || !sellableStack(base, stack)) { failure(null, uiText('该卡牌不可出售', 'This card cannot be sold.')); return; }
     if (protectedStack(base, stack)) { failure({ why: 'collected' }); return; }
     const price = salePrice(cards, stack.card), count = quantity(stack), qty = all ? count : 1;
     const signature = JSON.stringify([state.sellKey, count, price, base.slot]);
@@ -212,12 +214,12 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
     const button = root.querySelector(`[data-act="${action}"]`);
     if (!button || button.disabled) return;
     if (confirmation && confirmation.signature !== signature) {
-      disarm(); notice('库存已变化，请重新确认', 'warn'); redraw(); return;
+      disarm(); notice(uiText('库存已变化，请重新确认', 'Inventory changed. Confirm again.'), 'warn'); redraw(); return;
     }
     if (confirmation && confirmation.action !== action) disarm();
     if ((all || price >= 5 || count <= 1) && !confirmation) {
       confirmation = { button, action, signature, original: button.innerHTML };
-      button.querySelector('.base-command-label').textContent = `确认出售 ×${qty} · +${price * qty} 储备币`;
+      button.querySelector('.base-command-label').textContent = `${uiText('确认出售', 'Confirm Sale')} ×${qty} · +${price * qty} ${uiText('储备币', 'Reserve Coins')}`;
       button.classList.add('is-confirming'); button.dataset.confirming = 'true';
       timer = setTimeout(disarm, 2600); return;
     }
@@ -229,9 +231,9 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
     return operations.run(() => runHubOperation({
         scope:operations, throwCommandErrors:true,
         run: () => base.sellStashCards(stack.card.name, qty, sellKey),
-        isCurrent: live, notice, pending: `正在出售${stack.card.name} ×${qty}…`,
-        success: result => `已出售「${stack.card.name}」×${result.qty ?? qty} · +${result.coins ?? price * qty} 储备币`,
-        failure: result => failureMessage(result, '出售未完成'),
+        isCurrent: live, notice, pending: uiText(`正在出售${stack.card.name} ×${qty}…`, `Selling ${displayCardName(stack.card)} ×${qty}…`),
+        success: result => uiText(`已出售「${stack.card.name}」×${result.qty ?? qty} · +${result.coins ?? price * qty} 储备币`, `Sold ${displayCardName(stack.card)} ×${result.qty ?? qty} · +${result.coins ?? price * qty} Reserve Coins`),
+        failure: result => failureMessage(result, uiText('出售未完成', 'Could not complete the sale.')),
         onSuccess: result => {
           const remaining = visibleStacks();
           selectionChanged = !remaining.some(item => STACK_KEY(item) === sellKey);
@@ -240,7 +242,7 @@ export function bindTradeShopV5({ root, ui, base, cards, goods, state, render, n
             state.sellKey = neighbor ? STACK_KEY(neighbor) : '';
           }
           sound.ding?.();
-          ui.log?.(`[[icon:coin]] 已售出【${esc(stack.card.name)}】×${result.qty ?? qty}`, 'coin');
+          ui.log?.(uiText(`[[icon:coin]] 已售出【${esc(stack.card.name)}】×${result.qty ?? qty}`, `[[icon:coin]] Sold ${esc(displayCardName(stack.card))} ×${result.qty ?? qty}`), 'coin');
         },
         refresh: () => redraw({ resetReading:selectionChanged }), refreshOnFailure: true,
       }), { controls:root.querySelectorAll('.trade-v5-checkout button') });

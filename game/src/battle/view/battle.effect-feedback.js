@@ -5,6 +5,9 @@ import { createBattleArt, emitBattleArt } from './battle.fx-art.js';
 import { schedulePresentationMs } from '../runtime/battle.clock.js';
 import { enqueueFeedback, waitMs } from './battle.feedback.js';
 import { createPageSurfaceLifetime } from '../../ui/page-surface-lifetime.js';
+import { uiText } from '../../ui/game-language.js';
+import { displayCardName } from '../../cards/card-language.js';
+import { unadornedHandPageLabel } from './battle-language.js';
 
 // Badges and transient art observe settled events. Automatic card faces use
 // the shared feedback queue so subsequent input and victory can await them.
@@ -16,7 +19,7 @@ function clearPresentation(state) {
   state.autoCard = null; state.autoCardHTML = null;
   for (const remove of [...state.notices.values()]) remove();
   const button = state.pageBadge?.parentElement;
-  if (button) button.setAttribute('aria-label', (button.getAttribute('aria-label') || '').replace(/，其他栏新增 \d+ 张手牌$/, ''));
+  if (button) button.setAttribute('aria-label', unadornedHandPageLabel(button.getAttribute('aria-label') || ''));
   state.pageBadge?.remove();
   state.pageBadge = null;
 }
@@ -130,7 +133,7 @@ export function updateHandAcquisitionFeedback(stage, snapshot, records, previous
       const label = createBattleArt('draw');
       label.classList.add('bt-hand-acquired');
       label.dataset.reducedMotion = String(reducedMotion());
-      label.setAttribute('aria-label', `入手 ${count} 张`);
+      label.setAttribute('aria-label', uiText(`入手 ${count} 张`, `${count} cards added to hand`));
       label.setAttribute('role', 'status');
       record.slot.appendChild(label);
       retainBattleFeedback(stage, label, 1100);
@@ -141,7 +144,7 @@ export function updateHandAcquisitionFeedback(stage, snapshot, records, previous
   const button = /** @type {BattleElement} */ (stage.querySelector('.bt-hand-page'));
   if (state.pageBadge?.parentElement !== button) { state.pageBadge?.remove(); state.pageBadge = null; }
   if (!button) return;
-  const baseLabel = (button.getAttribute('aria-label') || '').replace(/，其他栏新增 \d+ 张手牌$/, '');
+  const baseLabel = unadornedHandPageLabel(button.getAttribute('aria-label') || '');
   if (!state.pending.size) {
     state.pageBadge?.remove(); state.pageBadge = null;
     if (baseLabel) button.setAttribute('aria-label', baseLabel);
@@ -153,9 +156,10 @@ export function updateHandAcquisitionFeedback(stage, snapshot, records, previous
     state.pageBadge.setAttribute('role', 'status');
     button.appendChild(state.pageBadge);
   }
-  const text = `新增 ${state.pending.size}`;
+  const text = uiText(`新增 ${state.pending.size}`, `New ${state.pending.size}`);
   state.pageBadge.setAttribute('aria-label', text);
-  button.setAttribute('aria-label', `${baseLabel}，其他栏新增 ${state.pending.size} 张手牌`);
+  button.setAttribute('aria-label', uiText(`${baseLabel}，其他栏新增 ${state.pending.size} 张手牌`,
+    `${baseLabel}, ${state.pending.size} new cards on other pages`));
 }
 
 export function showBattleEffectFeedback(stage, events = [], prev, extraTurn) {
@@ -213,7 +217,8 @@ export function showBattleEffectFeedback(stage, events = [], prev, extraTurn) {
             autoCard.innerHTML = html;
             state.autoCardHTML = html;
           }
-          autoCard.setAttribute('aria-label', `自动施放：${event.card.name}`);
+          const name = displayCardName(event.card);
+          autoCard.setAttribute('aria-label', uiText(`自动施放：${name}`, `Automatically cast: ${name}`));
           autoCard.hidden = false;
           await waitMs(reducedMotion() ? 0 : 560, controller.signal);
         } finally {

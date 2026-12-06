@@ -1,0 +1,1162 @@
+{
+  "starter-attack": {
+    "source": "每个人都应该学习一些基本格斗技术——武学大师陈鹤皋",
+    "note": "Everyone should learn a few basic fighting techniques. — Martial arts master Chen Hegao"
+  },
+  "tt-copper": {
+    "source": "旧时代的货币",
+    "note": "Currency from the old days."
+  },
+  "tt-keys-bunch": {
+    "source": "我想你应该知道怎么做",
+    "note": "I think you know what to do."
+  },
+  "tt-rations": {
+    "source": "大家都很爱吃",
+    "note": "Everyone loves these."
+  },
+  "tt-gold": {
+    "source": "没有人不喜欢黄金",
+    "note": "Nobody dislikes gold."
+  },
+  "tt-econpack": {
+    "source": "也许有金色传说呢",
+    "note": "There might be a golden Legendary in there."
+  },
+  "tt-silver": {
+    "source": "珍贵的金属，因为可以存储灵力，在能力者中很受欢迎",
+    "note": "A precious metal prized by Espers for its ability to store spiritual energy."
+  },
+  "tt-key": {
+    "source": "我想你应该知道怎么用",
+    "note": "I think you know how to use this."
+  },
+  "tt-crystal": {
+    "source": "灵力浓度过高形成的结晶",
+    "note": "Crystals that form when spiritual energy grows too concentrated."
+  },
+  "tt-key-one": {
+    "source": "我想你应该知道怎么做",
+    "note": "I think you know what to do."
+  },
+  "tt-token-gold": {
+    "source": "联邦高级探员遗留下的通行证",
+    "note": "A pass left behind by a senior Federation agent."
+  },
+  "tt-jinchuangyao": {
+    "source": "传统老字号中医传承一百年",
+    "note": "A century-old remedy handed down by traditional physicians."
+  },
+  "tt-wood": {
+    "source": "要致富，先砍树",
+    "note": "Want to get rich? Start by punching trees."
+  },
+  "tt-wood-lots": {
+    "source": "看来你已经大量掌握了致富的诀窍。",
+    "note": "Looks like you’ve mastered the art of getting rich. In bulk."
+  },
+  "tt2-apollo": {
+    "source": "包装里还有一根猫毛。",
+    "note": "There’s a cat hair in the packaging, too."
+  },
+  "tt2-pearlbox": {
+    "source": "外面看着这么小，里面究竟有多大？",
+    "note": "It looks so small from the outside. How big can it be inside?"
+  },
+  "tt2-wreck": {
+    "source": "上一任主人在一次战斗中失去了左臂，于是他余生都在致力于开发可以单手刷牙的道具",
+    "note": "Its previous owner lost his left arm in a fight. He spent the rest of his life developing something that would let him brush his teeth one-handed."
+  },
+  "tt2-treasuremap": {
+    "source": "据说旧时代最强的能力者之一说过：“想要我的宝藏吗？那就去海上去找吧！”",
+    "note": "One of the strongest Espers of the old days is said to have declared, “Want my treasure? Go look for it out at sea!”"
+  },
+  "tt2-venomstaff": {
+    "source": "绿色是危险的颜色",
+    "note": "Green is a dangerous color."
+  },
+  "tt2-frostsword": {
+    "source": "维克斯托克藏品之一，对使用者似乎有特殊的意义",
+    "note": "From the Vikstock collection. It seems to mean something special to its wielder."
+  },
+  "tt2-jianghu": {
+    "source": "有一些奇怪的combo",
+    "note": "There are some weird combos here."
+  },
+  "tt2-swiftarrow": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt2-block": {
+    "source": "开发组认为这是古朴的最强卡之一",
+    "note": "The developers think this is one of the strongest Vintage cards."
+  },
+  "tt2-comboarrow": {
+    "source": "0费是危险的设计",
+    "note": "Zero cost is a dangerous design choice."
+  },
+  "tt2-piercearrow": {
+    "source": "装备部建议：请勿用库存护甲测试箭头。",
+    "note": "Equipment Department advisory: Please do not test arrowheads on stock armor."
+  },
+  "tt2-shoot": {
+    "source": "任何时候都应该注意，保持枪口向下",
+    "note": "Keep the muzzle pointed down at all times."
+  },
+  "tt2-turtlearmor": {
+    "source": "我们并没有抄袭杀戮x塔的证据之一：护甲并不会随着回合结束消失",
+    "note": "One piece of evidence that we didn’t copy Slay the S*ire: Armor doesn’t disappear at the end of your turn."
+  },
+  "tt2-bloodblade": {
+    "source": "12+游戏是不会有血出现哒",
+    "note": "There’s no blood in a 12+ game, honest!"
+  },
+  "tt2-forestarrow": {
+    "source": "一张名字和效果没有什么关系的卡牌",
+    "note": "A card whose name has very little to do with what it does."
+  },
+  "tt3-blood-arrow": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt3-fatal-pierce": {
+    "source": "乘他病，要他命",
+    "note": "When they’re down, finish the job."
+  },
+  "tt3-fly-arrowhawk": {
+    "source": "这一招的难处在于落地。",
+    "note": "The hard part is the landing."
+  },
+  "tt3-frost-slash": {
+    "source": "月色落在剑锋上",
+    "note": "Moonlight settles along the blade."
+  },
+  "tt3-noon-duel": {
+    "source": "想要和我拼抢？",
+    "note": "Think you can outshoot me?"
+  },
+  "tt3-armor-rush": {
+    "source": "卡面是随手画的，并不用期待这个世界观会有高达",
+    "note": "We just sketched what came to mind. Don’t expect any Gundams in this setting."
+  },
+  "tt3-double-shot": {
+    "source": "“说好的数到三射箭，谁让你从三开始数的？”",
+    "note": "“We agreed to shoot on three. Who told you to start counting at three?”"
+  },
+  "tt3-bandage": {
+    "source": "为什么包扎会获得护甲呢",
+    "note": "How does wrapping a bandage give you Armor, anyway?"
+  },
+  "tt3-purify-arrow": {
+    "source": "箭手说自己清醒多了",
+    "note": "The archer says his head feels much clearer now."
+  },
+  "tt3-arrow-rain": {
+    "source": "下雨了",
+    "note": "It’s raining."
+  },
+  "tt3-wave-slash": {
+    "source": "海浪分开的那一刻，连呼吸都该停下。",
+    "note": "When the waves part, even your breath should stop."
+  },
+  "tt3-qi-wave": {
+    "source": "“很明显我们缺少一张125费的卡牌”",
+    "note": "“Clearly, what we’re missing is a 125-cost card.”"
+  },
+  "tt3-hold-fast": {
+    "source": "和誓约胜利之剑才没有关系呢",
+    "note": "This has absolutely nothing to do with the Sword of Promised Victory."
+  },
+  "tt3-life-arrow": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt3-dig-treasure": {
+    "source": "金鸡王用禁术改造大量士兵以守护墓中的财产，然而他死后，一批反抗军最终掀翻了整个王朝，许多珍宝随之散落世间",
+    "note": "The Golden Rooster King used forbidden arts to transform an army of soldiers into guardians for his tomb. After he died, the Resistance toppled his dynasty, and many of its treasures were scattered across the world."
+  },
+  "tt3-reshot": {
+    "source": "这剑有力气",
+    "note": "That sword has some muscle behind it."
+  },
+  "tt3-venom-arrow": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt3-toxin": {
+    "source": "请勿饮用",
+    "note": "Do not drink."
+  },
+  "tt3-frostfall": {
+    "source": "金色传说！",
+    "note": "A golden Legendary!"
+  },
+  "tt3wu-shike": {
+    "source": "我们需要更多抽象卡面来缓解画师的工作量",
+    "note": "We need more abstract card art. Give the artists a break."
+  },
+  "tt3-mystery-potion": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt3-blue-potion": {
+    "source": "喝起来像掺了薄荷的糖水",
+    "note": "Tastes like mint-flavored sugar water."
+  },
+  "tt3-treasure-hunt": {
+    "source": "金鸡王必须死！",
+    "note": "The Golden Rooster King must die!"
+  },
+  "tt3-flame-storm": {
+    "source": "“我说的是分头行动，没让火球也分头。”",
+    "note": "“I told you to split up. I didn’t tell the fireballs to split up, too.”"
+  },
+  "tt3-nature-form": {
+    "source": "月亮，指引着我们",
+    "note": "The moon guides us."
+  },
+  "tt3-python-potion": {
+    "source": "装备部开发的辅助道具之一",
+    "note": "One of the Equipment Department’s support tools."
+  },
+  "tt3-chain-lightning": {
+    "source": "量子态的球状闪电",
+    "note": "Ball lightning in a quantum state."
+  },
+  "tt3-houyi-potion": {
+    "source": "请在饮用前确认，眼前那位确实是敌人。",
+    "note": "Before drinking, make sure the person in front of you really is an enemy."
+  },
+  "tt3-fireball": {
+    "source": "升格会入门课程，补考地点设在室外。",
+    "note": "An introductory Ascension Order course. Make-up exams are held outdoors."
+  },
+  "tt3-holy-water": {
+    "source": "要喝点生命之水吗，打火机点不燃的那种",
+    "note": "Fancy a little water of life? The kind you can’t set alight with a lighter."
+  },
+  "tt3-skewer": {
+    "source": "由于设计师的取名困难症，我们很贴心地为相似卡牌准备了很多特色卡面",
+    "note": "Our designer struggles to name things, so we’ve helpfully given similar cards a lot of very different art."
+  },
+  "tt3-holy-shield": {
+    "source": "光落下的时候，有人终于敢睁开眼睛。",
+    "note": "When the light came down, someone finally dared to open their eyes."
+  },
+  "tt3-iceheart-potion": {
+    "source": "保鲜效果很好",
+    "note": "Great for keeping things fresh."
+  },
+  "tt3-demon-potion": {
+    "source": "灵感涌上来之前，最好先把笔拿稳。",
+    "note": "Get a firm grip on the pen before inspiration hits."
+  },
+  "tt3-nuke-ray": {
+    "source": "实验记录的最后一行写着：靶场需要重建。",
+    "note": "The final line of the test log reads: The firing range needs rebuilding."
+  },
+  "tt3-petal": {
+    "source": "有人把花种在了最不适合生长的地方。",
+    "note": "Someone planted a flower in the least hospitable place imaginable."
+  },
+  "tt3-magic-lamp": {
+    "source": "擦亮前先想好，别把愿望浪费在“让我想想”。",
+    "note": "Make up your mind before rubbing it. Don’t waste a wish on “Let me think.”"
+  },
+  "tt3-thornfield": {
+    "source": "路看着还在，走上去的人却越来越少。",
+    "note": "The road still looks the same. Fewer people walk it every day."
+  },
+  "tt3-mind-potion": {
+    "source": "“我想起来了！……刚刚要说什么来着？”",
+    "note": "“I remember! …What was I about to say?”"
+  },
+  "tt3-turnabout-potion": {
+    "source": "请勿与恢复药水摆在同一排。",
+    "note": "Please do not shelve alongside the Recovery Potion."
+  },
+  "tt3-firm-barrier": {
+    "source": "冬天还没同意你离开。",
+    "note": "Winter hasn’t given you permission to leave."
+  },
+  "tt3-ice-spike": {
+    "source": "融化以后，现场就少了一件凶器。",
+    "note": "Once it melts, there’s one less murder weapon at the scene."
+  },
+  "tt3-grope": {
+    "source": "也许你需要一点点运气",
+    "note": "You might need a little luck."
+  },
+  "tt3-mixed-potion": {
+    "source": "说明书建议戴手套，最好连眼睛也保护起来。",
+    "note": "The instructions recommend wearing gloves. Eye protection would be a good idea, too."
+  },
+  "tt3sp-dodge": {
+    "source": "“刚刚那里明明有个人。”",
+    "note": "“There was definitely someone standing there a second ago.”"
+  },
+  "tt3sp-devour": {
+    "source": "嘴里发出的声音，并不全属于它。",
+    "note": "Not all the voices coming out of its mouth belong to it."
+  },
+  "tt3sp-doom": {
+    "source": "旧时代留下的三个字母，至今很好理解。",
+    "note": "Three letters from the old days. Still easy enough to understand."
+  },
+  "tt3sp-silverthorn": {
+    "source": "我们需要更多注能卡",
+    "note": "We need more cards with Infuse."
+  },
+  "tt3sp-magicoil": {
+    "source": "配方记不住没关系，记住瓶子的颜色就好。",
+    "note": "Forget the recipe if you like. Just remember the color of the bottle."
+  },
+  "tt3sp-shadowbug": {
+    "source": "影子先松了手，人才发现刀握不住了。",
+    "note": "The shadow let go first. Only then did its owner realize they couldn’t hold the knife."
+  },
+  "tt3sp-flowerzhen": {
+    "source": "花开得越盛，附近就越安静。",
+    "note": "The fuller the blooms, the quieter it gets nearby."
+  },
+  "tt3sp-bloodstorm": {
+    "source": "入夜后关紧窗户，是当地人仅存的忠告。",
+    "note": "Lock your windows after dark. It’s the only advice the locals have left."
+  },
+  "tt3sp-shadowshot": {
+    "source": "喂，刚刚就是你打的冷枪是吧",
+    "note": "Hey, you’re the one who took that potshot, aren’t you?"
+  },
+  "tt3-thunderblast": {
+    "source": "那些没说完的咒语，都在这一声里了。",
+    "note": "Every unfinished incantation was in that one sound."
+  },
+  "tt3-flux-slash": {
+    "source": "剑光过去了，影子还站在原地。",
+    "note": "The flash of the sword passed. The shadow stayed where it was."
+  },
+  "tt3-immortal-blade": {
+    "source": "剑柄磨损得很严重，骨头却一直很新。",
+    "note": "The hilt is badly worn. The bone still looks fresh."
+  },
+  "tt3-diamond": {
+    "source": "“天然的。”商人每次都这么说。",
+    "note": "“Natural,” says the merchant. Every time."
+  },
+  "tt3-master-staff": {
+    "source": "杖身刻满了批注，空白处只剩杖尖。",
+    "note": "Annotations cover the staff. Only the tip is still blank."
+  },
+  "tt3-chaos-eye": {
+    "source": "你看了它一眼，它看了你很久。",
+    "note": "You gave it a glance. It watched you for a very long time."
+  },
+  "tt3-execute": {
+    "source": "刀落下以前，胜负就已经定了。",
+    "note": "The outcome was decided before the blade came down."
+  },
+  "tt3-savior-elixir": {
+    "source": "喝完的人大多坚持说，自己还能再打。",
+    "note": "Most who drink it insist they can keep fighting."
+  },
+  "tt3-silver-runesword": {
+    "source": "每一次挥动，它都会提醒你还欠着什么。",
+    "note": "Every swing reminds you what you still owe."
+  },
+  "tt3-azure-sword": {
+    "source": "炉火灭了，剑里那口气还没散。",
+    "note": "The forge went cold. The breath within the sword lingered."
+  },
+  "tt3-fate-wheel": {
+    "source": "维克斯托克藏品之一，表盘上没有“以后”。",
+    "note": "From the Vikstock collection. Nothing on the dial says “later.”"
+  },
+  "tt3-crimson-pouch": {
+    "source": "取出来的东西一模一样，连裂痕都不差。",
+    "note": "Everything that comes out is identical, right down to the cracks."
+  },
+  "tt3-holy-staff": {
+    "source": "有人靠它站起来，有人握着它跪下。",
+    "note": "Some leaned on it to stand. Others held it as they knelt."
+  },
+  "tt3-staff": {
+    "source": "升格会制式装备之一",
+    "note": "Standard-issue Ascension Order equipment."
+  },
+  "tt3-wolf-bow": {
+    "source": "满月之下，弓弦偶尔会发出低嚎。",
+    "note": "Under a full moon, the bowstring sometimes lets out a low howl."
+  },
+  "tt3-sapper-bomb": {
+    "source": "使用前应当留足引线长度，后果自负",
+    "note": "Leave enough fuse before lighting. Use at your own risk."
+  },
+  "tt3-twinwater-mail": {
+    "source": "维克斯托克藏品之一，对使用者似乎有特殊的意义",
+    "note": "From the Vikstock collection. It seems to mean something special to its wearer."
+  },
+  "tt3-grass-armor": {
+    "source": "《三个王国的故事》复刻异常之一",
+    "note": "One of the replica anomalies from Tales of the Three Kingdoms."
+  },
+  "tt3-blooddrinker": {
+    "source": "擦干以后，刃口反而红得更深了。",
+    "note": "Wipe the blade dry and the edge turns an even deeper red."
+  },
+  "tt3-longsword": {
+    "source": "看起来像从博物馆里掏出来的",
+    "note": "Looks like someone pulled it out of a museum."
+  },
+  "tt3-element-seal": {
+    "source": "符印缺的最后一笔，总得用点什么来填。",
+    "note": "Something has to fill in the seal’s missing stroke."
+  },
+  "tt3-light-mail": {
+    "source": "鞋底留着旧主人的字：打不过就跑。",
+    "note": "The previous owner wrote on the soles: If you can’t win, run."
+  },
+  "tt3-reverse-bow": {
+    "source": "“即使我强调了很多遍枪的便携性，依然有些干员固执的对这种旧时代的工具情有独钟。”——九科装备部薇薇安娜",
+    "note": "“I’ve lost count of how often I’ve praised a gun’s portability. Some operators still insist on carrying these old-world contraptions.” — Vivianna, Section Nine Equipment Department"
+  },
+  "tt3-deep-diary": {
+    "source": "洗了很多遍，盐味还是留在皮肤下面。",
+    "note": "No matter how often you wash, the salt stays under your skin."
+  },
+  "tt3eq-mistbox": {
+    "source": "盒里附了一张纸：“贵的未必好用。”",
+    "note": "There’s a note in the box: “Expensive doesn’t always mean useful.”"
+  },
+  "tt3-garnet-marble": {
+    "source": "不知道为什么商人对它总是很感兴趣",
+    "note": "For some reason, merchants are always very interested in it."
+  },
+  "tt3-wood-bundle": {
+    "source": "捆好以前嫌太少，背上以后嫌太多。",
+    "note": "It never looks like enough until you tie it up. It never feels like too little once it’s on your back."
+  },
+  "tt3-ration-double": {
+    "source": "一份给它，一份还是给它。",
+    "note": "One for it, and another for it."
+  },
+  "tt4-shine-token": {
+    "source": "这张证件，值得门卫多看你一眼。",
+    "note": "A pass worth a second look from the guard."
+  },
+  "tt4-smoke-bomb": {
+    "source": "“你们先顶着，我去叫人！”",
+    "note": "“Hold them off! I’m going to get help!”"
+  },
+  "tt4-woodify": {
+    "source": "九科补给箱里最受欢迎、也最容易被顺走的东西。",
+    "note": "The most popular item in Section Nine’s supply crates, and the easiest to walk off with."
+  },
+  "tt5-galaxy-voyage": {
+    "source": "群星远得不可思议，伸手却仿佛就能碰到。",
+    "note": "The stars are impossibly far away, yet they look close enough to touch."
+  },
+  "tt6-demondeal": {
+    "source": "车轮陷得很深，货箱却被护得很紧。",
+    "note": "The wheels sank deep. The cargo stayed under close guard."
+  },
+  "tt6-bandits": {
+    "source": "“例行检查。”对方的制服显然不支持这个说法。",
+    "note": "“Routine inspection.” Their uniforms suggest otherwise."
+  },
+  "tt6-mystery": {
+    "source": "电早就断了，指示灯却还亮着。",
+    "note": "The power went out long ago. The indicator is still glowing."
+  },
+  "tt6-goldmine": {
+    "source": "支撑梁每响一声，里面的钱就更难拿一点。",
+    "note": "With every creak of the supports, the money inside gets a little harder to reach."
+  },
+  "tt6-goldhammer": {
+    "source": "接应的人没有出现，留下的东西倒很显眼。",
+    "note": "The contact never showed. What they left behind is hard to miss."
+  },
+  "tt6-relief": {
+    "source": "白布上那点红色，成了整条街最让人安心的标记。",
+    "note": "That bit of red on the white cloth became the most reassuring sight on the whole street."
+  },
+  "tt6-airdrop": {
+    "source": "听见落地声的，肯定不止你一个。",
+    "note": "You weren’t the only one who heard it hit the ground."
+  },
+  "tt6-chestdraw": {
+    "source": "灰落得很厚，封条上却没有指印。",
+    "note": "The dust is thick. The seal bears no fingerprints."
+  },
+  "tt6-systemsupply": {
+    "source": "“名字可以晚点填，先活着回来。”",
+    "note": "“Fill in your name later. Just make it back alive.”"
+  },
+  "tt7-throwblade": {
+    "source": "把手抬起来道歉的时候，刀就已经飞出去了。",
+    "note": "By the time the hand went up in apology, the blade was already in the air."
+  },
+  "tt7-goldencicada": {
+    "source": "外套还挂在原处，人已经拐过两条街。",
+    "note": "The coat was still on its hook. Its owner was already two corners away."
+  },
+  "tt7-sneak": {
+    "source": "“转过身来。”当然没人会提前这么说。",
+    "note": "“Turn around.” Of course, nobody would give you that warning."
+  },
+  "tt7-ghostblade": {
+    "source": "看见刀的时候，握刀的人已经不在那儿了。",
+    "note": "By the time you saw the knife, the hand that held it was gone."
+  },
+  "tt7-thundergrudge": {
+    "source": "账记了很久，今天一并结清。",
+    "note": "It’s been on the books for a long time. Today we settle the whole debt."
+  },
+  "tt7-meteorrain": {
+    "source": "有人对着流星许愿，有人忙着找掩体。",
+    "note": "Some made wishes on the shooting stars. Others scrambled for cover."
+  },
+  "tt7-stealth": {
+    "source": "踩雪而过，枝头却没落下一片。",
+    "note": "Footsteps crossed the snow, yet not a flake shook loose from the branches."
+  },
+  "tt7-swordimmortal": {
+    "source": "“剑在手里，还是手在剑里？”",
+    "note": "“Is the sword in your hand, or is your hand in the sword?”"
+  },
+  "cc-unmoved": {
+    "source": "任他风吹雨打，我先把门闩上。",
+    "note": "Let the wind howl and the rain lash. I’m bolting the door first."
+  },
+  "tt7-marchrush": {
+    "source": "“歇一会儿？”“到地方再说。”",
+    "note": "“Take a break?” “When we get there.”"
+  },
+  "tt7-bulwark": {
+    "source": "盾上的新凹痕，是今天还活着的证明。",
+    "note": "The fresh dent in the shield is proof you’re still alive today."
+  },
+  "tt7-armup": {
+    "source": "“趁现在，把能穿的都穿上。”",
+    "note": "“Now. Put on everything you can wear.”"
+  },
+  "tt7-whirlwind": {
+    "source": "围得太紧，有时候对双方都不好。",
+    "note": "A tight circle can be bad for both sides."
+  },
+  "tt7-demonbreaker": {
+    "source": "他连着甲一起倒下，终于给后面的人腾出了路。",
+    "note": "He fell, armor and all, finally clearing a path for those behind him."
+  },
+  "tt7-fullstrike": {
+    "source": "这一击之后的事，等这一击之后再想。",
+    "note": "Think about what comes after this strike once the strike is over."
+  },
+  "tt7-ironphalanx": {
+    "source": "盾与盾相接的声音，比任何口号都整齐。",
+    "note": "Shields lock together in better time than any marching chant."
+  },
+  "tt7-bloodpoison": {
+    "source": "左边那支别碰，右边那支更别碰。",
+    "note": "Don’t touch the one on the left. Especially don’t touch the one on the right."
+  },
+  "tt7-silence": {
+    "source": "升格会课堂上最受教师欢迎的术式。",
+    "note": "The Ascension Order instructors’ favorite spell to teach."
+  },
+  "cc-demon": {
+    "source": "契约很短，代价写在背面。",
+    "note": "The contract is short. The price is on the back."
+  },
+  "tt7-holyglow": {
+    "source": "光照到这里的时候，他还剩最后一口气。",
+    "note": "When the light reached him, he still had one breath left."
+  },
+  "tt7-holyheal": {
+    "source": "“把你舍不得的交给我，剩下的交给光。”",
+    "note": "“Give me what you can’t bear to lose. Leave the rest to the light.”"
+  },
+  "tt7-provoke": {
+    "source": "“他说你这身盔甲是捡来的。”",
+    "note": "“He says you found that armor in the trash.”"
+  },
+  "tt7-bloodpotion": {
+    "source": "温热流进喉咙，远处的人却冷了下去。",
+    "note": "Warmth ran down his throat. Somewhere far away, someone went cold."
+  },
+  "tt7-smite": {
+    "source": "需要一个很帅的手势才能使用",
+    "note": "Requires a very cool hand gesture."
+  },
+  "tt7-arcanebolt": {
+    "source": "奇迹和魔法都可以是免费的",
+    "note": "Miracles and magic can both be free."
+  },
+  "tt7-energize": {
+    "source": "“再给我一点时间……有了。”",
+    "note": "“Give me a little more time… There!”"
+  },
+  "tt7-frozenight": {
+    "source": "远方那场大雪，终于落到了这里。",
+    "note": "The snowstorm in the distance finally reached this place."
+  },
+  "tt7-stratagem": {
+    "source": "升格会学徒出门前，总要再摸一次腰间。",
+    "note": "Before going out, every Ascension Society apprentice pats their pouch one last time."
+  },
+  "tt7-bladebloom": {
+    "source": "花谢以前，还有许多事来得及做。",
+    "note": "There is still plenty of time to act before the flowers wilt."
+  },
+  "tt7-recruit": {
+    "source": "来的人不多，但他们确实来了。",
+    "note": "Not many came, but they came."
+  },
+  "tt7-elementstorm": {
+    "source": "“听清楚，这次我只演示一遍。”实验记录存疑。",
+    "note": "“Pay attention. I’ll only demonstrate this once.” The lab notes say otherwise."
+  },
+  "tt7-burnharvest": {
+    "source": "洛尔坚持认为，这只是常规火球的合理改进。",
+    "note": "Lore insists this is a perfectly reasonable improvement on the standard fireball."
+  },
+  "tt7-twinfireball": {
+    "source": "一个拿来示警，另外两个负责让人听进去。",
+    "note": "One is the warning. The other two make sure people listen."
+  },
+  "tt7-abysscurse": {
+    "source": "深处传来的回应，比祈求本身更长。",
+    "note": "The answer from the depths lasted longer than the prayer."
+  },
+  "tt7-meteorstrong": {
+    "source": "星星坠下来以后，许愿的人开始后悔。",
+    "note": "Once the stars began falling, the people who wished upon them started to regret it."
+  },
+  "tt8-hero-assassin": {
+    "source": "遥知不是雪，为有暗香来。",
+    "note": "Even from afar, I know it is no snow. A faint fragrance gives it away."
+  },
+  "tt8-hero-sword": {
+    "source": "如果你想用非常帅气利落的方式秒杀敌人，这就是你需要的招式",
+    "note": "If you want to dispatch an enemy in one clean, spectacular stroke, this is the technique for you."
+  },
+  "tt8-hero-ranger": {
+    "source": "上一代“无”死后，奥德乐用其剩余的材料打造了24把武器，前二十三把都拥有无视灵力的效果，而最后一把天启诛魔剑在某次战斗中损坏后，局长（维克斯托克）将其拆分为了新的两把武器",
+    "note": "When the previous Wu died, Audele forged 24 weapons from the materials left behind. The first 23 could bypass spiritual power. The last, the Apocalypse Demonbane Sword, was damaged in battle and split into two new weapons by Director Vickstock."
+  },
+  "tt8-hero-warrior": {
+    "source": "由于体质问题，黑像为自己开发的体术之一，不消耗灵力也能拥有巨大威力",
+    "note": "One of the martial techniques Heixiang developed to work around the limits of his constitution. It can strike with immense force without spending spiritual power."
+  },
+  "tt8-hero-guardian": {
+    "source": "无他，力气大",
+    "note": "No secret to it. Just brute strength."
+  },
+  "tt8-hero-priest": {
+    "source": "星月在毛塘竹事件后，被第三原初感染时短暂获得过的力量",
+    "note": "Xingyue briefly gained this power when the Third Primordial infected her after the Maotangzhu incident."
+  },
+  "tt8-hero-warlock": {
+    "source": "克劳泽开发的禁术，星月本人对其进行改良后减弱了对使用者的要求",
+    "note": "Krauser developed this forbidden technique. Xingyue modified it to make it less demanding on the caster."
+  },
+  "tt8-hero-mage": {
+    "source": "只要能有新发现，管他危险不危险！",
+    "note": "Who cares if it’s dangerous, as long as there’s something new to discover?"
+  },
+  "tt8-hero-summoner": {
+    "source": "升格会祖传最强术式之一",
+    "note": "One of the most powerful techniques passed down by the Ascension Society."
+  },
+  "tt8-hero-sealer": {
+    "source": "常无欲与某位古神异常签订契约后，将其一部分改造附着进了自己的身体，对于大部分诅咒异常有着较强抗性",
+    "note": "After making a pact with an Old God anomaly, Chang Wuyu modified part of it and grafted it into his body. He is now highly resistant to most curse anomalies."
+  },
+  "tt8-hero-descender": {
+    "source": "啊哈！",
+    "note": "Aha!"
+  },
+  "tt8-curse1": {
+    "source": "克劳泽开发的禁术，对使用者有不可逆的影响",
+    "note": "A forbidden technique developed by Krauser. Its effects on the caster are irreversible."
+  },
+  "tt8-curse2": {
+    "source": "克劳泽开发的禁术，对使用者有不可逆的影响",
+    "note": "A forbidden technique developed by Krauser. Its effects on the caster are irreversible."
+  },
+  "tt8-curse3": {
+    "source": "克劳泽开发的禁术，对使用者有不可逆的影响",
+    "note": "A forbidden technique developed by Krauser. Its effects on the caster are irreversible."
+  },
+  "tt8-curse4": {
+    "source": "克劳泽开发的禁术，对使用者有不可逆的影响",
+    "note": "A forbidden technique developed by Krauser. Its effects on the caster are irreversible."
+  },
+  "tt8-demonslay": {
+    "source": "局长赠与无的佩剑之一",
+    "note": "One of the swords the director gave to Wu."
+  },
+  "tt8-archdemon": {
+    "source": "剑上似乎有一些伤口",
+    "note": "There seem to be wounds in the blade."
+  },
+  "tt8-heavensword": {
+    "source": "局长赠与无的佩剑之一",
+    "note": "One of the swords the director gave to Wu."
+  },
+  "tt8-dragonblade": {
+    "source": "黑像本人开发的体术",
+    "note": "A martial technique Heixiang developed himself."
+  },
+  "foe-rager": {
+    "source": "别让他看见同伴倒下，他会记住是谁动的手。",
+    "note": "Don’t let him see one of his comrades fall. He’ll remember who did it."
+  },
+  "foe-deserter": {
+    "source": "他早就想走了，只是一直没找到活着离开的路。",
+    "note": "He’d wanted out for a long time. He just never found a way to leave alive."
+  },
+  "foe-greedy_imp": {
+    "source": "袋子里的光一闪一闪，它把偷来的东西抱得很紧。",
+    "note": "Light flickers inside the sack. It clutches its stolen goods tight."
+  },
+  "foe-swaggerer": {
+    "source": "他喊得很响，身边的人便忘了害怕。",
+    "note": "He shouts so loudly that the people around him forget to be afraid."
+  },
+  "foe-tin_mute": {
+    "source": "覆板下传来过声音，后来只有撞击声了。",
+    "note": "There was once a voice beneath the plating. Then there was only the sound of impacts."
+  },
+  "foe-heavy_hammer": {
+    "source": "等他把锤子举起来，最好已经换了个位置。",
+    "note": "By the time he lifts the hammer, you’d better be somewhere else."
+  },
+  "foe-cultist": {
+    "source": "他把知道的东西一并封住，连祷词也不肯说完。",
+    "note": "He sealed away everything he knew. He won’t even finish his prayer."
+  },
+  "foe-fake_apothecary": {
+    "source": "招牌写着“包治百病”，药柜里却全是同一种颜色。",
+    "note": "The sign promises a cure for every ailment. Everything in the medicine cabinet is the same color."
+  },
+  "foe-camo_sniper": {
+    "source": "草丛动了一下，风却还没吹到那里。",
+    "note": "The grass stirred before the wind reached it."
+  },
+  "foe-infantry": {
+    "source": "巡逻路线没有改过，街上的住户却已经换了。",
+    "note": "The patrol route stayed the same. The people living along it did not."
+  },
+  "foe-archer": {
+    "source": "警告写在墙上，枪口负责补充说明。",
+    "note": "The warning is on the wall. The gun barrel supplies the details."
+  },
+  "foe-bandit": {
+    "source": "他们认得每一条近路，也认得最沉的背包。",
+    "note": "They know every shortcut, and they know which backpacks are heaviest."
+  },
+  "foe-cavalry": {
+    "source": "防线前移的时候，他总是最先越过路障。",
+    "note": "Whenever the front line moved forward, he was the first over the barricade."
+  },
+  "foe-orc_jav": {
+    "source": "他扔得很远，跟在后面的人仍然习惯捂住耳朵。",
+    "note": "He throws a long way. The people behind him still cover their ears."
+  },
+  "foe-wolf_rider": {
+    "source": "地上的拖痕，到了墙面还在继续。",
+    "note": "The drag marks on the ground continue up the wall."
+  },
+  "foe-orc_axe": {
+    "source": "那层壳似乎也曾试图把里面的东西关住。",
+    "note": "The shell seems to have tried to keep whatever is inside from getting out."
+  },
+  "foe-fire_el": {
+    "source": "热气从裂口里冒出来，像身体里藏着一座炉子。",
+    "note": "Heat pours through the cracks, like there’s a furnace inside its body."
+  },
+  "foe-water_el": {
+    "source": "它经过的地方，金属比血肉烂得更快。",
+    "note": "Where it passes, metal rots faster than flesh."
+  },
+  "foe-esper_crow": {
+    "source": "白色碎片落地以前，第二轮已经升空。",
+    "note": "Before the white fragments touched the ground, a second volley was already in the air."
+  },
+  "foe-esper_candle": {
+    "source": "火光映在脸上，竟让人想起停电时的晚餐。",
+    "note": "The firelight on their face reminds you of dinner during a blackout."
+  },
+  "foe-grass_el": {
+    "source": "鼓起的囊泡里，有什么正在学着呼吸。",
+    "note": "Something inside the swollen sacs is learning to breathe."
+  },
+  "foe-esper_silence": {
+    "source": "她走过来以后，无线电先安静了。",
+    "note": "When she walked over, the radio was the first thing to go quiet."
+  },
+  "foe-esper_echo": {
+    "source": "你听见的第二声枪响，未必来自第二颗子弹。",
+    "note": "The second shot you hear might not have come from a second bullet."
+  },
+  "foe-dragon": {
+    "source": "街道太窄，它便把两侧的墙也算了进去。",
+    "note": "The street was too narrow, so it took the walls on both sides into account."
+  },
+  "foe-boss_general": {
+    "source": "撤退令一直没有发出，连他自己也在等。",
+    "note": "The order to retreat never came. Even he was waiting for it."
+  },
+  "foe-boss_orc": {
+    "source": "巢里所有的声音，最后都汇进了同一道呼吸。",
+    "note": "Every sound in the nest eventually merged into a single breath."
+  },
+  "foe-boss_elem": {
+    "source": "围墙早已塌了，看守仍然不许任何人出去。",
+    "note": "The walls fell long ago. The guard still won’t let anyone out."
+  },
+  "cmtn0pbkmnvc": {
+    "source": "剑已归鞘，留在伤口里的光却动了起来。",
+    "note": "The sword was back in its sheath. Then the light in the wound began to move."
+  },
+  "cmtn1epgt20j": {
+    "source": "先把门打开，再商量该拿什么当祭品。",
+    "note": "Open the door first. We can decide what to sacrifice afterward."
+  },
+  "cmtn233trmeg": {
+    "source": "握剑的人换了一代又一代，这一剑还没斩完。",
+    "note": "The sword has passed through generations of hands. The same stroke is still unfinished."
+  },
+  "cmtn2jc142dj": {
+    "source": "双手各执一念，刀剑便都有了去处。",
+    "note": "With a different intention in each hand, the blade and sword each find their mark."
+  },
+  "cmtn6ulm4boj": {
+    "source": "白塔最喜欢的玩偶",
+    "note": "Baita’s favorite doll."
+  },
+  "cmtn79743r2n": {
+    "source": "第二原初的一部分碎片",
+    "note": "A fragment of the Second Primordial."
+  },
+  "cmtn7err0a7": {
+    "source": "第二原初的一部分碎片",
+    "note": "A fragment of the Second Primordial."
+  },
+  "cmtna0nb1yxt": {
+    "source": "法力经过空气，留下一道缓慢散去的涟漪。",
+    "note": "Magic passed through the air and left a ripple that took its time fading."
+  },
+  "tt7-livingwater": {
+    "source": "走到这里的人，总还有一点希望可取。",
+    "note": "Anyone who makes it this far can still draw a little hope."
+  },
+  "tt7-naturestaff": {
+    "source": "新芽从杖头长出时，施术者知道还可以再等等。",
+    "note": "When a shoot sprang from the tip of the staff, the caster knew there was still time to wait."
+  },
+  "tt7-darkfort": {
+    "source": "维克斯托克藏品之一，裂纹里始终透不进光。",
+    "note": "From Vickstock’s collection. Light never makes it into the cracks."
+  },
+  "tt7-arcanescroll": {
+    "source": "维克斯托克藏品之一，有一些奇怪的修补痕迹",
+    "note": "From Vickstock’s collection. There are some unusual signs of repair."
+  },
+  "tt7-talisman": {
+    "source": "纸角已经磨破，写符的人却说还能用。",
+    "note": "The corners have worn through. The person who wrote it says it will still work."
+  },
+  "tt7-ironcharge": {
+    "source": "马不一定有，准备还是得做。",
+    "note": "There may not be a horse. You still have to prepare."
+  },
+  "tt7-maxsupply": {
+    "source": "“谁把备用的也用完了？”法师们集体低头。",
+    "note": "“Who used up the backup, too?” Every mage looked down at once."
+  },
+  "tt7-imitate": {
+    "source": "师傅说临阵学招太晚了，徒弟这回没听。",
+    "note": "The master said it was too late to learn a move in the middle of battle. This time, the student didn’t listen."
+  },
+  "tt8-healplus": {
+    "source": "某位古神的肢体之一",
+    "note": "One of an Old God’s limbs."
+  },
+  "tt8-energycap": {
+    "source": "某位古神的肢体之一",
+    "note": "One of an Old God’s limbs."
+  },
+  "tt8-nofocus": {
+    "source": "某位古神的肢体之一",
+    "note": "One of an Old God’s limbs."
+  },
+  "tt8-curseimmune": {
+    "source": "某位古神的肢体之一",
+    "note": "One of an Old God’s limbs."
+  },
+  "cmtmvq6ss84l": {
+    "source": "证件上那一小块芯片，似乎比持证人更了解自己。",
+    "note": "The little chip on the pass seems to know its holder better than they know themselves."
+  },
+  "cmtn0xt0zr7": {
+    "source": "“听见没有？这一声特别值钱。”",
+    "note": "“Hear that? That particular sound is worth a fortune.”"
+  },
+  "cmtn125e1nk0": {
+    "source": "召来什么先放一边，能不能送回去才是问题。",
+    "note": "Never mind what you summoned. Can you send it back?"
+  },
+  "cmtn1gfhczzj": {
+    "source": "门口那只黑猫觉得，这事不能都怪它。",
+    "note": "The black cat by the door doesn’t think any one cat should take all the blame."
+  },
+  "cmtn1i64j7y7": {
+    "source": "“东西自己掉进包里的，我可以解释。”",
+    "note": "“It fell into my bag on its own. I can explain.”"
+  },
+  "cmtn1lbhbqi4": {
+    "source": "它在掌心越待越亮，旁边的人越站越远。",
+    "note": "The longer it stayed in his palm, the brighter it got. Everyone around him backed away."
+  },
+  "cmtn1ntxzoc4": {
+    "source": "余温散去以前，他已经添上了新的柴。",
+    "note": "He had already added more firewood before the last of the warmth faded."
+  },
+  "cmtn1p9vb5au": {
+    "source": "升格会的镜子，偶尔也需要问一句“你是谁”。",
+    "note": "Sometimes even a mirror in the Ascension Society has to ask, “Who are you?”"
+  },
+  "cmtn1r10xnl1": {
+    "source": "灯熄以后，眼前反而多了几条路。",
+    "note": "When the lights went out, a few more paths opened up ahead."
+  },
+  "cmtn1wnhhym": {
+    "source": "“天亮前还回来，千万别弄丢了。”",
+    "note": "“Bring it back before dawn. Whatever you do, don’t lose it.”"
+  },
+  "cmtn28jv33wx": {
+    "source": "锁打开以后，所有人都挤到了最前面。",
+    "note": "When the lock opened, everyone squeezed to the front."
+  },
+  "cmtn6bge52qt": {
+    "source": "商人演示时，特意挑了一件刚被用坏的东西。",
+    "note": "For the demonstration, the merchant picked something that had only just broken from use."
+  },
+  "cmtn7qttxqo4": {
+    "source": "把绷带勒紧，把能用的重新装好，再走一段。",
+    "note": "Pull the bandage tight, refit what still works, and walk a little farther."
+  },
+  "starter-emergency-bandage": {
+    "source": "九科配发急救包内装，展开前请先找到伤口。",
+    "note": "Issued in Section Nine first-aid kits. Locate the wound before unwrapping."
+  },
+  "cc-chase-slash": {
+    "source": "人往后退，剑往前追。",
+    "note": "The enemy steps back. The sword follows."
+  },
+  "cc-cursed-blade": {
+    "source": "刀刃映出的颜色，比灯下看见的多。",
+    "note": "The edge reflects more colors than you can see in the light."
+  },
+  "cc-double-boom": {
+    "source": "这原画还挺好看的",
+    "note": "The card art looks pretty good."
+  },
+  "cc-dual-wield": {
+    "source": "“一把是家传的，另一把也是。”",
+    "note": "“One was passed down in my family. So was the other.”"
+  },
+  "cc-ember-burst": {
+    "source": "灰烬里亮起一点红色，围观的人终于想起后退。",
+    "note": "A point of red lit in the ashes. The onlookers finally remembered to step back."
+  },
+  "cc-last-stand": {
+    "source": "江东子弟今虽在 肯与君王卷土来",
+    "note": "Had the sons of Jiangdong survived, would they still follow their king to rise again?"
+  },
+  "cc-lava-blast": {
+    "source": "地面隆起以前，鞋底先感觉到了热。",
+    "note": "The soles of your shoes felt the heat before the ground began to rise."
+  },
+  "cc-mana-surge": {
+    "source": "洛尔记下了所有变化",
+    "note": "Lore wrote down every change."
+  },
+  "cc-poison-burst": {
+    "source": "潜伏了许久的东西，终于一起发作。",
+    "note": "Everything that had lain dormant finally took effect at once."
+  },
+  "cc-rapid-fire": {
+    "source": "“刚才打了多少发？”“等会儿数弹壳。”",
+    "note": "“How many rounds was that?” “Count the casings later.”"
+  },
+  "cc-rot-seed": {
+    "source": "花还没开，根已经伸到了旁人脚下。",
+    "note": "The flower has yet to open, but its roots have already reached under someone else’s feet."
+  },
+  "pet-egg": {
+    "source": "里面偶尔会动一下，别放在煎锅附近。",
+    "note": "Something inside twitches now and then. Keep it away from the frying pan."
+  },
+  "tt8-abyss-sovereign": {
+    "source": "第三原初的本体残留的一部分",
+    "note": "Part of what remains of the Third Primordial’s original body."
+  },
+  "ev19-vital": {
+    "source": "冷藏柜仍在工作，标签上的年份却很陌生。",
+    "note": "The refrigerator still works. The year on the label is unfamiliar."
+  },
+  "ev19-pearlbox": {
+    "source": "撤走的人带走了照片，把盒子留在了床下。",
+    "note": "The evacuees took the photographs and left the box under the bed."
+  },
+  "ev19-fireballs": {
+    "source": "封装员留下字条：“怕冷可以，别在屋里拆。”",
+    "note": "The packer left a note: “Feeling cold is fine. Don’t open this indoors.”"
+  },
+  "ev19-classchest": {
+    "source": "封条上没有名字，箱子却像是在等某个人。",
+    "note": "There’s no name on the seal, but the chest seems to be waiting for someone."
+  },
+  "ev19-recode": {
+    "source": "机器还能启动，操作手册只剩“自行承担”四个字。",
+    "note": "The machine still starts. All that remains of the manual is “At your own risk.”"
+  },
+  "ev19-potions": {
+    "source": "值班表停在上个月，药品倒是分得整整齐齐。",
+    "note": "The duty roster stops last month. The medicines are still neatly sorted."
+  },
+  "ev19-arrows": {
+    "source": "人走了，弹壳和箭头还留在同一片地上。",
+    "note": "The people are gone. Casings and arrowheads still litter the same patch of ground."
+  },
+  "ev19-gamble": {
+    "source": "庄家笑得越亲切，手里的钱就该握得越紧。",
+    "note": "The friendlier the dealer smiles, the tighter you should grip your money."
+  },
+  "ev19-quartermaster": {
+    "source": "军需官把账本翻过一页：“旧的也收。”",
+    "note": "The quartermaster turned a page in the ledger. “We take used ones, too.”"
+  },
+  "tt12-raydragon": {
+    "source": "危险的禁术，中心温度接近三千度，可以融化大部分金属",
+    "note": "A dangerous forbidden technique. Its core approaches 3,000 degrees, enough to melt most metals."
+  },
+  "tt12-sporewall": {
+    "source": "墙长出来了，负责清洁的人开始写辞职信。",
+    "note": "The wall grew. The cleaning crew started drafting their resignations."
+  },
+  "tt12-elemburst": {
+    "source": "试验台上每种元素都表示自己想先出来。",
+    "note": "Every element on the test bench insisted on getting out first."
+  },
+  "tt12-hitechrd": {
+    "source": "项目名很长，成果暂时只有这么一小块。",
+    "note": "The project has a long name. For now, all it has produced is this little piece."
+  },
+  "tt12-barriermend": {
+    "source": "“补上了！下次记得早点报修。”",
+    "note": "“Patched! Next time, put in the repair request a little sooner.”"
+  },
+  "tt12-saturate": {
+    "source": "“请确认目标已清除。”“再确认一遍。”",
+    "note": "“Confirm the target has been eliminated.” “Now confirm it again.”"
+  },
+  "tt12-felguard": {
+    "source": "护罩内很安静，自己的心跳却格外清楚。",
+    "note": "It’s quiet inside the barrier. Your own heartbeat has never sounded clearer."
+  },
+  "tt12-unstableray": {
+    "source": "“本次数据非常稳定地不稳定。”——九科研发记录",
+    "note": "“This run produced reliably unstable data.” — Section Nine R&D log"
+  },
+  "tt12-infectray": {
+    "source": "靶子看着没什么变化，负责搬运的人被叫住了。",
+    "note": "The target looked the same. Someone called out to stop the people moving it."
+  },
+  "tt12-basicdev": {
+    "source": "薇薇安娜的箱子里总是有各种奇怪的新发明",
+    "note": "Viviana’s box is always full of strange new inventions."
+  },
+  "tt12-magicfind": {
+    "source": "洛尔的笔记又添了一页。",
+    "note": "Lore’s notebook gained another page."
+  },
+  "tt12-chargeray": {
+    "source": "充能指示已经满格，研发员却还在往里加。",
+    "note": "The charge indicator was full. The researcher kept adding more."
+  },
+  "tt12-breakthrough": {
+    "source": "门外的欢呼声，让隔壁实验室先关掉了电源。",
+    "note": "When the cheering broke out beyond the door, the lab next door immediately cut the power."
+  },
+  "tt12-raygun": {
+    "source": "九科干员制式装备之一",
+    "note": "One of Section Nine’s standard-issue weapons."
+  },
+  "tt12-backupcell": {
+    "source": "“省着点用，这真的是最后一块了。”",
+    "note": "“Use it sparingly. This really is the last one.”"
+  },
+  "tt12-freezeray": {
+    "source": "薇薇安娜注明：适合冷藏，不建议解冻后食用。",
+    "note": "Viviana’s note: suitable for refrigeration. Consumption after thawing is not recommended."
+  },
+  "tt13-poor-meal": {
+    "source": "藏在某位住户冰箱里的异常",
+    "note": "An anomaly hidden in someone’s refrigerator."
+  },
+  "tt13-spring": {
+    "source": "设计师很满意的一张牌",
+    "note": "A card the designer is quite pleased with."
+  },
+  "tt13-magazine": {
+    "source": "“经过我们的研究，往往没有使用扩容弹夹的干员存活率更高。”——九科装备部薇薇安娜",
+    "note": "“Our research suggests that operators who skip the extended magazine tend to survive more often.” — Viviana, Section Nine Equipment Division"
+  },
+  "tt13-snipe": {
+    "source": "还是这玩意好用",
+    "note": "This thing still does the job best."
+  },
+  "tt13-guard": {
+    "source": "先把手收回来，才能护住身边的人。",
+    "note": "Draw your hand back first, so you can protect the person beside you."
+  },
+  "tt13-bitter-rain": {
+    "source": "雨落在舌尖上时，已经来不及吐掉。",
+    "note": "By the time the rain hits your tongue, it’s too late to spit it out."
+  },
+  "tt13-mind-control": {
+    "source": "我真得控制你了",
+    "note": "I really do need to control you now."
+  },
+  "tt13-flame-staff": {
+    "source": "值夜的人很喜欢它，仓库管理员有保留意见。",
+    "note": "The night watch loves it. The storekeeper has reservations."
+  },
+  "tt13-scale-armor": {
+    "source": "“摸的时候顺着来，打的时候你随意。”",
+    "note": "“Stroke with the grain. When you strike, do whatever you like.”"
+  },
+  "tt13-astrolabe": {
+    "source": "一面刻着剑，一面刻着星，指针从不肯停。",
+    "note": "A sword is engraved on one side, a star on the other. The pointer never stops moving."
+  },
+  "tt13-soul-contract": {
+    "source": "签名只有一个，偿还的人却越来越多。",
+    "note": "There’s only one signature. More and more people have to pay the debt."
+  },
+  "tt13-stellar-divination": {
+    "source": "星图上的那道轨迹，似乎不止经过今晚。",
+    "note": "The path on the star chart seems to run through more than just tonight."
+  },
+  "tt13-chaos-deck": {
+    "source": "洗完以后，连发牌的人也开始怀疑自己的记忆。",
+    "note": "After the shuffle, even the dealer starts to doubt their memory."
+  },
+  "tt13-mercy": {
+    "source": "哼，才不是因为想留你yimin",
+    "note": "Hmph! It’s not like I wanted to spare your life or anything."
+  }
+}

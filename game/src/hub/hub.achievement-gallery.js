@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { reduceMotion } from '../core/motion.js';
 import { achievementGalleryHTML, bindAchievementGallery } from '../ui/achievement-gallery.js';
 import { enterAchievementCut } from '../ui/camp-entry.js';
@@ -6,7 +7,7 @@ import { createAchievementProgressReader } from './hub.archive.js';
 import '../../css/title-achievements.css';
 
 export function openBaseAchievementGallery({ ui, base, meta, cards, medalId, isCurrent, onBack, onReward }) {
-  ui.showOverlay('成就陈列室', achievementGalleryHTML({
+  ui.showOverlay(uiText('成就陈列室', 'Achievement Gallery'), achievementGalleryHTML({
     achievements: meta.ACHIEVEMENTS, base: base.data, slot: base.slot,
     isUnlocked: (achievement, snapshot) => meta.isUnlocked(achievement, snapshot),
     backs: cards.CARD_BACKS || [], cards: cards.all(),

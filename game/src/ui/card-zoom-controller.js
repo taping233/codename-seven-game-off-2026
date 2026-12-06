@@ -9,6 +9,8 @@ import { claimInputIsolation } from './input-isolation.js';
 import { cardNoteStatus, createCardZoomContent } from './card-zoom-content.js';
 import { mountInventoryZoom } from './inventory-zoom.js';
 import { loadPhotoSource, releasePhotoSource } from './card-zoom-photo-source.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from './game-language.js';
 
 /** Owns one dialog's input, focus, save and motion lifetime.
  * Readers resolve the current host services rather than freezing a game namespace.
@@ -71,13 +73,14 @@ export function createCardZoomController({ readCards, readArt, readScale, readSo
     }
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-label', `${card.name || '卡牌'}大图${opts.hideNote ? '' : `与${noteLabel}`}`);
+    el.setAttribute('aria-label', uiText(`${card.name || '卡牌'}大图${opts.hideNote ? '' : `与${noteLabel}`}`,
+      `${displayCardName(card)} details${opts.hideNote ? '' : ` and ${noteLabel}`}`));
     el.tabIndex = -1;
     content.fill(el);
     if (referenceTrail.length) {
       const back = document.createElement('button'); back.type = 'button';
-      back.className = 'cz-reference-back'; back.textContent = '‹ 返回上一张';
-      back.setAttribute('aria-label', '返回上一张卡牌');
+      back.className = 'cz-reference-back'; back.textContent = uiText('‹ 返回上一张', '‹ Back to Previous Card');
+      back.setAttribute('aria-label', uiText('返回上一张卡牌', 'Back to Previous Card'));
       back.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
         if (closed || opts.canNavigate?.() === false) return;
@@ -124,8 +127,8 @@ export function createCardZoomController({ readCards, readArt, readScale, readSo
       host.showCardZoom(target, { ...opts, descriptionRenderer, from: undefined, footer: undefined, items:live, index:targetIndex, returnFocus:previousFocus });
     };
     if (!photoMode && (opts.getBrowseState || initialBrowse.items.length > 1)) {
-      const nav = document.createElement('nav'); nav.className = 'cz-list-nav'; nav.setAttribute('aria-label', '浏览同一列表');
-      nav.innerHTML = '<button type="button" data-cz-prev aria-label="上一张卡牌">‹</button><span></span><button type="button" data-cz-next aria-label="下一张卡牌">›</button>';
+      const nav = document.createElement('nav'); nav.className = 'cz-list-nav'; nav.setAttribute('aria-label', uiText('浏览同一列表', 'Browse Cards'));
+      nav.innerHTML = `<button type="button" data-cz-prev aria-label="${uiText('上一张卡牌', 'Previous Card')}">‹</button><span></span><button type="button" data-cz-next aria-label="${uiText('下一张卡牌', 'Next Card')}">›</button>`;
       nav.querySelector('[data-cz-prev]').addEventListener('click', event => { event.stopPropagation(); browse(-1); });
       nav.querySelector('[data-cz-next]').addEventListener('click', event => { event.stopPropagation(); browse(1); });
       el.append(nav);
@@ -179,7 +182,7 @@ export function createCardZoomController({ readCards, readArt, readScale, readSo
     /** @param {string} message @param {string} state */
     const showNoteStatus = (message, state) => {
       if (!noteStatus) return;
-      noteStatus.textContent = message;
+      noteStatus.textContent = translateGameText(message);
       noteStatus.dataset.feedbackState = state;
     };
     const saveNote = () => {
@@ -192,14 +195,14 @@ export function createCardZoomController({ readCards, readArt, readScale, readSo
       if (result && !persisted) showNoteStatus(cardNoteStatus.pending, 'failure');
       else if (!hasNote) showNoteStatus(cardNoteStatus.empty, 'neutral');
       else if (persisted) showNoteStatus(cardNoteStatus.saved, 'success');
-      else showNoteStatus('保存失败，请重试', 'failure');
+      else showNoteStatus(uiText('保存失败，请重试', 'Could not save. Try again.'), 'failure');
       // 存档章跟随真实内容（批次四：写空=章摘下，写了=章盖上）
       /** @type {HTMLElement} */ (el.querySelector('.cz-note'))?.classList.toggle('has', persisted && hasNote);
     };
     if (noteInput) {
       noteInput.addEventListener('input', () => {
         noteNeedsSave = true;
-        showNoteStatus('保存中…', 'waiting');
+        showNoteStatus(uiText('保存中…', 'Saving…'), 'waiting');
         clearTimeout(noteSaveTimer);
         noteSaveTimer = setTimeout(saveNote, 240);
       });

@@ -1,0 +1,237 @@
+{
+  "prepare": {
+    "navTitle": "Preparation",
+    "title": "Pack for the Run",
+    "eyebrow": "01 / Preparation",
+    "lead": "Choose a character and cards, and leave space for what you find.",
+    "caption": "Base home · Start your preparations here",
+    "tip": "Leave room for packs and supplies. After extracting, open packs in the Logistics Warehouse. The emergency beacon on Floor 3 requires three cards from your backpack.",
+    "moreTitle": "Saves and Preparation",
+    "steps": [
+      {
+        "title": "Start with Expedition Prep",
+        "text": "Try Standard Entry for your first run. Deep Entry is harder. Open Expedition Prep, select a character and cards, then select Depart."
+      },
+      {
+        "title": "Learn your character and their cards",
+        "text": "Open Characters to view your character and progression. For each expedition, choose who to take and bring techniques, equipment and items. Basic Attack is included automatically."
+      },
+      {
+        "title": "Manage your supplies in Logistics",
+        "text": "Visit the warehouse to inspect your cards and set aside what you need. Leave space in your backpack for loot."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Each save slot is independent",
+        "text": "Select Enter Game and choose a slot. Each slot saves its own base and run progress."
+      },
+      {
+        "title": "Backpack capacity is measured in slots",
+        "text": "Each piece of equipment takes one slot. Other cards stack in groups of three matching cards per slot. Pearl Boxes provide extra space for resource cards only."
+      }
+    ],
+    "controls": []
+  },
+  "map": {
+    "navTitle": "Exploration",
+    "title": "Choose Your Next Stop",
+    "eyebrow": "02 / Exploration",
+    "lead": "Pick a route that fits your loadout and your need for fights, supplies or loot.",
+    "caption": "City map · Routes and locations",
+    "tip": "Floor gates connect adjacent floors. To leave early, look for the emergency extraction point on Floor 3.",
+    "moreTitle": "Reading the Map",
+    "steps": [
+      {
+        "title": "Check nearby locations",
+        "text": "The glowing node is your current location. Select an adjacent node for details, then select Travel. Drag the map to reveal routes outside the current view."
+      },
+      {
+        "title": "Choose stops based on what you need",
+        "text": "Loot sites and battles can yield cards. Campfires restore health and cards. Supply stations sell cards."
+      },
+      {
+        "title": "Finish local activities before leaving",
+        "text": "Select View Local Activity to resume the current location. Closing the panel or rearranging your backpack is safe. Moving away or changing floors forfeits remaining rewards and opportunities."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Routes are revealed as you explore",
+        "text": "The map shows visited locations and revealed areas next to them. You can still travel through completed locations, marked with a check, but their activities stay complete."
+      },
+      {
+        "title": "Campfires and supply stations are on different floors",
+        "text": "New runs have campfires on Floors 1 and 3 and supply stations on Floors 2 and 4. Use the supplies available before moving deeper."
+      }
+    ],
+    "controls": [
+      {
+        "key": "Click a node",
+        "text": "Preview a location"
+      }
+    ]
+  },
+  "battle": {
+    "navTitle": "Regular Combat",
+    "title": "Read Enemy Intent and Play Your Cards",
+    "eyebrow": "03 / Regular Combat",
+    "lead": "You get 2 base energy each turn. Usable cards you brought start in your hand.",
+    "caption": "Regular encounter · Battlefield and hand",
+    "tip": "Played, discarded and spent cards go into the spent pile. After a regular battle, they stay spent until restored.",
+    "moreTitle": "More About Combat",
+    "steps": [
+      {
+        "title": "Check what the enemy will do",
+        "text": "Inspect enemy intent and health, then plan attacks, defense and character skills based on the current threat."
+      },
+      {
+        "title": "Drag a card to its target",
+        "text": "Drag targeted cards onto a valid target. Drag self-targeted, area and untargeted cards onto the open center of the battlefield. Right-click or press Esc to cancel. The top buttons, action bar and hand are not valid drop areas."
+      },
+      {
+        "title": "Plan your turn around 2 energy",
+        "text": "Check the cost before playing a card and select End Turn when finished. Usable cards you carried start in hand. Five temporary Basic Attack cards form the draw pile. Cards are drawn only by effects, with no automatic draw at battle start or on later turns."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Use your character skill once per turn",
+        "text": "The skill bar beside your character shows the cost. Hover or focus to read the effect. You can use it once per turn. Canceling target selection does not spend your use."
+      },
+      {
+        "title": "Manage your backpack after battle",
+        "text": "You cannot rearrange your expedition backpack during combat. Restore cards at campfires or replenish them through looting and buying. Chapter 5 covers deck building and draws in boss battles."
+      }
+    ],
+    "controls": [
+      {
+        "key": "Drag",
+        "text": "Play a card"
+      },
+      {
+        "key": "Right-click / Esc",
+        "text": "Cancel the current play"
+      }
+    ]
+  },
+  "loot": {
+    "navTitle": "Loot and Safe Slots",
+    "title": "Make Room and Protect Your Loot",
+    "eyebrow": "04 / Loot and Safe Slots",
+    "lead": "Take cards that help this run. Move packs and resources you want to recover into your companion’s safe slots.",
+    "caption": "Expedition backpack · Storage and protection",
+    "tip": "Traveling to another location forfeits unclaimed rewards. Close the panel or rearrange your backpack to continue claiming them at this location.",
+    "moreTitle": "Capacity and Safe Slots",
+    "steps": [
+      {
+        "title": "Switch between the backpack and safe slots",
+        "text": "Use the left side to switch between them. Move eligible finds such as packs and wood into safe slots for a chance to keep them after death or abandonment."
+      },
+      {
+        "title": "Store resources in Pearl Boxes",
+        "text": "Each Pearl Box offers nine slots for resource cards. Items inside do not use regular backpack slots. Move the box into a safe slot to protect eligible resources inside."
+      },
+      {
+        "title": "Check space before taking rewards",
+        "text": "Equipment takes one slot per card. Other cards stack in groups of three matching cards per slot. If your reward does not fit, make room before leaving the current location. Sealed supply crates offer a choice of one of three cards."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Restore spent cards before reuse",
+        "text": "Campfires restore up to two random spent cards, excluding items and equipment. Energy Crystals can restore up to three, subject to available cards and capacity. Cards in your backpack are ready to use."
+      },
+      {
+        "title": "Safe slots protect eligible finds",
+        "text": "Death or abandonment costs all cards you brought into the run. Safe slots protect eligible loot you found during the run. Move valuable finds promptly and double-check before discarding."
+      }
+    ],
+    "controls": [
+      {
+        "key": "B",
+        "text": "Open the backpack from the map"
+      }
+    ]
+  },
+  "extract": {
+    "navTitle": "Extraction and Boss",
+    "title": "Finish the Run and Bring Your Loot Home",
+    "eyebrow": "05 / Extraction and Boss",
+    "lead": "Floor 3 offers emergency extraction. On Floor 4, complete the altar ritual and defeat the boss.",
+    "caption": "Floor 3 · Emergency extraction beacon",
+    "tip": "After extraction, store what you want to keep, then select Finish Sorting and Back to Base. Open packs under Logistics → Warehouse.",
+    "moreTitle": "More About Boss Battles",
+    "steps": [
+      {
+        "title": "Sacrifice three cards to extract",
+        "text": "On Floor 3, select Activate Extraction Beacon, choose three backpack cards and select Sacrifice and Extract. Move any cards from safe slots or containers back to the regular backpack first."
+      },
+      {
+        "title": "Go deeper if you are ready",
+        "text": "Select Advance to return to the map. Follow the route back to the junction and take the main road through the floor gate to Floor 4. Complete the altar ritual, defeat the boss and head to the final extraction point."
+      },
+      {
+        "title": "Check what you will take home",
+        "text": "Run coins are cleared when you leave. A successful extraction keeps eligible supplies such as packs and wood. Techniques found on the way are used during this run. Open packs at base to add cards to your collection."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Sort your cards before building the deck",
+        "text": "Move cards you intend to use into the regular backpack first. Equipment with a battle-start effect occupies an equipment slot. Adding Eye of Chaos raises the deck limit by five."
+      },
+      {
+        "title": "Boss battles do not automatically reshuffle",
+        "text": "Your hand holds up to eight cards. Played, discarded and spent cards go into the spent pile and can only be recovered through card effects. You cannot retreat or rearrange your backpack in a boss fight. Only temporary items gained in that fight are usable."
+      },
+      {
+        "title": "Retreating from a regular battle counts as a loss",
+        "text": "If you retreat or abandon the run, safe slots are your main way to protect eligible loot. All cards you brought are lost."
+      }
+    ],
+    "controls": [],
+    "feature": {
+      "title": "Build your deck before a boss battle",
+      "text": "Select 15 techniques, equipment or ability cards, then add five Basic Attacks. If fewer eligible cards are available, fight with what you have. Draw five cards at the start and one per turn thereafter. Each turn grants 2 base energy."
+    }
+  },
+  "growth": {
+    "navTitle": "Base and Progression",
+    "title": "Put Your Spoils to Work",
+    "eyebrow": "06 / Base and Progression",
+    "lead": "Return to base to sort reserves, upgrade your backpack and prepare for the next expedition.",
+    "caption": "Base Construction · Upgrading the expedition backpack",
+    "tip": "Open packs in the Logistics Warehouse to gain cards. Use resources such as wood to build up base reserves.",
+    "moreTitle": "Upgrades and Collections",
+    "steps": [
+      {
+        "title": "Choose an upgrade",
+        "text": "Use Base Construction to upgrade the expedition backpack and warehouse or train your companion. Wood expands the regular backpack. Rations raise your companion’s level and add safe slots."
+      },
+      {
+        "title": "Review the capacity increase",
+        "text": "The upgrade page shows current and new capacity. The backpack starts at 16 slots and gains one per upgrade, up to 30. The warehouse uses one space per card."
+      },
+      {
+        "title": "Stock materials before upgrading",
+        "text": "Use wood, rations and keys in the Logistics Warehouse to transfer them to base reserves. Each backpack slot costs two wood. Use keys to restore cards in the warehouse’s recovery section."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Keep expedition cards before collecting extras",
+        "text": "Hatch pet eggs in the warehouse. Collecting class or ability cards in Achievements and Collections spends the card and raises the relevant character’s proficiency."
+      },
+      {
+        "title": "Backpack and warehouse upgrades are separate",
+        "text": "The backpack starts at 16 slots and gains one for two wood, up to 30. The warehouse starts at 25 and gains three spaces for two wood. At 50 spaces, each upgrade also costs two runes, up to a maximum of 100 spaces."
+      },
+      {
+        "title": "Companion level sets the safe-slot capacity",
+        "text": "A regular companion has two safe slots at level 1 and six at level 5. Guga adds two extra slots. Levels 2, 3, 4 and 5 cost two, three, four and five rations respectively."
+      }
+    ],
+    "controls": []
+  }
+}

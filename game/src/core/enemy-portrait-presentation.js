@@ -44,3 +44,7 @@ export function enemyPortraitProfile(id) {
 export function planarEnemyPortrait(id) {
   return Object.hasOwn(planarEnemies, id) ? planarEnemies[id] : null;
 }
+
+export function battleEnemyName(foe) {
+  return planarEnemyPortrait(foe.id)?.name ?? foe.name;
+}

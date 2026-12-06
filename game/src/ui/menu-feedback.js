@@ -1,3 +1,4 @@
+import { uiText } from './game-language.js';
 import { appendLocalFeedback, completeLocalFeedback, downloadFeedbackRecord, downloadFeedbackRecords, readLocalFeedback, removeLocalFeedback } from './feedback.local.js';
 import { captureBattleContext } from '../battle/battle-loader.js';
 import { linkedBackHTML } from './home-linked-interactions.js';
@@ -44,9 +45,9 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
       sourceOverlay?.isConnected && sourceBody?.isConnected &&
       sourcePage.matches() && sourceOverlay.hidden === sourcePage.hidden;
     game.state = 'modal';                  // 暂停对局输入，返回时恢复
-    document.getElementById('sugHead').innerHTML = readIcons().rich('[[icon:book]] 记录试玩反馈');
+    document.getElementById('sugHead').innerHTML = readIcons().rich(uiText('[[icon:book]] 记录试玩反馈', '[[icon:book]] Report Playtest Feedback'));
     document.getElementById('sugWhere').innerHTML = target
-      ? `针对位置：<b>${esc(target.name)}</b>${at ? `（屏幕 ${at.x}%, ${at.y}%）` : ''}`
+      ? uiText(`针对位置：<b>${esc(target.name)}</b>${at ? `（屏幕 ${at.x}%, ${at.y}%）` : ''}`, `Location: <b>${esc(target.name)}</b>${at ? ` (screen ${at.x}%, ${at.y}%)` : ''}`)
       : '';
     const ta = /** @type {HTMLTextAreaElement} */ (document.getElementById('sugText'));
     const fields = ['sugText', 'sugSteps', 'sugExpected', 'sugActual'].map(id => /** @type {HTMLTextAreaElement} */ (document.getElementById(id)));
@@ -93,7 +94,7 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
         close();
         return;
       }
-      document.getElementById('sugWhere').innerHTML = '写入失败，输入已保留，请重试。';
+      document.getElementById('sugWhere').innerHTML = uiText('写入失败，输入已保留，请重试。', 'Could not save. Your input was kept. Try again.');
     };
     releaseDialog = bindDialogSurface(layer, { initialFocus:ta, returnFocus:sourceFocus, onBack:close });
   }
@@ -150,23 +151,23 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
     }
   }
   function sugRowHTML(e, done, index) {
-    const page = e?.page?.name || (e?.target?.name ? String(e.target.name).split(' · ')[0] : '未知位置');
+    const page = e?.page?.name || (e?.target?.name ? String(e.target.name).split(' · ')[0] : uiText('未知位置', 'Unknown location'));
     const where = e?.target?.name || '';
     return `<div class="sugin-row${done ? ' done' : ''}" data-feedback-id="${esc(e?.ts || '')}">
       <div class="sugin-top">
         <span class="sugin-mark">${done ? '[[icon:check]]' : '[[icon:book]]'}</span>
         <span class="sugin-time">${fmtSugTime(e?.ts)}</span>
         <span class="sugin-page-name">${esc(page)}</span>
-        <button class="mini-btn" data-act="sugExport" data-idx="${index}"><span class="ui-control-label">导出此条</span></button>
-        ${done ? '' : `<button class="mini-btn danger sugin-del" data-act="sugDel" data-ts="${esc(e?.ts || '')}"><span class="ui-control-label">删除</span></button>`}
+        <button class="mini-btn" data-act="sugExport" data-idx="${index}"><span class="ui-control-label">${uiText('导出此条', 'Export This Entry')}</span></button>
+        ${done ? '' : `<button class="mini-btn danger sugin-del" data-act="sugDel" data-ts="${esc(e?.ts || '')}"><span class="ui-control-label">${uiText('删除', 'Delete')}</span></button>`}
       </div>
       <div class="sugin-text">${esc(e?.text || '')}</div>
-      <div class="sugin-where">版本：${esc(e?.version || '未知')}</div>
-      ${e?.steps ? `<div class="sugin-detail"><b>复现步骤</b>${esc(e.steps)}</div>` : ''}
-      ${e?.expected ? `<div class="sugin-detail"><b>期望结果</b>${esc(e.expected)}</div>` : ''}
-      ${e?.actual ? `<div class="sugin-detail"><b>实际结果</b>${esc(e.actual)}</div>` : ''}
+      <div class="sugin-where">${uiText('版本：', 'Version: ')}${esc(e?.version || uiText('未知', 'Unknown'))}</div>
+      ${e?.steps ? `<div class="sugin-detail"><b>${uiText('复现步骤', 'Steps to Reproduce')}</b>${esc(e.steps)}</div>` : ''}
+      ${e?.expected ? `<div class="sugin-detail"><b>${uiText('期望结果', 'Expected Result')}</b>${esc(e.expected)}</div>` : ''}
+      ${e?.actual ? `<div class="sugin-detail"><b>${uiText('实际结果', 'Actual Result')}</b>${esc(e.actual)}</div>` : ''}
       ${where ? `<div class="sugin-where">${esc(where)}</div>` : ''}
-      ${done || desktop()?.readSuggestions ? '' : `<button class="mini-btn sugin-complete" data-act="sugDone" data-ts="${esc(e?.ts || '')}"><span class="ui-control-label">标记完成</span></button>`}
+      ${done || desktop()?.readSuggestions ? '' : `<button class="mini-btn sugin-complete" data-act="sugDone" data-ts="${esc(e?.ts || '')}"><span class="ui-control-label">${uiText('标记完成', 'Mark Complete')}</span></button>`}
     </div>`;
   }
 
@@ -179,7 +180,7 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
     const commit = () => {
       box.innerHTML = richHTML;
       const exportAll = /** @type {HTMLButtonElement} */ (page.querySelector('[data-act="sugExportAll"]'));
-      if (exportAll) { exportAll.disabled = !canExport; setButtonLabel(exportAll, '全部导出'); }
+      if (exportAll) { exportAll.disabled = !canExport; setButtonLabel(exportAll, uiText('全部导出', 'Export All')); }
     };
     // The page owns its entry transition. Populate it even while its content is staged.
     if (initial) {
@@ -221,7 +222,7 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
   function renderSugBox({ resetScroll = false, initial = false } = {}) {
     const box = document.getElementById('sugBox');
     if (!box) return;
-    if (!Array.isArray(sugCache)) return updateSugBox(box, `<p class="ov-empty danger">${esc(sugCache?.message || '留言信箱读取失败，原数据已保留')}</p><button class="mini-btn" data-act="sugRetry"><span class="ui-control-label">重新读取</span></button>`, false, { initial });
+    if (!Array.isArray(sugCache)) return updateSugBox(box, `<p class="ov-empty danger">${esc(sugCache?.message || uiText('留言信箱读取失败，原数据已保留', 'Could not load feedback. Existing entries were kept.'))}</p><button class="mini-btn" data-act="sugRetry"><span class="ui-control-label">${uiText('重新读取', 'Reload')}</span></button>`, false, { initial });
     const total = sugCache.length;
     const pageCount = Math.max(1, Math.ceil(total / SUG_PAGE_SIZE));
     feedbackPage = Math.max(0, Math.min(feedbackPage, pageCount - 1));
@@ -229,20 +230,20 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
     const pendingCount = pendingIndexes.length;
     const visiblePending = pendingIndexes.slice(start, end);
     const visibleCompleted = completedIndexes.slice(Math.max(0, start - pendingCount), Math.max(0, end - pendingCount));
-    let html = `<p class="hint">共 ${total} 条留言 · 待处理 ${pendingCount} · 已完成 ${completedIndexes.length} · 删除需再次确认</p>`;
-    if (visiblePending.length) html += '<h3 class="set-h">待处理</h3>' + visiblePending.map(index => sugRowHTML(sugCache[index], false, index)).join('');
-    if (visibleCompleted.length) html += '<h3 class="set-h">已完成</h3>' + visibleCompleted.map(index => sugRowHTML(sugCache[index], true, index)).join('');
-    if (pageCount > 1) html += `<footer class="sugin-pager" data-feedback-pager aria-label="留言分页">
-      <button type="button" class="mini-btn" data-act="sugPagePrev"${feedbackPage === 0 ? ' disabled' : ''}><span class="ui-control-label">上一页</span></button>
-      <span aria-live="polite">第 ${feedbackPage + 1} / ${pageCount} 页</span>
-      <button type="button" class="mini-btn" data-act="sugPageNext"${feedbackPage >= pageCount - 1 ? ' disabled' : ''}><span class="ui-control-label">下一页</span></button>
+    let html = `<p class="hint">${uiText(`共 ${total} 条留言 · 待处理 ${pendingCount} · 已完成 ${completedIndexes.length} · 删除需再次确认`, `Total: ${total} · Pending: ${pendingCount} · Completed: ${completedIndexes.length} · Deleting requires confirmation`)}</p>`;
+    if (visiblePending.length) html += `<h3 class="set-h">${uiText('待处理', 'Pending')}</h3>` + visiblePending.map(index => sugRowHTML(sugCache[index], false, index)).join('');
+    if (visibleCompleted.length) html += `<h3 class="set-h">${uiText('已完成', 'Completed')}</h3>` + visibleCompleted.map(index => sugRowHTML(sugCache[index], true, index)).join('');
+    if (pageCount > 1) html += `<footer class="sugin-pager" data-feedback-pager aria-label="${uiText('留言分页', 'Feedback Pages')}">
+      <button type="button" class="mini-btn" data-act="sugPagePrev"${feedbackPage === 0 ? ' disabled' : ''}><span class="ui-control-label">${uiText('上一页', 'Previous Page')}</span></button>
+      <span aria-live="polite">${uiText(`第 ${feedbackPage + 1} / ${pageCount} 页`, `Page ${feedbackPage + 1} of ${pageCount}`)}</span>
+      <button type="button" class="mini-btn" data-act="sugPageNext"${feedbackPage >= pageCount - 1 ? ' disabled' : ''}><span class="ui-control-label">${uiText('下一页', 'Next Page')}</span></button>
     </footer>`;
     if (!total) html = `<div class="sugin-empty">
-        <img class="se-art" data-visual-critical src="assets/ui/sugin-mail-empty.webp" alt="雪地邮筒" draggable="false">
+        <img class="se-art" data-visual-critical src="assets/ui/sugin-mail-empty.webp" alt="${uiText('雪地邮筒', 'Mailbox in the snow')}" draggable="false">
         <div class="se-text">
-          <b>邮筒还是空的</b>
-          <span>${RIGHT_CLICK_FEEDBACK_ENABLED ? '在游戏任意界面<b>点击右键</b>，就能给制作者写一张留言。' : '意见提交入口暂时关闭，已有留言仍可在此查看。'}</span>
-          <span>保存后可点「全部导出」，一次导出所有留言的 JSON 交给制作者；处理完的留言会盖「已完成」章归档。</span>
+          <b>${uiText('邮筒还是空的', 'The mailbox is empty')}</b>
+          <span>${RIGHT_CLICK_FEEDBACK_ENABLED ? uiText('在游戏任意界面<b>点击右键</b>，就能给制作者写一张留言。', '<b>Right-click</b> anywhere in the game to leave feedback for the developers.') : uiText('意见提交入口暂时关闭，已有留言仍可在此查看。', 'New feedback is currently closed. You can still read existing entries here.')}</span>
+          <span>${uiText('保存后可点「全部导出」，一次导出所有留言的 JSON 交给制作者；处理完的留言会盖「已完成」章归档。', 'Use Export All to save all feedback as a JSON file for the developers. Resolved entries are marked Completed.')}</span>
         </div>
       </div>`;
     return updateSugBox(box, html, total > 0, { resetScroll, initial });
@@ -257,9 +258,9 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
     UI.showOverlay('', `
       <div class="pg settings-page sugin-page">
         <!-- 09-23 留言：右下 BACK 取消，退出键改左上角，与主页退出键（ak-sq ak-exit）同款同位 -->
-        ${linkedBackHTML('sugBack', fromTitle ? '返回' : '返回设置', 'sugin-exit')}
-        <header class="pg-head"><h2>[[icon:book]] 留言信箱</h2><span class="pg-spacer"></span><button class="mini-btn" data-act="sugExportAll" title="导出全部待处理和已完成留言到一个 JSON 文件" disabled><span class="ui-control-label">全部导出</span></button></header>
-        <div class="settings" id="sugBox" data-region-managed><p class="ov-empty">读取中…</p></div>
+        ${linkedBackHTML('sugBack', fromTitle ? uiText('返回', 'Back') : uiText('返回设置', 'Back to Settings'), 'sugin-exit')}
+        <header class="pg-head"><h2>${uiText('[[icon:book]] 留言信箱', '[[icon:book]] Feedback Inbox')}</h2><span class="pg-spacer"></span><button class="mini-btn" data-act="sugExportAll" title="${uiText('导出全部待处理和已完成留言到一个 JSON 文件', 'Export pending and completed entries to a single JSON file')}" disabled><span class="ui-control-label">${uiText('全部导出', 'Export All')}</span></button></header>
+        <div class="settings" id="sugBox" data-region-managed><p class="ov-empty">${uiText('读取中…', 'Loading…')}</p></div>
       </div>`, 'page');
     const inboxBody = document.getElementById('sugBox');
     const inboxRoot = inboxBody.closest('.sugin-page');
@@ -294,19 +295,19 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
       const entry = Array.isArray(sugCache) ? sugCache[+d.idx] : null; if (!entry) return;
       const btn = document.querySelector(`[data-act="sugExport"][data-idx="${+d.idx}"]`);
       const result = downloadFeedbackRecord(entry);
-      setButtonLabel(btn, result.ok ? '已导出' : '导出失败，请重试');
+      setButtonLabel(btn, result.ok ? uiText('已导出', 'Exported') : uiText('导出失败，请重试', 'Could not export. Try again.'));
     });
     UI.act('sugExportAll', () => {
       if (!Array.isArray(sugCache) || !sugCache.length) return;
       const btn = /** @type {HTMLButtonElement} */ (document.querySelector('[data-act="sugExportAll"]'));
       const result = downloadFeedbackRecords(sugCache);
-      setButtonLabel(btn, result.ok ? `已导出 ${sugCache.length} 条` : '导出失败，请重试');
+      setButtonLabel(btn, result.ok ? uiText(`已导出 ${sugCache.length} 条`, `Exported entries: ${sugCache.length}`) : uiText('导出失败，请重试', 'Could not export. Try again.'));
     });
     UI.act('sugRetry', () => {
       if (deleting || !inboxCurrent()) return;
       const box = document.getElementById('sugBox');
       if (!box) return;
-      void updateSugBox(box, '<p class="ov-empty">读取中…</p>', false);
+      void updateSugBox(box, `<p class="ov-empty">${uiText('读取中…', 'Loading…')}</p>`, false);
       readInbox(box);
     });
     UI.act('sugDone', d => {
@@ -330,12 +331,12 @@ export function createMenuFeedbackPages({ UI, game, esc, getActiveSlot, openSett
       const current = inboxCurrent;
       deleting = true;
       try {
-        const accepted = await UI.confirmAction({ title:'删除这条留言？', message:'删除后无法恢复，可先导出这条留言。', confirmLabel:'删除留言',
+        const accepted = await UI.confirmAction({ title:uiText('删除这条留言？', 'Delete this feedback entry?'), message:uiText('删除后无法恢复，可先导出这条留言。', 'This permanently deletes the entry. You can export it first.'), confirmLabel:uiText('删除留言', 'Delete Feedback'),
           onConfirm: async () => {
             if (!current() || !Array.isArray(sugCache) || !sugCache.some(entry => entry?.ts === ts && !entry.done)) return false;
             // A read started before this write must never resurrect its deleted row.
             ++readRevision;
-            if (!await removeSuggestion(ts)) throw new Error('删除失败，留言已保留，请重试。');
+            if (!await removeSuggestion(ts)) throw new Error(uiText('删除失败，留言已保留，请重试。', 'Could not delete this entry. It was kept. Try again.'));
             return true;
           } });
         if (!accepted || !current()) return;

@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { esc as escRaw } from '../core/shared.js';
 import { preparationStacks, previewDeployment } from './preparation.commands.js';
 import { departureStackKey } from './base-departure.commands.js';
@@ -9,7 +10,7 @@ import { decisionSummaryHTML } from '../ui/decision-summary.js';
 const esc = value => escRaw(value ?? '');
 
 const optionList = (items, selected, emptyLabel) => `<option value="">${esc(emptyLabel)}</option>${(items || []).map(item => `<option value="${esc(item.id)}"${item.id === selected ? ' selected' : ''}>${esc(item.name || item.id)}</option>`).join('')}`;
-const statusText = item => item.status === 'ready' ? `仓库有 ${item.availableCount} 张` : item.status === 'forbidden' ? '职业卡不可带入' : `缺少 ${Math.max(0, item.requestedCount - item.availableCount)} 张`;
+const statusText = item => item.status === 'ready' ? `仓库有 ${item.availableCount} 张` : item.status === 'forbidden' ? uiText('职业卡不可带入', 'Class Cards Cannot Be Taken') : `缺少 ${Math.max(0, item.requestedCount - item.availableCount)} 张`;
 const snapshotLabel = card => [card.name || card.id, card.rarity, Number.isFinite(card.cost) ? `${card.cost} 费` : ''].filter(Boolean).join(' · ');
 
 function renderPick(pick, model, preview) {
@@ -18,7 +19,7 @@ function renderPick(pick, model, preview) {
   const option = model.cardOptions?.find(matches);
   const name = option?.label || hit?.name || pick.name || pick.card.cardId;
   const allocation = hit?.allocations?.map(item => `${snapshotLabel(item.card)} ×${item.count}`).join('；');
-  return `<div class="prep-pick ${esc(hit?.status || '')}"><span><b>${esc(name)}</b> ×${pick.count}</span><small>${hit ? esc(statusText(hit)) : '尚未预览'}${pick.card.variantKey ? ' · 指定版本' : ' · 基础优先'}${allocation ? ` · 实配 ${esc(allocation)}` : ''}</small><button class="ui-control" data-ui-action="secondary" data-action="preset-pick-remove" data-card-id="${esc(pick.card.cardId)}" data-variant-key="${esc(pick.card.variantKey || '')}" aria-label="移除 ${esc(name)}">移除</button></div>`;
+  return `<div class="prep-pick ${esc(hit?.status || '')}"><span><b>${esc(name)}</b> ×${pick.count}</span><small>${hit ? esc(statusText(hit)) : uiText('尚未预览', 'Preview Pending')}${pick.card.variantKey ? uiText(' · 指定版本', ' · Specific Variant') : uiText(' · 基础优先', ' · Base Variant Preferred')}${allocation ? ` · 实配 ${esc(allocation)}` : ''}</small><button class="ui-control" data-ui-action="secondary" data-action="preset-pick-remove" data-card-id="${esc(pick.card.cardId)}" data-variant-key="${esc(pick.card.variantKey || '')}" aria-label="移除 ${esc(name)}">${uiText('移除', 'Remove')}</button></div>`;
 }
 
 // 预设摘要的资格提示：canStart 还卡在人物/宠物的收录与拥有上时给出一行原因，
@@ -27,42 +28,42 @@ function qualificationHints(q) {
   if (!q) return '';
   const hints = [];
   if (q.characterId) {
-    if (!q.characterKnown) hints.push('找不到该人物');
-    else if (!q.characterOwned) hints.push('尚未解锁该人物');
+    if (!q.characterKnown) hints.push(uiText('找不到该人物', 'Character Not Found'));
+    else if (!q.characterOwned) hints.push(uiText('尚未解锁该人物', 'Character Locked'));
   }
   if (q.petId) {
-    if (!q.petKnown) hints.push('找不到该伙伴');
-    else if (!q.petOwned) hints.push('尚未获得该伙伴');
+    if (!q.petKnown) hints.push(uiText('找不到该伙伴', 'Companion Not Found'));
+    else if (!q.petOwned) hints.push(uiText('尚未获得该伙伴', 'Companion Not Acquired'));
   }
   return hints.length ? `<small class="prep-qual-hint">${esc(hints.join(' · '))}</small>` : '';
 }
 
 function renderPreset(preset, model) {
   const preview = preset.preview;
-  const character = model.characterOptions?.find(item => item.id === preset.characterId)?.name || '未选择人物';
-  const effectivePet = model.petOptions?.find(item => item.id === preview?.effectivePetId)?.name || '无伙伴';
+  const character = model.characterOptions?.find(item => item.id === preset.characterId)?.name || uiText('未选择人物', 'No Character Selected');
+  const effectivePet = model.petOptions?.find(item => item.id === preview?.effectivePetId)?.name || uiText('无伙伴', 'No Companion');
   const pet = preset.petId ? effectivePet : `沿用当前伙伴（${effectivePet}）`;
-  const facts = preview ? [`带入 ${preview.costs.stashCards} 张`, `占 ${preview.costs.slotsUsed}${Number.isFinite(preview.costs.bagCapacity) ? `/${preview.costs.bagCapacity}` : ''} 格${preview.costs.extraStackSlots ? `（同名超限多占 ${preview.costs.extraStackSlots} 格）` : ''}`, `缺少 ${preview.missing.length} 种卡牌`, `${preview.forbidden.length} 种卡牌不可带入`] : ['请先预览方案'];
+  const facts = preview ? [`带入 ${preview.costs.stashCards} 张`, `占 ${preview.costs.slotsUsed}${Number.isFinite(preview.costs.bagCapacity) ? `/${preview.costs.bagCapacity}` : ''} 格${preview.costs.extraStackSlots ? `（同名超限多占 ${preview.costs.extraStackSlots} 格）` : ''}`, `缺少 ${preview.missing.length} 种卡牌`, `${preview.forbidden.length} 种卡牌不可带入`] : [uiText('请先预览方案', 'Preview This Preset First')];
   return `<section class="prep-preset" data-preset="${esc(preset.id)}">
-    <header class="prep-preset-head"><div><h3>${esc(preset.name || '出征方案')}</h3><p>${esc(character)} · ${esc(pet)} · ${preset.picks.length} 种卡牌</p></div></header>
-    <details class="prep-preset-editor" data-preset-editor="${esc(preset.id)}"><summary>编辑人物与卡牌</summary><div class="prep-editor-body"><label class="prep-name">方案名<input maxlength="24" data-field="name" value="${esc(preset.name)}"></label>
-    <div class="prep-fields"><label>人物<select data-field="characterId">${optionList(model.characterOptions, preset.characterId, '未选择人物')}</select></label><label>伙伴<select data-field="petId">${optionList(model.petOptions, preset.petId, '沿用当前伙伴')}</select></label></div>
-    <div class="prep-picks">${preset.picks.length ? preset.picks.map(pick => renderPick(pick, model, preview)).join('') : '<p class="prep-empty">还没有选择带入卡牌。</p>'}</div>
-    <div class="prep-add"><select data-role="card-add">${optionList(model.cardOptions, null, '选择仓库卡牌')}</select><input data-role="count-add" type="number" min="1" max="99" value="1" aria-label="数量"><button class="ui-control" data-ui-action="secondary" data-action="preset-pick-add">加入预设</button></div>
+    <header class="prep-preset-head"><div><h3>${esc(preset.name || uiText('出征方案', 'Expedition Preset'))}</h3><p>${esc(character)} · ${esc(pet)} · ${preset.picks.length} 种卡牌</p></div></header>
+    <details class="prep-preset-editor" data-preset-editor="${esc(preset.id)}"><summary>${uiText('编辑人物与卡牌', 'Edit Character and Cards')}</summary><div class="prep-editor-body"><label class="prep-name">${uiText('方案名', 'Preset Name')}<input maxlength="24" data-field="name" value="${esc(preset.name)}"></label>
+    <div class="prep-fields"><label>${uiText('人物', 'Characters')}<select data-field="characterId">${optionList(model.characterOptions, preset.characterId, uiText('未选择人物', 'No Character Selected'))}</select></label><label>${uiText('伙伴', 'Companion')}<select data-field="petId">${optionList(model.petOptions, preset.petId, uiText('沿用当前伙伴', 'Keep Current Companion'))}</select></label></div>
+    <div class="prep-picks">${preset.picks.length ? preset.picks.map(pick => renderPick(pick, model, preview)).join('') : `<p class="prep-empty">${uiText('还没有选择带入卡牌。', 'No cards selected for the expedition.')}</p>`}</div>
+    <div class="prep-add"><select data-role="card-add">${optionList(model.cardOptions, null, uiText('选择仓库卡牌', 'Choose a Warehouse Card'))}</select><input data-role="count-add" type="number" min="1" max="99" value="1" aria-label="${uiText('数量', 'Quantity')}"><button class="ui-control" data-ui-action="secondary" data-action="preset-pick-add">${uiText('加入预设', 'Add to Preset')}</button></div>
     </div></details>
-    ${decisionSummaryHTML({status:preview?.canStart ? '可以应用' : preview ? '需要处理' : '尚未预览',facts,ready:!!preview?.canStart,className:'prep-summary',actions:`<button class="ui-control" data-ui-action="secondary" data-action="preset-preview"${model.busy ? ' disabled' : ''}>重新预览</button><button class="ui-control prep-apply" data-ui-action="primary" data-action="preset-apply"${preview?.canStart && !model.busy ? '' : ' disabled'}>应用到整备</button>`})}
+    ${decisionSummaryHTML({status:preview?.canStart ? uiText('可以应用', 'Ready to Apply') : preview ? uiText('需要处理', 'Needs Attention') : uiText('尚未预览', 'Preview Pending'),facts,ready:!!preview?.canStart,className:'prep-summary',actions:`<button class="ui-control" data-ui-action="secondary" data-action="preset-preview"${model.busy ? ' disabled' : ''}>${uiText('重新预览', 'Preview Again')}</button><button class="ui-control prep-apply" data-ui-action="primary" data-action="preset-apply"${preview?.canStart && !model.busy ? '' : ' disabled'}>${uiText('应用到整备', 'Apply to Expedition')}</button>`})}
     ${preview ? qualificationHints(preview.qualification) : ''}
-    ${preview?.errors?.includes('BAG_CAPACITY_EXCEEDED') ? `<p class="prep-qual-hint">${preview.costs.ordinarySlots > preview.costs.baseCapacity ? '普通背包容量不足。珍珠盒只收资源卡。' : '背包容量不足，请减少携带卡牌或扩建背包。'}</p>` : ''}
-    <p class="prep-empty prep-next-step">应用后，在出征整备确认人物、伙伴和卡牌。</p>
+    ${preview?.errors?.includes('BAG_CAPACITY_EXCEEDED') ? `<p class="prep-qual-hint">${preview.costs.ordinarySlots > preview.costs.baseCapacity ? uiText('普通背包容量不足。珍珠盒只收资源卡。', 'Not enough backpack space. The Pearl Box only holds resource cards.') : uiText('背包容量不足，请减少携带卡牌或扩建背包。', 'Not enough backpack space. Bring fewer cards or upgrade your backpack.')}</p>` : ''}
+    <p class="prep-empty prep-next-step">${uiText('应用后，在出征整备确认人物、伙伴和卡牌。', 'After applying, confirm your character, companion and cards in Expedition Preparation.')}</p>
   </section>`;
 }
 
 function render(model) {
-  return `<section class="preparation-module" aria-label="收藏目标与出征预设">
-    <header class="prep-goals-head"><h3>收藏目标</h3><span class="prep-count">追踪 ${(model.goals || []).length}/3</span></header>
+  return `<section class="preparation-module" aria-label="${uiText('收藏目标与出征预设', 'Collection Goals and Expedition Presets')}">
+    <header class="prep-goals-head"><h3>${uiText('收藏目标', 'Collection Goals')}</h3><span class="prep-count">追踪 ${(model.goals || []).length}/3</span></header>
     ${model.error ? `<p class="prep-error" role="alert">${esc(model.error)}</p>` : ''}
-    <div class="prep-goals">${(model.goals || []).map(goal => `<article><div><b>${esc(goal.name || goal.id)}</b><p>${esc(goal.sourceLabel || '来源未确认')}</p></div><button class="ui-control" data-ui-action="secondary" data-action="goal-remove" data-target-id="${esc(goal.id)}">取消追踪</button></article>`).join('') || '<p class="prep-empty">未追踪目标</p>'}</div>
-    <div class="prep-goal-add"><select data-role="goal-add">${optionList(model.targetOptions, null, '选择收藏目标')}</select><button class="ui-control" data-ui-action="secondary" data-action="goal-add"${(model.goals || []).length >= 3 ? ' disabled' : ''}>加入追踪</button></div>
+    <div class="prep-goals">${(model.goals || []).map(goal => `<article><div><b>${esc(goal.name || goal.id)}</b><p>${esc(goal.sourceLabel || uiText('来源未确认', 'Source Unknown'))}</p></div><button class="ui-control" data-ui-action="secondary" data-action="goal-remove" data-target-id="${esc(goal.id)}">${uiText('取消追踪', 'Stop Tracking')}</button></article>`).join('') || `<p class="prep-empty">${uiText('未追踪目标', 'No Tracked Goals')}</p>`}</div>
+    <div class="prep-goal-add"><select data-role="goal-add">${optionList(model.targetOptions, null, uiText('选择收藏目标', 'Choose a Collection Goal'))}</select><button class="ui-control" data-ui-action="secondary" data-action="goal-add"${(model.goals || []).length >= 3 ? ' disabled' : ''}>${uiText('加入追踪', 'Track Goal')}</button></div>
     <div class="prep-presets">${(model.presets || []).map(preset => renderPreset(preset, model)).join('')}</div>
   </section>`;
 }
@@ -73,7 +74,7 @@ export function buildPreparationViewModel({ baseSnapshot, preparation, cardCatal
   const byId = new Map(cardCatalog.map(card => [card.id, card]));
   const goals = (prep.tracked || []).map(id => {
     const card = byId.get(id); const source = getSources(id, catalogVersion, cardCatalog)[0];
-    return { id, name: card?.name || id, sourceLabel: source.certainty === 'known' ? source.conditions : '来源未确认', source };
+    return { id, name: card?.name || id, sourceLabel: source.certainty === 'known' ? source.conditions : uiText('来源未确认', 'Source Unknown'), source };
   });
   const characterOptions = characters.map(item => ({ id: item.id, name: item.name || item.id, owned: !!baseSnapshot?.characters?.[item.id] }));
   const petOptions = pets.map(item => ({ id: item.id, name: item.name || item.id, owned: !!baseSnapshot?.pets?.[item.id] }));

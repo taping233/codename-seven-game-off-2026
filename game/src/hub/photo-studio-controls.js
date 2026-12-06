@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { motionTiming, motionEasing } from '../ui/motion-presets.js';
 import { BASE_H, rect as layoutRect } from '../ui/ui-scale.js';
 // Gallery-only choices. Native selects remain the value and input-event contract.
@@ -25,7 +26,7 @@ function bindChoice(select) {
   const trigger = document.createElement('summary');
   trigger.className = 'studio-choice-trigger';
   trigger.setAttribute('aria-haspopup', 'listbox');
-  const purpose = select.getAttribute('aria-label') || '选择条件';
+  const purpose = select.getAttribute('aria-label') || uiText('选择条件', 'Choose a Filter');
   trigger.setAttribute('aria-label', purpose);
   trigger.setAttribute('aria-expanded', 'false');
   const value = document.createElement('span');
@@ -78,11 +79,11 @@ function bindChoice(select) {
     if (renderedIndex === select.selectedIndex) return;
     renderedIndex = select.selectedIndex;
     const selectedLabel = select.selectedOptions[0]?.text || '';
-    const fieldLabel = select.id === 'libRar' ? '稀有度' : select.id === 'libSort' ? '排序' : '人物';
-    const conditionLabel = select.value === '全部' ? '全部' : selectedLabel;
+    const fieldLabel = select.id === 'libRar' ? uiText('稀有度', 'Rarity') : select.id === 'libSort' ? uiText('排序', 'Sort by') : uiText('人物', 'Characters');
+    const conditionLabel = select.value === '全部' ? uiText('全部', 'All') : selectedLabel;
     field.textContent = fieldLabel;
     condition.textContent = conditionLabel;
-    trigger.setAttribute('aria-label', purpose + '，' + selectedLabel);
+    trigger.setAttribute('aria-label', purpose + uiText('，', ', ') + selectedLabel);
     choice.classList.toggle('has-condition', select.value !== '全部' && select.id !== 'libSort');
     buttons.forEach((button, index) => {
       const selected = select.options[index].selected;

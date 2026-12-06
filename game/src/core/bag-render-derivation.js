@@ -1,4 +1,5 @@
 import { bagCapacityState, resourceContainerSlots, stackCapOf } from './card-capacity.js';
+import { uiText } from '../ui/game-language.js';
 
 function addToGroup(groups, entry) {
   const name = entry.card.name;
@@ -45,7 +46,10 @@ export function bagCardOrderIndex(order) {
 export function formatBagCapacity({ baseCap, resourceBonus = 0, used, ordinarySlots = used }) {
   const totalCap = baseCap + resourceBonus;
   const { ordinaryFree, resourceFree } = bagCapacityState({ usedSlots:used, ordinarySlots, baseCap, totalCap });
-  return resourceBonus ? `已用 ${used}/${totalCap} 格 · 普通可用 ${ordinaryFree} 格 · 资源可用 ${resourceFree} 格` : `${used}/${baseCap} 格`;
+  return resourceBonus
+    ? uiText(`已用 ${used}/${totalCap} 格 · 普通可用 ${ordinaryFree} 格 · 资源可用 ${resourceFree} 格`,
+      `Used ${used}/${totalCap} slots · ${ordinaryFree} regular slots free · ${resourceFree} resource slots free`)
+    : uiText(`${used}/${baseCap} 格`, `${used}/${baseCap} slots`);
 }
 
 // A fresh, pure projection for one synchronous render. Never retain it for actions.

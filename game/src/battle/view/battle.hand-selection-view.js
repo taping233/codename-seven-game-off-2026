@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 import '../../../css/battle-hand-selection.css';
 import { isInteractiveBattlePage } from './battle.page-activity.js';
 
@@ -15,13 +16,13 @@ export function renderHandSelection({ UI, snapshot, getSnapshot, selection }) {
   if (!selection) return;
   stage.querySelectorAll('.sts-arena, .sts-topbar, .bt-potions, .sts-tactics, .sts-hud-l, .sts-hud-r, .sts-energy-wrap, .sts-hand-tools')
     .forEach(node => { node.inert = true; });
-  stage.querySelector('.sts-hand')?.setAttribute('aria-label', `${selection.label}，点击选中，再点撤选`);
+  stage.querySelector('.sts-hand')?.setAttribute('aria-label', uiText(`${selection.label}，点击选中，再点撤选`, `${selection.label}. Select a card, then select it again to deselect.`));
   const controls = document.createElement('nav');
   controls.setAttribute('data-hand-selection', '');
   controls.setAttribute('aria-label', selection.label);
-  controls.innerHTML = `<button class="ov-btn" data-act="btHandSelectCancel" ${selection.canCancel ? '' : 'disabled'}>取消</button>
+  controls.innerHTML = `<button class="ov-btn" data-act="btHandSelectCancel" ${selection.canCancel ? '' : 'disabled'}>${uiText("取消", "Cancel")}</button>
     <span role="status" aria-live="polite">${selection.label} · ${selection.selection.picked.length}/${selection.selection.need}</span>
-    <button class="ov-btn ok" data-act="btHandSelectConfirm" ${selection.canConfirm ? '' : 'disabled'}>确定</button>`;
+    <button class="ov-btn ok" data-act="btHandSelectConfirm" ${selection.canConfirm ? '' : 'disabled'}>${uiText("确定", "Confirm")}</button>`;
   stage.append(controls);
   const current = () => {
     if (!isInteractiveBattlePage(UI, controls)) return false;

@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { courtyardFishingHTML, mountCourtyardFishing } from './courtyard-fishing-view.js';
 import { storeGet, storeSet } from '../core/storage.js';
 
@@ -17,17 +18,17 @@ export function courtyardV3HTML({ fishing = false } = {}) {
   return `<section class="courtyard-v3 courtyard-zzz" data-courtyard="pond">
     <div class="courtyard-zzz-workspace">
     <div class="courtyard-v3-scene"><canvas class="courtyard-v3-backdrop" aria-hidden="true"></canvas>
-      <canvas class="courtyard-v3-canvas" tabindex="0" role="button" aria-label="锦鲤池：点击投喂并泛起雨圈"></canvas><canvas class="courtyard-v3-rain-layer" aria-hidden="true"></canvas>
+      <canvas class="courtyard-v3-canvas" tabindex="0" role="button" aria-label="${uiText('锦鲤池：点击投喂并泛起雨圈', 'Koi Pond: Click to Feed and Make Ripples')}"></canvas><canvas class="courtyard-v3-rain-layer" aria-hidden="true"></canvas>
       <span class="courtyard-v3-status" role="status" aria-live="polite"></span>
       ${fishing ? courtyardFishingHTML() : ''}
     </div>
     <aside class="courtyard-v3-controls">
-      <div class="courtyard-v3-info"><span class="courtyard-v3-hint">划过锦鲤以发现</span>
-      <div class="courtyard-v3-progress"><span data-pond-found>发现锦鲤 0 / 9</span><span data-pond-eaten>吃食 0 次</span></div></div>
-      <div class="courtyard-v3-actions" role="group" aria-label="庭院操作">
-        <button type="button" class="courtyard-v3-feed" data-courtyard-control="feed"><span class="folio-work-icon" aria-hidden="true">[[icon:pouch]]</span>投喂</button>
-        <button type="button" class="courtyard-v3-rain-toggle" data-courtyard-control="rain" aria-pressed="${preferences.rain}">${preferences.rain ? '关闭雨' : '开启雨'}</button>
-        <details class="courtyard-v3-settings"><summary><span class="folio-work-icon" aria-hidden="true">[[icon:tools]]</span>环境</summary><div class="courtyard-v3-settings-content"><div class="courtyard-v3-settings-actions"><button type="button" data-courtyard-control="interact">雨势：细雨</button><button type="button" data-courtyard-control="sound" aria-pressed="false">声音：关</button><button type="button" data-courtyard-control="pause" aria-pressed="false">暂停</button></div><nav class="courtyard-v3-swatches" aria-label="雨台配色"><button data-courtyard-control="palette" data-palette="slate" aria-pressed="true">冷灰</button><button data-courtyard-control="palette" data-palette="moss" aria-pressed="false">苔绿</button><button data-courtyard-control="palette" data-palette="clay" aria-pressed="false">暖陶</button></nav></div></details>
+      <div class="courtyard-v3-info"><span class="courtyard-v3-hint">${uiText('划过锦鲤以发现', 'Hover over Koi to Discover Them')}</span>
+      <div class="courtyard-v3-progress"><span data-pond-found>${uiText('发现锦鲤 0 / 9', 'Koi Discovered 0 / 9')}</span><span data-pond-eaten>${uiText('吃食 0 次', 'Feedings 0')}</span></div></div>
+      <div class="courtyard-v3-actions" role="group" aria-label="${uiText('庭院操作', 'Courtyard Controls')}">
+        <button type="button" class="courtyard-v3-feed" data-courtyard-control="feed"><span class="folio-work-icon" aria-hidden="true">[[icon:pouch]]</span>${uiText('投喂', 'Feed')}</button>
+        <button type="button" class="courtyard-v3-rain-toggle" data-courtyard-control="rain" aria-pressed="${preferences.rain}">${preferences.rain ? uiText('关闭雨', 'Turn Rain Off') : uiText('开启雨', 'Turn Rain On')}</button>
+        <details class="courtyard-v3-settings"><summary><span class="folio-work-icon" aria-hidden="true">[[icon:tools]]</span>${uiText('环境', 'Environment')}</summary><div class="courtyard-v3-settings-content"><div class="courtyard-v3-settings-actions"><button type="button" data-courtyard-control="interact">${uiText('雨势：细雨', 'Rain: Drizzle')}</button><button type="button" data-courtyard-control="sound" aria-pressed="false">${uiText('声音：关', 'Sound: Off')}</button><button type="button" data-courtyard-control="pause" aria-pressed="false">${uiText('暂停', 'Pause')}</button></div><nav class="courtyard-v3-swatches" aria-label="${uiText('雨台配色', 'Pond Colors')}"><button data-courtyard-control="palette" data-palette="slate" aria-pressed="true">${uiText('冷灰', 'Slate')}</button><button data-courtyard-control="palette" data-palette="moss" aria-pressed="false">${uiText('苔绿', 'Moss')}</button><button data-courtyard-control="palette" data-palette="clay" aria-pressed="false">${uiText('暖陶', 'Clay')}</button></nav></div></details>
       </div>
     </aside></div></section>`;
 }
@@ -69,7 +70,7 @@ export function mountCourtyardV3(root, fishing) {
   const previousBusy = host.getAttribute('aria-busy');
   const previousDisabled = canvas?.getAttribute('aria-disabled');
   const previousStatus = status?.textContent || '';
-  const loadingMessage = '正在准备庭院';
+  const loadingMessage = uiText('正在准备庭院', 'Preparing the Courtyard');
   if (status) status.textContent = loadingMessage;
   host.setAttribute('aria-busy', 'true');
   canvas?.setAttribute('aria-disabled', 'true');
@@ -94,7 +95,7 @@ export function mountCourtyardV3(root, fishing) {
   }).catch(error => {
     releaseLoading();
     if (disposed || !host.isConnected) return;
-    if (status) status.textContent = '庭院加载失败，请离开后重新进入';
+    if (status) status.textContent = uiText('庭院加载失败，请离开后重新进入', 'Could not load the courtyard. Leave and reenter to try again.');
     for (const [button] of buttons) button.disabled = true;
     console.warn('[courtyard] 庭院模块加载失败，可重新进入重试', error);
   });

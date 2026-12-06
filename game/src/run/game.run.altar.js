@@ -1,3 +1,5 @@
+import { gameLanguage, translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 import { eventSceneHTML } from '../ui/node-scene-view.js';
 import { roomFooterHTML } from '../ui/room-footer.js';
 import { claimEncounterOpening, encounterOpeningHTML } from '../ui/encounter-presentation.js';
@@ -88,9 +90,9 @@ function saveAltarProgress(complete) {
     complete,
     renderRetry:({ saved, run, isCurrent }) => {
       setBagReturnHook(null);
-      nodeShell({ tone:'altar', icon:'[[icon:altar]]', title:saved ? '祭坛进度已保存' : '继续祭坛操作',
-        sub:saved ? '继续完成本次操作。' : '本局进度已保留，保存后继续。',
-        body:nodeOpt('altarCheckpointRetry', saved ? '继续打开结果' : '保存并继续', '沿本次操作继续', 'ok') });
+      nodeShell({ tone:'altar', icon:'[[icon:altar]]', title:saved ? uiText('祭坛进度已保存', 'Altar Progress Saved') : uiText('继续祭坛操作', 'Continue at the Altar'),
+        sub:saved ? uiText('继续完成本次操作。', 'You can finish this action now.') : uiText('本局进度已保留，保存后继续。', 'Your progress is retained. Save before continuing.'),
+        body:nodeOpt('altarCheckpointRetry', saved ? uiText('继续打开结果', 'Resume Results') : uiText('保存并继续', 'Save and Continue'), uiText('沿本次操作继续', 'Continue the current action'), 'ok') });
       UI.act('altarCheckpointRetry', () => isCurrent() ? run() : false);
       altarFeedback(() => UI.refresh(game));
     },
@@ -454,7 +456,7 @@ export function resumeNodeRestore() {
     return handoff ? handoff.commit(() => openAltarRitual()) : openAltarRitual();
   } : finishInstant;
   return openPocketRestore(record.total, done, {
-    tone:'altar', icon:'[[icon:altar]]', title:'祭坛回赠 · 复原', restoreRecord:record,
+    tone:'altar', icon:'[[icon:altar]]', title:uiText('祭坛回赠 · 复原', 'Altar Reward · Restoration'), restoreRecord:record,
   });
 }
 
@@ -479,20 +481,20 @@ export function openAltarRitual(def) {
     return altarMemoryRoom.open();
   }
   if (game.altarActivated) {
-    altarFeedback(() => UI.log('[[icon:altar]] 这座祭坛的仪式已经完成', 'sys'));
+    altarFeedback(() => UI.log(uiText('[[icon:altar]] 这座祭坛的仪式已经完成', '[[icon:altar]] This altar’s ritual is already complete.'), 'sys'));
     return leaveAltar();
   }
   const frags = game.fragments || 0;
   const fragmentChoice = altarFragmentChoiceAt(game);
   const fragmentCard = fragmentChoice && SDT.Cards.all().find(card => card.id === fragmentChoice.cardIds[0]);
   nodeShell({
-    tone: 'altar', icon: '[[icon:altar]]', title: '污染祭坛', exitAction:'altarLeave',
-    sub: '沉睡的祭坛等待你的献礼。',
-    body:encounterOpeningHTML('altar', { animate:claimEncounterOpening(game, 'altar') }) + altarRitualHTML({ fragments:frags, capacity:game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} 格`,
+    tone: 'altar', icon: '[[icon:altar]]', title: uiText('污染祭坛', 'Corrupted Altar'), exitAction:'altarLeave',
+    sub: uiText('沉睡的祭坛等待你的献礼。', 'The dormant altar awaits your offering.'),
+    body:encounterOpeningHTML('altar', { animate:claimEncounterOpening(game, 'altar') }) + altarRitualHTML({ fragments:frags, capacity:game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} ${uiText('格', 'slots')}`,
       availableCards:sacrificeCards().length, hasItem:sacrificeCards('道具').length > 0,
       itemUsed:game.altarItemSacrificed, restorable:restorablePocketSummary().value,
-      fragmentCardName:fragmentCard?.name || '', fragmentUnavailable:!!fragmentChoice && !fragmentCard }),
-    foot:'<button class="ov-btn" data-act="altarBag">整理背包</button>',
+      fragmentCardName:fragmentCard ? displayCardName(fragmentCard) : '', fragmentUnavailable:!!fragmentChoice && !fragmentCard }),
+    foot:`<button class="ov-btn" data-act="altarBag">${uiText('整理背包', 'Manage Backpack')}</button>`,
   });
   const markActivated = () => {
     game.altarActivated = true;
@@ -511,30 +513,34 @@ export function openAltarRitual(def) {
   // 每座祭坛限一次（2026-09-19 老板定版：真加一次性锁，标记随存档持久化）
   act('altarItemRestore', () => {
     if (game.altarActivated) return;
-    if (game.altarItemSacrificed) { UI.log('[[icon:altar]] 这座祭坛的道具献祭已经受理过了', 'warn'); return; }
-    if (!sacrificeCards('道具').length) { UI.log('[[icon:bag]] 背包里没有道具卡可供献祭', 'warn'); return; }
+    if (game.altarItemSacrificed) { UI.log(uiText('[[icon:altar]] 这座祭坛的道具献祭已经受理过了', '[[icon:altar]] This altar has already accepted an Item offering.'), 'warn'); return; }
+    if (!sacrificeCards('道具').length) { UI.log(uiText('[[icon:bag]] 背包里没有道具卡可供献祭', '[[icon:bag]] There are no Item cards in your backpack to offer.'), 'warn'); return; }
     const restorableN = restorablePocketSummary().value;
-    if (!game.usedPocket.length || !restorableN) { UI.log('[[icon:bag]] 消耗区里没有可复原的卡牌——先去战斗吧', 'warn'); return; }
+    if (!game.usedPocket.length || !restorableN) { UI.log(uiText('[[icon:bag]] 消耗区里没有可复原的卡牌——先去战斗吧', '[[icon:bag]] There are no cards eligible for restoration in the Spent Pile. Fight a battle first.'), 'warn'); return; }
     openBagSacrifice(1, (chosen, present) => {
       game.altarItemSacrificed = true;   // 确认献祭才上锁；取消献祭不上锁
       beginNodeRestore(game, { source:'altar-offering', picks:Math.min(2, restorableN) });
       // 祭坛道具路径的复原页跟祭坛身份，不落默认「营火休整」（同 openAltarReward 口径）
       return saveAltarProgress(ownsPage => {
         altarFeedback(() => SDT.Sound.sfx('altarOffer'));
-        altarFeedback(() => UI.log(`[[icon:altar]] 献上道具【<b>${esc(chosen[0].card.name)}</b>】——从消耗区复原卡牌（本祭坛的道具献祭已用完）`, 'loot'));
-        return present({destination:'祭坛',keepPage:true},()=>resumeNodeRestore(),ownsPage);
+        const name = esc(displayCardName(chosen[0].card));
+        altarFeedback(() => UI.log(uiText(`[[icon:altar]] 献上道具【<b>${name}</b>】——从消耗区复原卡牌（本祭坛的道具献祭已用完）`,
+          `[[icon:altar]] Offered <b>${name}</b>. Restore cards from your Spent Pile. This altar has used its Item offering.`), 'loot'));
+        return present({destination:uiText('祭坛', 'Altar'),keepPage:true},()=>resumeNodeRestore(),ownsPage);
       });
     }, () => openAltarRitual(def), '道具');
   });
   act('altarOn3', () => {
     if (game.altarActivated) return;
-    if (sacrificeCards().length < 3) { UI.log('[[icon:bag]] 背包卡牌不足 3 张，无法激活祭坛', 'warn'); return; }
+    if (sacrificeCards().length < 3) { UI.log(uiText('[[icon:bag]] 背包卡牌不足 3 张，无法激活祭坛', '[[icon:bag]] You need 3 eligible backpack cards to activate the altar.'), 'warn'); return; }
     openBagSacrifice(3, (chosen, present) => {
       markActivated();
       game.altarRewardPending = true;
       return saveAltarProgress(ownsPage => {
-        altarFeedback(() => UI.log(`[[icon:altar]] 献上 ${chosen.map(o => `【${esc(o.card.name)}】`).join('')}——<b>祭坛苏醒了</b>，请选择一项奖励`, 'loot'));
-        return present({destination:'祭坛',activate:true,keepPage:true},()=>openAltarReward(),ownsPage);
+        const names = chosen.map(o => esc(displayCardName(o.card)));
+        altarFeedback(() => UI.log(uiText(`[[icon:altar]] 献上 ${names.map(name => `【${name}】`).join('')}——<b>祭坛苏醒了</b>，请选择一项奖励`,
+          `[[icon:altar]] Offered ${names.join(', ')}. <b>The altar has awakened.</b> Choose one reward.`), 'loot'));
+        return present({destination:uiText('祭坛', 'Altar'),activate:true,keepPage:true},()=>openAltarReward(),ownsPage);
       });
     }, () => openAltarRitual(def));
   });
@@ -549,10 +555,11 @@ export function openAltarRitual(def) {
     const card = choice && SDT.Cards.all().find(item => item.id === choice.cardIds[0]);
     if (!choice || !card) {
       nodeShell({
-        tone: 'altar', icon: '[[icon:altar]]', title: '碎片兑换 · 暂不可用',
-        sub: choice ? '本次兑换卡牌暂不可用，原选择与碎片继续保留。'
-          : `${game.myClass ? '【' + esc(game.myClass) + '】职业目前没有可兑换的能力卡' : '还没有选定职业'}——员工通行证A碎片已原样保留（现有 ${(game.fragments || 0)} 枚）`,
-        body: nodeOpt('altarFragBack', '返回祭坛', '换个方式激活，或留着碎片以后再兑', '', 'data-cancel="default"'),
+        tone: 'altar', icon: '[[icon:altar]]', title: uiText('碎片兑换 · 暂不可用', 'Fragment Exchange · Unavailable'),
+        sub: choice ? uiText('本次兑换卡牌暂不可用，原选择与碎片继续保留。', 'The exchange card is currently unavailable. Your choice and fragments are retained.')
+          : uiText(`${game.myClass ? '【' + esc(game.myClass) + '】职业目前没有可兑换的能力卡' : '还没有选定职业'}——员工通行证A碎片已原样保留（现有 ${(game.fragments || 0)} 枚）`,
+            `${game.myClass ? `No Ability card is available for ${esc(translateGameText(game.myClass))}.` : 'No class is selected.'} You still have ${game.fragments || 0} Employee Pass A fragments.`),
+        body: nodeOpt('altarFragBack', uiText('返回祭坛', 'Back to Altar'), uiText('换个方式激活，或留着碎片以后再兑', 'Activate the altar another way or keep the fragments for later'), '', 'data-cancel="default"'),
       });
       const backActive = altarPageBinding('altarFragBack');
       UI.act('altarFragBack', () => { if (backActive()) openAltarRitual(def); });
@@ -568,7 +575,8 @@ export function openAltarRitual(def) {
       await saveAltarProgress(() => {
         openAltarRitual(def);
         const button = UI.el?.ovBody?.querySelector('[data-act="altarFragHero"] .choice-detail');
-        if (button) button.textContent = `本次兑换「${card.name}」已保存；整理背包后可继续，仍持有 ${game.fragments || 0} 枚碎片。`;
+        if (button) button.textContent = uiText(`本次兑换「${card.name}」已保存；整理背包后可继续，仍持有 ${game.fragments || 0} 枚碎片。`,
+          `Exchange for “${displayCardName(card)}” saved. Make room in your backpack to continue. You still have ${game.fragments || 0} fragments.`);
         return true;
       });
       return false;
@@ -577,10 +585,11 @@ export function openAltarRitual(def) {
     markActivated();
     if (game.chainMove) altarFeedback(() => cancelLegacyChainMove());
     return saveAltarProgress(ownsPage => {
-      altarFeedback(() => UI.log(`[[icon:gem]] 献上 2 枚员工通行证A碎片（剩 ${game.fragments}）——获得本职业能力卡【<b>${esc(card.name)}</b>】；<b>祭坛苏醒了</b>`, 'loot'));
+      altarFeedback(() => UI.log(uiText(`[[icon:gem]] 献上 2 枚员工通行证A碎片（剩 ${game.fragments}）——获得本职业能力卡【<b>${esc(card.name)}</b>】；<b>祭坛苏醒了</b>`,
+        `[[icon:gem]] Offered 2 Employee Pass A fragments (${game.fragments} left) and received the Ability card <b>${esc(displayCardName(card))}</b>. <b>The altar has awakened.</b>`), 'loot'));
       return afterOutcomeFeedback(UI.el?.ovBody,{kind:'activate',compact:false,blocking:true,
-        cost:'员工通行证A碎片 −2',isCurrent:ownsPage},()=>{
-        UI.showCardReward(card,'祭坛碎片兑换');
+        cost:uiText('员工通行证A碎片 −2', 'Employee Pass A Fragments −2'),isCurrent:ownsPage},()=>{
+        UI.showCardReward(card,uiText('祭坛碎片兑换', 'Altar Fragment Exchange'));
         return closeAltarPage();
       });
     });
@@ -601,9 +610,9 @@ function openAltarReward() {
   const pocketSummary = restorablePocketSummary();
   const restorableN = pocketSummary.value;
   nodeShell({
-    tone: 'altar', icon: '[[icon:altar]]', title: '祭坛回赠 · 二选一', exitAction:'altarRewardLeave',
-    sub: '祭坛已苏醒。',
-    body:altarRewardHTML({ capacity:game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} 格`, restorable:restorableN, restorableText:pocketSummary.display }),
+    tone: 'altar', icon: '[[icon:altar]]', title: uiText('祭坛回赠 · 二选一', 'Altar Reward · Choose One'), exitAction:'altarRewardLeave',
+    sub: uiText('祭坛已苏醒。', 'The altar has awakened.'),
+    body:altarRewardHTML({ capacity:game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} ${uiText('格', 'slots')}`, restorable:restorableN, restorableText:pocketSummary.display }),
   });
   const active = altarPageBinding('altarRewardLeave');
   const act = createRoomActions(UI, active);
@@ -613,9 +622,10 @@ function openAltarReward() {
     if (!record) return;
     game.altarRewardPending = false;   // 选择已锁定，未用完的次数由节点复原记录接管。
     return saveAltarProgress(ownsPage => {
-      altarFeedback(() => UI.log(`[[icon:heart]] 祭坛回赠：回复 <b>${record.hpGain}</b> 点生命（${game.hp}/${game.maxHp}）`, 'heal'));
+      altarFeedback(() => UI.log(uiText(`[[icon:heart]] 祭坛回赠：回复 <b>${record.hpGain}</b> 点生命（${game.hp}/${game.maxHp}）`,
+        `[[icon:heart]] Altar reward: Restored <b>${record.hpGain}</b> HP (${game.hp}/${game.maxHp}).`), 'heal'));
       return afterOutcomeFeedback(UI.el?.ovBody,{kind:'heal',hpBefore:record.hpBefore,hpAfter:record.hpAfter,
-        maxHp:game.maxHp,source:'祭坛回赠',blocking:true,isCurrent:ownsPage},()=>resumeNodeRestore());
+        maxHp:game.maxHp,source:uiText('祭坛回赠', 'Altar Reward'),blocking:true,isCurrent:ownsPage},()=>resumeNodeRestore());
     });
   });
   act('altarRewardLoot', () => {
@@ -886,7 +896,8 @@ export async function doExtract({beforeReveal, sacrificeUids} = {}) {
     const saved = await saveRunCheckpoint(saveGame);
     if (!ownsPage()) return false;
     if (startedFromSlot && !saved) {
-      UI.log('[[icon:cross]] 撤离前进度未保存，整理尚未开始；请检查存档错误并重试', 'warn');
+      UI.log(uiText('[[icon:cross]] 撤离前进度未保存，整理尚未开始；请检查存档错误并重试',
+        '[[icon:cross]] Could not save before extraction. Sorting has not started. Check your save and try again.'), 'warn');
       showExtractionRetry(false, payment);
       return false;
     }
@@ -903,7 +914,8 @@ export async function doExtract({beforeReveal, sacrificeUids} = {}) {
           (pendingToken.runId && started.runId && pendingToken.runId !== started.runId)) return false;
       pendingToken.runId ||= started.runId || null;
       if (!ownsPage()) return false;
-      UI.log(`[[icon:cross]] 撤离整理尚未保存：${started.message || started.code}，可重试`, 'warn');
+      UI.log(uiText(`[[icon:cross]] 撤离整理尚未保存：${started.message || started.code}，可重试`,
+        `[[icon:cross]] Extraction sorting was not saved. ${extractionSaveFailure(started)}`), 'warn');
       showExtractionRetry(true, payment);
       return false;
     }
@@ -918,21 +930,25 @@ export async function doExtract({beforeReveal, sacrificeUids} = {}) {
     game.runActive = true;
     if (!ownsPage()) return true;
     // Payment and extraction already have their persisted receipt before this visual pause.
-    if (payment?.length) UI.log('[[icon:crystal]] 献祭了 3 张卡牌——紧急信标充能完毕', 'sys');
+    if (payment?.length) UI.log(uiText('[[icon:crystal]] 献祭了 3 张卡牌——紧急信标充能完毕', '[[icon:crystal]] Sacrificed 3 cards. The emergency beacon is charged.'), 'sys');
     if (beforeReveal) { await beforeReveal(); if (!ownsPage()) return true; }
     SDT.Sound.sfx('extractionSuccess');
     SDT.Sound.music('title');
     const { totalPocketCount } = started.value;
     const pocket = extractionPocketOutcome(started.value, SDT.Base.isSha);
     if (totalPocketCount > 0) {
-      UI.log(`[[icon:pocket]] 撤离结算：消耗区 <b>${totalPocketCount}</b> 张逐张以 1/3 概率结算；实际带回 ${pocket.keptCount} 张待复原，丢失 ${pocket.lostCount} 张${pocket.ruleLost ? `（含 ${pocket.ruleLost} 张不符合带出条件）` : ''}`, 'sys');
+      UI.log(uiText(
+        `[[icon:pocket]] 撤离结算：消耗区 <b>${totalPocketCount}</b> 张逐张以 1/3 概率结算；实际带回 ${pocket.keptCount} 张待复原，丢失 ${pocket.lostCount} 张${pocket.ruleLost ? `（含 ${pocket.ruleLost} 张不符合带出条件）` : ''}`,
+        `[[icon:pocket]] Extraction: <b>${totalPocketCount}</b> cards in the Spent Pile, each with a one-in-three recovery chance. Brought back for restoration: ${pocket.keptCount}. Lost: ${pocket.lostCount}${pocket.ruleLost ? ` (${pocket.ruleLost} were ineligible)` : ''}.`,
+      ), 'sys');
     }
     extractLeft = extractionCardChoices(started.value);
     renderExtractStash();
     return true;
   } catch (error) {
     if (!pendingToken || game.extractionPending !== pendingToken || !ownsPage()) return false;
-    UI.log(`[[icon:cross]] 撤离整理保存遇到错误：${error?.message || error}，请重试`, 'warn');
+    UI.log(uiText(`[[icon:cross]] 撤离整理保存遇到错误：${error?.message || error}，请重试`,
+      '[[icon:cross]] Could not save extraction sorting. Try again.'), 'warn');
     showExtractionRetry(true, payment);
     return false;
   } finally {
@@ -943,10 +959,14 @@ export async function doExtract({beforeReveal, sacrificeUids} = {}) {
 /** @param {boolean} [checkpointSaved] @param {(string|number)[]} [sacrificeUids] */
 function showExtractionRetry(checkpointSaved = true, sacrificeUids = undefined) {
   game.state = 'modal';
-  const message = checkpointSaved
-    ? `<p>撤离结算尚未确认，请重试恢复同一笔撤离。</p><p class="ov-note">[[icon:info]] 撤离前的完整行装已保存。重新进入时，尚未成交会保留原卡牌；已成交会继续整理${sacrificeUids?.length ? '，不会再次献祭' : ''}。</p>`
-    : `<p>撤离前的进度未保存，整理尚未开始${sacrificeUids?.length ? '，所选卡牌尚未献祭' : ''}。请检查存储空间或档位冲突后重试。</p><p class="ov-note">[[icon:info]] 此时退出会回到上一次成功保存的位置。</p>`;
-  UI.showOverlay('', `<div class="pg hub"><h2>撤离结算待恢复</h2>${message}<button class="ov-btn ok" data-act="extractRetry">重试撤离整理</button></div>`, 'page');
+  const message = checkpointSaved ? uiText(
+    `<p>撤离结算尚未确认，请重试恢复同一笔撤离。</p><p class="ov-note">[[icon:info]] 撤离前的完整行装已保存。重新进入时，尚未成交会保留原卡牌；已成交会继续整理${sacrificeUids?.length ? '，不会再次献祭' : ''}。</p>`,
+    `<p>Extraction has not been confirmed. Retry to resume this extraction.</p><p class="ov-note">[[icon:info]] Your full pre-extraction loadout was saved. Reopening keeps the original cards if extraction is still pending or resumes sorting if it was committed.${sacrificeUids?.length ? ' You will not sacrifice cards twice.' : ''}</p>`,
+  ) : uiText(
+    `<p>撤离前的进度未保存，整理尚未开始${sacrificeUids?.length ? '，所选卡牌尚未献祭' : ''}。请检查存储空间或档位冲突后重试。</p><p class="ov-note">[[icon:info]] 此时退出会回到上一次成功保存的位置。</p>`,
+    `<p>Could not save before extraction. Sorting has not started.${sacrificeUids?.length ? ' The selected cards were not sacrificed.' : ''} Check storage space and slot conflicts before retrying.</p><p class="ov-note">[[icon:info]] Leaving now returns you to the last successful save.</p>`,
+  );
+  UI.showOverlay('', `<div class="pg hub"><h2>${uiText('撤离结算待恢复', 'Extraction Recovery Pending')}</h2>${message}<button class="ov-btn ok" data-act="extractRetry">${uiText('重试撤离整理', 'Retry Extraction Sorting')}</button></div>`, 'page');
   const active = altarPageBinding('extractRetry');
   UI.act('extractRetry', () => { if (!active()) return; UI.hideOverlay(); return doExtract({ sacrificeUids }); });
 }
@@ -955,6 +975,14 @@ function extractionFinishSignature() {
   const pending = game.pendingExtraction;
   return JSON.stringify([getActiveSlot(), pending?.runId, pending?.requestSeq, pending?.sourceIdentityVersion,
     pending?.remainingCards?.map(s => [pending.sourceIdentityVersion === 1 ? extractionSourceKey(s) : s.card.id ?? null, s.card.name, s.count])]);
+}
+
+function extractionSaveFailure(result) {
+  const chinese = result.message || result.code || '请重试';
+  if (gameLanguage() !== 'en') return chinese;
+  if (result.code === 'STALE_REVISION') return 'The save changed. Retry to load the current sorting state.';
+  if (result.code === 'REQUEST_PENDING') return 'Retry the pending transaction before making another selection.';
+  return 'Check your save and try again.';
 }
 
 function renderExtractStash(notice = '', finishSignature = null, presentation = null) {
@@ -969,8 +997,10 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
   const pending = game.pendingExtraction;
   const pendingCardSelections = extractionCommands.pendingCardSelection(viewRunId, viewSlot) || [];
   const pendingDepositCount = pendingCardSelections.reduce((count, selection) => count + selection.count, 0);
-  const recoveryNotice = pendingDepositCount
-    ? `上次入库尚待确认：${pendingCardSelections.map(selection => `${selection.name} ×${selection.count}`).join('、')}。请重试这笔入库后继续整理。` : '';
+  const recoveryNotice = pendingDepositCount ? uiText(
+    `上次入库尚待确认：${pendingCardSelections.map(selection => `${selection.name} ×${selection.count}`).join('、')}。请重试这笔入库后继续整理。`,
+    `Previous deposit still pending: ${pendingCardSelections.map(selection => `${translateGameText(selection.name)} ×${selection.count}`).join(', ')}. Retry that deposit before continuing.`,
+  ) : '';
   const pocket = extractionPocketOutcome(pending, B.isSha);
   const receipt = buildExtractionReceipt({ game, pending, isSha: B.isSha, xpMul: MODES[game.mode]?.xpMul || 1 });
   const broughtByName = new Map();
@@ -990,7 +1020,7 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
     otherN: game.inventory.filter(i => i.name !== '木材' && i.name !== '口粮').reduce((n, i) => n + i.count, 0),
     broughtByName, sourceIdentityVersion: pending.sourceIdentityVersion, cardHTML: (card, size) => SDT.Cards.cardHTML(card, size),
     rarityOf: card => SDT.Cards.rarityOf?.(card) || card.rarity,
-    notice:notice || recoveryNotice, confirmFinish: finishSignature !== null, pendingDepositCount,
+    resourceOnly:pending.resourceOnly === true, notice:notice || recoveryNotice, confirmFinish: finishSignature !== null, pendingDepositCount,
   });
   const liveStash = /** @type {HTMLElement} */ (UI.el?.ovBody?.querySelector('#exMain'));
   if (liveStash?.dataset.extractionRunId === viewRunId && !UI.el.overlay.hidden
@@ -1013,7 +1043,7 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
   UI.act('exInspect', inspect(extractLeft));
   UI.act('exSavedInspect', inspect(receipt.savedCards));
   UI.act('exPocketInspect', inspect(pocket.keptCards));
-  const setSaving = (message = '正在保存入库选择…') => {
+  const setSaving = (message = uiText('正在保存入库选择…', 'Saving your deposit selection…')) => {
     updating = true;
     surface?.setAttribute('aria-busy', 'true');
     const status = surface?.querySelector('.exr-notice');
@@ -1028,32 +1058,35 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
     catch (error) { saved = { ok: false, message: error?.message || String(error) }; }
     if (!stillThisView()) return;
     if (!saved.ok) {
-      UI.log(`[[icon:cross]] ${label}未保存：${saved.message || saved.code}，可重试`, 'warn');
-      renderExtractStash(`入库尚未保存：${saved.message || saved.code || '请重试'}。原选择仍保留。`, null, beforeSave);
+      const detail = extractionSaveFailure(saved);
+      UI.log(uiText(`[[icon:cross]] ${label}未保存：${detail}，可重试`, `[[icon:cross]] ${label} was not saved. ${detail}`), 'warn');
+      renderExtractStash(uiText(`入库尚未保存：${detail}。原选择仍保留。`, `The deposit was not saved. Your selection was kept. ${detail}`), null, beforeSave);
       return;
     }
     if (saved.count) {
       SDT.Sound.sfx('stashDeposit');
-      UI.log(`[[icon:archive]] ${label}：<b>${saved.count}</b> 张已放入仓库（仓库余 ${B.stashRoom()} 格）`, 'loot');
+      const room = B.stashRoom();
+      UI.log(uiText(`[[icon:archive]] ${label}：<b>${saved.count}</b> 张已放入仓库（仓库余 ${room} 格）`,
+        `[[icon:archive]] ${label}: <b>${saved.count}</b> stored in the warehouse (${room} slots free).`), 'loot');
     }
     extractLeft = extractionCardChoices(saved.value);
     // Deposits may remove/reindex rows; retain reading position without focusing another card.
-    renderExtractStash(saved.count ? `已入库 ${saved.count} 张，选择已保存。` : '没有卡牌入库，请根据当前仓库空位重新选择。', null,
+    renderExtractStash(saved.count ? uiText(`已入库 ${saved.count} 张，选择已保存。`, `Cards stored: ${saved.count}. Your selection was saved.`) : uiText('没有卡牌入库，请根据当前仓库空位重新选择。', 'No cards were stored. Review the available warehouse space and choose again.'), null,
       saved.count ? { ...beforeSave, focus:null } : beforeSave);
   };
   const selectionFor = (stack, count) => ({ name:stack.card.name, count,
     ...(pending.sourceIdentityVersion === 1 ? { sourceKey:extractionSourceKey(stack) } : {}) });
   const canChooseDeposit = () => stillThisView() && !updating && !pendingDepositCount;
-  UI.act('exRetryStash', () => pendingDepositCount ? saveCards(pendingCardSelections, '上次入库') : false);
+  UI.act('exRetryStash', () => pendingDepositCount ? saveCards(pendingCardSelections, uiText('上次入库', 'Previous Deposit')) : false);
   UI.act('exStash', d => {
     if (!canChooseDeposit()) return;
     const s = extractLeft[Number(d.i)];
     const take = s ? Math.min(s.count, Math.max(0, B.stashRoom())) : 0;
-    if (take) return saveCards([selectionFor(s, take)], `【${esc(s.card.name)}】入库`);
+    if (take) return saveCards([selectionFor(s, take)], uiText(`【${esc(s.card.name)}】入库`, `Store ${esc(displayCardName(s.card))}`));
   });
   UI.act('exAll', () => {
     if (!canChooseDeposit() || totalLeft > B.stashRoom()) return;
-    return saveCards(extractLeft.map(s => selectionFor(s, s.count)), '全部入库');
+    return saveCards(extractLeft.map(s => selectionFor(s, s.count)), uiText('全部入库', 'Store All'));
   });
   const storeOrderedCards = (ordered, label) => {
     if (!canChooseDeposit()) return;
@@ -1068,24 +1101,25 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
     return saveCards(selections, label);
   };
   UI.act('exSmart', () => storeOrderedCards(
-    extractLeft.slice().sort((a, b) => SDT.Cards.sellPrice(b.card) - SDT.Cards.sellPrice(a.card)), '按估值入库'));
+    extractLeft.slice().sort((a, b) => SDT.Cards.sellPrice(b.card) - SDT.Cards.sellPrice(a.card)), uiText('按估值入库', 'Store by Value')));
   UI.act('exRarity', () => storeOrderedCards(extractLeft.slice().sort((a, b) =>
     extractionRarityRank(b.card, card => SDT.Cards.rarityOf?.(card) || card.rarity)
-      - extractionRarityRank(a.card, card => SDT.Cards.rarityOf?.(card) || card.rarity)), '按稀有度入库'));
+      - extractionRarityRank(a.card, card => SDT.Cards.rarityOf?.(card) || card.rarity)), uiText('按稀有度入库', 'Store by Rarity')));
   const finish = async () => {
     if (!canChooseDeposit()) return;
     const pendingAtFinish = game.pendingExtraction;
     const isFinalExit = curLayer()?.logical?.[game.trackPos]?.def?.type === 'exit';
     const endingCharacter = isFinalExit ? (game.characterId || game.myClass) : null;
     const beforeSave = captureOverlayReturnState(surface);
-    setSaving('正在保存整理结果…');
+    setSaving(uiText('正在保存整理结果…', 'Saving your results…'));
     let saved;
     try { saved = await extractionCommands.finish(viewRunId, viewSlot); }
     catch (error) { saved = { ok: false, message: error?.message || String(error) }; }
     if (!stillThisView(true)) return;
     if (!saved.ok) {
-      UI.log(`[[icon:cross]] 整理完成未保存：${saved.message || saved.code}，可重试`, 'warn');
-      renderExtractStash(`完成整理尚未保存：${saved.message || saved.code || '请重试'}。已入库的卡牌仍保留。`, null, beforeSave);
+      const detail = extractionSaveFailure(saved);
+      UI.log(uiText(`[[icon:cross]] 整理完成未保存：${detail}，可重试`, `[[icon:cross]] Sorting results were not saved. ${detail}`), 'warn');
+      renderExtractStash(uiText(`完成整理尚未保存：${detail}。已入库的卡牌仍保留。`, `Sorting results were not saved. Cards already stored were kept. ${detail}`), null, beforeSave);
       return;
     }
     const finalReceipt = saved.receipt || saved.value?.output?.receipt ||
@@ -1108,7 +1142,7 @@ function renderExtractStash(notice = '', finishSignature = null, presentation = 
     if (!canChooseDeposit() || finishSignature === null) return;
     if (finishSignature !== extractionFinishSignature()) {
       extractLeft = extractionCardChoices(game.pendingExtraction);
-      renderExtractStash('待入库卡牌已变化，请重新确认。', null, captureOverlayReturnState(surface));
+      renderExtractStash(uiText('待入库卡牌已变化，请重新确认。', 'The cards awaiting storage have changed. Review your selection and confirm again.'), null, captureOverlayReturnState(surface));
       return;
     }
     return finish();
@@ -1128,8 +1162,12 @@ function showExtractDone(receipt, endingCharacter) {
   SDT.Agent?.recorder?.recordRun(r.outcome || (game.bossKilled ? 'clear' : 'extract'),
     { receipt, savedCards: Array.isArray(r.savedCards) ? r.savedCards : [] });
   const wasClear = r.outcome === 'clear';
-  UI.log(`<b>[[icon:exit]] ${wasClear ? '首脑突破，撤离成功！' : '撤离成功！'}</b>共 ${esc(r.actions ?? 0)} 次行动；` +
-    `运回基地：木材×${esc(net.wood ?? 0)}、口粮×${esc(net.rations ?? 0)}，本局入库 ${esc(net.cardsStashed ?? 0)} 张（仓库现有 ${B.stashUsed()}/${B.stashCap()} 张）`, 'ok');
+  UI.log(uiText(
+    `<b>[[icon:exit]] ${wasClear ? '首脑突破，撤离成功！' : '撤离成功！'}</b>共 ${esc(r.actions ?? 0)} 次行动；` +
+      `运回基地：木材×${esc(net.wood ?? 0)}、口粮×${esc(net.rations ?? 0)}，本局入库 ${esc(net.cardsStashed ?? 0)} 张（仓库现有 ${B.stashUsed()}/${B.stashCap()} 张）`,
+    `<b>[[icon:exit]] ${wasClear ? 'Boss defeated. Extraction successful!' : 'Extraction successful!'}</b> Actions: ${esc(r.actions ?? 0)}. ` +
+      `Returned to base: Wood ×${esc(net.wood ?? 0)}, Rations ×${esc(net.rations ?? 0)}. Cards stored this run: ${esc(net.cardsStashed ?? 0)} (${B.stashUsed()}/${B.stashCap()} occupied).`,
+  ), 'ok');
   SDT.Sound.music('success');
   UI.showOverlay('', extractionDoneHTML({
     receipt: r, stashUsed: B.stashUsed(), stashCap: B.stashCap(),

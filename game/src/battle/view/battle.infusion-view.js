@@ -1,3 +1,6 @@
+import { uiText } from '../../ui/game-language.js';
+import { displayCardName } from '../../cards/card-language.js';
+import { battleText } from './battle-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 import '../../../css/battle-infusion.css';
 import { escAttr } from '../../core/shared.js';
@@ -19,12 +22,14 @@ export function renderInfusionSelection({ UI, snapshot, getSnapshot, findCard, i
   const previous = /** @type {BattleElement} */ (stage.querySelector('[data-infusion-workspace]'));
   const infusion = materialSelection?.selection || snapshot.infusing;
   const fuelReason = materialSelection?.reason || infusionFuelReason;
-  const label = materialSelection?.label || '注能材料选择';
+  const label = materialSelection?.label || uiText("注能材料选择", "Choose Infusion Materials");
   const locks = stage.querySelectorAll('.sts-arena, .sts-topbar, .bt-potions, .sts-tactics, .sts-hud-l, .sts-hud-r, .sts-energy-wrap, .sts-hand-tools');
   locks.forEach((/** @type {HTMLElement} */ node) => { node.inert = !!infusion; });
   stage.toggleAttribute('data-infusion-mode', !!infusion);
   const hand = /** @type {BattleElement} */ (stage.querySelector('.sts-hand'));
-  hand?.setAttribute('aria-label', infusion ? `${materialSelection ? label : '选择注能材料的手牌'}，点击一张移入已选区` : '当前手牌');
+  const handLabel = materialSelection ? label : uiText('选择注能材料的手牌', 'Choose cards to use as infusion materials');
+  hand?.setAttribute('aria-label', infusion
+    ? uiText(`${handLabel}，点击一张移入已选区`, `${handLabel}. Select a card to add it.`) : uiText('当前手牌', 'Current Hand'));
   if (!infusion) {
     previous?.remove();
     hand?.querySelectorAll('[data-infusion-page-hidden]').forEach(node => { node.removeAttribute('hidden'); node.removeAttribute('data-infusion-page-hidden'); });
@@ -75,19 +80,24 @@ export function renderInfusionSelection({ UI, snapshot, getSnapshot, findCard, i
   const selectedScroll = same ? /** @type {BattleElement} */ (previous.querySelector('.infusion-selected-cards'))?.scrollLeft || 0 : 0;
   const focused = same && previous.contains(document.activeElement) && document.activeElement instanceof HTMLElement ? { ...document.activeElement.dataset } : null;
   const chosen = picked.map(uid => cards.find(card => card.uids[0] === uid)).filter(Boolean);
-  const selectedHTML = chosen.map(entry => `<article class="infusion-selected-card${same && !previousPicked.has(cardInstanceUidKey(entry.uids[0])) ? ' infusion-pick-arriving' : ''}" data-selected-uid="${escAttr(cardInstanceUidKey(entry.uids[0]))}">
-      <button type="button" class="infusion-card-face" data-act="btInfuseRemove" data-uid="${escAttr(entry.uids[0])}"${typeof entry.uids[0] === 'number' ? ' data-uid-kind="number"' : ''} aria-label="撤回${escAttr(entry.card.name)}第${entry.copyIndex}张，同名已选${entry.selectedCopies}/${entry.totalCopies}张">
+  const selectedHTML = chosen.map(entry => {
+    const name = displayCardName(entry.card);
+    const remove = uiText(`撤回${name}第${entry.copyIndex}张，同名已选${entry.selectedCopies}/${entry.totalCopies}张`,
+      `Remove ${name} copy ${entry.copyIndex}. ${entry.selectedCopies}/${entry.totalCopies} selected.`);
+    return `<article class="infusion-selected-card${same && !previousPicked.has(cardInstanceUidKey(entry.uids[0])) ? ' infusion-pick-arriving' : ''}" data-selected-uid="${escAttr(cardInstanceUidKey(entry.uids[0]))}">
+      <button type="button" class="infusion-card-face" data-act="btInfuseRemove" data-uid="${escAttr(entry.uids[0])}"${typeof entry.uids[0] === 'number' ? ' data-uid-kind="number"' : ''} aria-label="${escAttr(remove)}">
         ${cardHTML(entry.card, 'sm')}<span class="infusion-card-return">↙</span>
       </button>
-    </article>`).join('');
+    </article>`;
+  }).join('');
   const workspace = /** @type {BattleElement} */ (document.createElement('section'));
   workspace.setAttribute('data-infusion-workspace', '');
   workspace.setAttribute('aria-label', label);
-  workspace.innerHTML = window.SDT.Icons.rich(`<header class="infusion-heading"><strong class="infusion-progress${remaining ? '' : ' is-ready'}${pickedChanged ? ' infusion-count-changed' : ''}" role="status" aria-label="已选 ${picked.length}/${infusion.need} 张材料">${picked.length}/${infusion.need}</strong></header>
+  workspace.innerHTML = window.SDT.Icons.rich(`<header class="infusion-heading"><strong class="infusion-progress${remaining ? '' : ' is-ready'}${pickedChanged ? ' infusion-count-changed' : ''}" role="status" aria-label="${uiText(`已选 ${picked.length}/${infusion.need} 张材料`, `${picked.length}/${infusion.need} materials selected`)}">${picked.length}/${infusion.need}</strong></header>
     <aside class="infusion-source"><div class="infusion-source-card">${cardHTML(infusion.card, 'lg')}</div></aside>
-    <section class="infusion-selection" aria-label="已选材料"><div class="infusion-selected-cards" role="group" aria-label="已选材料，点击卡面撤回">${selectedHTML}</div></section>
-    <nav class="infusion-hand-nav" aria-label="翻阅候选材料"><button type="button" data-act="btInfusePrev">上一页</button><span data-infusion-page role="status" aria-live="polite"></span><button type="button" data-act="btInfuseNext">下一页</button></nav>
-    <footer class="infusion-footer"><div class="infusion-actions">${!materialSelection || materialSelection.canCancel ? '<button class="ov-btn" data-act="btInfuseCancel" data-cancel="default">返回</button>' : ''}${required ? '' : `<button class="ov-btn infusion-direct" data-act="btInfuseDirect" data-uid="${escAttr(infusion.uid)}"${typeof infusion.uid === 'number' ? ' data-uid-kind="number"' : ''}>不注能直接打出</button>`}<button class="ov-btn ok" data-act="btInfuseGo" aria-label="${materialSelection?.confirmLabel || (targetNext ? '确认材料，继续选择目标' : '确认注能并打出')}" ${remaining || materialSelection && !materialSelection.canConfirm ? 'disabled' : ''}>确认</button></div></footer>`);
+    <section class="infusion-selection" aria-label="${uiText("已选材料", "Selected Materials")}"><div class="infusion-selected-cards" role="group" aria-label="${uiText("已选材料，点击卡面撤回", "Selected materials. Select a card to remove it.")}">${selectedHTML}</div></section>
+    <nav class="infusion-hand-nav" aria-label="${uiText("翻阅候选材料", "Browse Eligible Materials")}"><button type="button" data-act="btInfusePrev">${uiText("上一页", "Previous Page")}</button><span data-infusion-page role="status" aria-live="polite"></span><button type="button" data-act="btInfuseNext">${uiText("下一页", "Next Page")}</button></nav>
+    <footer class="infusion-footer"><div class="infusion-actions">${!materialSelection || materialSelection.canCancel ? uiText("<button class=\"ov-btn\" data-act=\"btInfuseCancel\" data-cancel=\"default\">返回</button>", "<button class=\"ov-btn\" data-act=\"btInfuseCancel\" data-cancel=\"default\">Back</button>") : ''}${required ? '' : `<button class="ov-btn infusion-direct" data-act="btInfuseDirect" data-uid="${escAttr(infusion.uid)}"${typeof infusion.uid === 'number' ? ' data-uid-kind="number"' : ''}>${uiText("不注能直接打出", "Play Without Infusing")}</button>`}<button class="ov-btn ok" data-act="btInfuseGo" aria-label="${materialSelection?.confirmLabel || (targetNext ? uiText("确认材料，继续选择目标", "Confirm materials and select a target") : uiText("确认注能并打出", "Confirm infusion and play"))}" ${remaining || materialSelection && !materialSelection.canConfirm ? 'disabled' : ''}>${uiText("确认", "Confirm")}</button></div></footer>`);
   workspace._battleToken = snapshot.battleToken; workspace._sourceUid = infusion.uid;
   if (pickedChanged && !remaining) workspace.querySelector('[data-act="btInfuseGo"]').classList.add('infusion-confirm-ready');
   // Material picks must not reset a long main-card rule or reload its artwork.
@@ -128,7 +138,10 @@ export function renderInfusionSelection({ UI, snapshot, getSnapshot, findCard, i
       card.appendChild(badge);
     }
     card.classList.toggle('infusion-at-limit', !state.canAdjust);
-    card.setAttribute('aria-label', `${entry.card.name}，第${entry.copyIndex}/${entry.totalCopies}张，同名已选${entry.selectedCopies}张。${state.addReason || '点击选择为材料'}`);
+    const name = displayCardName(entry.card);
+    const detail = battleText(state.addReason) || uiText('点击选择为材料', 'Select this card as material.');
+    card.setAttribute('aria-label', uiText(`${name}，第${entry.copyIndex}/${entry.totalCopies}张，同名已选${entry.selectedCopies}张。${detail}`,
+      `${name}, copy ${entry.copyIndex}/${entry.totalCopies}. ${entry.selectedCopies} copies selected. ${detail}`));
     const face = card.querySelector('.hs-card');
     face?.classList.toggle('infusion-pick-returning', same && previousPicked.has(cardInstanceUidKey(uid)));
     face?.setAttribute('aria-label', card.getAttribute('aria-label'));

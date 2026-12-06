@@ -40,7 +40,7 @@
   padding: 25px 14px; overflow-y: auto; background: #282c2f; border-right: 1px solid #15191c;
 }
 .beginner-guide .bg-nav::before {
-  content: '阅读目录'; margin: 0 12px 15px; color: #a7aaa8; font-size: 12px; letter-spacing: .18em;
+  content: attr(data-guide-contents); margin: 0 12px 15px; color: #a7aaa8; font-size: 12px; letter-spacing: .18em;
 }
 .beginner-guide .bg-nav-item {
   position: relative; width: 100%; min-height: 62px; padding: 13px 12px;

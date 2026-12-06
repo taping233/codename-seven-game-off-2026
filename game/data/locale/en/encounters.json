@@ -1,0 +1,83 @@
+{
+  "ev26-face-old-god": {
+    "intro": "You stop to rest in a cave. Torchlight flickers as the shadow of an old god appears. ‘A coward hiding behind a mask. Yes, you. You steal glimpses of their memories and reopen their wounds. You call that a bond? You hesitate, refuse to choose, and wallow in grief. You cannot face real fear.’ A battered compass flies out of the darkness."
+  },
+  "tt6-demondeal": {
+    "intro": "The lid is ajar. Two rows of tooth marks run along the edge. A large locked chest is wedged in the back."
+  },
+  "tt6-bandits": {
+    "intro": "Bandits push a barricade across the road. Some guard two crates behind them while the others raise their weapons."
+  },
+  "tt6-goldmine": {
+    "intro": "Three coins are tucked inside a folded contract. Six more lie underneath it. To claim those, you must leave a drop of blood on the thorned seal."
+  },
+  "tt6-goldhammer": {
+    "intro": "The dwarf sets the Gilded Hammer on the counter and pulls a voucher from his pocket. ‘Take the hammer, or let me pay for an item at the next shop.’"
+  },
+  "tt6-systemsupply": {
+    "intro": "Two bags remain at the roadside supply point. One holds Techniques, the other Equipment."
+  },
+  "tt6-chestdraw": {
+    "intro": "Three chests of different sizes sit beneath a single curtain. A crank sticks out from underneath."
+  },
+  "tt6-airdrop": {
+    "intro": "The wind has caught a parachute on a broken wall. The crate contains Timber, Rations, Potions, and a first-aid kit."
+  },
+  "cmtn7qttxqo4": {
+    "intro": "The cushion in the ruined temple is still dry. You could sit and recall a Technique you used, or read the unfamiliar manuscript on the offering table."
+  },
+  "ev19-vital": {
+    "intro": "The healer pushes aside the embers, gestures for your hand, and draws a mark on your palm."
+  },
+  "ev19-pearlbox": {
+    "intro": "A Pearl Box has washed ashore with its clasp intact. When you pick it up, something rattles inside."
+  },
+  "ev19-fireballs": {
+    "intro": "Three sealed embers weigh down a note at the abandoned rendezvous point. ‘For whoever still has to go deeper.’",
+    "wu": "Chang Wuyu steps out of a side alley and hands you three sealed embers. ‘Use them when you need them. I have more people to pick up. See you further in.’",
+    "xingyue": "Wu hands you three sealed embers. ‘Chang Wuyu brought these for you.’ She checks the seals before looking down the street.",
+    "changwuyu": "You take the three embers you left at the bottom of the supply crate. The other supplies have already been delivered to a nearby shelter."
+  },
+  "tt6-relief": {
+    "wu": "The aid station inside the military cordon is still taking casualties. An attendant points to a Technique case. ‘Someone helped out here and left these behind. He said if you turned up, we should tend to your wounds first.’ He does not give a name.",
+    "changwuyu": "The supplies you delivered have been opened. An attendant changes a bandage as he speaks. ‘We used most of it. The people you brought in have beds now. Take a break. Get those wounds seen to, or take something to defend yourself with.’",
+    "baita": "The aid station inside the cordon is crowded with casualties. You look over the supplies and ask what is left. ‘We can treat your wounds, or you can take a Technique for self-defense,’ the attendant says. ‘One or the other.’"
+  },
+  "ev19-classchest": {
+    "intro": "An unclaimed supply crate sits under the table. An expired appointment letter weighs down its latch, the intended recipient's position still visible on the envelope.",
+    "baita": "You lift the collection point's tabletop and check the crate's serial number. The seal is intact. The person responsible for the handover is gone. You check the latch without explaining where the supplies came from.",
+    "changwuyu": "The collection point has been evacuated. You recognize the seal on the crate and check for leaks or contamination before looking for usable supplies.",
+    "heixiang": "The seal beneath the tabletop gives you pause. You know the numbering system well. There is no time to explain. Something strikes the street outside, and you drag the crate into the light."
+  },
+  "ev19-recode": {
+    "intro": "A portable Ninth Division workbench still runs on backup power. The screen warns that the parts are mismatched and the result cannot be specified. Something slams against the door from the street. The bolt will not hold long."
+  },
+  "ev19-potions": {
+    "intro": "The potion vendor opens a sealed case. ‘Pick any bottle. Six coins buys everything you see.’"
+  },
+  "ev19-arrows": {
+    "intro": "The firing post has been abandoned. A sealed arrow case lies among spent shells. A note on the rail reads, ‘The retreating squad took its share. The rest is yours.’ Gunfire continues in the distance."
+  },
+  "ev19-gamble": {
+    "intro": "Ji Yuan sets three prizes on a crate lid. ‘Three coins per draw. Five draws at most. You might win one prize. If luck is with you, you can take them all.’",
+    "heixiang": "Ji Yuan recognizes you and pushes three prizes into the light. ‘Three coins a draw, five at most. Want to try your luck?’"
+  },
+  "ev19-quartermaster": {
+    "intro": "The military shelter is moving supplies. A quartermaster stops you at the temporary stockpile. ‘You can have a piece from this lot. Three coins covers transport. Take a look first.’ He checks the collection paperwork and asks nothing about where you came from."
+  },
+  "ev26-recode-upgrade": {
+    "intro": "The workbench draws power from an unknown source. Its screen displays a single line: insert a piece of gear to receive a higher-grade item of the same kind."
+  },
+  "ev26-traveling-merchant": {
+    "intro": "The traveling merchant swings a canvas bag around and pulls out a sealed pack of cards. ‘Six coins. One pack.’"
+  },
+  "ev26-hero-path": {
+    "intro": "A sealed Legendary card lies beneath the roadside marker. The inscription says the seal will break after you survive three battles."
+  },
+  "ev26-gunslinger": {
+    "intro": "A gunslinger in a wide-brimmed hat tosses two dice onto the table. ‘One round against me. Win and the chest is yours.’"
+  },
+  "ev26-blood-box": {
+    "intro": "A spike protrudes from the lock of the cursed chest. Two engraved lines on the lid read: Blood to open. Blood to take."
+  }
+}

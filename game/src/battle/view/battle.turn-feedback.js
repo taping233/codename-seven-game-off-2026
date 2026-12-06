@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 import { FEEDBACK_TIMING, quietFeedback } from '../../ui/feedback-theme.js';
 import { readCardInstanceUid } from '../../ui/card-instance-dom-identity.js';
@@ -92,8 +93,8 @@ export function showTurnFeedback(stage, events = []) {
     node.dataset.reducedMotion = String(quiet);
     node.setAttribute('role', 'status'); node.setAttribute('aria-live', 'polite');
     const title = document.createElement('b'), count = document.createElement('small');
-    title.textContent = enemy ? '敌方回合' : extra ? '额外回合' : '你的回合';
-    if (Number.isInteger(event.turn) && event.turn > 0) count.textContent = `第 ${event.turn} 回合`;
+    title.textContent = enemy ? uiText("敌方回合", "Enemy Turn") : extra ? uiText("额外回合", "Extra Turn") : uiText("你的回合", "Your Turn");
+    if (Number.isInteger(event.turn) && event.turn > 0) count.textContent = uiText(`第 ${event.turn} 回合`, `Turn ${event.turn}`);
     node.append(count, title); host.append(node); state.node = node;
     if (!extra) window.SDT?.Sound?.sfx('phase', { side: enemy ? 'foe' : 'self' });
     if (!quiet && node.animate) {

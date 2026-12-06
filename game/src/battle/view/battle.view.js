@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 import '../../../css/battle-storybook.css';
 import { RULE_CONFIG } from '../../core/rule-config.js';
 import { readCardInstanceUid, cardInstanceUidKey } from '../../ui/card-instance-dom-identity.js';
@@ -16,7 +17,8 @@ import { bindBattlePageAction, isInteractiveBattlePage } from './battle.page-act
 import { sdtDefine } from '../../core/sdt-facade.js';
 import { rect as uiRect } from '../../ui/ui-scale.js';
 import { esc, escAttr } from '../../core/shared.js';
-import { displayCardDescription } from '../../cards/card-description-text.js';
+import { displayCardName, localizedCardDescription } from '../../cards/card-language.js';
+import { battleText } from './battle-language.js';
 import { storeGet, storeSet } from '../../core/storage.js';
 import { on as onBattleEvent } from '../../core/event-bus.js';
 import { groupHandCards, orderHandGroups, createStableHandSlots } from '../core/battle.hand.js';
@@ -250,16 +252,19 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
   function combatStateCopy(snapshot, handCards, handRuleContext) {
     const { phase = 'player', energy = 0, infusing, choosing, handSelecting,
       pendingTarget, pendingItem, slamPending, dartPending, busy } = snapshot;
-    if (phase === 'enemy') return { label: '敌方行动', detail: '敌人正在行动', tone: 'foe' };
-    if (busy || phase === 'resolving') return { label: '结算中', detail: '正在结算当前动作', tone: 'focus' };
-    if (infusing) return { label: '注能选牌', detail: `已选 ${infusing.picked?.length || 0}/${infusing.need} 张`, tone: 'focus' };
-    if (choosing || handSelecting) return { label: '选择中', detail: '完成当前选择后继续', tone: 'focus' };
-    if (pendingTarget || pendingItem || slamPending || dartPending) return { label: '选择目标', detail: pendingTarget?.hint || '点击高亮目标 · Esc 取消', tone: 'focus' };
+    if (phase === 'enemy') return { label: uiText("敌方行动", "Enemy Turn"), detail: uiText("敌人正在行动", "Enemies are acting"), tone: 'foe' };
+    if (busy || phase === 'resolving') return { label: uiText("结算中", "Resolving"), detail: uiText("正在结算当前动作", "Resolving the current action"), tone: 'focus' };
+    if (infusing) {
+      const count = `${infusing.picked?.length || 0}/${infusing.need}`;
+      return { label: uiText('注能选牌', 'Select Infusion Materials'), detail: uiText(`已选 ${count} 张`, `${count} cards selected`), tone: 'focus' };
+    }
+    if (choosing || handSelecting) return { label: uiText("选择中", "Selecting"), detail: uiText("完成当前选择后继续", "Finish the current selection to continue"), tone: 'focus' };
+    if (pendingTarget || pendingItem || slamPending || dartPending) return { label: uiText("选择目标", "Select a Target"), detail: battleText(pendingTarget?.hint) || uiText("点击高亮目标 · Esc 取消", "Select a highlighted target · Esc to cancel"), tone: 'focus' };
     const playable = handCards.some(entry =>
       commands.getCardPlayAvailability(entry.uid, undefined, false, handRuleContext).status !== 'rejected');
-    if (playable) return { label: '你的行动', detail: '', tone: 'self' };
-    if (energy > 0) return { label: '你的行动', detail: '当前没有可用卡牌', tone: 'warn' };
-    return { label: '你的行动', detail: '能量已耗尽', tone: 'warn' };
+    if (playable) return { label: uiText("你的行动", "Your Turn"), detail: '', tone: 'self' };
+    if (energy > 0) return { label: uiText("你的行动", "Your Turn"), detail: uiText("当前没有可用卡牌", "No playable cards"), tone: 'warn' };
+    return { label: uiText("你的行动", "Your Turn"), detail: uiText("能量已耗尽", "Out of energy"), tone: 'warn' };
   }
 
   // 对战开始时效果卡牌浮现 2 秒（2026-09-16 老板：含对战开始时效果的卡牌在对战开始时在中心浮现卡牌外观然后消失）
@@ -341,7 +346,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     if (viewingDeck) { renderDeckPileView(snapshot); return; }
     if (choosing) {
       // 2026-09-08 抉择面板：人工 N 选一（复用发现面板的弹层交互）
-      showBattleDecision('[[icon:question]] 抉择', battleChoiceBodyHTML(choosing), 'discover', snapshot);
+      showBattleDecision(uiText("[[icon:question]] 抉择", "[[icon:question]] Choose an Effect"), battleChoiceBodyHTML(choosing), 'discover', snapshot);
       if (!isCurrent()) return;
       bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot }, 'btChoicePick', (d) => pickChoice(d.i));
       UI.refresh(SDT.game);
@@ -351,19 +356,20 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       const inputTicket = discoverInput.bind(snapshot);
       if (!inputTicket) return;
       const discoverAction = {
-        play: '选择 1 张免费施放', potion: '选择 1 张免费施放',
-        playKeep: '选中牌免费施放，其余候选置入手牌',
-        noInfuse: '选择 1 张置入手牌，使其无需注能',
-        pouch: '从锦囊取出 1 张施放', dup: '选 1 张，获得两张复制并置入手牌',
-      }[discovering.act] || '选择 1 张置入手牌';
-      const discoverSource = discovering.sourceCardId
-        ? SDT.Cards.all().find(card => card.id === discovering.sourceCardId)?.name : '';
+        play: uiText("选择 1 张免费施放", "Choose one card to play for free"), potion: uiText("选择 1 张免费施放", "Choose one card to play for free"),
+        playKeep: uiText("选中牌免费施放，其余候选置入手牌", "Play the selected card for free. Add the others to your hand."),
+        noInfuse: uiText("选择 1 张置入手牌，使其无需注能", "Choose one card to add to your hand. It will need no infusion."),
+        pouch: uiText("从锦囊取出 1 张施放", "Play one card from the pouch"), dup: uiText("选 1 张，获得两张复制并置入手牌", "Choose a card and add two copies to your hand"),
+      }[discovering.act] || uiText("选择 1 张置入手牌", "Choose one card to add to your hand");
+      const sourceCard = discovering.sourceCardId ? SDT.Cards.all().find(card => card.id === discovering.sourceCardId) : null;
+      const discoverSource = sourceCard ? displayCardName(sourceCard) : '';
+      const decay = Number(discovering.costDecayPerTurn) || (discovering.decayEachTurn ? 1 : 0);
       const discoverModifiers = [
-        discovering.zeroCost ? '所选牌费用变为 0' : '',
-        discovering.priceArmor ? '同时按所选牌估值获得护甲' : '',
-        /** @type {number} */ (discovering.costDecayPerTurn) > 0 ? `所选牌每回合费用 -${discovering.costDecayPerTurn}` : discovering.decayEachTurn ? '所选牌每回合费用 -1' : '',
-        discovering.consumeTempAtTurn ? '所选临时牌在下回合开始时消耗' : '',
-        discovering.swapPair ? '两张发现牌入手后交换费用' : '',
+        discovering.zeroCost ? uiText("所选牌费用变为 0", "The selected card costs 0") : '',
+        discovering.priceArmor ? uiText("同时按所选牌估值获得护甲", "Gain Armor based on the selected card's value") : '',
+        decay > 0 ? uiText(`所选牌每回合费用 -${decay}`, `The selected card costs ${decay} less each turn`) : '',
+        discovering.consumeTempAtTurn ? uiText("所选临时牌在下回合开始时消耗", "The selected temporary card is consumed at the start of the next turn") : '',
+        discovering.swapPair ? uiText("两张发现牌入手后交换费用", "Swap the costs of the two discovered cards when they enter your hand") : '',
       ].filter(Boolean);
       const fromDeckBottom = discovering.deckBottom && /** @type {readonly string[] | undefined} */ (discovering.deckBottomUids)?.length;
       const discoverNote = battleDiscoverLifecycleNote({ act:discovering.act, isBoss:mode === 'boss', fromDeckBottom });
@@ -372,12 +378,12 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
         const source = sourceUid != null ? findCard(sourceUid) : null;
         const c = source?.card || option;
         const sourceNote = source
-          ? (SDT.game?.ownedCards?.some(entry => entry.uid === sourceUid) ? '随身牌来源' : '本场临时牌来源')
+          ? (SDT.game?.ownedCards?.some(entry => entry.uid === sourceUid) ? uiText("随身牌来源", "From your carried cards") : uiText("本场临时牌来源", "Temporary battle card"))
           : '';
         return { card:c, sourceNote, infusionNote:discoverInfusionNote(discovering.act, infuseOf(c)), equipmentNote:c.type === '装备' && (c.rules?.equip?.battleStart?.length || /对战开始时/.test(c.desc || ''))
-          ? '战中穿戴时立即补发开战效果' : '' };
+          ? uiText("战中穿戴时立即补发开战效果", "Triggers its battle-start effect when equipped during combat") : '' };
       });
-      showBattleDecision('[[icon:question]] 发现', battleDiscoverBodyHTML({
+      showBattleDecision(uiText("[[icon:question]] 发现", "[[icon:question]] Discover"), battleDiscoverBodyHTML({
         candidates, cardHTML:(card, size) => SDT.Cards.cardHTML(card, size), action:discoverAction,
         remaining:discovering.n, source:discoverSource, note:discoverNote, modifiers:discoverModifiers, pageToken:inputTicket.pageToken,
         revealMs:inputTicket.remainingMs(),
@@ -467,30 +473,31 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     const drawPileHTML = pileView.draw;
     const pilesHTML = pileView.rest;
     const tip = mode === 'boss'
-      ? `开局抽 ${R().battleStartDraw} · 每回合开始抽 ${R().battleTurnDraw} · 消耗牌堆不自动洗回，仅由卡牌效果取回`
-      : '按住手牌拖到合法目标或战场区域松开，或拿起后点击确认；数字键选牌，Enter 确认目标，Esc 取消。';
+      ? uiText(`开局抽 ${R().battleStartDraw} · 每回合开始抽 ${R().battleTurnDraw} · 消耗牌堆不自动洗回，仅由卡牌效果取回`, `Draw ${R().battleStartDraw} at battle start · Draw ${R().battleTurnDraw} each turn · Only card effects retrieve consumed cards`)
+      : uiText("按住手牌拖到合法目标或战场区域松开，或拿起后点击确认；数字键选牌，Enter 确认目标，Esc 取消。", "Drag a card onto a valid target or the battlefield, or pick it up and click to confirm. Number keys select cards, Enter confirms and Esc cancels.");
     // —— 道具栏（2026-09-12 老板定向）：战斗界面上方常驻，点击使用 / 拖到敌人身上 ——
     // 09-20 P1-7：空道具时整栏隐藏——顶部不再常驻「背包里没有道具」占位
     // 09-20 老板：药水说明不再挂系统 title（悬停延迟且触屏无效），改为自绘文字栏——
     // 悬停 / 按下药水时在药水栏正下方弹出（data-potion-idx 对应 potions 数组下标）
     const potions = (potionBar || []).map(potion => {
       const card = findCard(potion.uid)?.card;
-      return { ...potion, desc: displayCardDescription(potion.desc, card?.id, card) };
+      return { ...potion, name: card ? displayCardName(card) : battleText(potion.name),
+        desc: localizedCardDescription(potion.desc, card?.id, card), why: battleText(potion.why) };
     });
     const showItemBar = potions.length > 0;
     const potionsHTML = showItemBar ? `
       <div class="bt-potions">
-        <span class="bt-potions-label">[[icon:flask]] 道具</span>
+        <span class="bt-potions-label">${uiText("[[icon:flask]] 道具", "[[icon:flask]] Items")}</span>
         ${potions.length ? potions.map((p, pi) => p.usable === false
-          ? `<div class="bt-potion off" role="button" tabindex="0" data-uid="${escAttr(p.uid)}"${typeof p.uid === 'number' ? ' data-uid-kind="number"' : ''} aria-label="查看${escAttr(p.name)}：${escAttr(p.why || p.desc)}" data-potion-idx="${pi}">
+          ? `<div class="bt-potion off" role="button" tabindex="0" data-uid="${escAttr(p.uid)}"${typeof p.uid === 'number' ? ' data-uid-kind="number"' : ''} aria-label="${escAttr(uiText(`查看${p.name}：${p.why || p.desc}`, `View ${p.name}: ${p.why || p.desc}`))}" data-potion-idx="${pi}">
               ${SDT.Icons.img('flask')}<b>${esc(p.name)}</b>${p.count > 1 ? `<span class="bt-potion-n">×${p.count}</span>` : ''}
             </div>`
-          : `<div class="bt-potion${p.aim === 'enemy' ? ' need-target' : ''}" role="button" tabindex="0" aria-label="查看${escAttr(p.name)}：${escAttr(p.desc)}${p.aim === 'enemy' ? '，使用后选择目标，或拖向敌人' : ''}" data-act="btPotion" data-uid="${escAttr(p.uid)}"${typeof p.uid === 'number' ? ' data-uid-kind="number"' : ''}
-              ${p.aim === 'enemy' ? 'data-potion-aim="1"' : ''}
+          : `<div class="bt-potion${p.aim === 'enemy' ? ' need-target' : ''}" role="button" tabindex="0" aria-label="${escAttr(uiText(`查看${p.name}：${p.desc}`, `View ${p.name}: ${p.desc}`))}${p.aim === 'enemy' ? uiText("，使用后选择目标，或拖向敌人", ". Choose a target after using it, or drag it onto an enemy.") : ''}" data-act="btPotion" data-uid="${escAttr(p.uid)}"${typeof p.uid === 'number' ? ' data-uid-kind="number"' : ''}
+              ${p.aim === 'enemy' ? `data-potion-aim="1" data-target-label="${uiText('↳敌', '↳Target')}"` : ''}
               data-potion-idx="${pi}">
               ${SDT.Icons.img('flask')}<b>${esc(p.name)}</b>${p.count > 1 ? `<span class="bt-potion-n">×${p.count}</span>` : ''}
             </div>`).join('')
-          : '<span class="bt-potions-empty">背包里没有道具</span>'}
+          : uiText("<span class=\"bt-potions-empty\">背包里没有道具</span>", "<span class=\"bt-potions-empty\">No items in your backpack</span>")}
       </div>` : '';
     const battleAssetKey = opts.isBoss
       ? ({ boss_general: 'battle-boss-general', boss_orc: 'battle-boss-orc', boss_elem: 'battle-boss-element' }[foes[0] && foes[0].id] || 'battle-boss-general')
@@ -499,8 +506,8 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     // 背包技能按钮（2026-10-02 老板：砸击换五职业分化技能）：文案/费用/提示按当前职业与翻面态切换
     const slamSkillInfo = slamSkillOf();
     const skillState = busy || infusingNow || selectingHand ? 'locked' : slamSkillInfo.used ? 'used' : slamPending ? 'targeting' : energy < slamSkillInfo.cost ? 'unaffordable' : 'ready';
-    const skillAvailability = { locked: busy ? '结算中' : '选择中', used: '已使用', targeting: '选目标', unaffordable: `差 ${Math.max(0, slamSkillInfo.cost - energy)} 费`, ready: '可用' }[skillState];
-    const skillEffect = slamSkillInfo.aimDesc || (slamSkillInfo.heal ? '回复 ' + slamSkillInfo.heal + ' 生命' : '随机获得1张牌');
+    const skillAvailability = { locked: busy ? uiText("结算中", "Resolving") : uiText("选择中", "Selecting"), used: uiText("已使用", "Used"), targeting: uiText("选目标", "Targeting"), unaffordable: uiText(`差 ${Math.max(0, slamSkillInfo.cost - energy)} 费`, `Need ${Math.max(0, slamSkillInfo.cost - energy)} more energy`), ready: uiText("可用", "Available") }[skillState];
+    const skillEffect = slamSkillInfo.aimDesc || (slamSkillInfo.heal ? uiText('回复 ' + slamSkillInfo.heal + ' 生命', `Restore ${slamSkillInfo.heal} HP`) : uiText("随机获得1张牌", "Gain one random card"));
     // 战斗标题文字去掉（2026-09-13 留言）
     let restored = false;
     if (!backgroundOnly) {
@@ -526,9 +533,9 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       drawHTML:drawPileHTML, restHTML:pilesHTML,
       skillHTML:careerSkillButtonHTML({ skill:slamSkillInfo, state:skillState, availability:skillAvailability, effect:skillEffect,
         disabled:busy || infusingNow || selectingHand || slamSkillInfo.used || (energy < slamSkillInfo.cost && !slamPending) }),
-      pageHTML:handPages > 1 ? `<div class="bt-hand-page has-more" role="group" aria-label="手牌栏位，当前第 ${handPage + 1} 栏，共 ${handPages} 栏">
+      pageHTML:handPages > 1 ? `<div class="bt-hand-page has-more" role="group" aria-label="${uiText(`手牌栏位，当前第 ${handPage + 1} 栏，共 ${handPages} 栏`, `Hand page ${handPage + 1} of ${handPages}`)}">
             <div class="battle-hand-page-position" role="status" aria-live="polite"><span class="battle-control-icon" aria-hidden="true">[[icon:hand-pages]]</span><span class="battle-control-value"><b>${handPage + 1}</b><span>/${handPages}</span></span></div>
-            <div class="battle-hand-page-nav"><button class="bt-hand-page-step" type="button" data-act="btHandPrev" data-hand-page-step="-1" aria-label="上一栏" ${pagingLocked || handPage === 0 ? 'disabled' : ''}><span aria-hidden="true">‹</span></button><button class="bt-hand-page-step" type="button" data-act="btHandNext" data-hand-page-step="1" aria-label="下一栏" ${pagingLocked || handPage === handPages - 1 ? 'disabled' : ''}><span aria-hidden="true">›</span></button></div>
+            <div class="battle-hand-page-nav"><button class="bt-hand-page-step" type="button" data-act="btHandPrev" data-hand-page-step="-1" aria-label="${uiText("上一栏", "Previous hand page")}" ${pagingLocked || handPage === 0 ? 'disabled' : ''}><span aria-hidden="true">‹</span></button><button class="bt-hand-page-step" type="button" data-act="btHandNext" data-hand-page-step="1" aria-label="${uiText("下一栏", "Next hand page")}" ${pagingLocked || handPage === handPages - 1 ? 'disabled' : ''}><span aria-hidden="true">›</span></button></div>
           </div>` : '',
     }, { backgroundOnly, isCurrent, validateHost:() => {
       tx.live = readPresentationSnapshot();
@@ -609,7 +616,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       const current = readPresentationSnapshot(), forecast = forecastEnemyTurn(current);
       if (!forecast.lethal) { endTurn(); return; }
       const generation = renderGeneration;
-      showBattleDecision('回合结束可能致死', `<p class="ov-stats">当前 ${current.player.hp} 生命；估算承伤 ${forecast.damage}。</p><p class="ov-note">${forecast.note}</p><div class="ov-btns"><button class="ov-btn" data-act="btRiskBack" data-cancel="default">返回操作</button><button class="ov-btn" data-act="btRiskContinue">仍然结束回合</button></div>`, 'settings', current);
+      showBattleDecision(uiText("回合结束可能致死", "Ending the Turn Could Be Fatal"), `<p class="ov-stats">${uiText(`当前 ${current.player.hp} 生命；估算承伤 ${forecast.damage}。`, `Current HP: ${current.player.hp}. Estimated damage: ${forecast.damage}.`)}</p><p class="ov-note">${forecast.note}</p><div class="ov-btns"><button class="ov-btn" data-act="btRiskBack" data-cancel="default">${uiText("返回操作", "Keep Playing")}</button><button class="ov-btn" data-act="btRiskContinue">${uiText("仍然结束回合", "End Turn Anyway")}</button></div>`, 'settings', current);
       if (generation !== renderGeneration || getBattleLiveness()?.battleToken !== current.battleToken) return;
       bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot:current }, 'btRiskBack', () => render());
       bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot:current }, 'btRiskContinue', () => {
@@ -621,9 +628,9 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot }, 'btBossRules', () => {
       const generation = renderGeneration;
       const rules = mode === 'boss'
-        ? `<p class="ov-stats">选择 ${R().bossDeckSize} 张招式、装备或能力卡，另加入 ${R().starterSha} 张初始攻击；不足时按可编数量开战。</p><p class="ov-note">开局抽 ${R().battleStartDraw} 张，每回合抽 ${R().battleTurnDraw} 张，手牌上限 ${R().battleHandMax}。打出、弃置或消耗的牌统一进入消耗牌堆，不自动洗回，仅由卡牌效果取回。开战装备计入编组，混沌之眼增加5张上限。</p>`
-        : `<p class="ov-stats">随身可用牌开局入手，另有 ${RULE_CONFIG.battle.normalStarterDeckSize} 张初始攻击组成的本场牌库。</p><p class="ov-note">开局和每回合不自动抽牌，只有抽牌效果从牌库取牌；库空后不补牌。打出、弃置或消耗的牌统一进入消耗牌堆，仅由卡牌效果取回。</p>`;
-      showBattleDecision(mode === 'boss' ? '首脑战 · 牌库规则' : '普通战 · 效果抽牌', `${rules}<div class="ov-btns"><button class="ov-btn" data-act="btRulesBack" data-cancel="default">返回战斗</button></div>`, 'settings', readPresentationSnapshot());
+        ? `<p class="ov-stats">${uiText(`选择 ${R().bossDeckSize} 张招式、装备或能力卡，另加入 ${R().starterSha} 张初始攻击；不足时按可编数量开战。`, `Choose ${R().bossDeckSize} move, equipment or ability cards. Add ${R().starterSha} Starter Attacks. If there are too few cards, begin with the available cards.`)}</p><p class="ov-note">${uiText(`开局抽 ${R().battleStartDraw} 张，每回合抽 ${R().battleTurnDraw} 张，手牌上限 ${R().battleHandMax}。打出、弃置或消耗的牌统一进入消耗牌堆，不自动洗回，仅由卡牌效果取回。开战装备计入编组，混沌之眼增加5张上限。`, `Draw ${R().battleStartDraw} cards at battle start and ${R().battleTurnDraw} each turn. Your hand limit is ${R().battleHandMax}. Played, discarded and consumed cards enter the consumed pile. Card effects can retrieve them. Battle-start equipment counts toward the deck size, and Eye of Chaos increases the limit by 5.`)}</p>`
+        : `<p class="ov-stats">${uiText(`随身可用牌开局入手，另有 ${RULE_CONFIG.battle.normalStarterDeckSize} 张初始攻击组成的本场牌库。`, `Usable carried cards start in your hand. Your battle deck contains ${RULE_CONFIG.battle.normalStarterDeckSize} Starter Attacks.`)}</p><p class="ov-note">${uiText(`开局和每回合不自动抽牌，只有抽牌效果从牌库取牌；库空后不补牌。打出、弃置或消耗的牌统一进入消耗牌堆，仅由卡牌效果取回。`, `Only draw effects take cards from your deck. An empty deck is never refilled. Played, discarded and consumed cards enter the consumed pile and can only be retrieved by card effects.`)}</p>`;
+      showBattleDecision(mode === 'boss' ? uiText("首脑战 · 牌库规则", "Boss Battle · Deck Rules") : uiText("普通战 · 效果抽牌", "Standard Battle · Drawing Cards"), `${rules}<div class="ov-btns"><button class="ov-btn" data-act="btRulesBack" data-cancel="default">${uiText("返回战斗", "Back to Battle")}</button></div>`, 'settings', readPresentationSnapshot());
       if (generation !== renderGeneration || getBattleLiveness()?.battleToken !== snapshot.battleToken) return;
       bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot:readPresentationSnapshot() }, 'btRulesBack', () => render());
     }, '.battle-stage');
@@ -632,15 +639,15 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     // 关闭直接重渲染战斗（openSettings 全功能版会清 overlay 导致战斗界面丢失）
     bindBattlePageAction({ UI, getSnapshot:readPresentationSnapshot, getBattleLiveness, snapshot }, 'btSettings', () => {
       const generation = renderGeneration;
-      showBattleDecision(`<span class="bt-settings-title">${battleSettingsIcon}<span>战斗设置</span></span>`, `
+      showBattleDecision(`<span class="bt-settings-title">${battleSettingsIcon}<span>${uiText("战斗设置", "Battle Settings")}</span></span>`, `
         <div class="bt-settings">
-          <label class="chk"><input type="checkbox" id="btSetMusic" ${SDT.Sound.musicMuted ? '' : 'checked'}> 背景音乐</label>
-          <label class="chk"><input type="checkbox" id="btSetSfx" ${SDT.Sound.sfxMuted ? '' : 'checked'}> 音效</label>
-          <label class="chk"><input type="checkbox" id="btSetShake" ${storeGet('sdt-reduce-shake') === '1' ? '' : 'checked'}> 屏幕震动反馈</label>
-          <label class="chk"><input type="checkbox" id="btSetPace" ${getPace() === 2 ? 'checked' : ''}> 加快敌方行动（2 倍速）</label>
+          <label class="chk"><input type="checkbox" id="btSetMusic" ${SDT.Sound.musicMuted ? '' : 'checked'}> ${uiText("背景音乐", "Music")}</label>
+          <label class="chk"><input type="checkbox" id="btSetSfx" ${SDT.Sound.sfxMuted ? '' : 'checked'}> ${uiText("音效", "Sound Effects")}</label>
+          <label class="chk"><input type="checkbox" id="btSetShake" ${storeGet('sdt-reduce-shake') === '1' ? '' : 'checked'}> ${uiText("屏幕震动反馈", "Screen Shake")}</label>
+          <label class="chk"><input type="checkbox" id="btSetPace" ${getPace() === 2 ? 'checked' : ''}> ${uiText("加快敌方行动（2 倍速）", "Faster Enemy Turns (2×)")}</label>
           ${battleRestartHTML({ SDT, game: SDT.game, buttonClass: 'ov-btn' })}
-          <p class="ov-note">更多设置可从主页或基地打开。</p>
-          <div class="ov-btns"><button type="button" class="battle-settings-back" data-act="btSettingsBack" data-cancel="default" aria-label="返回战斗" title="返回战斗">${battleBackIcon}</button></div>
+          <p class="ov-note">${uiText("更多设置可从主页或基地打开。", "Open the main menu or base for more settings.")}</p>
+          <div class="ov-btns"><button type="button" class="battle-settings-back" data-act="btSettingsBack" data-cancel="default" aria-label="${uiText("返回战斗", "Back to Battle")}" title="${uiText("返回战斗", "Back to Battle")}">${battleBackIcon}</button></div>
         </div>`, true);
       // 迭代评审 09-20：删除无参 setDucked()——它被 setDucked 内部 !!v 强转成 false，
       // 战斗中关音乐会静默解除侧链压低；setMusicMuted 内部已走 syncBgm，无需额外调用
@@ -663,7 +670,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
     // 不再让玩家对着灰按钮悬停猜（dis 类保留禁用观感，但可接收点击）。
     UI.act('btFlee', () => {
       if (readPresentationSnapshot().opts.isBoss) {
-        UI.log('[[icon:lock]] BOSS 战不可撤离——击败首脑或战败即终局', 'warn');
+        UI.log(uiText("[[icon:lock]] BOSS 战不可撤离——击败首脑或战败即终局", "[[icon:lock]] You cannot retreat from a boss battle. Win or lose to end the run."), 'warn');
         SDT.Sound.sfx('deny');
         return;
       }
@@ -678,7 +685,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       const prev = btn.innerHTML;
       const prevStyle = btn.getAttribute('style') || '';   // 模板自带的 margin:0 12px（危险钮间距分级）还原基准
       btn.dataset.confirm = '1';
-      btn.innerHTML = `${battleExitIcon}<span>确认撤离？</span>`;
+      btn.innerHTML = `${battleExitIcon}<span>${uiText("确认撤离？", "Confirm Retreat?")}</span>`;
       btn.classList.add('arm');
       Object.assign(btn.style, {
         color: '#f6ddd6', background: '#61241f', borderColor: '#c96a5c',
@@ -791,7 +798,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       intro.className = 'boss-intro';
       intro.innerHTML = `
         <div class="boss-intro-inner">
-          <div class="boss-intro-tag">BOSS战</div>
+          <div class="boss-intro-tag">${uiText("BOSS战", "Boss Battle")}</div>
           <div class="boss-intro-art${SDT.game?.nestActive ? '' : ' sts-figure'}">${art}</div>
           <div class="boss-intro-title">${esc(bossName)}</div>
         </div>`;

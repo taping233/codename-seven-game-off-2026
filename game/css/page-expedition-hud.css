@@ -27,8 +27,8 @@ body #sidebar{
 /* Map tools are actions, not repeated character/location summaries. */
 & :is(#charPanel,#statsPanel) { display:none; }}
 body #resHud{
-& .res-gold::before { content:'金币'; font-size:14px; color:#e3d6b3; }
-& .res-atk::before { content:'攻击'; font-size:14px; color:#f0c0b4; }
+& .res-gold::before { content:var(--game-copy-gold, '金币'); font-size:14px; color:#e3d6b3; }
+& .res-atk::before { content:var(--game-copy-attack, '攻击'); font-size:14px; color:#f0c0b4; }
 & .chip-mini { gap:8px; padding-left:10px; min-width:120px; }}
 .expedition-feedback{
 & { position:absolute; z-index:8; left:50%; bottom:224px; transform:translateX(-50%); width:min(560px,80%); padding:16px 20px; color:#e6edef; background:rgba(19,32,40,.97); border:1px solid #7b999f; box-shadow:0 10px 28px #09131b66; animation:expeditionFeedbackIn 180ms ease-out backwards; }

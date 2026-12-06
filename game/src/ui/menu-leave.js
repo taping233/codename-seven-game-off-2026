@@ -1,3 +1,4 @@
+import { translateGameText, uiText } from './game-language.js';
 import { captureBattleContext } from '../battle/battle-loader.js';
 import { collectRescueCards } from '../hub/run-rescue-cards.js';
 import { runTerminalSettlement } from './terminal-settlement.js';
@@ -63,18 +64,18 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
     if (!source.current()) return false;
     game.state = 'modal';
     const slot = getActiveSlot();
-    const place = game.nestActive ? '经典生命研究所' : game.layerData?.[game.layerIdx]?.name || '本次远征';
-    const view = leavePanel('系统菜单', 'choice', `
-      <div class="leave-run-context"><span>${slot ? `档位 ${String(slot).padStart(2, '0')}` : '临时对局'}</span><span>${esc(place)}</span></div>
-      ${slot ? '' : '<p class="leave-run-description">未选择档位，无法保存。</p>'}
+    const place = game.nestActive ? uiText('经典生命研究所', 'Classical Life Institute') : translateGameText(game.layerData?.[game.layerIdx]?.name) || uiText('本次远征', 'Current Expedition');
+    const view = leavePanel(uiText('系统菜单', 'System Menu'), 'choice', `
+      <div class="leave-run-context"><span>${slot ? uiText(`档位 ${String(slot).padStart(2, '0')}`, `Slot ${String(slot).padStart(2, '0')}`) : uiText('临时对局', 'Temporary Run')}</span><span>${esc(place)}</span></div>
+      ${slot ? '' : `<p class="leave-run-description">${uiText('未选择档位，无法保存。', 'Select a save slot to save your progress.')}</p>`}
       <p class="leave-run-status" role="status" aria-live="polite" hidden></p>
       <div class="leave-run-actions">
-        <button type="button" class="leave-run-continue" data-act="leaveCancel" data-cancel="default" aria-label="继续对局">继续对局</button>
-        <button type="button" data-act="leaveSettings">设置</button>
-        <button type="button" data-act="leaveGuide">生存指南</button>
-        <button type="button" class="leave-run-save" data-act="leaveSave"${slot ? '' : ' disabled'}>[[icon:save]] 保存并退出</button>
+        <button type="button" class="leave-run-continue" data-act="leaveCancel" data-cancel="default" aria-label="${uiText('继续对局', 'Resume Run')}">${uiText('继续对局', 'Resume Run')}</button>
+        <button type="button" data-act="leaveSettings">${uiText('设置', 'Settings')}</button>
+        <button type="button" data-act="leaveGuide">${uiText('生存指南', 'Survival Guide')}</button>
+        <button type="button" class="leave-run-save" data-act="leaveSave"${slot ? '' : ' disabled'}>${uiText('[[icon:save]] 保存并退出', '[[icon:save]] Save and Exit')}</button>
       </div>
-      ${game.nestActive ? '' : '<div class="leave-run-secondary"><button type="button" data-act="leaveAbandon">放弃本次对局 <span aria-hidden="true">→</span></button></div>'}`, '[data-act="leaveCancel"]');
+      ${game.nestActive ? '' : `<div class="leave-run-secondary"><button type="button" data-act="leaveAbandon">${uiText('放弃本次对局', 'Abandon Run')} <span aria-hidden="true">→</span></button></div>`}`, '[data-act="leaveCancel"]');
     activeSource = source;
     source.pageCurrent = () => leaveViewMounted(view);
     source.resumeReturn = null;
@@ -93,7 +94,7 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
       if (!leaveViewCurrent(view) || !getActiveSlot()) return false;
       setLeaveBusy(view, true);
       const button = /** @type {import("./ui.dom.types.js").UIElement} */ (document.querySelector('[data-act="leaveSave"]'));
-      if (button) button.textContent = '正在保存…';
+      if (button) button.textContent = uiText('正在保存…', 'Saving…');
       game.state = 'idle';
       let saved;
       try { saved = await saveSession(); }
@@ -103,9 +104,9 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
       if (!saved?.ok) {
         game.state = 'modal';
         setLeaveBusy(view, false);
-        if (button) button.textContent = '重试保存并退出';
+        if (button) button.textContent = uiText('重试保存并退出', 'Retry Save and Exit');
         const status = /** @type {import("./ui.dom.types.js").UIElement} */ (document.querySelector('.leave-run-status'));
-        if (status) { status.hidden = false; status.textContent = '进度未保存。可重试保存或继续对局。'; }
+        if (status) { status.hidden = false; status.textContent = uiText('进度未保存。可重试保存或继续对局。', 'Progress was not saved. Retry saving or resume your run.'); }
         return false;
       }
       leaveView = null;
@@ -126,7 +127,7 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
         if (!leaveViewCurrent(view)) return false;
         const battle = game.battleActive ? readBattle() : null;
         if (game.battleActive && typeof battle?.commands?.refreshView !== 'function') {
-          UI.log('战斗界面暂不可恢复，请重试；当前战斗已保留。', 'warn'); return false;
+          UI.log(uiText('战斗界面暂不可恢复，请重试；当前战斗已保留。', 'Could not return to the battle. Your battle was kept. Try again.'), 'warn'); return false;
         }
         return commit(() => {
           if (battle) { game.state = 'modal'; battle.commands.refreshView(); }
@@ -146,7 +147,7 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
           if (leaveViewMounted(view)) {
             setLeaveBusy(view, false);
             const status = view.panel.querySelector('.leave-run-status');
-            if (status) { status.hidden = false; status.textContent = '原页面暂未恢复，请再次选择「继续对局」。'; }
+            if (status) { status.hidden = false; status.textContent = uiText('原页面暂未恢复，请再次选择「继续对局」。', 'Could not restore the previous screen. Choose Resume Run again.'); }
           }
           return false;
         });
@@ -172,16 +173,16 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
   function openAbandonConfirmation(source) {
     const remaining = readAbandonCards();
     const safeCount = remaining ? collectRescueCards(remaining, { includeBrought:false }).length : undefined;
-    const view = leavePanel('确认放弃本次对局？', 'abandon', `
-      <p class="leave-run-warning">放弃后，本次对局立即结束。</p>
+    const view = leavePanel(uiText('确认放弃本次对局？', 'Abandon this run?'), 'abandon', `
+      <p class="leave-run-warning">${uiText('放弃后，本次对局立即结束。', 'Abandoning ends this run immediately.')}</p>
       <dl class="leave-run-consequences">
-        <div><dt>可带回</dt><dd>本局获得并受安全格保护的物资卡，包括安全格珍珠盒内的资源卡${safeCount === undefined ? '（暂未读到清单，确认时会重试）' : `（${safeCount} 张）`}。</dd></div>
-        <div><dt>将失去</dt><dd>其余卡牌（含带入的全部卡牌和消耗区卡牌）、本局金币与散装物资。</dd></div>
+        <div><dt>${uiText('可带回', 'Keep')}</dt><dd>${uiText(`本局获得并受安全格保护的物资卡，包括安全格珍珠盒内的资源卡${safeCount === undefined ? '（暂未读到清单，确认时会重试）' : `（${safeCount} 张）`}。`, `Supplies from this run protected by safe slots, including resources in any Pearl Boxes kept there.${safeCount === undefined ? ' The list will be checked again when you confirm.' : ` Cards protected: ${safeCount}.`}`)}</dd></div>
+        <div><dt>${uiText('将失去', 'Lose')}</dt><dd>${uiText('其余卡牌（含带入的全部卡牌和消耗区卡牌）、本局金币与散装物资。', 'All other cards, including your starting and spent cards, and all coins and loose supplies from this run.')}</dd></div>
       </dl>
       <p class="leave-run-status" role="status" aria-live="polite" hidden></p>
       <div class="leave-run-actions">
-        <button type="button" class="leave-run-continue" data-act="leaveReviewBack" data-cancel="default">返回</button>
-        <button type="button" class="leave-run-danger" data-act="leaveAbandonConfirm">确认放弃</button>
+        <button type="button" class="leave-run-continue" data-act="leaveReviewBack" data-cancel="default">${uiText('返回', 'Back')}</button>
+        <button type="button" class="leave-run-danger" data-act="leaveAbandonConfirm">${uiText('确认放弃', 'Abandon Run')}</button>
       </div>`, '[data-act="leaveReviewBack"]');
     source.pageCurrent = () => leaveViewMounted(view);
     UI.act('leaveReviewBack', () => { if (leaveViewCurrent(view)) return renderLeaveMenu(source); });
@@ -189,13 +190,13 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
       if (!leaveViewCurrent(view) || !game.runActive || game.terminalPending) return false;
       setLeaveBusy(view, true);
       const button = /** @type {import("./ui.dom.types.js").UIElement} */ (document.querySelector('[data-act="leaveAbandonConfirm"]'));
-      if (button) button.textContent = '正在结算…';
+      if (button) button.textContent = uiText('正在结算…', 'Settling Run…');
       const result = abandonRun();
       if (result === false && leaveViewMounted(view)) {
         setLeaveBusy(view, false);
-        if (button) button.textContent = '重试确认放弃';
+        if (button) button.textContent = uiText('重试确认放弃', 'Retry Abandoning Run');
         const status = view.panel.querySelector('.leave-run-status');
-        if (status) { status.hidden = false; status.textContent = '战斗卡牌清单暂不可用，本次尚未结算，请重试确认放弃。'; }
+        if (status) { status.hidden = false; status.textContent = uiText('战斗卡牌清单暂不可用，本次尚未结算，请重试确认放弃。', 'The battle card list is unavailable. The run was not settled. Try abandoning it again.'); }
       }
       return result;
     });
@@ -229,8 +230,8 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
         readAgent()?.recorder?.recordRun('abandon', { savedCards: token.cards });   // 跑局统计（数据分析系统）
         readSound().sfx('defeat');
         readSound().music('title');
-        if (token.ephemeral) UI.log('[[icon:info]] 测试结算仅更新内存，没有写入基地存档', 'sys');
-        UI.log('<b>[[icon:flag]] 已放弃对局</b>：带入的卡牌全部遗失，物资与金币散失', 'warn');
+        if (token.ephemeral) UI.log(uiText('[[icon:info]] 测试结算仅更新内存，没有写入基地存档', '[[icon:info]] Test results are stored in memory only.'), 'sys');
+        UI.log(uiText('<b>[[icon:flag]] 已放弃对局</b>：带入的卡牌全部遗失，物资与金币散失', '<b>[[icon:flag]] Run Abandoned</b> · All starting cards, supplies and coins were lost.'), 'warn');
       }
       const kept = token.cards;
       const keptMap = new Map();
@@ -244,16 +245,16 @@ export function createMenuLeaveFlow({ UI, game, runtime, esc, saveSession, getAc
       // 的 .doom-loot/.doom-cards 家族；禁止套死亡页的外层 doom 玻璃容器——会改变放弃页标准弹层外观）；
       // 散失损失仍走 ov-stats/ov-note 文本行（散失=文本是既定口径）
       const keptHTML = keptList.length
-        ? `<div class="doom-loot"><p class="doom-loot-h">[[icon:lock]] 安全格带回 <b>${kept.length}</b> 张本局获得的卡牌</p><div class="doom-cards">${keptList.slice(0, 6).map((s, i) =>
-            `<span class="doom-card" style="--i:${i}">${readCards().cardHTML(s.card, 'sm')}<b>×${s.count}</b></span>`).join('')}${keptList.length > 6 ? `<span class="doom-more">还有 ${keptList.slice(6).reduce((n, s) => n + s.count, 0)} 张</span>` : ''}</div></div>`
-        : '<p class="ov-note">本次没有带回卡牌。</p>';
-      UI.showOverlay('已放弃对局', `<section class="leave-run-panel glass-panel" data-leave-step="complete">
-        <p class="ov-stats">失去随身携带的 <b>${token.broughtN} 张</b>带入卡。未带回的本局收获、消耗区卡牌、散装物资和 <b class="gold">${game.coins} 金币</b>永久丢失。</p>
-        ${token.ephemeral ? '<p class="ov-note">开发测试档未选择存档槽；基地奖励仅暂存于内存。</p>' : ''}
+        ? `<div class="doom-loot"><p class="doom-loot-h">${uiText(`[[icon:lock]] 安全格带回 <b>${kept.length}</b> 张本局获得的卡牌`, `[[icon:lock]] Cards recovered from safe slots: <b>${kept.length}</b>`)}</p><div class="doom-cards">${keptList.slice(0, 6).map((s, i) =>
+            `<span class="doom-card" style="--i:${i}">${readCards().cardHTML(s.card, 'sm')}<b>×${s.count}</b></span>`).join('')}${keptList.length > 6 ? `<span class="doom-more">${uiText(`还有 ${keptList.slice(6).reduce((n, s) => n + s.count, 0)} 张`, `${keptList.slice(6).reduce((n, s) => n + s.count, 0)} more`)}</span>` : ''}</div></div>`
+        : `<p class="ov-note">${uiText('本次没有带回卡牌。', 'No cards were recovered.')}</p>`;
+      UI.showOverlay(uiText('已放弃对局', 'Run Abandoned'), `<section class="leave-run-panel glass-panel" data-leave-step="complete">
+        <p class="ov-stats">${uiText(`失去随身携带的 <b>${token.broughtN} 张</b>带入卡。未带回的本局收获、消耗区卡牌、散装物资和 <b class="gold">${game.coins} 金币</b>永久丢失。`, `You lost <b>${token.broughtN}</b> cards that you brought into the run. Unrecovered loot, spent cards, loose supplies and <b class="gold">${game.coins} coins</b> were permanently lost.`)}</p>
+        ${token.ephemeral ? `<p class="ov-note">${uiText('开发测试档未选择存档槽；基地奖励仅暂存于内存。', 'This test run has no save slot. Base rewards are stored in memory only.')}</p>` : ''}
         ${keptHTML}
         <div class="leave-run-actions">
-          <button type="button" class="leave-run-continue" data-act="goBase" data-cancel="default">返回基地</button>
-          <button type="button" class="leave-run-save" data-act="toTitle">返回主菜单</button>
+          <button type="button" class="leave-run-continue" data-act="goBase" data-cancel="default">${uiText('返回基地', 'Back to Base')}</button>
+          <button type="button" class="leave-run-save" data-act="toTitle">${uiText('返回主菜单', 'Back to Main Menu')}</button>
         </div></section>`, 'glass', { initialFocus:'[data-act="goBase"]' });
       bindSettlementActions({ UI, isCurrent:finishCurrent, actions:{
         goBase: () => runtime.openBaseHub('deploy'),

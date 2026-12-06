@@ -1,4 +1,5 @@
-import { beginnerGuideHTML, beginnerGuidePageCount, updateBeginnerGuide, setBeginnerGuideImageReading } from './beginner-guide.js';
+import { uiText } from './game-language.js';
+import { beginnerGuideHTML, beginnerGuidePageCount, updateBeginnerGuide, setBeginnerGuideImageReading, runGuideSwitchLabel } from './beginner-guide.js';
 import { createOverlayReturn } from './overlay-return-state.js';
 import { captureOverlayPage } from './overlay-page.js';
 import { captureBattleContext } from '../battle/battle-loader.js';
@@ -56,7 +57,7 @@ export function createMenuGuidePages({ UI, game, document, readBattle, getActive
       }
     };
     const guideSlot = game.runActive && !game.nestActive ? getActiveSlot() : null;
-    UI.showOverlay('生存指南', beginnerGuideHTML(currentPage, guideSlot ? runGuideEnabled(guideSlot) : null), 'page');
+    UI.showOverlay(uiText('生存指南', 'Survival Guide'), beginnerGuideHTML(currentPage, guideSlot ? runGuideEnabled(guideSlot) : null), 'page');
     guideRoot = UI.el.ovBody.querySelector('.beginner-guide');
     guidePage = captureOverlayPage(UI);
     if (guideCurrent() && typeof options.onPage === 'function') options.onPage(guideCurrent);
@@ -76,7 +77,7 @@ export function createMenuGuidePages({ UI, game, document, readBattle, getActive
       const enabled = !runGuideEnabled(guideSlot);
       setRunGuideEnabled(guideSlot, enabled, document);
       button.setAttribute('aria-pressed', String(enabled));
-      button.textContent = `局内引导 · ${enabled ? '已开启' : '已关闭'}`;
+      button.textContent = runGuideSwitchLabel(enabled);
       return true;
     });
     UI.act('guideImageClose', () => guideCurrent() && setBeginnerGuideImageReading(guideRoot, false));
@@ -100,7 +101,7 @@ export function createMenuGuidePages({ UI, game, document, readBattle, getActive
       restore:targetCurrent => {
         if (typeof options.restoreReturn === 'function') options.restoreReturn(targetCurrent);
       },
-      onFailure:() => { if (guideCurrent()) UI.log('返回未完成，请重试。', 'warn'); },
+      onFailure:() => { if (guideCurrent()) UI.log(uiText('返回未完成，请重试。', 'Could not go back. Try again.'), 'warn'); },
     }));
     return guideRoot;
   }

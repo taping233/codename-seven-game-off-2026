@@ -1,5 +1,6 @@
 import { resolveRunGuideStep } from './beginner-practice.js';
 import { guidePreferenceEvent, runGuideEnabled, setRunGuideEnabled } from './beginner-practice-entry.js';
+import { uiText } from './game-language.js';
 import { rect } from './ui-scale.js';
 import '../../css/beginner-practice.css';
 
@@ -15,11 +16,12 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
   if (!view || !viewport || !overlay) return;
   const panel = doc.createElement('aside');
   panel.className = 'run-guide';
-  panel.setAttribute('aria-label', '局内新手引导');
   panel.innerHTML = `<div class="run-guide-art" aria-hidden="true"></div>
-    <div class="run-guide-text" role="status"><small>行动指引</small><strong></strong><p></p></div>
-    <button type="button" class="run-guide-hide" aria-label="关闭局内引导" title="关闭局内引导">关闭引导</button>`;
+    <div class="run-guide-text" role="status"><small></small><strong></strong><p></p></div>
+    <button type="button" class="run-guide-hide"></button>`;
+  const label = panel.querySelector('small');
   const title = panel.querySelector('strong'), hint = panel.querySelector('p');
+  const hide = panel.querySelector('button');
   const focus = doc.createElement('div');
   focus.className = 'run-guide-focus';
   focus.setAttribute('aria-hidden', 'true');
@@ -118,10 +120,16 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
       mapNodes = step.id === 'entry-open' ? [game.nodePos?.[game.layerIdx]?.[game.trackPos]].filter(Boolean) : getReachableNodes();
     }
     if (current?.id === step.id && current.target === step.target && panel.parentElement === host
-      && current.hint === step.hint) { updateFocus(); return; }
+      && current.title === step.title && current.hint === step.hint) { updateFocus(); return; }
     if (current?.target !== step.target) current?.target?.removeAttribute('data-run-guide-target');
     current = step;
     if (step.target && !step.target.matches('canvas')) step.target.setAttribute('data-run-guide-target', '');
+    panel.setAttribute('aria-label', uiText('局内新手引导', 'Expedition tutorial'));
+    label.textContent = uiText('行动指引', 'Action Guide');
+    const hideLabel = uiText('关闭局内引导', 'Hide the expedition tutorial');
+    hide.setAttribute('aria-label', hideLabel);
+    hide.title = hideLabel;
+    hide.textContent = uiText('关闭引导', 'Hide Guide');
     title.textContent = step.title;
     hint.textContent = step.hint;
     panel.dataset.topic = step.id.split('-')[0];
@@ -141,7 +149,7 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
     }
     schedule();
   }
-  panel.querySelector('button').addEventListener('click', () => {
+  hide.addEventListener('click', () => {
     if (slot !== getActiveSlot()) return;
     setRunGuideEnabled(slot, false, doc);
     if (current?.target?.isConnected) current.target.focus?.({preventScroll:true});
@@ -151,7 +159,7 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
   const relevant = '#ovBody, .battle-stage, .sts-hand, .bt-foe, #btSelf, .bt-card, .lg-node-preview, .lg-node-go, .lingang-game-ui, .expedition-map-preview, .page-visual-handoff, .page-loading, .lingang-map-entry-prelude, #cardZoom';
   const observer = new view.MutationObserver(records => {
     if (records.some(record => {
-      if (record.target === doc.body || record.target === overlay) return true;
+      if (record.target === doc.documentElement || record.target === doc.body || record.target === overlay) return true;
       if (enabled === false && slot === getActiveSlot()) return false;
       if (record.type === 'attributes') return record.target.matches?.(relevant) || record.target.hasAttribute?.('data-act');
       return [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 &&
@@ -162,6 +170,7 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
     attributeFilter:['hidden','disabled','aria-pressed','data-phase','data-state','data-hand-state','data-battle-entry','data-visual-pending','class']});
   // The map-entry and page-reveal covers are direct children of body, outside the viewport.
   observer.observe(doc.body, {childList:true, attributes:true, attributeFilter:['data-state','class']});
+  observer.observe(doc.documentElement, {attributes:true, attributeFilter:['lang']});
   doc.addEventListener('sdt-overlay-mode', schedule);
   doc.addEventListener('sdt-overlay-close', schedule);
   doc.addEventListener(guidePreferenceEvent, preferenceChanged);

@@ -3,14 +3,14 @@ import { enterHomeDialog, homeReducedMotion, leaveHomeDialog } from './home-menu
 import '../../css/title-credits.css';
 import orbitArt from '../../assets/ui/credits-orbits.svg?raw';
 import { linkedBackHTML } from './home-linked-interactions.js';
+import { uiText } from './game-language.js';
+import { replaceDirectText } from './title-language.js';
 
 // Keep native dialog focus and return semantics while matching the home page choreography.
 const creditsButton = /** @type {HTMLButtonElement} */ (document.getElementById('mCredits'));
 const creditsDialog = /** @type {HTMLDialogElement} */ (document.getElementById('homeCredits'));
 const creditsHeading = creditsDialog?.querySelector('.credits-heading');
 creditsHeading?.insertAdjacentHTML('afterbegin', orbitArt);
-const creditsBack = /** @type {HTMLElement} */ (creditsDialog?.querySelector('.home-credits-back'));
-if (creditsBack) creditsBack.outerHTML = linkedBackHTML('', '返回主页', 'home-credits-back', 'submit');
 
 const members = Array.from(creditsDialog?.querySelectorAll('.credit-member') ?? []);
 const teamProgress = creditsDialog?.querySelector('.credits-team-progress');
@@ -47,9 +47,33 @@ function updateTeamProgress() {
   if (!teamProgress) return;
   const count = thankedMembers.size;
   teamProgress.textContent = count === members.length
-    ? '感谢所有成员！'
-    : `点亮成员 ${count}/${members.length}`;
+    ? uiText('感谢所有成员！', 'Thank you to the whole team!')
+    : uiText(`点亮成员 ${count}/${members.length}`, `Team members lit: ${count}/${members.length}`);
 }
+
+function localizeCredits() {
+  const back = creditsDialog?.querySelector('.home-credits-back');
+  if (back) back.outerHTML = linkedBackHTML('', uiText('返回主页', 'Back to Main Menu'), 'home-credits-back', 'submit');
+  replaceDirectText(teamProgress?.parentElement, uiText('制作团队', 'Development Team'));
+  const roles = [
+    ['UI', 'UI'],
+    ['游戏设计师', 'Game Designer'],
+    ['美术', 'Art'],
+    ['音乐音效', 'Music & Sound'],
+    ['制作人', 'Producer'],
+  ];
+  const names = [
+    ['白鸽', 'Baige'], ['创', 'Chuang'], ['好想睡觉困', 'Haoxiang Shuijiaokun'],
+    ['冥想猫猫', 'Mingxiang Maomao'], ['太平', 'Taiping'],
+  ];
+  creditsDialog?.querySelectorAll('.home-makers-list dt').forEach((role, index) => {
+    if (roles[index]) role.textContent = uiText(roles[index][0], roles[index][1]);
+  });
+  members.forEach((member, index) => {
+    if (names[index]) replaceDirectText(member, uiText(names[index][0], names[index][1]));
+  });
+}
+localizeCredits();
 
 for (const member of members) {
   member.addEventListener('click', () => {
@@ -63,6 +87,7 @@ for (const member of members) {
 
 creditsButton?.addEventListener('click', () => {
   if (creditsDialog && !creditsDialog.open) {
+    localizeCredits();
     thankedMembers.clear();
     for (const member of members) member.setAttribute('aria-pressed', 'false');
     updateTeamProgress();

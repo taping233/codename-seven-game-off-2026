@@ -50,9 +50,9 @@ body:has(#viewport) #overlay .event-scene .fire-result-cards .hs-card { width:20
 &.danger { border-bottom-color:#c6927b99; }
 &:disabled { opacity:1; background:none; border-color:#535a5e; cursor:default; }
 &:disabled > :is(b,span) { color:#a0a8ac; }
-&:disabled::after { content:'不可选'; top:19px; right:12px; color:#a1a9ad; font-size:16px; }
+&:disabled::after { content:var(--game-copy-unavailable, '不可选'); top:19px; right:12px; color:#a1a9ad; font-size:16px; }
 &.is-selected { border-color:var(--node-accent); background:#25444de8; box-shadow:inset 3px 0 var(--node-accent); }
-&.is-selected::after { content:'已选'; top:19px; color:var(--node-accent); font-size:14px; font-weight:600; }}
+&.is-selected::after { content:var(--game-copy-selected, '已选'); top:19px; color:var(--node-accent); font-size:14px; font-weight:600; }}
 #overlay .card.page .pg.node-pg.event-scene:not(.event-themed){
 & .event-decisions:has(.evt-opt:only-child),
 &[data-event-choice-count="1"] .event-decisions { justify-content:flex-end; }
@@ -125,7 +125,7 @@ body:has(#viewport) #overlay .event-scene .fire-result-cards .hs-card { width:20
 &:disabled { opacity:1; filter:none; cursor:default; }
 &:disabled > b { background:#798983; color:#15221e; }
 &:disabled > span { color:#b2bfb9; }
-&:disabled::after { content:'不可选'; top:21px; right:12px; color:#344b43; font-size:16px; }}
+&:disabled::after { content:var(--game-copy-unavailable, '不可选'); top:21px; right:12px; color:#344b43; font-size:16px; }}
 #overlay .card.page .event-themed{
 & .event-decisions:has(.evt-opt:only-child),&[data-event-choice-count="1"] .event-decisions { justify-content:flex-end; }
 & .event-decisions > .node-foot { flex:none; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:12px; min-height:0; margin:0; padding:0; border:0; }

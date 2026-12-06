@@ -8,6 +8,8 @@
  * 守卫测试 tests/card-notes-coverage.test.js 检查已有条目。
  */
 import notesData from '../../data/card-notes.json';
+import englishNotes from '../../data/locale/en/card-notes.json';
+import { gameLanguage } from '../ui/game-language.js';
 
 const BASE_NOTES = Object.freeze(Object.assign(Object.create(null), notesData.notes || {}));
 const PHOTO_NOTE_KEY = 'sdt-card-photo-notes-v1';
@@ -67,7 +69,9 @@ export function savePhotoNote(card, value) {
 export function photoNoteFor(card) {
   const id = noteId(card);
   if (!id) return '';
-  const fallback = String(BASE_NOTES[id] || '').trim();
+  const canonical = String(BASE_NOTES[id] || '').trim();
+  const translated = Object.hasOwn(englishNotes, id) ? englishNotes[id] : undefined;
+  const fallback = gameLanguage() === 'en' && translated?.source === canonical ? translated.note : canonical;
   if (pendingNotes.has(id)) return pendingNotes.get(id) || fallback;
   const { notes } = readSavedNotes();
   return (Object.hasOwn(notes, id) ? String(notes[id] || '').trim() : '') || fallback;

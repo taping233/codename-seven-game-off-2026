@@ -13,6 +13,7 @@ import { bindDialogSurface } from '../ui/dialog-surface.js';
 import { currentScreenOwner } from '../ui/screen-owner.js';
 import { watchSurfaceActivity } from '../ui/surface-activity.js';
 import { motionReduced } from '../ui/motion-presets.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import '../../css/lab-ending.css';
 import '../../css/interface-components.css';
 
@@ -41,7 +42,7 @@ export function playLabEnding(onDone) {
   root.id = 'labEnding';
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', '研究所通关演出');
+  root.setAttribute('aria-label', uiText('研究所通关演出', 'Research Institute Ending'));
   root.innerHTML = `
     ${PAGES.map((p, i) => `
       <div class="lab-end-page lab-tone-${p.tone}${i === 0 ? ' on' : ''}" data-page="${i}">
@@ -49,7 +50,7 @@ export function playLabEnding(onDone) {
         <div class="lab-end-shade"></div>
         <div class="lab-end-text"><span class="lab-end-typed"></span><i class="lab-end-cue" data-ui-ambient>▼</i></div>
       </div>`).join('')}
-    <button class="lab-end-skip" type="button">跳过 »</button>`;
+    <button class="lab-end-skip" type="button">${uiText('跳过 »', 'Skip »')}</button>`;
   document.body.appendChild(root);
 
   const pages = [...root.querySelectorAll('.lab-end-page')];
@@ -61,7 +62,7 @@ export function playLabEnding(onDone) {
   const completePage = () => {
     stopType();
     const el = pages[idx].querySelector('.lab-end-typed');
-    el.textContent = PAGES[idx].text;
+    el.textContent = translateGameText(PAGES[idx].text);
     typed = true;
     el.parentElement.classList.add('done');
   };
@@ -69,7 +70,7 @@ export function playLabEnding(onDone) {
     if (finished || typed || timer || !surfaceActive || !root.isConnected) return;
     if (motionReduced()) { completePage(); return; }
     const el = pages[idx].querySelector('.lab-end-typed');
-    const full = PAGES[idx].text;
+    const full = translateGameText(PAGES[idx].text);
     timer = setInterval(() => {
       if (!surfaceActive || !root.isConnected) { stopType(); return; }
       el.textContent = full.slice(0, ++typedCount);

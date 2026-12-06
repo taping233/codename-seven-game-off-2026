@@ -1,5 +1,7 @@
+import { uiText } from '../../ui/game-language.js';
 import { escAttr } from '../../core/shared.js';
 import { battleSettingsIcon, battleExitIcon } from '../../ui/battle-menu-icons.js';
+import { unadornedHandPageLabel } from './battle-language.js';
 
 // A battle owns its shell and the small HUD regions inside it. These records are
 // presentation-only: no state is attached to the game, snapshot, or save data.
@@ -89,7 +91,7 @@ function patchNode(live, next, previous, retainChild) {
     // The acquisition subsystem owns its badge and label suffix, not the base label.
     if (attr.name === 'aria-label' && retainChild) {
       const label = live.getAttribute('aria-label') || '';
-      if (label !== attr.value && label.replace(/，其他栏新增 \d+ 张手牌$/, '') === attr.value) {
+      if (label !== attr.value && unadornedHandPageLabel(label) === attr.value) {
         let badge = live.lastElementChild;
         while (badge && !retainChild(live, badge)) badge = badge.previousElementSibling;
         if (badge) continue;
@@ -121,7 +123,7 @@ function energyHTML(art) {
   return `<div class="sts-energy-wrap"><div class="sts-energy" role="group" tabindex="0">
     <img class="battle-energy-emblem battle-control-icon" src="${escAttr(art)}" alt="" draggable="false" decoding="async">
     <span class="battle-control-value"><b></b><span></span></span>
-    <span class="battle-energy-label" aria-hidden="true">能量</span>
+    <span class="battle-energy-label" aria-hidden="true">${uiText("能量", "Energy")}</span>
   </div></div>`;
 }
 function shellHTML(view) {
@@ -131,10 +133,10 @@ function shellHTML(view) {
     <div class="sts-arena">
       <div data-unit-mount="self"></div><div class="sts-allies" data-unit-mount="allies"></div><div class="sts-foes" data-unit-mount="foes"></div>
     </div>
-    <div class="sts-hud"><div class="sts-resource-dock"><div class="sts-hud-l" aria-label="抽牌堆"></div>${energyHTML(view.energyArt)}</div>
-      <div class="sts-hand-tools" aria-label="职业技能"></div><div class="sts-hud-r" aria-label="消耗牌堆"></div>
-      <div class="bt-hand sts-hand" role="group" aria-label="当前手牌"></div>
-      <div class="sts-tactics" aria-label="战术操作"><button class="ov-btn sts-end-turn" data-act="btEnd">结束回合</button></div>
+    <div class="sts-hud"><div class="sts-resource-dock"><div class="sts-hud-l" aria-label="${uiText("抽牌堆", "Draw Pile")}"></div>${energyHTML(view.energyArt)}</div>
+      <div class="sts-hand-tools" aria-label="${uiText("职业技能", "Class Skill")}"></div><div class="sts-hud-r" aria-label="${uiText("消耗牌堆", "Consumed Pile")}"></div>
+      <div class="bt-hand sts-hand" role="group" aria-label="${uiText("当前手牌", "Current Hand")}"></div>
+      <div class="sts-tactics" aria-label="${uiText("战术操作", "Tactical Actions")}"><button class="ov-btn sts-end-turn" data-act="btEnd">${uiText("结束回合", "End Turn")}</button></div>
     </div></div>`;
 }
 function element(parent, className, attributes = {}) {
@@ -165,15 +167,15 @@ function repairMounts(owner) {
   mount(owner, 'allies', arena, '[data-unit-mount="allies"]', () => element(arena, 'sts-allies', { 'data-unit-mount':'allies' }));
   mount(owner, 'foes', arena, '[data-unit-mount="foes"]', () => element(arena, 'sts-foes', { 'data-unit-mount':'foes' }));
   mount(owner, 'dock', hud, '.sts-resource-dock', () => element(hud, 'sts-resource-dock'));
-  mount(owner, 'hand', hud, '.sts-hand', () => element(hud, 'bt-hand sts-hand', {role:'group','aria-label':'当前手牌'}));
+  mount(owner, 'hand', hud, '.sts-hand', () => element(hud, 'bt-hand sts-hand', {role:'group','aria-label':uiText("当前手牌", "Current Hand")}));
   const toolsHost = owner.self.querySelector(':scope > .sts-unit-vitals > .sts-unit-actions') || owner.self;
   if (owner.tools?.parentNode !== hud && owner.tools?.parentNode !== toolsHost) {
     owner.tools = toolsHost.querySelector(':scope > .sts-hand-tools') || owner.self.querySelector(':scope > .sts-hand-tools') || hud.querySelector(':scope > .sts-hand-tools')
-      || element(hud, 'sts-hand-tools', { 'aria-label':'职业技能' });
+      || element(hud, 'sts-hand-tools', { 'aria-label':uiText("职业技能", "Class Skill") });
   }
   syncClasses(owner.tools, 'sts-hand-tools');
-  setAttribute(owner.tools, 'aria-label', '职业技能');
-  mount(owner, 'tactics', hud, '.sts-tactics', () => element(hud, 'sts-tactics', { 'aria-label':'战术操作' }));
+  setAttribute(owner.tools, 'aria-label', uiText("职业技能", "Class Skill"));
+  mount(owner, 'tactics', hud, '.sts-tactics', () => element(hud, 'sts-tactics', { 'aria-label':uiText("战术操作", "Tactical Actions") }));
 }
 function region(owner, key, parent, selector, html, rich, before = null, prepare = null, retainChild = null) {
   let record = owner.regions.get(key);
@@ -236,22 +238,22 @@ export function createBattleStageView({ UI, rich, onReplace, onMount, onPotionsC
     const oldPotions = owner.regions.get('potions')?.html;
     if (oldPotions !== view.potionsHTML) onPotionsChange?.();
     region(owner, 'potions', owner.topbar, '.bt-potions', view.potionsHTML, rich, null, null, ownsPotionPanel);
-    region(owner, 'encounter', owner.topbar, '.sts-encounter', `<div class="sts-encounter">${view.isBoss ? '<span class="sts-encounter-kicker">首脑战</span>' : ''}<b></b><span class="sts-phase-dot"></span><span class="battle-command-phase"></span></div>`, rich, owner.topbar.firstElementChild, tree => {
+    region(owner, 'encounter', owner.topbar, '.sts-encounter', `<div class="sts-encounter">${view.isBoss ? uiText("<span class=\"sts-encounter-kicker\">首脑战</span>", "<span class=\"sts-encounter-kicker\">Boss Battle</span>") : ''}<b></b><span class="sts-phase-dot"></span><span class="battle-command-phase"></span></div>`, rich, owner.topbar.firstElementChild, tree => {
       const children = tree.children, offset = view.isBoss ? 1 : 0;
-      setText(children[offset], `第 ${view.turn} 回合`);
+      setText(children[offset], uiText(`第 ${view.turn} 回合`, `Turn ${view.turn}`));
       children[offset + 1].className = `sts-phase-dot ${view.combatState.tone}`;
       setText(children[offset + 2], view.combatState.label);
       const liveDot = owner.regions.get('encounter').node.children[offset + 1];
       if (owner.tone && owner.tone !== view.combatState.tone) liveDot?.classList.remove(owner.tone);
       owner.tone = view.combatState.tone;
     });
-    region(owner, 'draw', owner.dock, '.sts-hud-l', `<div class="sts-hud-l" aria-label="抽牌堆">${view.drawHTML}</div>`, rich, owner.dock.firstElementChild);
+    region(owner, 'draw', owner.dock, '.sts-hud-l', `<div class="sts-hud-l" aria-label="${uiText("抽牌堆", "Draw Pile")}">${view.drawHTML}</div>`, rich, owner.dock.firstElementChild);
     region(owner, 'energy', owner.dock, '.sts-energy-wrap', energyHTML(view.energyArt), rich, null, tree => {
       const energy = tree.firstElementChild;
-      setAttribute(energy, 'aria-label', `能量 ${view.energy}，每回合 ${view.maxEnergy}`);
+      setAttribute(energy, 'aria-label', uiText(`能量 ${view.energy}，每回合 ${view.maxEnergy}`, `Energy ${view.energy}, ${view.maxEnergy} per turn`));
       setText(energy.children[1].children[0], view.energy); setText(energy.children[1].children[1], `/${view.maxEnergy}`);
     });
-    region(owner, 'rest', owner.hud, '.sts-hud-r', `<div class="sts-hud-r" aria-label="消耗牌堆">${view.restHTML}</div>`, rich, owner.hand);
+    region(owner, 'rest', owner.hud, '.sts-hud-r', `<div class="sts-hud-r" aria-label="${uiText("消耗牌堆", "Consumed Pile")}">${view.restHTML}</div>`, rich, owner.hand);
     region(owner, 'skill', owner.tools, '.battle-skill-help', view.skillHTML, rich, owner.tools.firstElementChild);
     // The pager belongs to the resource dock. Restore a displaced owned pager in
     // place (including old tools placement), preserving its focus and badge.
@@ -263,11 +265,11 @@ export function createBattleStageView({ UI, rich, onReplace, onMount, onPotionsC
     // Only the feedback owner's exact current badge may extend this component.
     if (view.forecastHTML) region(owner, 'forecast', owner.tactics, '.bt-turn-forecast', view.forecastHTML, rich, owner.tactics.firstElementChild);
     region(owner, 'page', owner.dock, '.bt-hand-page', view.pageHTML, rich, owner.regions.get('energy').node, null, ownsHandPageFeedback);
-    region(owner, 'system', owner.topbar, '.battle-system-actions', `<div class="battle-system-actions" role="group" aria-label="战斗系统操作"><button type="button" class="battle-settings-back battle-settings-entry" data-act="btSettings" aria-label="战斗设置" aria-haspopup="dialog" title="战斗设置">${battleSettingsIcon}</button><button type="button" class="battle-settings-back battle-menu-entry" data-act="btRunMenu" aria-label="系统菜单" aria-haspopup="dialog" title="系统菜单（保存或放弃对局）">${battleExitIcon}</button></div>`, rich);
-    region(owner, 'end', owner.tactics, '.sts-end-turn', '<button class="ov-btn sts-end-turn" data-act="btEnd">结束回合</button>', rich, null, tree => {
+    region(owner, 'system', owner.topbar, '.battle-system-actions', `<div class="battle-system-actions" role="group" aria-label="${uiText("战斗系统操作", "Battle System Actions")}"><button type="button" class="battle-settings-back battle-settings-entry" data-act="btSettings" aria-label="${uiText("战斗设置", "Battle Settings")}" aria-haspopup="dialog" title="${uiText("战斗设置", "Battle Settings")}">${battleSettingsIcon}</button><button type="button" class="battle-settings-back battle-menu-entry" data-act="btRunMenu" aria-label="${uiText("系统菜单", "System Menu")}" aria-haspopup="dialog" title="${uiText("系统菜单（保存或放弃对局）", "System Menu (Save or Abandon Run)")}">${battleExitIcon}</button></div>`, rich);
+    region(owner, 'end', owner.tactics, '.sts-end-turn', uiText("<button class=\"ov-btn sts-end-turn\" data-act=\"btEnd\">结束回合</button>", "<button class=\"ov-btn sts-end-turn\" data-act=\"btEnd\">End Turn</button>"), rich, null, tree => {
       const locked = view.locked || view.phase !== 'player';
-      const label = view.phase === 'enemy' ? '敌方行动中' : view.phase === 'resolving' || view.locked ? '结算中…' : view.phase !== 'player' ? '请完成当前选择' : '结束回合';
-      setText(tree, label); setAttribute(tree, 'title', locked ? label : '结束本回合并进入敌方行动');
+      const label = view.phase === 'enemy' ? uiText("敌方行动中", "Enemies Acting") : view.phase === 'resolving' || view.locked ? uiText("结算中…", "Resolving…") : view.phase !== 'player' ? uiText("请完成当前选择", "Finish the Current Selection") : uiText("结束回合", "End Turn");
+      setText(tree, label); setAttribute(tree, 'title', locked ? label : uiText("结束本回合并进入敌方行动", "End your turn and let enemies act"));
       tree.classList.toggle('ok', !locked); setAttribute(tree, 'disabled', locked ? '' : null);
     });
     return { owner, crossedHost };

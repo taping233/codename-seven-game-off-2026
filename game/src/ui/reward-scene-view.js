@@ -2,21 +2,26 @@ import '../../css/room-rewards.css';
 import '../../css/room-footer.css';
 import { esc, escAttr } from '../core/shared.js';
 import { syncViewElement } from './view-children-sync.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from './game-language.js';
 /** @typedef {{ total?: number, pending?: number, received?: number, choiceCount?: number, choicePending?: boolean, choiceName?: string, bonusPending?: number }} RewardModeProgress */
 
 export function rewardExitHTML(act, label = '继续探索', extraClass = '') {
-  return `<button type="button" class="reward-exit ${escAttr(extraClass)}" data-act="${escAttr(act)}" data-cancel="default"><span class="reward-exit-icon" aria-hidden="true">[[icon:exit]]</span><span>${esc(label)}</span></button>`;
+  return `<button type="button" class="reward-exit ${escAttr(extraClass)}" data-act="${escAttr(act)}" data-cancel="default"><span class="reward-exit-icon" aria-hidden="true">[[icon:exit]]</span><span>${esc(translateGameText(label))}</span></button>`;
 }
 
 // Cards contain their own names and rules. This frame adds only acquisition actions.
 export function rewardSceneHTML({ title, source = '', countLabel = '', rule = '', cards, actions, footer = '', coins = '', warning = '', details = '', className = 'reward-v14', count = 0, compact = false, claimMode = '', progress = /** @type {RewardModeProgress} */ ({}) }) {
   const mode = claimMode === 'one' || claimMode === 'all' ? claimMode : '';
   const choiceState = progress.choicePending ? 'pending' : progress.choiceName ? 'selected' : 'forfeited';
-  const heading = mode === 'one' && progress.choicePending ? '选择 1 张' : title;
-  const description = [countLabel, rule, mode === 'one' && progress.choicePending ? '其余候选将放弃' : ''].filter(Boolean).join(' · ');
-  const headHTML = `<header class="reward-head"${description ? ` aria-description="${escAttr(description)}"` : ''}><div><h3>${esc(heading)}</h3>${source ? `<span class="reward-source">${esc(source)}</span>` : ''}${!mode && rule ? `<p class="reward-rule">${esc(rule)}</p>` : ''}</div></header>`;
-  const mainHTML = `<div class="reward-main"><div class="reward-stage loot-scroll"><div class="reward-objects"${mode === 'one' ? ' role="group" aria-label="互斥候选与独立附赠"' : mode === 'all' ? ' role="list" aria-label="可逐张收下的战利品"' : ''}>${coins}${cards}</div>${warning}${details}</div></div>`;
-  const footHTML = `${footer || actions ? `<footer class="reward-foot room-footer"><div class="reward-footer-info">${footer}</div><aside class="loot-actions room-footer-actions" aria-label="奖励操作">${actions}</aside></footer>` : ''}`;
+  const heading = mode === 'one' && progress.choicePending ? uiText('选择 1 张', 'Choose 1 Card') : translateGameText(title);
+  const translatedRule = translateGameText(rule);
+  const description = [translateGameText(countLabel), translatedRule, mode === 'one' && progress.choicePending ? uiText('其余候选将放弃', 'The other choices will be forfeited') : ''].filter(Boolean).join(' · ');
+  const headHTML = `<header class="reward-head"${description ? ` aria-description="${escAttr(description)}"` : ''}><div><h3>${esc(heading)}</h3>${source ? `<span class="reward-source">${esc(translateGameText(source))}</span>` : ''}${!mode && rule ? `<p class="reward-rule">${esc(translatedRule)}</p>` : ''}</div></header>`;
+  const group = mode === 'one' ? ` role="group" aria-label="${uiText('互斥候选与独立附赠', 'Choose One Reward and Claim Bonuses Separately')}"`
+    : mode === 'all' ? ` role="list" aria-label="${uiText('可逐张收下的战利品', 'Individually Claimable Loot')}"` : '';
+  const mainHTML = `<div class="reward-main"><div class="reward-stage loot-scroll"><div class="reward-objects"${group}>${coins}${cards}</div>${warning}${details}</div></div>`;
+  const footHTML = `${footer || actions ? `<footer class="reward-foot room-footer"><div class="reward-footer-info">${footer}</div><aside class="loot-actions room-footer-actions" aria-label="${uiText('奖励操作', 'Reward Actions')}">${actions}</aside></footer>` : ''}`;
   return `<section class="${escAttr(className)}${compact ? ' reward-compact' : ''} reward-replica room-reward${className.includes('reward-standalone-picker') ? ' ui-design-system' : ''}" data-reward-count="${count}"${mode ? ` data-reward-mode="${mode}"${mode === 'one' ? ` data-reward-choice-state="${choiceState}"` : ''}` : ''}>${headHTML + mainHTML + footHTML}</section>`;
 }
 
@@ -108,12 +113,13 @@ export function rewardClaimHTML({ index, cardName = '卡牌', state = 'pending',
   const mode = choice ? 'one' : 'all';
   if (state !== 'pending') return explicitMode
     ? `<span class="reward-unit-state reward-state-${mode} is-${state}" role="status"><span class="reward-claim-mark" aria-hidden="true">${state === 'received' ? '✓' : '×'}</span><span>${state === 'received' ? choice ? '已入背包' : '已收下' : '已放弃'}</span></span>`
-    : `<span class="reward-unit-state">${state === 'received' ? choice ? '已选择' : '已收下' : '已放弃'}</span>`;
+    : `<span class="reward-unit-state">${state === 'received' ? choice ? uiText('已选择', 'Selected') : uiText('已收下', 'Claimed') : uiText('已放弃', 'Forfeited')}</span>`;
   const action = fits ? choice ? actions.pick || 'chestPick' : actions.take || 'chestTake1' : actions.organize || 'chestMakeRoom';
-  const label = fits ? actionLabel || (choice ? '选择' : '收下') : '整理背包';
-  const accessibleLabel = fits && explicitMode && bonus ? '收下附赠' : label;
-  const warning = zoom && choice ? `<p class="reward-choice-warning">${explicitMode ? '选定后，其余基础候选将放弃。' : '其余选项将放弃'}</p>` : '';
-  return `${warning}<button type="button" class="${zoom ? 'ov-btn ok' : 'reward-claim'}${explicitMode ? ` reward-claim-${mode}` : ''}" data-act="${escAttr(action)}" data-i="${escAttr(index)}" data-cancel="false" aria-label="${escAttr(`${accessibleLabel}：${cardName || '卡牌'}`)}"${typeof selected === 'boolean' ? ` aria-pressed="${selected}"` : ''}${explicitMode && choice && fits ? ' aria-description="其余候选将永久放弃"' : ''}${disabled ? ' disabled' : ''}>${esc(label)}</button>`;
+  const label = fits ? translateGameText(actionLabel) || (choice ? uiText('选择', 'Choose') : uiText('收下', 'Claim')) : uiText('整理背包', 'Organize Backpack');
+  const accessibleLabel = fits && explicitMode && bonus ? uiText('收下附赠', 'Claim Bonus') : label;
+  const name = translateGameText(cardName || '卡牌');
+  const warning = zoom && choice ? `<p class="reward-choice-warning">${explicitMode ? uiText('选定后，其余基础候选将放弃。', 'Choosing forfeits the other base rewards.') : uiText('其余选项将放弃', 'The other options will be forfeited')}</p>` : '';
+  return `${warning}<button type="button" class="${zoom ? 'ov-btn ok' : 'reward-claim'}${explicitMode ? ` reward-claim-${mode}` : ''}" data-act="${escAttr(action)}" data-i="${escAttr(index)}" data-cancel="false" aria-label="${escAttr(uiText(`${accessibleLabel}：${name}`, `${accessibleLabel}: ${name}`))}"${typeof selected === 'boolean' ? ` aria-pressed="${selected}"` : ''}${explicitMode && choice && fits ? ` aria-description="${uiText('其余候选将永久放弃', 'The other choices will be permanently forfeited')}"` : ''}${disabled ? ' disabled' : ''}>${esc(label)}</button>`;
 }
 
 // Cancel returns to the owning reward surface; it never means forfeiting rewards.
@@ -123,5 +129,7 @@ export function rewardReturnHTML({ action, organize = false, className = '', arr
 
 // Shared acquisition tile: the face owns its name/rules; one button owns receipt.
 export function rewardCardUnitHTML({ card, face, index, readAction, action = '', className = '', category = '', rarity = '', listItem = false, selected = /** @type {boolean | null} */ (null) }) {
-  return `<article class="reward-unit ${escAttr(className)}${selected === true ? ' is-selected' : ''}" data-reward-index="${index}" data-reward-card="${escAttr(card.id || card.name)}" data-reward-rarity="${escAttr(rarity || card.rarity || '')}"${typeof selected === 'boolean' ? ` data-reward-selected="${selected}"` : ''}${category ? ` data-reward-category="${escAttr(category)}"` : ''}${listItem ? ' role="listitem"' : ''}><button type="button" class="reward-card" data-act="${escAttr(readAction)}" data-i="${index}" aria-label="放大查看${escAttr(card.name || '卡牌')}">${face}</button>${action}</article>`;
+  const name = displayCardName(card);
+  const label = uiText(`放大查看${name}`, `Inspect ${name}`);
+  return `<article class="reward-unit ${escAttr(className)}${selected === true ? ' is-selected' : ''}" data-reward-index="${index}" data-reward-card="${escAttr(card.id || card.name)}" data-reward-rarity="${escAttr(rarity || card.rarity || '')}"${typeof selected === 'boolean' ? ` data-reward-selected="${selected}"` : ''}${category ? ` data-reward-category="${escAttr(category)}"` : ''}${listItem ? ' role="listitem"' : ''}><button type="button" class="reward-card" data-act="${escAttr(readAction)}" data-i="${index}" aria-label="${escAttr(label)}">${face}</button>${action}</article>`;
 }

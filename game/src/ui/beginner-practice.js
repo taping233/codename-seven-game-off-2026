@@ -1,6 +1,9 @@
 import { entrySupplyGate } from '../run/node-reward-state.js';
+import englishRunGuide from '../../data/locale/en/run-guide.json';
+import { gameLanguage, uiText } from './game-language.js';
 
-const step = (id, title, hint, target, placement = 'left') => ({ id, title, hint, target, placement });
+const guideText = text => uiText(text, englishRunGuide[text] ?? text);
+const step = (id, title, hint, target, placement = 'left') => ({ id, title:guideText(title), hint:guideText(hint), target, placement });
 
 function visible(root, selector) {
   if (!root) return null;
@@ -172,7 +175,9 @@ export function resolveRunGuideStep({ game, document: doc }) {
   if (enter) return step('map-enter', '确认地点', '查看地点详情，再点「进入该地点」。', enter);
   const goal = game.layerIdx === 3 && game.bossKilled
     ? '首脑已击败。沿连线前往终局撤离点。' : layerGoal[game.layerIdx];
-  return step('map-route', '选择相邻地点', `点击有连线的相邻地点。${goal || ''}`, map, 'right');
+  const routeHint = guideText('点击有连线的相邻地点。');
+  const hint = goal ? [routeHint, guideText(goal)].join(gameLanguage() === 'en' ? ' ' : '') : routeHint;
+  return step('map-route', '选择相邻地点', hint, map, 'right');
 }
 
 

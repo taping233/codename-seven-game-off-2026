@@ -1,4 +1,6 @@
 /* 敌方意图视图模型：把“下一步要做什么”与单位 HTML 解耦。 */
+import { uiText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 
 function intentViewModel(intent) {
   if (!intent) return null;
@@ -25,9 +27,10 @@ function intentViewModel(intent) {
 
 function intentSummary(intent) {
   return (intentViewModel(intent) || []).map(item => {
-    const damage = item.damage == null ? '' : ` · ${item.damage}${item.hits > 1 ? ` ×${item.hits}（共${item.totalDamage}）` : ''}`;
-    const bleed = item.bleedBonus ? ` · 流血 ${item.bleedBonus} 层` : '';
-    return `${item.label}${damage}${bleed}`;
+    const total = item.hits > 1 ? uiText(` ×${item.hits}（共${item.totalDamage}）`, ` ×${item.hits} (${item.totalDamage} total)`) : '';
+    const damage = item.damage == null ? '' : ` · ${item.damage}${total}`;
+    const bleed = item.bleedBonus ? uiText(` · 流血 ${item.bleedBonus} 层`, ` · ${item.bleedBonus} Bleed stacks`) : '';
+    return `${battleText(item.label)}${damage}${bleed}`;
   }).join(' / ');
 }
 

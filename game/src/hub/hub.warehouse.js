@@ -1,3 +1,4 @@
+import { uiText } from '../ui/game-language.js';
 import { cardPackCount } from '../cards/card-packs.js';
 import { isCardBrowserCurrent, cardBrowserItems } from '../ui/card-browser-state.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
@@ -43,8 +44,8 @@ function synchronize(base) {
 export function focusWarehouseForCharacter(id) { synchronize(window.SDT.Base); clearWarehouseFilters(); state.character = characterFor(id)?.id || ''; state.group = 'growth'; }
 export function warehouseSectionsHTML(base, view = 'cards') {
   const pending = (base.data.pocket || []).reduce((sum, stack) => sum + stack.count, 0);
-  const tabs = [{id:'cards', name:'仓库', icon:'archive'}, {id:'pocket', name:'待复原', icon:'consumed-pile', count:pending}];
-  return `<nav class="warehouse-sections" aria-label="后勤分区">${tabs.map(tab => `
+  const tabs = [{id:'cards', name:uiText('仓库', 'Warehouse'), icon:'archive'}, {id:'pocket', name:uiText('待复原', 'Awaiting Recovery'), icon:'consumed-pile', count:pending}];
+  return `<nav class="warehouse-sections" aria-label="${uiText('后勤分区', 'Logistics Sections')}">${tabs.map(tab => `
     <button type="button" class="base-link warehouse-view" data-act="hubStashView" data-view="${tab.id}"${view === tab.id ? ' aria-current="page"' : ''}><span aria-hidden="true">[[icon:${tab.icon}]]</span><span>${tab.name}</span>${tab.count === undefined ? '' : ` <b data-warehouse-pocket-count>${tab.count} 张</b>`}</button>
   `).join('')}</nav>`;
 }
@@ -54,7 +55,7 @@ function warehouseSummary(base, pocket) {
 }
 function warehouseSummaryHTML(base, pocket) {
   const facts = warehouseSummary(base, pocket);
-  return `<dl class="warehouse-custody-facts">${pocket ? '' : `<div><dt>在库卡牌</dt><dd><b data-warehouse-stock>${facts.stock}</b> 张</dd></div>`}<div><dt>仓库空位</dt><dd><b data-warehouse-room>${facts.room}</b> 格</dd></div>${pocket ? `<div><dt>钥匙</dt><dd><b data-warehouse-keys>${facts.keys}</b> 把</dd></div>` : ''}</dl>`;
+  return `<dl class="warehouse-custody-facts">${pocket ? '' : `<div><dt>${uiText('在库卡牌', 'Cards in Storage')}</dt><dd><b data-warehouse-stock>${facts.stock}</b> 张</dd></div>`}<div><dt>${uiText('仓库空位', 'Free Warehouse Slots')}</dt><dd><b data-warehouse-room>${facts.room}</b> 格</dd></div>${pocket ? `<div><dt>${uiText('钥匙', 'Keys')}</dt><dd><b data-warehouse-keys>${facts.keys}</b> 把</dd></div>` : ''}</dl>`;
 }
 function updateWarehouseSummary(root, base, pocket) {
   const facts = warehouseSummary(base, pocket);
@@ -67,8 +68,8 @@ function itemHTML(base, pocket, stack, filtered = !pocket && !matches(stack.card
   return collectionItemHTML(inventoryKeyOf(stack),stack.card.name,{
     className:'stash-cell',artClass:'warehouse-card-art',captionClass:'stash-card-caption',selectedClass:'selected',selected:inventoryKeyOf(stack) === state.key,
     attrs:{'data-stack-key':inventoryKeyOf(stack),'data-name':stack.card.name,'data-browse-filtered':filtered},
-    ariaLabel:`选择「${stack.card.name}」，${pocket ? '待复原' : '持有'} ${stack.count} 张`,caption:`<strong class="stack-count">×${stack.count}</strong>`,
-    status:protectedCard(base,stack.card) ? '<span class="warehouse-protected">收藏保护</span>' : '',
+    ariaLabel:`选择「${stack.card.name}」，${pocket ? uiText('待复原', 'Awaiting Recovery') : '持有'} ${stack.count} 张`,caption:`<strong class="stack-count">×${stack.count}</strong>`,
+    status:protectedCard(base,stack.card) ? `<span class="warehouse-protected">${uiText('收藏保护', 'Collection Protection')}</span>` : '',
   });
 }
 function itemsHTML(base,pocket,rows) {
@@ -103,12 +104,12 @@ function refreshWarehouseBrowser(browser, reset = false, suppliedItems = null, i
   if (initialLayout ? state.scrollTop !== 0 : track.scrollTop !== state.scrollTop) track.scrollTop = state.scrollTop;
 }
 function emptyWarehouseHTML(base, pocket) {
-  if (pocket) return '<h3>暂无待复原卡牌</h3>';
+  if (pocket) return `<h3>${uiText('暂无待复原卡牌', 'No Cards Awaiting Recovery')}</h3>`;
   const character = characterFor(state.character);
   const eligible = character ? base.data.stash.some(stack => growth(stack.card) && characterFor(stack.card.cls)?.id === character.id) : base.data.stash.length > 0;
-  if (character && !eligible) return `<h3>暂无该人物的培养卡牌</h3><p>通过拆包或基地奖励获得该人物的培养卡牌后，可在这里使用。</p>`;
-  if (!base.data.stash.length) return '<h3>仓库暂无卡牌</h3><p>出征带回的卡牌会存入这里。</p><button class="mini-btn" data-act="hubHome">返回基地</button>';
-  return '<h3>没有匹配的卡牌</h3><p>试试其他牌名，或清除筛选。</p>';
+  if (character && !eligible) return `<h3>${uiText('暂无该人物的培养卡牌', 'No Training Cards for This Character')}</h3><p>${uiText('通过拆包或基地奖励获得该人物的培养卡牌后，可在这里使用。', 'Use training cards for this character here after receiving them from packs or base rewards.')}</p>`;
+  if (!base.data.stash.length) return `<h3>${uiText('仓库暂无卡牌', 'Warehouse Empty')}</h3><p>${uiText('出征带回的卡牌会存入这里。', 'Cards recovered during expeditions are stored here.')}</p><button class="mini-btn" data-act="hubHome">${uiText('返回基地', 'Back to Base')}</button>`;
+  return `<h3>${uiText('没有匹配的卡牌', 'No Matching Cards')}</h3><p>${uiText('试试其他牌名，或清除筛选。', 'Try another card name or clear your filters.')}</p>`;
 }
 
 export function warehouseHTML(view = 'cards') {
@@ -120,22 +121,22 @@ export function warehouseHTML(view = 'cards') {
   const person = characterFor(state.character);
   const options = (field, label) => filterOptionsHTML(base, field, label);
   return collectionWorkspaceHTML('warehouse',{className:'warehouse-v3 warehouse-v2 ui-scale-system',attrs:{'data-pocket':pocket},
-    tools:`<aside class="warehouse-custody" aria-label="后勤索引">
+    tools:`<aside class="warehouse-custody" aria-label="${uiText('后勤索引', 'Logistics Index')}">
       ${warehouseSectionsHTML(base, view)}
       ${warehouseSummaryHTML(base, pocket)}
       <div class="warehouse-controls-v12">${pocket
-        ? `<p class="warehouse-restore-route"><span aria-hidden="true">[[icon:warning]]</span> 出征会清空未复原卡牌。</p>`
+        ? `<p class="warehouse-restore-route"><span aria-hidden="true">[[icon:warning]]</span> ${uiText('出征会清空未复原卡牌。', 'Starting an expedition clears cards awaiting recovery.')}</p>`
         : `${person ? `<div class="warehouse-purpose"><b>${esc(person.name)} · 职业卡牌</b></div>` : '<div class="warehouse-purpose" hidden></div>'}
           ${warehouseCategoriesV7HTML(state.group)}
           <div class="warehouse-toolbar collection-toolbar">
-            <input data-warehouse-filter="query" aria-label="搜索仓库卡牌" placeholder="搜索卡牌" value="${escAttr(state.query)}">
-            <select data-warehouse-filter="type" aria-label="筛选卡牌类型">${options('type', '全部类型')}</select>
-            <select data-warehouse-filter="rarity" aria-label="筛选卡牌品质">${options('rarity', '全部品质')}</select>
+            <input data-warehouse-filter="query" aria-label="${uiText('搜索仓库卡牌', 'Search Warehouse Cards')}" placeholder="${uiText('搜索卡牌', 'Search Cards')}" value="${escAttr(state.query)}">
+            <select data-warehouse-filter="type" aria-label="${uiText('筛选卡牌类型', 'Filter by Card Type')}">${options('type', uiText('全部类型', 'All Types'))}</select>
+            <select data-warehouse-filter="rarity" aria-label="${uiText('筛选卡牌品质', 'Filter by Rarity')}">${options('rarity', uiText('全部品质', 'All Rarities'))}</select>
           </div>
-          <button type="button" class="base-link warehouse-reset" data-act="warehouseReset"${hasWarehouseFilters() ? '' : ' hidden'}>清除筛选</button>`}
+          <button type="button" class="base-link warehouse-reset" data-act="warehouseReset"${hasWarehouseFilters() ? '' : ' hidden'}>${uiText('清除筛选', 'Clear Filters')}</button>`}
       </div>
     </aside>`,
-    list:`<header class="warehouse-rack-head"><h3>${pocket ? '待复原卡牌' : '卡牌清单'}</h3><span data-warehouse-count>${rows.length} 种</span>${pocket ? '' : '<p><span aria-hidden="true">[[icon:info]]</span> 点击物资卡可使用</p>'}</header><section class="card-browser" data-card-browser="${pocket ? 'warehouse-pocket' : 'warehouse'}" aria-label="${pocket ? '待复原卡牌' : '战利品卡牌'}"><div class="card-browser-track collection-list" tabindex="0" aria-label="向下滚动浏览卡牌">${itemsHTML(base, pocket, rows)}</div></section>
+    list:`<header class="warehouse-rack-head"><h3>${pocket ? uiText('待复原卡牌', 'Cards Awaiting Recovery') : uiText('卡牌清单', 'Card List')}</h3><span data-warehouse-count>${rows.length} 种</span>${pocket ? '' : `<p><span aria-hidden="true">[[icon:info]]</span> ${uiText('点击物资卡可使用', 'Select a supply card to use it')}</p>`}</header><section class="card-browser" data-card-browser="${pocket ? 'warehouse-pocket' : 'warehouse'}" aria-label="${pocket ? uiText('待复原卡牌', 'Cards Awaiting Recovery') : uiText('战利品卡牌', 'Recovered Cards')}"><div class="card-browser-track collection-list" tabindex="0" aria-label="${uiText('向下滚动浏览卡牌', 'Scroll to Browse Cards')}">${itemsHTML(base, pocket, rows)}</div></section>
       <div class="warehouse-no-results"${rows.length ? ' hidden' : ''}>${emptyWarehouseHTML(base, pocket)}</div>`,
   });
 }
@@ -220,7 +221,7 @@ export function bindWarehouse({ ui, base, sound, openCard, refresh = () => {}, r
         // Artwork belongs to the mounted art window; only live inventory metadata changes.
         const count = item.querySelector('.stack-count'), quantity = `×${stack.count}`;
         if (count && count.textContent !== quantity) count.textContent = quantity;
-        const label = `选择「${stack.card.name}」，${pocket ? '待复原' : '持有'} ${stack.count} 张`;
+        const label = `选择「${stack.card.name}」，${pocket ? uiText('待复原', 'Awaiting Recovery') : '持有'} ${stack.count} 张`;
         if (item.getAttribute('aria-label') !== label) item.setAttribute('aria-label', label);
         if (item.dataset.name !== stack.card.name) {
           item.dataset.name = stack.card.name;
@@ -231,7 +232,7 @@ export function bindWarehouse({ ui, base, sound, openCard, refresh = () => {}, r
         if (protectedCard(base, stack.card)) {
           if (!protectedStatus) {
             const status = document.createElement('span');
-            status.className = 'warehouse-protected'; status.textContent = '收藏保护';
+            status.className = 'warehouse-protected'; status.textContent = uiText('收藏保护', 'Collection Protection');
             item.appendChild(status);
           }
         } else protectedStatus?.remove();
@@ -243,7 +244,7 @@ export function bindWarehouse({ ui, base, sound, openCard, refresh = () => {}, r
     const pendingCount = (base.data.pocket || []).reduce((sum, stack) => sum + stack.count, 0);
     const pocketCount = root.querySelector('[data-warehouse-pocket-count]');
     if (pocketCount) pocketCount.textContent = `${pendingCount} 张`;
-    if (!pocket) for (const [field, label] of [['type', '全部类型'], ['rarity', '全部品质']]) {
+    if (!pocket) for (const [field, label] of [['type', uiText('全部类型', 'All Types')], ['rarity', uiText('全部品质', 'All Rarities')]]) {
       const select = /** @type {HTMLSelectElement} */ (root.querySelector(`[data-warehouse-filter="${field}"]`));
       if (!select) continue;
       const next = document.createElement('select');
@@ -288,7 +289,7 @@ export function bindWarehouse({ ui, base, sound, openCard, refresh = () => {}, r
     const keys = base.data.keys || 0, cost = pocket ? base.pocketKeyCost(stack) : 0;
     const count = stack.count || 1;
     const missing = pocket && (keys < cost || base.stashRoom() < count);
-    const footer = pocket ? `<div class="pocket-zoom-actions warehouse-restore-order" data-restore-state="${missing ? 'blocked' : 'ready'}"><header><b>复原入库</b><span>待复原 ${stack.count} 张</span></header><dl class="warehouse-restore-costs"><div${keys < cost ? ' class="missing"' : ''}><dt>消耗钥匙</dt><dd><b>${cost}</b> 把 <small>持有 ${keys}</small></dd></div><div${base.stashRoom() < count ? ' class="missing"' : ''}><dt>占用格数</dt><dd><b>${count}</b> 格 <small>空闲 ${base.stashRoom()}</small></dd></div></dl><button class="mini-btn ok" ${missing ? 'disabled' : ''} data-act="restoreCard" data-stack-key="${escAttr(stackKeyOf(stack))}" data-count="${count}" data-name="${escAttr(name)}" data-i="${index}">复原 ${count} 张 · ${cost} 把钥匙</button>${missing ? `<p>${[keys < cost ? `还需 ${cost - keys} 把钥匙` : '', base.stashRoom() < count ? `仓库空位不足，还需 ${count - base.stashRoom()} 格` : ''].filter(Boolean).join(' · ')}</p>` : ''}${noticeHTML()}</div>` : '';
+    const footer = pocket ? `<div class="pocket-zoom-actions warehouse-restore-order" data-restore-state="${missing ? 'blocked' : 'ready'}"><header><b>复原入库</b><span>${uiText('待复原', 'Awaiting Recovery')} ${stack.count} 张</span></header><dl class="warehouse-restore-costs"><div${keys < cost ? ' class="missing"' : ''}><dt>消耗钥匙</dt><dd><b>${cost}</b> 把 <small>持有 ${keys}</small></dd></div><div${base.stashRoom() < count ? ' class="missing"' : ''}><dt>占用格数</dt><dd><b>${count}</b> 格 <small>空闲 ${base.stashRoom()}</small></dd></div></dl><button class="mini-btn ok" ${missing ? 'disabled' : ''} data-act="restoreCard" data-stack-key="${escAttr(stackKeyOf(stack))}" data-count="${count}" data-name="${escAttr(name)}" data-i="${index}">复原 ${count} 张 · ${cost} 把钥匙</button>${missing ? `<p>${[keys < cost ? `还需 ${cost - keys} 把钥匙` : '', base.stashRoom() < count ? `仓库空位不足，还需 ${count - base.stashRoom()} 格` : ''].filter(Boolean).join(' · ')}</p>` : ''}${noticeHTML()}</div>` : '';
     /** @type {import('../ui/ui.dom.types.js').CardZoomElement | null} */ let zoom = null;
     ui.showCardZoom(stack.card, { ...browse, presentation:'inventory', from, returnFocus:from, footer,
       canNavigate:() => currentWarehouse() && !!zoom && document.getElementById('cardZoom') === zoom &&

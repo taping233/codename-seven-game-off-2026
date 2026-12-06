@@ -1,0 +1,106 @@
+{
+  "firstExtract": {
+    "name": "First Steps",
+    "desc": "Extract successfully for the first time."
+  },
+  "extract3": {
+    "name": "Seasoned Scavenger",
+    "desc": "Extract successfully 3 times in total."
+  },
+  "kill10": {
+    "name": "Hunter",
+    "desc": "Defeat 10 enemies in total."
+  },
+  "firstBoss": {
+    "name": "Breaker of Walls",
+    "desc": "Defeat a Mutant Boss in the Corrupted Core for the first time."
+  },
+  "allBoss": {
+    "name": "Purifying Conqueror",
+    "desc": "Defeat all 3 Mutant Bosses."
+  },
+  "rich30": {
+    "name": "A Little Saved Up",
+    "desc": "Extract with at least 30 coins in a single run."
+  },
+  "stash20": {
+    "name": "Well-Stocked",
+    "desc": "Bring home and store 20 cards in total."
+  },
+  "bagMax": {
+    "name": "Master Craftsperson",
+    "desc": "Upgrade the backpack to its full capacity of 30 slots."
+  },
+  "safeMax": {
+    "name": "Most Loyal Companion",
+    "desc": "Expand your companion's safe storage to 6 slots."
+  },
+  "class3": {
+    "name": "Rising Star",
+    "desc": "Reach proficiency level 3 with any class."
+  },
+  "collectGold": {
+    "name": "Rare Treasure Collector",
+    "desc": "Collect the Gold Coin tabletop treasure."
+  },
+  "collectLegend": {
+    "name": "Legendary Exhibit",
+    "desc": "Add any Legendary card to your collection."
+  },
+  "collect5": {
+    "name": "Naturalist",
+    "desc": "Add 5 different cards to your collection."
+  },
+  "petHatch1": {
+    "name": "Novice Keeper",
+    "desc": "Hatch a companion for the first time."
+  },
+  "petHatch3": {
+    "name": "Expert Hatcher",
+    "desc": "Hatch 3 companions in total."
+  },
+  "petMax": {
+    "name": "In Perfect Sync",
+    "desc": "Raise any companion to level 5."
+  },
+  "petAll": {
+    "name": "A Full House",
+    "desc": "Collect all 6 companions."
+  },
+  "unlimitedEnergy": {
+    "name": "Unlimited Energy",
+    "desc": "Play at least 10 Techniques in one turn. Zero-cost combos count."
+  },
+  "weaponMaster": {
+    "name": "Weapon Master",
+    "desc": "Equip at least 5 pieces of Equipment in a single battle."
+  },
+  "runeFan": {
+    "name": "Rune Enthusiast",
+    "desc": "Have 5 different rune attributes represented in your warehouse."
+  },
+  "savior": {
+    "name": "Savior",
+    "desc": "Defeat 2 Institute Overseers."
+  },
+  "beautifulVase": {
+    "name": "What a Beautiful Vase!",
+    "desc": "Have a two-attribute Rainbow Rune in your warehouse."
+  },
+  "excuseMe": {
+    "name": "Excuse Me",
+    "desc": "Defeat the revived Elemental Lord (Final Form) in a single turn."
+  },
+  "labScore1": {
+    "name": "Experimental Data: Bronze",
+    "desc": "Earn a total Institute settlement score of 500."
+  },
+  "labScore2": {
+    "name": "Experimental Data: Silver",
+    "desc": "Earn a total Institute settlement score of 1,500."
+  },
+  "labScore3": {
+    "name": "Experimental Data: Gold",
+    "desc": "Earn a total Institute settlement score of 4,000."
+  }
+}

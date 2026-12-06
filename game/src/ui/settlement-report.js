@@ -1,3 +1,4 @@
+import { uiText } from './game-language.js';
 import { esc, escAttr } from '../core/shared.js';
 import { createOperationNotice } from './operation-notice.js';
 import { isActionTargetAvailable } from './action-dispatch.js';
@@ -10,7 +11,7 @@ export function settlementReportHTML({ title, subtitle, banner, content, actions
   return `<section class="settlement-report glass-panel ui-dialog-panel ui-design-system"${variant === 'defeat' ? ' data-defeat-register' : ''} aria-label="${escAttr(title)}">
     <header class="settlement-heading">${banner ? `<img class="settlement-banner" src="${escAttr(banner)}" alt="" draggable="false">` : ''}<div><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div></header>
     <div class="settlement-content">${content}</div>
-    <footer class="settlement-actions confirmation-actions">${variant === 'defeat' ? '<span class="defeat-save-state">本次结算已完成<br><small>以下操作不重复扣牌或发奖</small></span>' : ''}${actions.map(({ action, label, primary, cancel = false }) => `<button type="button" class="ui-action${primary ? ' ui-action-primary' : ''}" data-act="${escAttr(action)}" data-cancel="${escAttr(cancel)}">${esc(label)}</button>`).join('')}</footer>
+    <footer class="settlement-actions confirmation-actions">${variant === 'defeat' ? `<span class="defeat-save-state">${uiText('本次结算已完成', 'Settlement Complete')}<br><small>${uiText('以下操作不重复扣牌或发奖', 'These actions will not remove cards or grant rewards again.')}</small></span>` : ''}${actions.map(({ action, label, primary, cancel = false }) => `<button type="button" class="ui-action${primary ? ' ui-action-primary' : ''}" data-act="${escAttr(action)}" data-cancel="${escAttr(cancel)}">${esc(label)}</button>`).join('')}</footer>
   </section>`;
 }
 
@@ -39,12 +40,12 @@ export function bindSettlementActions({ UI, isCurrent, actions }) {
     try {
       const result = await action();
       failed = result === false;
-      if (failed && current()) notice.set('结算已完成，暂时无法打开该页面，请重试。', 'warn');
+      if (failed && current()) notice.set(uiText('结算已完成，暂时无法打开该页面，请重试。', 'Settlement is complete. Could not open the page. Try again.'), 'warn');
       return result;
     } catch (error) {
       failed = true;
       console.error('[settlement] 结算页面跳转失败：', error);
-      if (current()) notice.set('结算已完成，暂时无法打开该页面，请重试。', 'warn');
+      if (current()) notice.set(uiText('结算已完成，暂时无法打开该页面，请重试。', 'Settlement is complete. Could not open the page. Try again.'), 'warn');
       return false;
     } finally {
       busy = false;

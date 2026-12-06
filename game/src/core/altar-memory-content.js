@@ -1,3 +1,5 @@
+import englishMemories from '../../data/locale/en/altar-memories.json' with { type: 'json' };
+
 // Character introductions, whispers and memories from 《角色画像》.
 // Chapter titles and short choice labels summarize the source paragraphs.
 // Narrative awakening names link to the existing game card IDs.
@@ -228,3 +230,20 @@ export const ALTAR_MEMORY_CONTENT = {
     ],
   },
 };
+
+/** Resolve narrative text for rendering. The canonical record still owns all IDs and unlocks. */
+export function altarMemoryContent(characterId, language) {
+  const content = Object.hasOwn(ALTAR_MEMORY_CONTENT, characterId) ? ALTAR_MEMORY_CONTENT[characterId] : undefined;
+  if (!content || language !== 'en' || !Object.hasOwn(englishMemories, characterId)) return content;
+  const translation = englishMemories[characterId];
+  return {
+    intro: translation.intro,
+    whisper: translation.whisper,
+    memories: content.memories.map((memory, index) => ({
+      ...memory,
+      ...translation.memories[index],
+      whisper: translation.whisper,
+    })),
+    choices: content.choices.map(choice => ({ ...choice, ...translation.choices[choice.id] })),
+  };
+}

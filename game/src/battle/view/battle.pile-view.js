@@ -1,3 +1,4 @@
+import { uiText } from '../../ui/game-language.js';
 // @ts-check
 /** @typedef {import('../battle.snapshot.types.js').SnapshotBattleCard} PileCard */
 /** @typedef {{ readonly uid: string, readonly card: PileCard }} PileEntry */
@@ -44,8 +45,8 @@ export function buildPileStacks(cards, { group = true } = {}) {
 export function battlePileBodyHTML({ cards, cardHTML, kind }) {
   const stacks = buildPileStacks(cards, { group:kind !== 'deck' });
   const grave = kind === 'grave';
-  const list = stacks.map((stack, i) => `<button type="button" class="battle-pile-card" data-act="btDecisionInspect" data-i="${i}" aria-label="查看 ${escAttr(stack.card.name || '卡牌')}，${stack.count} 张">${cardHTML(stack.card, 'lg')}${stack.count > 1 ? `<span class="battle-pile-count">×${stack.count}</span>` : ''}</button>`).join('');
+  const list = stacks.map((stack, i) => `<button type="button" class="battle-pile-card" data-act="btDecisionInspect" data-i="${i}" aria-label="${uiText(`查看 ${escAttr(stack.card.name || uiText("卡牌", "Card"))}，${stack.count} 张`, `View ${escAttr(stack.card.name || 'Card')}, ${stack.count} copies`)}">${cardHTML(stack.card, 'lg')}${stack.count > 1 ? `<span class="battle-pile-count">×${stack.count}</span>` : ''}</button>`).join('');
   return { stacks, html:`<section data-decision-content="pile" data-battle-pile-view data-pile-total="${cards.length}">
-    ${stacks.length ? `<div class="battle-pile-grid">${list}</div>` : `<div class="battle-pile-empty"><b>${grave ? '消耗牌堆为空' : '牌库已空'}</b></div>`}
-    </section><div class="ov-btns"><button type="button" class="ov-btn ok battle-pile-back" data-act="${grave ? 'btGraveBack' : 'btDeckBack'}" data-cancel="default">返回战斗</button></div>` };
+    ${stacks.length ? `<div class="battle-pile-grid">${list}</div>` : `<div class="battle-pile-empty"><b>${grave ? uiText("消耗牌堆为空", "The consumed pile is empty") : uiText("牌库已空", "The deck is empty")}</b></div>`}
+    </section><div class="ov-btns"><button type="button" class="ov-btn ok battle-pile-back" data-act="${grave ? 'btGraveBack' : 'btDeckBack'}" data-cancel="default">${uiText("返回战斗", "Back to Battle")}</button></div>` };
 }

@@ -101,7 +101,7 @@
 & .bt-potion-n { color:#1c1a16; font-weight:700; }
 &:hover { border-color:rgba(58,50,30,.82); box-shadow:0 0 12px rgba(40,34,20,.35); }
 &.need-target { border-style:dashed; }
-&.need-target::after { content:'↳敌'; font-size:11px; color:#ff9d8a; margin-left:2px; }
+&.need-target::after { content:attr(data-target-label); font-size:11px; color:#ff9d8a; margin-left:2px; }
 &.aim-lift { transform:translateY(-3px) scale(1.05); z-index:7; }
 /* 不可使用的道具（2026-09-09 老板 #10）：虚化、不响应点击，悬停给原因 */
 &.off { pointer-events:none; cursor:default; opacity:.5; filter:grayscale(.8);

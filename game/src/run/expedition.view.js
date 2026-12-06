@@ -11,6 +11,7 @@ import { nodeContentEndedAt } from './node-reward-state.js';
 import '../../css/map-node-status.css';
 import { mapNodeArtHTML, mapNodeIconDataUrl } from '../core/map-node-art.js';
 import { findMapTravelPath, getMapTravelPresentation } from './map-travel-path.js';
+import { gameLanguage, translateGameText, uiText } from '../ui/game-language.js';
 export { findMapTravelPath, getMapTravelPresentation, mapTravelCurve, mapTravelPoint } from './map-travel-path.js';
 
 // Preview belongs to the current map position, not the saved route or movement state.
@@ -225,28 +226,33 @@ export function renderExpeditionPanel(panel, game, iconHTML) {
   if (cam?.frameMode !== 'travel') {
     cam?.setDetailInset?.(name ? cam.viewW * (570 / 1920) : 0, { deferFrame:true });
   }
-  const key = JSON.stringify([game.state, preview?.li, preview?.idx, route?.name, name, hint, status, content.id, content.detail, actionLabel, danger, lowLife, completedLocal]);
+  const key = JSON.stringify([gameLanguage(), game.state, preview?.li, preview?.idx, route?.name, name, hint, status, content.id, content.detail, actionLabel, danger, lowLife, completedLocal]);
   if (strip.dataset.viewKey === key) return;
   strip.dataset.viewKey = key;
   strip.dataset.nodeState = moving && preview ? 'moving' : isCurrent ? 'current' : reachable ? 'reachable' : 'unreachable';
   strip.dataset.contentState = content.id;
   strip.hidden = !name;
   strip.dataset.nodeTone = danger ? 'danger' : 'neutral';
-  strip.setAttribute('aria-label', selectedSupply ? `${name}（节点 ${selectedNode.idx + 1}） · ${content.label}` : route?.ariaLabel || `${name || '地点预览'}${content.label ? ` · ${content.label}` : ''}`);
+  const displayName = translateGameText(name || '地点预览');
+  const displayState = translateGameText(content.label);
+  strip.setAttribute('aria-label', uiText(
+    selectedSupply ? `${name}（节点 ${selectedNode.idx + 1}） · ${content.label}` : route?.ariaLabel || `${name || '地点预览'}${content.label ? ` · ${content.label}` : ''}`,
+    `${displayName}${selectedNode ? ` (site ${selectedNode.idx + 1})` : ''}${displayState ? ` · ${displayState}` : ''}`,
+  ));
   const displayType = selectedSupply ? 'event' : selectedDoor ? 'door' : selectedNode?.def?.type;
   const paintedIcon = name && mapNodeArtHTML(displayType);
   const glyph = name && !paintedIcon && mapNodeIconDataUrl(displayType);
   strip.innerHTML = name ? `
     <header class="expedition-preview-heading">
       <span class="expedition-preview-icon" aria-hidden="true">${paintedIcon || (glyph ? `<img class="ic" src="${glyph}" alt="" draggable="false">` : iconHTML(route?.icon || nodeIcon))}</span>
-      <span class="expedition-preview-copy"><small class="expedition-preview-status">地点预览</small><b>${esc(name)}</b></span>
-      <span class="expedition-preview-badge">${esc(status)}</span>
+      <span class="expedition-preview-copy"><small class="expedition-preview-status">${uiText('地点预览', 'Location Preview')}</small><b>${esc(displayName)}</b></span>
+      <span class="expedition-preview-badge">${esc(translateGameText(status))}</span>
     </header>
     <div class="expedition-preview-content">
-      ${content.label ? `<span class="expedition-node-status" data-content-state="${esc(content.id)}"><span aria-hidden="true" class="expedition-node-status-dot"></span>${esc(content.label)}</span>` : ''}
-      <p class="expedition-preview-hint">${esc(hint || '')}</p>
-      ${!reachable && !isCurrent ? '<p class="expedition-preview-condition">需要先到达与此处相连的地点。</p>' : ''}
-      ${lowLife ? '<p class="expedition-preview-risk">生命偏低，建议先恢复再迎战。</p>' : ''}
+      ${content.label ? `<span class="expedition-node-status" data-content-state="${esc(content.id)}"><span aria-hidden="true" class="expedition-node-status-dot"></span>${esc(displayState)}</span>` : ''}
+      <p class="expedition-preview-hint">${esc(translateGameText(hint || ''))}</p>
+      ${!reachable && !isCurrent ? `<p class="expedition-preview-condition">${uiText('需要先到达与此处相连的地点。', 'Reach a connected location first.')}</p>` : ''}
+      ${lowLife ? `<p class="expedition-preview-risk">${uiText('生命偏低，建议先恢复再迎战。', 'Low health. Consider healing before combat.')}</p>` : ''}
     </div>
-    <div class="expedition-preview-action"><button type="button" class="expedition-preview-enter" data-route-enter="1" ${game.state !== 'idle' || (!reachable && !isCurrent) || completedLocal ? 'disabled' : ''}><span>${esc(actionLabel)}</span><span aria-hidden="true">→</span></button></div>` : '';
+    <div class="expedition-preview-action"><button type="button" class="expedition-preview-enter" data-route-enter="1" ${game.state !== 'idle' || (!reachable && !isCurrent) || completedLocal ? 'disabled' : ''}><span>${esc(translateGameText(actionLabel))}</span><span aria-hidden="true">→</span></button></div>` : '';
 }

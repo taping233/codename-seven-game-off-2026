@@ -1,6 +1,7 @@
 import { cardBrowserItems, isCardBrowserCurrent } from './card-browser-state.js';
 import { createCollectionArt } from './collection-view-art.js';
 import { escAttr } from '../core/shared.js';
+import { translateGameText, uiText } from './game-language.js';
 import '../../css/card-browser.css';
 
 const instances = new WeakMap();
@@ -8,7 +9,7 @@ const positions = new Map();
 // Per-mounted-browser callbacks must not enter the cross-page position cache.
 const artRenderers = new WeakMap();
 export function cardBrowserHTML(id, label, itemsHTML, { rows = 2, columns = 0 } = {}) {
-  return `<section class="card-browser" data-card-browser="${escAttr(id)}" data-browser-rows="${rows}" data-browser-columns="${columns}" aria-label="${escAttr(label)}"><div class="card-browser-track collection-list">${itemsHTML}</div><footer class="card-browser-footer"><div><button type="button" class="card-browser-page" data-browser-page="previous" aria-label="上一页卡牌">←</button><span class="card-browser-position" role="status" aria-live="polite"></span><button type="button" class="card-browser-page" data-browser-page="next" aria-label="下一页卡牌">→</button></div></footer></section>`;
+  return `<section class="card-browser" data-card-browser="${escAttr(id)}" data-browser-rows="${rows}" data-browser-columns="${columns}" aria-label="${escAttr(translateGameText(label))}"><div class="card-browser-track collection-list">${itemsHTML}</div><footer class="card-browser-footer"><div><button type="button" class="card-browser-page" data-browser-page="previous" aria-label="${uiText('上一页卡牌', 'Previous Page of Cards')}">←</button><span class="card-browser-position" role="status" aria-live="polite"></span><button type="button" class="card-browser-page" data-browser-page="next" aria-label="${uiText('下一页卡牌', 'Next Page of Cards')}">→</button></div></footer></section>`;
 }
 export function refreshCardBrowser(root, { reset = false, items: suppliedItems = null, page: requestedPage = null } = {}) {
   const state = instances.get(root);
@@ -60,7 +61,7 @@ export function refreshCardBrowser(root, { reset = false, items: suppliedItems =
   const position = /** @type {HTMLElement} */ (root.querySelector('.card-browser-position'));
   if (previous.disabled !== (state.page === 0)) previous.disabled = state.page === 0;
   if (next.disabled !== (state.page >= pages - 1)) next.disabled = state.page >= pages - 1;
-  const label = visible.length ? `${state.page + 1} / ${pages}` : '暂无卡牌';
+  const label = visible.length ? `${state.page + 1} / ${pages}` : uiText('暂无卡牌', 'No cards');
   if (position.textContent !== label) position.textContent = label;
   // Paging/filtering must not strand keyboard focus in a newly hidden card or disabled arrow.
   if (root.contains(focused) && ((focusedItem instanceof HTMLElement && focusedItem.hidden) || focused?.matches?.('[data-browser-page]:disabled'))) {

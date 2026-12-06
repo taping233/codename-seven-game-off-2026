@@ -4,6 +4,7 @@ import { waitPageVisual } from './page-visual-ready.js';
 import { createPageSurfaceLifetime } from './page-surface-lifetime.js';
 import { coverToBlack, revealTransition } from './transition-handoff.js';
 import { pageMotionProfile } from './page-motion-profiles.js';
+import { translateGameText } from './game-language.js';
 
 let cleanup = null;
 export function clearCampEntry() { cleanup?.(); cleanup = null; }
@@ -23,7 +24,7 @@ export function createCityCut({ title = '正在切换界面' } = {}) {
   cut.className = 'camp-black-cover black-transition';
   cut.dataset.handoffProfile = 'brief';
   cut.setAttribute('role', 'status');
-  cut.setAttribute('aria-label', title);
+  cut.setAttribute('aria-label', translateGameText(title));
   return cut;
 }
 export const cityCutDuration = 220;

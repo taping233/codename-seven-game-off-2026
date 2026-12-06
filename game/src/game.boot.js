@@ -5,6 +5,7 @@ import { createGameMapControls } from './ui/game-map-controls.js';
 import { createGameTitleController } from './ui/game-title-controller.js';
 import { installRunGuide } from './ui/run-guide-controller.js';
 import { showHomeOpening } from './ui/home-opening.js';
+import { selectLanguageOnFirstEntry } from './ui/game-language.js';
 /* ESM 垫片：window.SDT 命名空间的模块内引用（由 main.js 的加载顺序保证已存在） */
 const UI = window.SDT.UI;
 const SDT = window.SDT;
@@ -102,7 +103,7 @@ import { createGameCanvas } from './run/game.session.browser.js';
           if (el) el.textContent = `v${manifest.version}`;
           const hex = document.getElementById('akVerHex');
           if (hex) hex.textContent = `v${manifest.version}`;
-          document.title = `卡牌的冬日猜想 v${manifest.version}`;
+          document.title = `代号柒 | Codename Seven v${manifest.version}`;
         }
       })
       .catch(error => console.warn('无法读取游戏版本：', error));
@@ -160,7 +161,7 @@ import { createGameCanvas } from './run/game.session.browser.js';
     showTitle();          // 开机进入《代号7》标题界面
     // The title covers the map loop; desktop readiness must not wait for that loop.
     document.body.dataset.state = game.state;
-    showHomeOpening();
+    selectLanguageOnFirstEntry(showHomeOpening);
     if (new URLSearchParams(location.search).get('runtimeTrace') === '1') {
       import('./core/runtime-trace.local.js')
         .then(({ installRuntimeTrace }) => installRuntimeTrace())
@@ -173,7 +174,7 @@ import { createGameCanvas } from './run/game.session.browser.js';
     }
     // 空闲时预解码基地的平面插画。
     const warmHubIllustration = () => {
-      if (!canvas.isConnected) return;
+      if (!canvas.isConnected || game.state !== 'title' || document.hidden) return;
       SDT.Art.warm?.([new URL('../assets/ui/planar-fables/s05.webp', import.meta.url).href]);
     };
     if ('requestIdleCallback' in window) window.requestIdleCallback(warmHubIllustration, { timeout: 4000 });

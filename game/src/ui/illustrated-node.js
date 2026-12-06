@@ -1,4 +1,5 @@
 import { esc, escAttr } from '../core/shared.js';
+import { uiText } from './game-language.js';
 import '../../css/illustrated-node.css';
 
 // Presentation only. Callers retain action identifiers, admission and persistence.
@@ -59,7 +60,7 @@ export function decorateIllustratedChoices(template, { confirm = false } = {}) {
 
 export function illustratedNodeLayout({ story, content, footer = '', context = '', contentClass = '' }) {
   return `<div class="node-panel illustrated-node-layout">${context}
-    <section class="event-story" aria-label="地点与叙事">${illustratedGhostHTML('explore', 'event-emblem')}${story}</section>
+    <section class="event-story" aria-label="${uiText('地点与叙事', 'Location and Story')}">${illustratedGhostHTML('explore', 'event-emblem')}${story}</section>
     <section class="event-decisions ${escAttr(contentClass)}"><div class="node-main"><div class="node-summary">${content}</div></div>${footer ? `<footer class="node-foot">${footer}</footer>` : ''}</section>
   </div>`;
 }

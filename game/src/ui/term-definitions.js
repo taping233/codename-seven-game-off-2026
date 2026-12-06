@@ -1,4 +1,5 @@
 import { STATUS_ICONS } from './status-icons.js';
+import { gameLanguage } from './game-language.js';
 // Shared current rule explanations, used by word tips and card inspection.
 export const TERM_TIPS = {
   // —— 伤害类型（combat.js dealDamage）——
@@ -42,3 +43,49 @@ export const TERM_TIPS = {
 };
 
 export const TERM_KEYWORDS = Object.fromEntries(Object.entries(TERM_TIPS).map(([key, meta]) => [meta.name, key]));
+
+const ENGLISH_TERMS = {
+  attackDamage: ['Attack Damage', 'Add your Attack to the card value. The target takes 1 extra damage per stack of Bleed. Dodge, block, damage reduction, Shield and Armor can stop it.'],
+  spellDamage: ['Spell Damage', 'Add your spell power to the card value. Attack and Bleed have no effect. Dodge, block, damage reduction, Shield and Armor can stop it.'],
+  fixedDamage: ['Fixed Damage', 'Use the printed value. Attack, spell power and Bleed have no effect. It can be dodged. Fixed damage from cards can also be blocked or reduced by defenses. Poison reduces HP directly.'],
+  trueDamage: ['True Damage', 'Use the printed value. Attack, spell power and Bleed have no effect. Ignores block, damage reduction, Shield and Armor. Dodge or damage immunity can still stop it.'],
+  spellPower: ['Spell Power', 'Each point adds 1 spell damage by default. It has no effect on attack, fixed or true damage. Some cards specify a different multiplier.'],
+  bleed: ['Bleed', 'Take 1 extra attack damage per stack of Bleed. Stacks have no cap and do not decay on their own.'],
+  poison: ['Poison', 'Take 1 fixed damage per stack at the end of the turn. Stacks have no cap and do not decay on their own.'],
+  freeze: ['Freeze', 'Unable to act for 1 turn.'],
+  silence: ['Silence', 'Skills are disabled for 1 turn. Attacks still work.'],
+  abreak: ['Armor Break', 'Unable to mitigate damage for 2 turns.'],
+  healban: ['Healing Block', 'Unable to restore HP for 2 turns.'],
+  atkDown: ['Attack Down', 'Attack is lowered for the duration. The lost Attack returns when the effect expires.'],
+  atkUp: ['Attack Up', 'Increases attack damage by the indicated amount until the battle ends.'],
+  spellUp: ['Spell Up', 'Increases spell damage by the indicated amount until the battle ends.'],
+  stealth: ['Stealth', 'Cannot be targeted by attacks. Dealing damage breaks Stealth.'],
+  immune: ['Damage Immunity', 'Take no damage.'],
+  reduce: ['Damage Reduction', 'Reduce each hit by the indicated amount. True damage is unaffected.'],
+  dodge: ['Dodge', 'Avoid the next hit of any damage type and spend 1 stack. Untimed stacks last for the battle. Timed stacks expire according to their source.'],
+  swordForm: ['Sword Immortal Form', 'Draw 1 extra card at the start of your turn. This form lasts for the battle.'],
+  natureForm: ['Full Moon Form', 'Gain 1 extra Energy at the start of your turn. This form lasts for the battle.'],
+  cosmosForm: ['Cosmic Form', 'All cards cost 1 for the rest of this battle.'],
+  curse: ['Curse', 'A negative status such as Bleed, Poison, Freeze, Silence, Armor Break, Healing Block, or Attack Down. Some cards interact with curses.'],
+  purify: ['Purify', 'Remove all curses, including their stacks and remaining durations.'],
+  infuse: ['Infuse', 'Expend the stated number of cards from your hand before playing to activate the infused effect. Those cards do not count as played. Infusion is optional when the card has a base effect.'],
+  charge: ['Charge', 'This card can gain damage over the battle. Its rule text specifies when the increase applies.'],
+  discover: ['Discover', 'Choose and gain one of three random cards from the indicated pool.'],
+  moves: ['Techniques', 'Martial Arts and Spells are both Techniques. Effects that apply to all Techniques affect both types.'],
+  exhaust: ['Expend', 'Expended cards enter the Spent Pile. They return only through card effects. Each card specifies which cards it expends.'],
+  equipSkill: ['Active Skill', 'Playing Equipment equips it. Use its skill next to your character once per battle.'],
+  ability: ['Ability', 'Abilities can be collected or used in combat. Carried Abilities are granted at the start of ordinary fights. Include them in your deck for boss battles.'],
+  grow: ['Military Might', 'This enemy gains 2 Attack at the end of each turn.'],
+  frenzy: ['Frenzy', 'This enemy attacks twice each turn, applying 1 Bleed or Poison per hit.'],
+  aegis: ['Elemental Aegis', 'This enemy mitigates all damage on even turns. Armor Break bypasses the protection.'],
+};
+
+export const ENGLISH_TERM_KEYWORDS = Object.fromEntries(
+  Object.entries(ENGLISH_TERMS).map(([key, [name]]) => [name.toLowerCase(), key]),
+);
+
+export function displayTerm(key) {
+  const term = TERM_TIPS[key];
+  const english = gameLanguage() === 'en' && ENGLISH_TERMS[key];
+  return term && english ? { ...term, name: english[0], text: english[1] } : term;
+}

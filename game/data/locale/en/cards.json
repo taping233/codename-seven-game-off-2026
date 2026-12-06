@@ -1,0 +1,1925 @@
+{
+  "starter-attack": {
+    "name": "Basic Attack",
+    "source": "攻（+0）：造成等同于攻击力的伤害。",
+    "description": "Deal attack damage equal to your Attack.",
+    "sourceName": "初始攻击"
+  },
+  "starter-emergency-bandage": {
+    "name": "Emergency Bandage",
+    "source": "回复12 点生命。",
+    "description": "Restore 12 HP.",
+    "sourceName": "应急绷带"
+  },
+  "mage-soul-echo": {
+    "name": "Soul Echo",
+    "source": "从消耗牌堆随机获取1张法术招式，其费用变为0。本局对战中，每有1张卡牌用于注能，本牌费用减少1点。",
+    "description": "Take a random Spell from the Spent Pile and set its cost to 0. This card costs 1 less for each card used to Infuse during this battle.",
+    "sourceName": "灵魂回响"
+  },
+  "mage-book-burning": {
+    "name": "Book Burning",
+    "source": "弃掉牌库底的3张牌，然后随机获取3张具有注能的卡牌。",
+    "description": "Discard the bottom 3 cards of your deck. Gain 3 random cards with Infuse.",
+    "sourceName": "焚书"
+  },
+  "mage-fire-tornado": {
+    "name": "Fire Tornado",
+    "source": "注能（1）：对1名敌人造成6点法术伤害，并将过量伤害施加给所有其他敌人。",
+    "description": "Infuse (1): Deal 6 spell damage to one enemy. Deal the excess damage to every other enemy.",
+    "sourceName": "火龙卷"
+  },
+  "tt3-fireball": {
+    "name": "Fireball",
+    "source": "造成 4 点法术伤害。",
+    "description": "Deal 4 spell damage.",
+    "sourceName": "火球"
+  },
+  "tt7-twinfireball": {
+    "name": "Triple Fireball",
+    "source": "4′，将2张‘火球’置入手牌。",
+    "description": "Deal 4 spell damage. Add 2 Fireballs to your hand.",
+    "sourceName": "三重火球"
+  },
+  "tt2-shoot": {
+    "name": "Shoot",
+    "source": "造成 2 点伤害。",
+    "description": "Deal 2 fixed damage.",
+    "sourceName": "射击"
+  },
+  "tt2-swiftarrow": {
+    "name": "Swift Arrow",
+    "source": "攻（-1），抽 1 张牌。",
+    "description": "Deal damage equal to your Attack + 1. Draw 1 card.",
+    "sourceName": "迅疾箭"
+  },
+  "tt2-comboarrow": {
+    "name": "Combo Arrow",
+    "source": "攻（-1）；如果你打出的上一张牌是武术牌，本牌变为0费。",
+    "description": "Deal damage equal to your Attack + 1. Costs 0 if your previous card was a Martial Art.",
+    "sourceName": "连击箭"
+  },
+  "tt2-piercearrow": {
+    "name": "Armor-Piercing Arrow",
+    "source": "造成（你的攻击力 - 1）点攻击伤害；对目标附加破甲，持续 2 回合。",
+    "description": "Deal damage equal to your Attack + 1. Pierce Armor.",
+    "sourceName": "破甲箭"
+  },
+  "tt2-forestarrow": {
+    "name": "Echo Arrow",
+    "source": "攻（-1），+3 甲。",
+    "description": "Deal damage equal to your Attack + 1. Gain 3 Armor.",
+    "sourceName": "回音箭"
+  },
+  "tt2-bloodblade": {
+    "name": "Bloodblade",
+    "source": "攻（+2），回复等量生命。",
+    "description": "Deal damage equal to your Attack + 1 with lifesteal.",
+    "sourceName": "嗜血刃"
+  },
+  "tt2-block": {
+    "name": "Block",
+    "source": "本回合所受伤害降为 1。",
+    "description": "Reduce each hit you take this turn to 1 damage.",
+    "sourceName": "格挡"
+  },
+  "tt2-turtlearmor": {
+    "name": "Tortoise Armor",
+    "source": "消耗1 张装备牌，+10甲。",
+    "description": "Discard 1 Equipment card. Gain 8 Armor.",
+    "sourceName": "铸甲"
+  },
+  "tt2-jianghu": {
+    "name": "Aid from Afar",
+    "source": "发现 1 张其它职业的卡牌并直接施放。",
+    "description": "Discover and cast a card from another class.",
+    "sourceName": "江湖救急"
+  },
+  "tt3-blood-arrow": {
+    "name": "Blood Arrow",
+    "source": "攻（-1），附加流血。",
+    "description": "Deal damage equal to your Attack + 1 and apply Bleed.",
+    "sourceName": "血箭"
+  },
+  "tt3-fatal-pierce": {
+    "name": "Fatal Pierce",
+    "source": "攻（+1）；若对方处于流血状态，伤害 +2 并附加破甲，持续 1 回合。",
+    "description": "Deal damage equal to your Attack + 2. If the target has Bleed, deal 1 extra damage and Pierce Armor.",
+    "sourceName": "致命穿刺"
+  },
+  "tt-copper": {
+    "name": "Copper Coin",
+    "source": "可出售。",
+    "description": "A valuable item that can be sold.",
+    "sourceName": "铜币"
+  },
+  "tt-silver": {
+    "name": "Silver Coin",
+    "source": "可出售。",
+    "description": "Can be sold.",
+    "sourceName": "银币"
+  },
+  "tt-gold": {
+    "name": "Gold Coin",
+    "source": "贵重货币，可出售。",
+    "description": "Valuable currency that can be sold.",
+    "sourceName": "金币"
+  },
+  "tt-rations": {
+    "name": "Rations",
+    "source": "升级宠物。",
+    "description": "Use to upgrade companions.",
+    "sourceName": "口粮"
+  },
+  "tt-key": {
+    "name": "Key",
+    "source": "解锁大门。",
+    "description": "Unlocks mysterious loot caches.",
+    "sourceName": "一把钥匙"
+  },
+  "tt-key-one": {
+    "name": "Bundle of Three Keys",
+    "source": "钥匙 ×3。",
+    "description": "Keys ×3.",
+    "sourceName": "三把钥匙"
+  },
+  "tt-keys-bunch": {
+    "name": "Bundle of Two Keys",
+    "source": "钥匙 ×2。",
+    "description": "Keys ×2.",
+    "sourceName": "两把钥匙"
+  },
+  "tt-wood": {
+    "name": "Timber",
+    "source": "木材 ×1。",
+    "description": "Timber ×1.",
+    "sourceName": "木材"
+  },
+  "tt-wood-lots": {
+    "name": "Stack of Timber",
+    "source": "木材 ×2。",
+    "description": "Timber ×2.",
+    "sourceName": "大量木材"
+  },
+  "tt-jinchuangyao": {
+    "name": "Healing Salve",
+    "source": "回复 20 点生命。",
+    "description": "Restore 10 HP.",
+    "sourceName": "金疮药"
+  },
+  "tt-econpack": {
+    "name": "Economy Pack",
+    "source": "只能在仓库界面点击使用，获得5张随机卡牌",
+    "description": "When taken into battle, start with 5 random cards. Can be sold.",
+    "sourceName": "经济卡包"
+  },
+  "tt-token-gold": {
+    "name": "Staff Pass B",
+    "source": "随机获取 1 张传说卡（不含棱彩卡）。",
+    "description": "Draw 1 Legendary card.",
+    "sourceName": "员工通行证B"
+  },
+  "tt-crystal": {
+    "name": "Energy Crystal",
+    "sourceName": "能源结晶",
+    "source": "地图背包：从消耗区复原最多3张卡牌；战斗：从本场消耗牌复原最多3张回到手牌。对应消耗区为空时不可使用。",
+    "description": "In the map backpack, recover up to 3 cards from the Spent Pile. In battle, return up to 3 cards from the Spent Pile to your hand. Requires an eligible card.",
+    "variants": {
+      "在背包中才能使用，可以复原最多 3 张卡牌。": "In the map backpack, recover up to 3 cards from the Spent Pile. In battle, return up to 3 cards from the current Spent Pile to your hand. Requires an eligible card."
+    }
+  },
+  "tt2-apollo": {
+    "name": "Apollo's Gift",
+    "source": "发现或随机获取该牌时，回复1点能量并获取另1张随机卡牌。",
+    "description": "Limited: Gain 1 Energy and draw 2 cards. On discovering or randomly gaining this card, you can cast it immediately even if already used.",
+    "sourceName": "阿猫的礼物"
+  },
+  "tt2-pearlbox": {
+    "name": "Pearl Box",
+    "source": "内置3*3空间，可以容纳所有类型的资源卡牌。",
+    "description": "Can hold all Resource cards.",
+    "sourceName": "珍珠盒"
+  },
+  "tt2-wreck": {
+    "name": "Shipwreck Treasure",
+    "source": "消耗该牌时，获取 2张随机卡牌。",
+    "description": "Gain 1 random card when drawn or expended.",
+    "sourceName": "沉船宝盒"
+  },
+  "tt2-treasuremap": {
+    "name": "Treasure Map",
+    "source": "主动技能：将 1张‘搜索军用保险柜’洗入牌库，抽1张牌。",
+    "description": "Limited: Add 2 Military Safe items to your deck and draw 1 card.",
+    "sourceName": "寻宝图"
+  },
+  "tt2-venomstaff": {
+    "name": "Poisonwood Staff",
+    "source": "每当你使用一张法术牌，为1名随机敌人附加中毒",
+    "description": "Limited: When you cast a Poison card, cast it one additional time per point of spell power.",
+    "sourceName": "毒杖"
+  },
+  "tt2-frostsword": {
+    "name": "Frost Sword",
+    "source": "对冰冻角色伤害 +2。",
+    "description": "Deal 2 extra damage to frozen targets.",
+    "sourceName": "寒冰剑"
+  },
+  "tt6-demondeal": {
+    "name": "Mimic Chest",
+    "sourceName": "咬人宝箱",
+    "source": "受到 4～6 点伤害，存活时获得 1 个军用保险柜。也可直接离开。",
+    "description": "Take 4–6 damage. If you survive, gain 1 Military Safe. You can leave without opening it.",
+    "variants": {
+      "-5血，获得1个军用保险柜。": "Lose 5 HP to retrieve a Military Safe, take 1 Common Equipment card, or leave."
+    }
+  },
+  "tt6-bandits": {
+    "name": "Bandit Roadblock",
+    "sourceName": "土匪横行",
+    "source": "迎战 3～5 名土匪，每名土匪的攻击力和生命均为 3 点。获胜后获得 2 个密封物资箱。也可直接离开。",
+    "description": "Fight 3–5 bandits with 3 Attack and 3 HP each. Win to gain 2 Sealed Supply Crates. You can leave instead.",
+    "variants": {
+      "截道拾荒者 ×3~5（随层数增加）。奖励：密封物资箱 ×2。": "Flee or fight 3–5 scavengers depending on the floor. Win to gain 2 Sealed Supply Crates."
+    }
+  },
+  "tt6-mystery": {
+    "name": "Offline Ration Locker",
+    "sourceName": "失联配给柜",
+    "source": "投骰领取：1~3 点获得员工通行证A碎片 ×1，4~6 点获得 3 币；或固定领取 2 币，也可离开。",
+    "description": "Roll a die. On 1–3, gain 1 Staff Pass A Fragment. On 4–6, gain 3 Gold. You can take 2 Gold outright or leave.",
+    "variants": {
+      "获得员工通行证A碎片，+2 币。": "Roll a die. On 1–3, gain 1 Staff Pass A Fragment. On 4–6, gain 3 Gold. You can take 2 Gold outright or leave."
+    }
+  },
+  "tt6-goldmine": {
+    "name": "Worn Contract",
+    "sourceName": "破旧契约",
+    "source": "获得 3 金币，或受到 3 点伤害并获得 6 金币。",
+    "description": "Take 3 Gold or take 3 damage to gain 6 Gold.",
+    "variants": {
+      "获得 3 币。": "Take 3 Gold, lose 3 HP to take 6 Gold, or spend 1 Timber to take 6 Gold safely."
+    }
+  },
+  "tt6-goldhammer": {
+    "name": "The Dwarf's Gift",
+    "sourceName": "矮人馈赠",
+    "source": "获得「闪金之锤」，或让下一个补给站的 1 个随机商品免费。",
+    "description": "Take the Gilded Hammer or make 1 random item free at the next supply post.",
+    "variants": {
+      "获得卡牌「闪金之锤」。": "Take the Gilded Hammer or accept a commission. Two random items at the next shop are free, excluding Basic Attack."
+    }
+  },
+  "tt6-relief": {
+    "name": "Quarantine First Aid",
+    "sourceName": "隔离线急救",
+    "source": "选择回复 6 点生命，或投骰获得 1 张随机招式。",
+    "description": "Restore 6 HP or roll to gain 1 random Technique.",
+    "variants": {
+      "回复 6 血。": "Restore 6 HP or roll to gain 1 random Technique."
+    }
+  },
+  "tt6-airdrop": {
+    "name": "Airdrop",
+    "sourceName": "空投",
+    "source": "选择获得 1 张木材、1 张口粮、1 瓶随机药水，或回复 6 点生命。",
+    "description": "Choose 1 Timber, 1 Rations, 1 random Potion, or restore 6 HP.",
+    "variants": {
+      "从木材、口粮、能量饮料、随机药水中抽取一项。": "Choose Timber, Rations, an Energy Drink, or a random Potion."
+    }
+  },
+  "tt6-chestdraw": {
+    "name": "Chest Trick",
+    "sourceName": "宝箱戏法",
+    "source": "随机获得 1 个小型物资箱、密封物资箱或军用保险柜。",
+    "description": "Gain a random Small Supply Crate, Sealed Supply Crate, or Military Safe.",
+    "variants": {
+      "从军用保险柜、密封物资箱、小型物资箱中抽取 1 个。": "Open a random Military Safe, Sealed Supply Crate, or Small Supply Crate, or take 1 Timber and 1 Rations."
+    }
+  },
+  "tt6-systemsupply": {
+    "name": "Roadside Supplies",
+    "sourceName": "路边补给",
+    "source": "获得 2 张随机古朴招式，或获得 1 张随机装备。",
+    "description": "Gain 2 random Vintage Techniques or 1 random Equipment card.",
+    "variants": {
+      "获得员工通行证A碎片，木材 ×1。": "Gain 1 Staff Pass A Fragment plus your choice of 1 Timber or 2 Gold."
+    }
+  },
+  "cmtn7qttxqo4": {
+    "name": "Meditation at the Ruined Temple",
+    "sourceName": "破庙冥想",
+    "source": "复原 1 张招式，或获得 1 张随机稀有招式。",
+    "description": "Recover 1 Technique or gain 1 random Rare Technique.",
+    "variants": {
+      "获得员工通行证A碎片；复原1张卡牌": "Gain 1 Staff Pass A Fragment. Recover 1 card or restore 3 HP."
+    }
+  },
+  "ev19-vital": {
+    "name": "Healer's Blessing",
+    "sourceName": "巫医祝福",
+    "source": "你的生命上限增加 3～5 点。",
+    "description": "Gain 3–5 Max HP.",
+    "variants": {
+      "生命上限 +3 并回复 3 点生命，或只回复 8 点生命。": "Gain 3 Max HP and restore 3 HP, or restore 8 HP."
+    }
+  },
+  "ev19-pearlbox": {
+    "name": "Drifting Treasure",
+    "sourceName": "漂流宝藏",
+    "source": "获得 1 个装有随机物资的「珍珠盒」。",
+    "description": "Gain 1 Pearl Box containing random supplies.",
+    "variants": {
+      "获得卡牌「珍珠盒」，或接受急救回复 6 点生命。": "Gain the Pearl Box or restore 6 HP."
+    }
+  },
+  "ev19-fireballs": {
+    "name": "Leftover Embers",
+    "sourceName": "火种残余",
+    "source": "获得 3 张「火球」。",
+    "description": "Gain 3 Fireballs.",
+    "variants": {
+      "获得两张「火球」，或获得一张「火球」并回复 3 点生命。": "Gain 2 Fireballs or gain 1 Fireball and restore 3 HP."
+    }
+  },
+  "ev19-classchest": {
+    "name": "Expired Appointment Letter",
+    "sourceName": "过期聘书",
+    "source": "获得 1 个职业·密封物资箱。",
+    "description": "Gain 1 Class Sealed Supply Crate.",
+    "variants": {
+      "获得 1 个职业·密封物资箱，或领取 3 币。": "Take 1 Class Sealed Supply Crate or 3 Gold."
+    }
+  },
+  "ev19-recode": {
+    "name": "Workbench",
+    "sourceName": "改装台",
+    "source": "选择 2 张招式或装备，分别随机转换为同类型、同稀有度的卡牌。",
+    "description": "Choose 2 Techniques or Equipment cards. Replace each with a random card of the same type and rarity.",
+    "variants": {
+      "两张招式或装备随机转换为同稀有度同类型的卡；或支付 3 币，仅转换一张，候选最多三选一。": "Randomly transform two Techniques or Equipment cards into cards of the same type and rarity. You can pay 3 Gold to transform just one card, choosing from up to three results."
+    }
+  },
+  "ev19-potions": {
+    "name": "Potion Vendor",
+    "sourceName": "药水商贩",
+    "source": "发现 1 瓶随机药水，也可支付 6 金币购买全部候选药水。",
+    "description": "Discover 1 random Potion or pay 6 Gold to buy all the offered Potions.",
+    "variants": {
+      "从 3 瓶随机药水中选择 1 瓶，或接受处理回复 6 点生命。": "Choose one of 3 random Potions or restore 6 HP."
+    }
+  },
+  "ev19-arrows": {
+    "name": "Watchtower Report",
+    "sourceName": "哨塔报道",
+    "source": "随机获得 2 张非职业箭系卡牌。",
+    "description": "Gain 2 random non-class Arrow cards.",
+    "variants": {
+      "获得 2 张随机非职业箭系列卡牌，或从最多 3 张随机非职业箭系列卡牌中选择 1 张。": "Gain 2 random non-class Arrow cards, or choose one from up to three."
+    }
+  },
+  "ev19-gamble": {
+    "name": "Mystery Draw",
+    "sourceName": "抽卡盲盒",
+    "source": "奖品共 3 份，包含 1 张随机装备和 3 张随机招式。每次花费 3 金币，最多抽 5 次。单次中奖率为 50%。中奖后有 90% 概率获得 1 份奖品，10% 概率获得全部剩余奖品。",
+    "description": "Three prize bundles contain 1 random Equipment and 3 random Techniques in total. Pay 3 Gold per draw, up to five draws. Each draw has a 50% chance to win. A win gives one bundle 90% of the time and all remaining bundles 10% of the time.",
+    "variants": {
+      "每次投入 3 币，50% 获得预览的 1 张装备和 2 张招式，第 5 次保底；或花费 2 币购买一张可预览的普通招式。": "Pay 3 Gold per attempt for a 50% chance to win the previewed Equipment and 2 Techniques. The fifth attempt is guaranteed. You can buy the previewed Common Technique for 2 Gold."
+    }
+  },
+  "ev19-quartermaster": {
+    "name": "Military Transfer Post",
+    "sourceName": "军需转运站",
+    "source": "支付 3 金币，发现 1 张装备牌。也可直接离开。",
+    "description": "Pay 3 Gold to Discover 1 Equipment card, or leave.",
+    "variants": {
+      "支付 3 币从 3 张随机装备选 1 张，或交出一件随身装备换同稀有度装备，候选最多三选一；也可离开。": "Pay 3 Gold to choose one of 3 random Equipment cards, trade carried Equipment for one of up to three of the same rarity, or leave."
+    }
+  },
+  "wu-invisible-kill": {
+    "name": "Vanishing Strike",
+    "source": "造成（你的攻击力 - 1）点攻击伤害；若击杀目标，你获得 1 回合潜行。",
+    "description": "Deal damage equal to your Attack − 1. If this kills the target, gain Stealth for 1 turn.",
+    "sourceName": "千里不留行"
+  },
+  "wu-listen-wind": {
+    "name": "Listen to the Wind",
+    "source": "抽 2 张武术牌；处于潜行时，本牌费用为 0。",
+    "description": "Draw 2 Martial Arts. Costs 0 while you have Stealth.",
+    "sourceName": "听风"
+  },
+  "wu-unspent-sword-intent": {
+    "name": "Lingering Sword Intent",
+    "source": "造成（你的攻击力 + 3）点攻击伤害；本回合每有 1 名敌人死亡，本牌费用减少 1 点。",
+    "description": "Deal damage equal to your Attack + 3. This costs 1 less per enemy killed this turn.",
+    "sourceName": "剑意未销"
+  },
+  "wu-yellow-sand-cloak": {
+    "name": "Sandcloak",
+    "source": "主动技能：所有角色获得 1 回合潜行。每场战斗限用 1 次。",
+    "description": "Active: Give all combatants Stealth for 1 turn. Once per battle.",
+    "sourceName": "黄沙斗篷"
+  },
+  "wuyu-devouring-flame": {
+    "name": "Devouring Flame",
+    "source": "发现 1 张法术；每有 1 点法伤加成，额外重复 1 次。",
+    "description": "Discover 1 Spell. Repeat once per point of spell power.",
+    "sourceName": "连营噬焰"
+  },
+  "pack-career": {
+    "name": "Class Pack",
+    "source": "在仓库拆包。随机选择一个职业，获得该职业 3 张不同名的职业卡。",
+    "description": "Open in storage. Roll a random class and gain 3 different cards for that class.",
+    "sourceName": "职业卡包"
+  },
+  "pack-legendary": {
+    "name": "Legendary Pack",
+    "source": "在仓库拆包。获得 5 张不同名的随机招式或装备，至少有 1 张传说卡。其余抽取中，稀有与史诗爆率翻倍。",
+    "description": "Open in storage. Gain 5 different Techniques or Equipment cards, with at least 1 Legendary. Other draws have double Rare and Epic odds.",
+    "sourceName": "传说卡包"
+  },
+  "pack-normal": {
+    "name": "Standard Pack",
+    "source": "在仓库拆包。获得 3 张不同名的随机招式或装备。",
+    "description": "Open in storage. Gain 3 different random Techniques or Equipment cards.",
+    "sourceName": "普通卡包"
+  },
+  "pack-thick": {
+    "name": "Large Pack",
+    "source": "在仓库拆包。获得 5 张不同名的随机招式或装备，至少有 1 张装备。",
+    "description": "Open in storage. Gain 5 different random Techniques or Equipment cards, with at least 1 Equipment card.",
+    "sourceName": "加厚卡包"
+  },
+  "pet-egg": {
+    "name": "Companion Egg",
+    "source": "可以孵化宠物。",
+    "description": "Hatch into a companion.",
+    "sourceName": "宠物蛋"
+  },
+  "neutral-temporary-circle": {
+    "name": "Temporary Circle",
+    "source": "本回合法伤 +1，抽 1 张牌。",
+    "description": "Gain 1 spell power this turn. Draw 1 card.",
+    "sourceName": "临时法阵"
+  },
+  "cc-chase-slash": {
+    "name": "Chasing Slash",
+    "source": "攻（+0），本回合每打出一张其他武术，费用-1。",
+    "description": "Deal damage equal to your Attack. Costs 1 less per other Martial Art played this turn.",
+    "sourceName": "追斩"
+  },
+  "cc-cursed-blade": {
+    "name": "Cursed Blade",
+    "source": "攻（+3），附加手牌中的招式所具有的全部诅咒效果。",
+    "description": "Deal damage equal to your Attack + 3. Apply all curses found on Techniques in your hand.",
+    "sourceName": "诅咒之刃"
+  },
+  "cc-double-boom": {
+    "name": "Double Blast",
+    "source": "对所有敌人造成 3 点法术伤害。",
+    "description": "Deal 3 spell damage to all enemies.",
+    "sourceName": "二次爆炸"
+  },
+  "cc-dual-wield": {
+    "name": "Dual Wield",
+    "source": "发现一张武术卡并额外获得1张复制。",
+    "description": "Discover a Martial Art and gain an additional copy.",
+    "sourceName": "二刀流"
+  },
+  "cc-ember-burst": {
+    "name": "Ember Burst",
+    "source": "对全体敌人造成 2 点法术伤害；若击杀敌人，再施放一次。",
+    "description": "Deal 2 spell damage to all enemies. Cast again if this kills an enemy.",
+    "sourceName": "余烬爆裂"
+  },
+  "cc-last-stand": {
+    "name": "Last Stand",
+    "source": "攻（+3）；若本牌为最后一张手牌，效果触发 2 次。",
+    "description": "Deal damage equal to your Attack + 3. Trigger twice if this is the last card in your hand.",
+    "sourceName": "破釜沉舟"
+  },
+  "cc-lava-blast": {
+    "name": "Lava Blast",
+    "source": "造成9点法术伤害，获得1张「二次爆炸」。",
+    "description": "Deal 9 spell damage. Gain 1 Double Blast.",
+    "sourceName": "熔岩爆破"
+  },
+  "cc-mana-surge": {
+    "name": "Mana Surge",
+    "source": "对随机敌人释放4个随机法术（这些随机法术默认已注能）。",
+    "description": "Cast 4 random Spells against random enemies. Those Spells are already infused.",
+    "sourceName": "法力奔涌"
+  },
+  "cc-poison-burst": {
+    "name": "Poison Burst",
+    "source": "立即触发 2 次目标全部毒伤。",
+    "description": "Immediately trigger all of the target's Poison damage twice.",
+    "sourceName": "毒爆"
+  },
+  "cc-rapid-fire": {
+    "name": "Rapid Fire",
+    "source": "本回合每打出一张其他招式，造成2点固定伤害（触发次数＝本回合已打出的招式数）。",
+    "description": "Deal 2 fixed damage for each other Technique played this turn.",
+    "sourceName": "连续射击"
+  },
+  "cc-rot-seed": {
+    "name": "Rot Seed",
+    "sourceName": "腐化之种",
+    "source": "对 1 名敌人附加 2 层中毒并标记。被标记的敌人死亡时，对所有敌人造成等同于其死亡时中毒层数的真实伤害。",
+    "description": "Apply 2 Poison to an enemy and mark it. When it dies, deal true damage to all enemies equal to the Poison it had at death.",
+    "variants": {
+      "对 1 名敌人附加 2 层中毒；其死亡时，将中毒层数转移给另一名敌人。": "Apply 2 Poison to an enemy. When it dies, transfer its Poison to another enemy."
+    }
+  },
+  "tt3-flame-storm": {
+    "name": "Fireball Storm",
+    "source": "对全体敌人各施放 1 次「火球」；每击杀 1 名敌人，随机获得 1 张火球类招式。",
+    "description": "Cast Fireball once on each enemy. For each enemy killed, gain a random Fireball Technique.",
+    "sourceName": "风暴火球"
+  },
+  "tt3-holy-water": {
+    "name": "Heal",
+    "source": "回复 6 点生命，净化自身。",
+    "description": "Restore 6 HP and cleanse yourself.",
+    "sourceName": "治愈"
+  },
+  "tt7-meteorstrong": {
+    "name": "Meteorfall",
+    "source": "注能（2）：向随机敌人施放 4 次「火球」。",
+    "description": "Infuse (2): Cast Fireball 4 times on random enemies.",
+    "sourceName": "星陨之力"
+  },
+  "cmtn1lbhbqi4": {
+    "name": "Charged Fireball",
+    "source": "造成 5 点法术伤害；回合开始时，本牌伤害 +1。",
+    "description": "Deal 5 spell damage. At the start of your turn, this card's damage increases by 1.",
+    "sourceName": "充能火球"
+  },
+  "cmtn1r10xnl1": {
+    "name": "Dark Form",
+    "source": "本场战斗中，每次发现招式时，直接施放未选择的招式之一。",
+    "description": "For the rest of this battle, whenever you Discover a Technique, immediately cast one of the options you did not pick.",
+    "sourceName": "黑暗形态"
+  },
+  "cmtn28jv33wx": {
+    "name": "Search the Military Safe",
+    "source": "随机获得 3 张卡牌。",
+    "description": "Gain 3 random cards.",
+    "sourceName": "搜索军用保险柜"
+  },
+  "tt12-felguard": {
+    "name": "Fel Ward",
+    "source": "注能（2）：抽 3 张牌；本回合，你免疫所有伤害和诅咒效果。",
+    "description": "Infuse (2): Draw 3 cards. This turn, you are immune to all damage and Curses.",
+    "sourceName": "邪能护体"
+  },
+  "tt12-backupcell": {
+    "name": "Reserve Power",
+    "source": "抽 2 张牌，并回复你的全部能量；消耗牌堆中每有 1 张法术牌，本牌费用减少 1 点。",
+    "description": "Draw 2 cards and restore all your energy. This card costs 1 less for each Spell in the Spent Pile.",
+    "sourceName": "后备能源"
+  },
+  "tt3-fly-arrowhawk": {
+    "name": "Leaping Cleave",
+    "source": "攻（+3），触发的流血伤害翻倍。",
+    "description": "Deal attack damage equal to your Attack + 3. Any Bleed damage triggered by this attack is doubled.",
+    "sourceName": "飞身劈"
+  },
+  "tt3-frost-slash": {
+    "name": "Frostmoon Slash",
+    "source": "攻（+2），附加冰冻与禁疗，持续1回合。",
+    "description": "Deal attack damage equal to your Attack + 2. Apply Freeze and Heal Block for 1 turn.",
+    "sourceName": "霜月斩"
+  },
+  "tt3-noon-duel": {
+    "name": "High Noon Duel",
+    "source": "下回合开始时，连开四枪！（每枪造成2点固定伤害）。",
+    "description": "At the start of your next turn, fire 4 shots. Each shot deals 2 fixed damage.",
+    "sourceName": "正午决战"
+  },
+  "tt3-armor-rush": {
+    "name": "Armorbreaker Rush",
+    "source": "攻（+4），附加 2 层流血。",
+    "description": "Deal attack damage equal to your Attack + 4. Apply 2 stacks of Bleed.",
+    "sourceName": "破甲急袭"
+  },
+  "tt3-double-shot": {
+    "name": "Triple Shot",
+    "source": "造成2 点固定伤害，触发 3 次。",
+    "description": "Deal 2 fixed damage 3 times.",
+    "sourceName": "三连射"
+  },
+  "tt3-bandage": {
+    "name": "Bandage",
+    "source": "+3 血，+3 甲。",
+    "description": "Restore 3 HP and gain 3 Armor.",
+    "sourceName": "包扎"
+  },
+  "tt3-purify-arrow": {
+    "name": "Cleansing Arrow",
+    "source": "攻（-1），净化自身。",
+    "description": "Deal attack damage equal to your Attack - 1 and cleanse yourself.",
+    "sourceName": "净化箭"
+  },
+  "tt3-arrow-rain": {
+    "name": "Arrow Rain",
+    "source": "攻（-1），目标为敌方全体。",
+    "description": "Deal attack damage equal to your Attack - 1 to all enemies.",
+    "sourceName": "箭雨"
+  },
+  "tt3-wave-slash": {
+    "name": "Wavebreaker Slash",
+    "source": "攻（+3），下回合无法抽牌。",
+    "description": "Deal attack damage equal to your Attack + 3. You cannot draw cards next turn.",
+    "sourceName": "破浪斩"
+  },
+  "tt3-qi-wave": {
+    "name": "Qi Wave",
+    "source": "抽 1 张牌，对全体敌人造成等同于其价格的固定伤害。",
+    "description": "Draw 1 card. Deal fixed damage equal to its value to all enemies.",
+    "sourceName": "气功波"
+  },
+  "tt3-hold-fast": {
+    "name": "Hold Fast",
+    "source": "+5 甲，抽 1 张牌。",
+    "description": "Gain 5 Armor and draw 1 card.",
+    "sourceName": "坚守"
+  },
+  "tt3-life-arrow": {
+    "name": "Life Arrow",
+    "source": "攻（-1），获得 1 张随机卡牌。",
+    "description": "Deal attack damage equal to your Attack - 1. Gain 1 random card.",
+    "sourceName": "生命箭"
+  },
+  "tt3-dig-treasure": {
+    "name": "Dig for Treasure",
+    "source": "从牌库底三张牌中发现1张牌，并获得等同于其价格的护甲。",
+    "description": "Discover a card from the bottom 3 cards of your deck. Gain Armor equal to its value.",
+    "sourceName": "挖宝"
+  },
+  "tt3-reshot": {
+    "name": "Heavy Slash",
+    "source": "攻（+2）。",
+    "description": "Deal attack damage equal to your Attack + 2.",
+    "sourceName": "重斩"
+  },
+  "tt3-venom-arrow": {
+    "name": "Venom Arrow",
+    "source": "攻（-1），附加 1层中毒。",
+    "description": "Deal attack damage equal to your Attack - 1. Apply 1 stack of Poison.",
+    "sourceName": "毒箭"
+  },
+  "tt3-toxin": {
+    "name": "Toxin",
+    "source": "附加 1 层中毒。抽 1 张牌。",
+    "description": "Apply 1 stack of Poison. Draw 1 card.",
+    "sourceName": "毒药"
+  },
+  "tt3-frostfall": {
+    "name": "Demonbane Slash",
+    "source": "攻+5，选择手牌中 1 张武术卡直接释放。",
+    "description": "Deal attack damage equal to your Attack + 5. Choose 1 Martial Art in your hand and immediately cast it.",
+    "sourceName": "剑荡妖邪"
+  },
+  "tt3wu-shike": {
+    "name": "Corrosive Cut",
+    "source": "降低 1 名敌人 2 攻，持续3回合；附加流血。",
+    "description": "Reduce one enemy's Attack by 2 for 3 turns. Apply Bleed.",
+    "sourceName": "割蚀"
+  },
+  "tt3-mystery-potion": {
+    "name": "Mystery Potion",
+    "source": "仅战斗中使用。立即变成一张0费随机招式。每回合开始时，这张牌再次变化。",
+    "description": "Usable only in battle. Immediately transforms into a random 0-cost Technique. This card changes again at the start of each turn.",
+    "sourceName": "神秘药水"
+  },
+  "tt3-blue-potion": {
+    "name": "Restorative Potion",
+    "source": "回复 5 点生命，回复1点能量。",
+    "description": "Restore 5 HP and 1 energy.",
+    "sourceName": "恢复药水"
+  },
+  "tt3-treasure-hunt": {
+    "name": "Treasure Hunt",
+    "source": "造成4点法术伤害，发现 1 张牌。",
+    "description": "Deal 4 spell damage. Discover 1 card.",
+    "sourceName": "寻宝"
+  },
+  "tt3-nature-form": {
+    "name": "Full Moon Form",
+    "source": "本局战斗中，能量上限 +1。",
+    "description": "For the rest of this battle, increase your maximum energy by 1.",
+    "sourceName": "满月形态"
+  },
+  "tt3-python-potion": {
+    "name": "Flame Potion",
+    "source": "对所有敌人造成2点法伤",
+    "description": "Deal 2 spell damage to all enemies.",
+    "sourceName": "火焰药水"
+  },
+  "tt3-chain-lightning": {
+    "name": "Chain Lightning",
+    "source": "3′，触发 2 次。",
+    "description": "Deal 3 spell damage twice.",
+    "sourceName": "闪电链"
+  },
+  "tt3-houyi-potion": {
+    "name": "Rage Potion",
+    "source": "获得 2 点攻击力。持续 1 回合。",
+    "description": "Gain 2 Attack for 1 turn.",
+    "sourceName": "狂暴药水"
+  },
+  "tt3-skewer": {
+    "name": "Skewer",
+    "source": "攻（+2），附加破甲，持续 1 回合。",
+    "description": "Deal attack damage equal to your Attack + 2. Apply Armor Break for 1 turn.",
+    "sourceName": "穿刺"
+  },
+  "tt3-holy-shield": {
+    "name": "Holy Shield",
+    "source": "获得 6 点护甲；若你此时护甲为 0，本牌变为 0 费。",
+    "description": "Gain 6 Armor. This card costs 0 if you have no Armor before playing it.",
+    "sourceName": "圣盾"
+  },
+  "tt3-iceheart-potion": {
+    "name": "Freezing Potion",
+    "source": "附加冰冻，持续 1 回合。",
+    "description": "Apply Freeze for 1 turn.",
+    "sourceName": "冰冻药水"
+  },
+  "tt3-demon-potion": {
+    "name": "Mana Potion",
+    "source": "法伤 +2。持续 1 回合。",
+    "description": "Gain 2 spell power for 1 turn.",
+    "sourceName": "法力药水"
+  },
+  "tt3-nuke-ray": {
+    "name": "Death Ray",
+    "source": "造成8点法术伤害，对其附加3种随机诅咒",
+    "description": "Deal 8 spell damage and apply 3 different random Curses to the target.",
+    "sourceName": "致命射线"
+  },
+  "tt3-petal": {
+    "name": "Petal Circle",
+    "source": "回合开始时额外抽1张牌并回复 3 点生命，持续 3 回合。",
+    "description": "For 3 turns, draw 1 additional card and restore 3 HP at the start of your turn.",
+    "sourceName": "花瓣法阵"
+  },
+  "tt3-magic-lamp": {
+    "name": "Magic Lamp",
+    "source": "抉择：1° 发现招式并释放；2° 消灭 1 名受伤敌人（非 BOSS）；3° 冰冻 2 名角色，获得5 点护甲。",
+    "description": "Choose: Discover and cast a Technique, destroy one injured non-boss enemy, or Freeze 2 characters and gain 5 Armor.",
+    "sourceName": "神灯"
+  },
+  "tt3-thornfield": {
+    "name": "Thornfield",
+    "source": "对所有敌人附加 2 层中毒，并立即触发1次毒伤。",
+    "description": "Apply 2 stacks of Poison to all enemies and immediately trigger their Poison damage once.",
+    "sourceName": "棘刺之地"
+  },
+  "tt3-mind-potion": {
+    "name": "Mind Potion",
+    "source": "抽 2 张牌。",
+    "description": "Draw 2 cards.",
+    "sourceName": "精神药水"
+  },
+  "tt3-turnabout-potion": {
+    "name": "Virulent Potion",
+    "source": "对所有敌人附加1层中毒。",
+    "description": "Apply 1 stack of Poison to all enemies.",
+    "sourceName": "剧毒药水"
+  },
+  "tt3-firm-barrier": {
+    "name": "Glacial Ward",
+    "source": "延长 1 名角色的冰冻 1 回合，抽1张牌。",
+    "description": "Extend one character's Freeze by 1 turn. Draw 1 card.",
+    "sourceName": "坚冰结界"
+  },
+  "tt3-ice-spike": {
+    "name": "Ice Spike",
+    "source": "2′，附加冰冻。",
+    "description": "Deal 2 spell damage and apply Freeze.",
+    "sourceName": "冰刺"
+  },
+  "tt3-grope": {
+    "name": "Feel Your Way",
+    "source": "抽2-3张牌。",
+    "description": "Draw 2–3 cards.",
+    "sourceName": "摸索"
+  },
+  "tt3-mixed-potion": {
+    "name": "Bleeding Potion",
+    "source": "造成 2 点固定伤害，附加流血。",
+    "description": "Deal 2 fixed damage and apply Bleed.",
+    "sourceName": "流血药水"
+  },
+  "tt3sp-dodge": {
+    "name": "Dodge",
+    "source": "本回合避开第1段伤害。",
+    "description": "Avoid the first hit of damage this turn.",
+    "sourceName": "闪避"
+  },
+  "tt3sp-devour": {
+    "name": "Devour",
+    "source": "消灭 1 名 攻击力4 点及以下小怪。",
+    "description": "Destroy one minor enemy with 4 Attack or less.",
+    "sourceName": "吞噬"
+  },
+  "tt3sp-doom": {
+    "name": "TNT",
+    "source": "消灭 2 名 攻击力5点及以下小怪",
+    "description": "Destroy 2 minor enemies with 5 Attack or less.",
+    "sourceName": "TNT"
+  },
+  "tt3sp-silverthorn": {
+    "name": "Laser",
+    "source": "造成5点法术伤害；注能(1)：伤害+3。",
+    "description": "Deal 5 spell damage. Infuse (1): Deal 3 additional damage.",
+    "sourceName": "镭射"
+  },
+  "tt3sp-magicoil": {
+    "name": "Potion Magic",
+    "source": "发现1瓶药水并直接释放",
+    "description": "Discover a Potion and immediately use it.",
+    "sourceName": "药水魔法"
+  },
+  "tt3sp-shadowbug": {
+    "name": "Shadow Drain",
+    "source": "本回合偷取 1 名敌人的攻击力至1点。",
+    "description": "This turn, steal Attack from one enemy until its Attack is reduced to 1.",
+    "sourceName": "影噬"
+  },
+  "tt3sp-flowerzhen": {
+    "name": "Poison Blossom",
+    "source": "使 1 名角色中毒层数翻倍并立即触发1次毒伤。",
+    "description": "Double one character's Poison stacks and immediately trigger their Poison damage once.",
+    "sourceName": "花鸩"
+  },
+  "tt3sp-bloodstorm": {
+    "name": "Bloodbat Storm",
+    "source": "3′，目标为全体敌人，回复等量生命；注能(2)：触发 2 次。",
+    "description": "Deal 3 spell damage to all enemies and restore HP equal to the damage dealt. Infuse (2): Trigger this effect twice.",
+    "sourceName": "血蝠风暴"
+  },
+  "tt3sp-shadowshot": {
+    "name": "Shadow Shot",
+    "source": "3′，若对手处于诅咒状态，额外施放 1 次。",
+    "description": "Deal 3 spell damage. If the enemy is Cursed, cast this card one additional time.",
+    "sourceName": "暗影射击"
+  },
+  "tt3-thunderblast": {
+    "name": "Thunderblast",
+    "source": "造成7点法术伤害；墓地中每有1 张法术牌，伤害+1。",
+    "description": "Deal 7 spell damage. Deal 1 additional damage for each Spell in the Graveyard.",
+    "sourceName": "雷殛"
+  },
+  "tt3-flux-slash": {
+    "name": "Gleaming Slash",
+    "source": "攻（-1），附加 2 层流血；将流光照影洗入牌库。",
+    "description": "Deal attack damage equal to your Attack - 1. Apply 2 stacks of Bleed. Shuffle Gleaming Reflection into your deck.",
+    "sourceName": "流光斩"
+  },
+  "tt3-immortal-blade": {
+    "name": "Skeleton King's Sword",
+    "source": "对战开始时，你的所有「初始攻击」化为 1 张不朽斩。",
+    "description": "At the start of battle, replace all your Basic Attacks with 1 Immortal Slash.",
+    "sourceName": "骷髅王剑"
+  },
+  "tt3-diamond": {
+    "name": "Diamond",
+    "source": "贵重货币，可出售。",
+    "description": "A valuable currency that can be sold.",
+    "sourceName": "钻石"
+  },
+  "tt3-master-staff": {
+    "name": "Archmage's Staff",
+    "source": "回合开始时法伤 +1。",
+    "description": "Gain 1 spell power at the start of your turn.",
+    "sourceName": "大法师之杖"
+  },
+  "tt3-chaos-eye": {
+    "name": "Eye of Chaos",
+    "source": "对战开始时：血量上限 +10，牌库上限+5。",
+    "description": "At the start of battle, increase your maximum HP by 10 and your deck limit by 5.",
+    "sourceName": "混沌之眼"
+  },
+  "tt3-execute": {
+    "name": "Execute",
+    "source": "对 9 血以下角色造成9点真实伤害。",
+    "description": "Deal 9 true damage to an enemy with 9 HP or less.",
+    "sourceName": "斩杀"
+  },
+  "tt3-savior-elixir": {
+    "name": "War God's Draught",
+    "source": "回复 99 点生命。",
+    "description": "Restore 99 HP.",
+    "sourceName": "斗神酒"
+  },
+  "tt3-silver-runesword": {
+    "name": "Cursed Sword",
+    "source": "获得 2 点攻击力；回合开始时，受到2点伤害",
+    "description": "Gain 2 Attack. At the start of your turn, take 2 damage.",
+    "sourceName": "诅咒之剑"
+  },
+  "tt3-azure-sword": {
+    "name": "Hundredfold Azure Blade",
+    "source": "消耗该牌时立即释放一次’初始攻击‘。",
+    "description": "When this card is spent, immediately cast Basic Attack once.",
+    "sourceName": "百炼青虹剑"
+  },
+  "tt3-fate-wheel": {
+    "name": "Clock of Fate",
+    "source": "主动技能：消耗所有手牌，获得 1 个额外回合。",
+    "description": "Active Skill: Spend all cards in your hand to gain 1 extra turn.",
+    "sourceName": "命运钟表"
+  },
+  "tt3-crimson-pouch": {
+    "name": "Crimson Silk Pouch",
+    "source": "主动技能：选择并复制你的 1 张手牌。",
+    "description": "Active Skill: Choose and copy 1 card in your hand.",
+    "sourceName": "深红丝袋"
+  },
+  "tt3-holy-staff": {
+    "name": "Holy Staff",
+    "source": "主动技能：净化并回复5血",
+    "description": "Active Skill: Cleanse yourself and restore 5 HP.",
+    "sourceName": "圣杖"
+  },
+  "tt3-staff": {
+    "name": "Staff",
+    "source": "法伤 +1。",
+    "description": "Gain 1 spell power.",
+    "sourceName": "法杖"
+  },
+  "tt3-wolf-bow": {
+    "name": "Sirius Longbow",
+    "source": "回合开始时，获得1张随机的‘箭矢’并将其变为0费。",
+    "description": "At the start of your turn, gain a random Arrow and set its cost to 0.",
+    "sourceName": "天狼长弓"
+  },
+  "tt3-sapper-bomb": {
+    "name": "Mining Explosives",
+    "source": "消耗该牌时，造成 4 点固定伤害。",
+    "description": "When this card is spent, deal 4 fixed damage.",
+    "sourceName": "矿工炸药"
+  },
+  "tt3-twinwater-mail": {
+    "name": "Ice Armor",
+    "source": "冰冻 1 名敌人后，+3甲。",
+    "description": "After you Freeze an enemy, gain 3 Armor.",
+    "sourceName": "冰甲"
+  },
+  "tt3-grass-armor": {
+    "name": "Grass Armor",
+    "source": "装备：装备时获得5点护甲。",
+    "description": "Equipment: Gain 5 Armor when equipped.",
+    "sourceName": "草甲"
+  },
+  "tt3-blooddrinker": {
+    "name": "Blooddrinker",
+    "source": "本局对战内，每消灭 1 个敌人，+1 点攻击力。",
+    "description": "For the rest of this battle, gain 1 Attack whenever you defeat an enemy.",
+    "sourceName": "饮血剑"
+  },
+  "tt3-longsword": {
+    "name": "Longsword",
+    "source": "+1 攻。",
+    "description": "Gain 1 Attack.",
+    "sourceName": "长剑"
+  },
+  "tt3-element-seal": {
+    "name": "Elemental Sigil",
+    "source": "本局对战中累计注能3张卡牌后解锁：法伤 +2，抽2张牌。",
+    "description": "Unlock after Infusing a total of 3 cards in this battle: gain 2 Spell Power and draw 2 cards.",
+    "sourceName": "元素符印"
+  },
+  "tt3-light-mail": {
+    "name": "Sprint Shoes",
+    "source": "主动技能：抽3张牌",
+    "description": "Active Skill: Draw 3 cards.",
+    "sourceName": "急速跑鞋"
+  },
+  "tt3-reverse-bow": {
+    "name": "Repeating Crossbow",
+    "source": "主动技能：直接释放手牌中的所有‘箭’，每释放1张，抽1张牌。",
+    "description": "Active Skill: Cast all Arrow cards in your hand. Draw 1 card for each Arrow cast this way.",
+    "sourceName": "连弩"
+  },
+  "tt3-deep-diary": {
+    "name": "Deep-Sea Sigil",
+    "source": "自身处于诅咒状态时，获得 2 点攻击力且法伤 +2。",
+    "description": "While cursed, gain 2 Attack and 2 Spell Power.",
+    "sourceName": "深海咒印"
+  },
+  "tt3eq-mistbox": {
+    "name": "Mystery Box",
+    "source": "主动技能：发现两张随机招式，交换其费用。",
+    "description": "Active Skill: Discover two random Techniques and swap their costs.",
+    "sourceName": "迷之匣"
+  },
+  "tt3-garnet-marble": {
+    "name": "Garnet Marble",
+    "sourceName": "石榴弹珠",
+    "source": "漂亮的小玩意，可出售。",
+    "description": "A pretty trinket that can be sold."
+  },
+  "tt3-wood-bundle": {
+    "name": "Bundle of Wood",
+    "source": "木材 ×3。",
+    "description": "Wood ×3.",
+    "sourceName": "一捆木材"
+  },
+  "tt3-ration-double": {
+    "name": "Double Rations",
+    "source": "口粮 ×2。",
+    "description": "Rations ×2.",
+    "sourceName": "双份口粮"
+  },
+  "tt4-shine-token": {
+    "name": "Staff Pass C",
+    "source": "发现 1 张传说卡。",
+    "description": "Discover 1 Legendary card.",
+    "sourceName": "员工通行证C"
+  },
+  "tt4-smoke-bomb": {
+    "name": "Smoke Bomb",
+    "source": "非 BOSS 战逃跑一次。",
+    "description": "Escape from one non-boss battle.",
+    "sourceName": "烟雾弹"
+  },
+  "tt4-woodify": {
+    "name": "Energy Drink",
+    "source": "回复 6 点生命。",
+    "description": "Restore 6 HP.",
+    "sourceName": "能量饮料"
+  },
+  "tt5-galaxy-voyage": {
+    "name": "Journey Through the Galaxy",
+    "source": "本场对战中，你的所有招式均为 1 费。",
+    "description": "All your Techniques cost 1 Energy for this battle.",
+    "sourceName": "银河之旅"
+  },
+  "tt7-throwblade": {
+    "name": "Flying Blade Ambush",
+    "source": "攻（-3），附加流血，抽 1 张牌。",
+    "description": "Deal damage equal to your Attack − 3, apply Bleed and draw 1 card.",
+    "sourceName": "飞刃偷袭"
+  },
+  "tt7-goldencicada": {
+    "name": "Shed the Shell",
+    "source": "消耗所有手牌，抽 3 张。",
+    "description": "Consume every card in your hand. Draw 3 cards.",
+    "sourceName": "金蝉脱壳"
+  },
+  "tt7-sneak": {
+    "name": "Ambush",
+    "source": "攻（-1）。",
+    "description": "Deal damage equal to your Attack − 1.",
+    "sourceName": "偷袭"
+  },
+  "tt7-ghostblade": {
+    "name": "Phantom Blade",
+    "source": "攻（+1），破除隐身时伤害 +2，并抽 2 张牌。",
+    "description": "Deal damage equal to your Attack + 1. If this breaks Stealth, deal 2 extra damage and draw 2 cards.",
+    "sourceName": "鬼魅之刃"
+  },
+  "tt7-thundergrudge": {
+    "name": "Settle the Score",
+    "source": "消耗 2 张初始攻击，攻击 3 次。",
+    "description": "Consume 2 Basic Attacks. Attack 3 times.",
+    "sourceName": "快意恩仇"
+  },
+  "tt7-meteorrain": {
+    "name": "Meteor Shower",
+    "source": "攻（-1）；触发 2 次。",
+    "description": "Deal damage equal to your Attack − 1 twice.",
+    "sourceName": "流星箭雨"
+  },
+  "tt7-stealth": {
+    "name": "Vanish",
+    "source": "进入潜行状态 1 回合，抽1张牌。",
+    "description": "Enter Stealth for 1 turn and draw 1 card.",
+    "sourceName": "潜匿"
+  },
+  "tt7-swordimmortal": {
+    "name": "Sword Immortal Form",
+    "source": "本局对战中，回合开始时额外抽 1 张牌。",
+    "description": "For the rest of this battle, draw 1 extra card at the start of your turn.",
+    "sourceName": "剑仙形态"
+  },
+  "cc-unmoved": {
+    "name": "Unmoved",
+    "source": "本回合所受伤害降为 1，获得 4 点护甲。",
+    "description": "Reduce damage you take this turn to 1. Gain 4 Armor.",
+    "sourceName": "不变应万变"
+  },
+  "tt7-marchrush": {
+    "name": "Forced March",
+    "source": "抽 2张牌，+2甲；若本牌为最后一张手牌，效果触发2次。",
+    "description": "Draw 2 cards and gain 2 Armor. If this is the last card in your hand, resolve this effect twice.",
+    "sourceName": "急行军"
+  },
+  "tt7-bulwark": {
+    "name": "Bulwark",
+    "source": "本回合获得 8点护甲，下回合开始时 -4 点。",
+    "description": "Gain 8 Armor this turn. Lose 4 Armor at the start of your next turn.",
+    "sourceName": "坚盾"
+  },
+  "tt7-armup": {
+    "name": "Arm Up",
+    "source": "从牌库中抽取 2 张装备牌。",
+    "description": "Draw 2 Equipment cards from your deck.",
+    "sourceName": "武装"
+  },
+  "tt7-whirlwind": {
+    "name": "Whirlwind Slash",
+    "source": "攻（+1），目标为敌方全体。",
+    "description": "Deal damage equal to your Attack + 1 to all enemies.",
+    "sourceName": "旋风斩"
+  },
+  "tt7-demonbreaker": {
+    "name": "Armor-Shattering Cleave",
+    "source": "攻5，附加破甲，持续 2 回合；击杀敌人时 +4 甲。",
+    "description": "Deal 5 attack damage and apply Armor Break for 2 turns. Gain 4 Armor if you defeat an enemy.",
+    "sourceName": "破甲重斩"
+  },
+  "tt7-fullstrike": {
+    "name": "All-Out Strike",
+    "source": "攻（+5），抽 1 张牌。",
+    "description": "Deal damage equal to your Attack + 5. Draw 1 card.",
+    "sourceName": "全力一击"
+  },
+  "tt7-ironphalanx": {
+    "name": "Iron Phalanx",
+    "source": "+10 甲，将 5 张随机卡牌洗入牌库，并使其费用均-1。",
+    "description": "Gain 10 Armor. Shuffle 5 random cards into your deck and reduce each of their costs by 1.",
+    "sourceName": "铁甲阵"
+  },
+  "tt7-bloodpoison": {
+    "name": "Twin Darts of Blood and Venom",
+    "source": "选择两个目标（可以重复）：攻（+1），附加流血；攻（+1），附加中毒。",
+    "description": "Choose two targets. You may choose the same target twice. Deal damage equal to your Attack + 1 and apply Bleed to the first. Deal damage equal to your Attack + 1 and apply Poison to the second.",
+    "sourceName": "血毒双镖"
+  },
+  "tt7-silence": {
+    "name": "Silencing Spell",
+    "source": "沉默 1 名角色 1 回合，抽 1 张牌。",
+    "description": "Silence one character for 1 turn and draw 1 card.",
+    "sourceName": "禁言术"
+  },
+  "cc-demon": {
+    "name": "Demonic Power",
+    "source": "7′，损失 2 点生命。",
+    "description": "Deal 7 spell damage. Lose 2 HP.",
+    "sourceName": "恶魔之力"
+  },
+  "tt7-holyglow": {
+    "name": "Healing Radiance",
+    "source": "将自身血量回复至 12 血。",
+    "description": "Restore your HP to 12.",
+    "sourceName": "沐愈光辉"
+  },
+  "tt7-holyheal": {
+    "name": "Holy Light",
+    "source": "注能（1）：回复 2 倍于被注能卡牌价格的血量。",
+    "description": "Infuse (1): Restore HP equal to twice the value of the card used to Infuse.",
+    "sourceName": "圣光治愈"
+  },
+  "tt7-provoke": {
+    "name": "Provoke",
+    "source": "选择2 名敌人，迫使其相互攻击一次。",
+    "description": "Choose 2 enemies and make each attack the other once.",
+    "sourceName": "扰敌"
+  },
+  "tt7-bloodpotion": {
+    "name": "Blood Drain",
+    "source": "3′，回复等量生命。",
+    "description": "Deal 3 spell damage and restore HP equal to the damage dealt.",
+    "sourceName": "噬血术"
+  },
+  "tt7-smite": {
+    "name": "Smite",
+    "source": "10′，对血量一半及以下的敌人伤害增加50%。",
+    "description": "Deal 10 spell damage. Deal 50% more damage to enemies at half HP or below.",
+    "sourceName": "惩击"
+  },
+  "tt7-arcanebolt": {
+    "name": "Arcane Bolt",
+    "source": "1′，抽 1 张牌。",
+    "description": "Deal 1 spell damage. Draw 1 card.",
+    "sourceName": "奥术弹"
+  },
+  "tt7-energize": {
+    "name": "Gather Energy",
+    "source": "获得1点能量 。",
+    "description": "Gain 1 Energy.",
+    "sourceName": "聚能"
+  },
+  "tt7-frozenight": {
+    "name": "Frozen Horizon",
+    "source": "冰冻所有敌人，持续 1 回合。",
+    "description": "Freeze all enemies for 1 turn.",
+    "sourceName": "冰封千里"
+  },
+  "tt7-stratagem": {
+    "name": "Mage's Pouch",
+    "source": "自带1*3空间，可以置入3张法术牌；打出时选择其中 1 张直接施放。",
+    "description": "This card has 1×3 storage and can hold 3 Spells. When played, choose one of those Spells to cast immediately.",
+    "sourceName": "法师锦囊"
+  },
+  "tt7-bladebloom": {
+    "name": "Eternal Bloom",
+    "source": "发现并直接施放 1 张牌，获取剩下两张。",
+    "description": "Discover and cast 1 card immediately. Gain the other 2 cards.",
+    "sourceName": "永恒绽放"
+  },
+  "tt7-recruit": {
+    "name": "Recruit",
+    "source": "召唤步兵（4-4） ×2为你抵挡伤害并自动战斗。",
+    "description": "Summon 2 Infantry (4 Attack, 4 HP). They take damage for you and attack automatically.",
+    "sourceName": "征召"
+  },
+  "tt7-elementstorm": {
+    "name": "Elemental Storm",
+    "source": "下一张法术施放 2 次。",
+    "description": "Cast your next Spell twice.",
+    "sourceName": "元素风暴"
+  },
+  "tt7-burnharvest": {
+    "name": "Combustion Fireball",
+    "source": "5′，受法伤加成翻倍；",
+    "description": "Deal 5 spell damage. Apply twice the usual bonus from Spell Power.",
+    "sourceName": "爆燃火球"
+  },
+  "tt7-abysscurse": {
+    "name": "Abyssal Curse",
+    "source": "7′，附加禁疗；此时对方身上每有 1 种诅咒，抽 1 张牌。",
+    "description": "Deal 7 spell damage and apply Healing Block. Draw 1 card for each distinct Curse on the target at that point.",
+    "sourceName": "深渊诅咒"
+  },
+  "tt8-hero-assassin": {
+    "name": "Wang, Shadow of the White Plum",
+    "source": "遁入虚空：净化自身，潜行 2 回合；破隐一击伤害翻倍。",
+    "description": "Into the Void: Cleanse yourself and enter Stealth for 2 turns. The attack that breaks Stealth deals double damage.",
+    "sourceName": "白梅落影·妄"
+  },
+  "tt8-hero-sword": {
+    "name": "Yunfeng, Boundless Immortal Sword",
+    "source": "万剑归宗：抽 5 张牌，直接释放其中武术。",
+    "description": "All Swords Return: Draw 5 cards and immediately cast any Martial Arts among them.",
+    "sourceName": "无量仙剑·云风"
+  },
+  "tt8-hero-ranger": {
+    "name": "Yunyang, Demonbane Heavenblade",
+    "source": "断念：将天启剑与诛魔剑洗入牌库。",
+    "description": "Cut All Ties: Shuffle the Apocalypse Sword and the Demonbane Sword into your deck.",
+    "sourceName": "天剑诛魔·云阳"
+  },
+  "tt8-hero-warrior": {
+    "name": "Azure Dragon Incarnate",
+    "source": "真龙降世：本局对战中，将‘初始攻击’化为‘青龙偃月斩’。",
+    "description": "Descent of the True Dragon: This battle, transform your Basic Attacks into Azure Dragon Crescent Slashes.",
+    "sourceName": "青龙化身"
+  },
+  "tt8-hero-guardian": {
+    "name": "Holy Sword Incarnate",
+    "source": "诛邪圣剑：本局对战中，能量上限 +1，装备上限 +1。",
+    "description": "Holy Sword of Judgment: For this battle, increase your maximum Energy and Equipment limit by 1 each.",
+    "sourceName": "圣剑化身"
+  },
+  "tt8-hero-priest": {
+    "name": "Song on the Wind",
+    "source": "甘霖降世：置入随机卡牌直至手牌达到 6 张；其中每置入1 张法术，回复 3 血。",
+    "description": "Blessed Rain: Add random cards to your hand until it holds 6 cards. Restore 3 HP for each Spell added this way.",
+    "sourceName": "浪掷风吟"
+  },
+  "tt8-hero-warlock": {
+    "name": "Forbidden Arts Unleashed",
+    "source": "无定横行：将四张禁咒洗入牌库，然后抽 2 张牌。",
+    "description": "Unbound: Shuffle all four Forbidden Curses into your deck, then draw 2 cards.",
+    "sourceName": "禁术解放"
+  },
+  "tt8-hero-mage": {
+    "name": "Polymath's Raving",
+    "source": "万法乾坤：法伤 +1，回合开始时发现 1 张卡牌。",
+    "description": "Master of All Spells: Gain 1 Spell Power. Discover 1 card at the start of each turn.",
+    "sourceName": "博览者的狂语"
+  },
+  "tt8-hero-summoner": {
+    "name": "Two Faces of the Blossom",
+    "source": "元素潮汐：抉择：打开‘末日浩劫之门’或者‘天国之门’。两回合后，开启未选择的那扇‘门’",
+    "description": "Elemental Tide: Choose to open the Gate of Cataclysm or the Gate of Heaven. Open the unchosen gate two turns later.",
+    "sourceName": "花开两面"
+  },
+  "tt8-hero-sealer": {
+    "name": "Bound Remnant",
+    "source": "深海封印：对战开始时，将本牌与四张「封印肢体」洗入牌库；手牌中集齐这 5 张封印之牌后破除封印，化为深渊主宰·妲莉薇特。无法打出。",
+    "description": "Deep-Sea Seal: At the start of battle, shuffle this card and four Sealed Limbs into your deck. When all 5 Seal cards are in your hand, break the seal and transform into Dalivette, Sovereign of the Abyss. This card cannot be played.",
+    "sourceName": "受缚之残影"
+  },
+  "tt8-hero-descender": {
+    "name": "Volcanic Charge",
+    "source": "寂灭苍穹：法伤 +1，本局对战中，每消耗 1 张卡牌，施放 1 次‘火球’。",
+    "description": "Skyfall: Gain 1 Spell Power. For the rest of this battle, cast Fireball whenever you consume a card.",
+    "sourceName": "充能火山"
+  },
+  "tt8-curse1": {
+    "name": "Forbidden Curse I",
+    "source": "抽到时施放：夺取 1 点攻击力。",
+    "description": "Cast when drawn: Steal 1 Attack.",
+    "sourceName": "禁咒I"
+  },
+  "tt8-curse2": {
+    "name": "Forbidden Curse II",
+    "source": "抽到时施放：冰冻。",
+    "description": "Cast when drawn: Apply Freeze.",
+    "sourceName": "禁咒II"
+  },
+  "tt8-curse3": {
+    "name": "Forbidden Curse III",
+    "source": "抽到时施放：中毒，流血。",
+    "description": "Cast when drawn: Apply Poison and Bleed.",
+    "sourceName": "禁咒III"
+  },
+  "tt8-curse4": {
+    "name": "Forbidden Curse IV",
+    "source": "抽到时施放：沉默 1 回合。",
+    "description": "Cast when drawn: Apply Silence for 1 turn.",
+    "sourceName": "禁咒IV"
+  },
+  "tt8-demonslay": {
+    "name": "Demonbane Sword",
+    "source": "抽到该牌时攻击全体敌人；···以天启诛魔剑覆盖你的所有武器。",
+    "description": "When drawn, attack all enemies. … Replace all your weapons with Apocalypse Demonbane Swords.",
+    "sourceName": "诛魔剑"
+  },
+  "tt8-archdemon": {
+    "name": "Apocalypse Demonbane Sword",
+    "source": "获得 1 点攻击力，获得3张重斩。",
+    "description": "Gain 1 Attack and 3 Heavy Slashes.",
+    "sourceName": "天启诛魔剑"
+  },
+  "tt8-heavensword": {
+    "name": "Apocalypse Sword",
+    "source": "抽到该牌时额外抽 1 张牌；在你抽到天启剑与诛魔剑后……",
+    "description": "When drawn, draw 1 extra card. After you draw both the Apocalypse Sword and the Demonbane Sword…",
+    "sourceName": "天启剑"
+  },
+  "tt8-dragonblade": {
+    "name": "Azure Dragon Crescent Slash",
+    "source": "攻+6，附加破甲与 1 层流血。",
+    "description": "Deal damage equal to your Attack + 6. Apply Armor Break and 1 stack of Bleed.",
+    "sourceName": "青龙偃月斩"
+  },
+  "foe-infantry": {
+    "name": "Federal Patroller",
+    "source": "攻击 4 / 生命 4。联邦·第1层。普通近战，行动无特殊之处。",
+    "description": "Attack 4 / HP 4. Federation · Floor 1. Standard melee enemy with no special actions.",
+    "sourceName": "联邦巡防兵"
+  },
+  "foe-archer": {
+    "name": "Blockade Gunner",
+    "source": "攻击 5 / 生命 3。联邦·第1层。远程攻击。",
+    "description": "Attack 5 / HP 3. Federation · Floor 1. Ranged attack.",
+    "sourceName": "封锁线枪手"
+  },
+  "foe-bandit": {
+    "name": "Roadside Scavenger",
+    "source": "攻击 3 / 生命 3。反抗·第1层。普通近战，成群出现（武装截查 ×5）。",
+    "description": "Attack 3 / HP 3. Resistance · Floor 1. Standard melee enemy. Appears in groups of 5 in Armed Interception.",
+    "sourceName": "截道拾荒者"
+  },
+  "foe-cavalry": {
+    "name": "Blockade Assault Trooper",
+    "source": "攻击 5 / 生命 6。联邦·第2层。蓄力攻击：隔回合强化一击。",
+    "description": "Attack 5 / HP 6. Federation · Floor 2. Charged Attack: Makes a stronger attack every other turn.",
+    "sourceName": "封锁线突击兵"
+  },
+  "foe-orc_jav": {
+    "name": "Resistance Grenadier",
+    "source": "攻击 6 / 生命 4。反抗·第2层。远程投掷。",
+    "description": "Attack 6 / HP 4. Resistance · Floor 2. Ranged throwing attack.",
+    "sourceName": "反抗组织掷弹兵"
+  },
+  "foe-wolf_rider": {
+    "name": "Splitjaw Crawler",
+    "source": "攻击 7 / 生命 6。变异·第3层。蓄力攻击：隔回合强化一击。",
+    "description": "Attack 7 / HP 6. Mutant · Floor 3. Charged Attack: Makes a stronger attack every other turn.",
+    "sourceName": "裂颚匍行体"
+  },
+  "foe-orc_axe": {
+    "name": "Plate-Shelled Mutant",
+    "source": "攻击 4 / 生命 7。变异·第3层。防御/反击型，隔回合蓄势。",
+    "description": "4 Attack / 7 HP. Mutant · Floor 3. Uses defense and counterattacks. Charges up every other turn.",
+    "sourceName": "板壳畸变体"
+  },
+  "foe-fire_el": {
+    "name": "Scorchsac Mutant",
+    "source": "攻击 10 / 生命 7。变异·第4层。攻击。",
+    "description": "10 Attack / 7 HP. Mutant · Floor 4. Attacks.",
+    "sourceName": "灼囊畸变体"
+  },
+  "foe-water_el": {
+    "name": "Seepcorrosion Mutant",
+    "source": "攻击 7 / 生命 10。变异·第4层。防御/反击型，隔回合蓄势。",
+    "description": "7 Attack / 10 HP. Mutant · Floor 4. Uses defense and counterattacks. Charges up every other turn.",
+    "sourceName": "渗蚀畸变体"
+  },
+  "foe-esper_crow": {
+    "name": "White Crow",
+    "source": "攻击 8 / 生命 5。联邦能力者·第4层。碎晶齐射：远程多段攻击。",
+    "description": "8 Attack / 5 HP. Federation Esper · Floor 4. Crystal Shard Volley: a ranged, multi-hit attack.",
+    "sourceName": "白鸦"
+  },
+  "foe-esper_candle": {
+    "name": "Candleflame",
+    "source": "攻击 9 / 生命 6。反抗能力者·第4层。掌心烈焰：攻击。",
+    "description": "9 Attack / 6 HP. Resistance Esper · Floor 4. Palmfire: attacks.",
+    "sourceName": "烛火"
+  },
+  "foe-grass_el": {
+    "name": "Sacborne Mutant",
+    "source": "攻击 5 / 生命 12。变异·第5层。攻击并施加诅咒。",
+    "description": "5 Attack / 12 HP. Mutant · Floor 5. Attacks and inflicts a Curse.",
+    "sourceName": "囊生畸变体"
+  },
+  "foe-esper_silence": {
+    "name": "Silence",
+    "source": "攻击 7 / 生命 9。联邦能力者·第5层。声场压制：攻击并施加诅咒。",
+    "description": "7 Attack / 9 HP. Federation Esper · Floor 5. Acoustic Suppression: attacks and inflicts a Curse.",
+    "sourceName": "静默"
+  },
+  "foe-esper_echo": {
+    "name": "Echo",
+    "source": "攻击 9 / 生命 7。反抗能力者·第5层。声波叠伤：远程多段攻击。",
+    "description": "9 Attack / 7 HP. Resistance Esper · Floor 5. Stacked Soundwaves: a ranged, multi-hit attack.",
+    "sourceName": "回声"
+  },
+  "foe-dragon": {
+    "name": "Street-Blocking Colossus",
+    "source": "攻击 7 / 生命 40。变异·第5层精英。重击/特殊；第一回合蓄力不会攻击。",
+    "description": "7 Attack / 40 HP. Elite Mutant · Floor 5. Uses heavy attacks and special moves. Charges on turn 1 without attacking.",
+    "sourceName": "封街巨躯"
+  },
+  "foe-boss_general": {
+    "name": "Lockdown Commander",
+    "source": "攻击 5 / 生命 50。BOSS·联邦。词缀【军威】：每个回合结束时攻击力 +2。",
+    "description": "5 Attack / 50 HP. Federation Boss. Affix — Military Might: gains 2 Attack at the end of each turn.",
+    "sourceName": "封控指挥官"
+  },
+  "foe-boss_orc": {
+    "name": "Brood Nest Mother",
+    "source": "攻击 4 / 生命 45。BOSS·变异。词缀【狂乱】：每回合攻击两次，每次附加 1 层流血或中毒。",
+    "description": "4 Attack / 45 HP. Mutant Boss. Affix — Frenzy: attacks twice per turn. Each attack applies 1 stack of Bleed or Poison.",
+    "sourceName": "囊巢母体"
+  },
+  "foe-boss_elem": {
+    "name": "Quarantine Warden",
+    "source": "攻击 8 / 生命 48。BOSS·变异。词缀【闭合隔膜】：偶数回合减免所有伤害（破甲可克制）。",
+    "description": "8 Attack / 48 HP. Mutant Boss. Affix — Sealed Membrane: reduces all damage on even-numbered turns. Armor Break can counter this effect.",
+    "sourceName": "隔离区看守"
+  },
+  "cmtn0pbkmnvc": {
+    "name": "Glimmering Reflection",
+    "source": "对方身上每有一层诅咒，释放一次‘初始攻击’",
+    "description": "Cast Basic Attack once for each stack of Curse on the target.",
+    "sourceName": "流光照影"
+  },
+  "cmtn1epgt20j": {
+    "name": "Psionic Summon",
+    "source": "发现一张注能卡，使其无需注能",
+    "description": "Discover a card with Infuse. It no longer requires Infuse.",
+    "sourceName": "灵能召唤"
+  },
+  "cmtn233trmeg": {
+    "name": "Immortal Slash",
+    "source": "攻（+1），永远被保留在手牌中，无法用于注能",
+    "description": "Attack (+1). Always stays in your hand and cannot be used to Infuse.",
+    "sourceName": "不朽斩"
+  },
+  "cmtn2jc142dj": {
+    "name": "Blade Form",
+    "source": "回合开始时，获得一张随机手牌的复制",
+    "description": "At the start of each turn, add a copy of a random card in your hand to your hand.",
+    "sourceName": "刀剑形态"
+  },
+  "cmtna0nb1yxt": {
+    "name": "Mana Wave",
+    "source": "5点法术伤害",
+    "description": "Deal 5 Spell damage.",
+    "sourceName": "法力光波"
+  },
+  "tt7-livingwater": {
+    "name": "Wellspring of Holy Light",
+    "source": "抽 5 张牌。",
+    "description": "Draw 5 cards.",
+    "sourceName": "圣光之源"
+  },
+  "tt7-darkfort": {
+    "name": "Dark Pendant",
+    "source": "免疫 1 次致命伤害，并在该回合内处于无敌状态。",
+    "description": "Prevent lethal damage once, then become invulnerable for the rest of that turn.",
+    "sourceName": "黑暗吊坠"
+  },
+  "tt7-arcanescroll": {
+    "name": "Arcane Scroll Fragment",
+    "source": "消耗该牌时抽 3 张牌。",
+    "description": "Draw 3 cards when this card is spent.",
+    "sourceName": "奥术残卷"
+  },
+  "tt7-maxsupply": {
+    "name": "Mana Resupply",
+    "source": "抽牌，直到有 4 张手牌。",
+    "description": "Draw until you have 4 cards in hand.",
+    "sourceName": "法力补给"
+  },
+  "tt7-imitate": {
+    "name": "Adaptive Stance — Modified",
+    "source": "在手牌中时，本牌变为打出的上一张武术牌的1费复制。",
+    "description": "While in your hand, this card becomes a 1-cost copy of the last Martial Art you played.",
+    "sourceName": "不变应万变-改"
+  },
+  "cmtmvq6ss84l": {
+    "name": "Employee Pass A",
+    "source": "获取本职业的能力卡",
+    "description": "Get a class ability card for your current class.",
+    "sourceName": "员工通行证A"
+  },
+  "cmtn0xt0zr7": {
+    "name": "Goldflash Hammer",
+    "source": "造成5点固定伤害，若击杀敌人，+2币。",
+    "description": "Deal 5 fixed damage. If this kills the enemy, gain 2 coins.",
+    "sourceName": "闪金之锤"
+  },
+  "cmtn1gfhczzj": {
+    "name": "Misfortune",
+    "source": "随机获取1张能施加诅咒的招式",
+    "description": "Gain a random Technique that can inflict a Curse.",
+    "sourceName": "厄运"
+  },
+  "cmtn1i64j7y7": {
+    "name": "Treasure Theft",
+    "source": "发现一张装备卡",
+    "description": "Discover an Equipment card.",
+    "sourceName": "盗宝"
+  },
+  "cmtn1ntxzoc4": {
+    "name": "Flame Form",
+    "source": "本局对战中法伤+1；此后每注能2点，法伤额外+1。",
+    "description": "Gain 1 Spell Damage for this battle. For every 2 points of Infuse thereafter, gain 1 more Spell Damage.",
+    "sourceName": "火焰形态"
+  },
+  "cmtn1p9vb5au": {
+    "name": "Metamorphosis",
+    "source": "发现一种形态并释放",
+    "description": "Discover a Form and cast it.",
+    "sourceName": "千变万化"
+  },
+  "cmtn6bge52qt": {
+    "name": "Recovery Potion",
+    "source": "地图背包：从消耗区复原最多2张卡牌；战斗：从本场消耗牌复原最多2张回到手牌。对应消耗区为空时不可使用。",
+    "description": "Map Backpack: recover up to 2 cards from the Spent Pile. In battle: recover up to 2 cards spent in this battle to your hand. Cannot be used when the corresponding Spent Pile is empty.",
+    "sourceName": "复原药水"
+  },
+  "tt12-raydragon": {
+    "name": "Dragonflame Ray",
+    "source": "注能（1）：造成11点法伤",
+    "description": "Infuse (1): Deal 11 Spell damage.",
+    "sourceName": "龙焰射线"
+  },
+  "tt12-sporewall": {
+    "name": "Spore Rampart",
+    "source": "对一名敌人附加2层中毒，自己获得6点护甲",
+    "description": "Apply 2 stacks of Poison to one enemy and gain 6 Armor.",
+    "sourceName": "孢子城墙"
+  },
+  "tt12-elemburst": {
+    "name": "Elemental Burst",
+    "source": "对随机敌人造成2点法伤，触发4-5次",
+    "description": "Deal 2 Spell damage to a random enemy 4–5 times.",
+    "sourceName": "元素爆裂"
+  },
+  "tt12-hitechrd": {
+    "name": "Advanced R&D",
+    "source": "发现一张2费招式，在每个回合开始时，使其-1费",
+    "description": "Discover a 2-cost Technique. Reduce its cost by 1 at the start of each turn.",
+    "sourceName": "高端研发"
+  },
+  "tt12-barriermend": {
+    "name": "Barrier Repair",
+    "source": "获得6点护甲，如果你此时没有护甲，该牌变为0费",
+    "description": "Gain 6 Armor. If you have no Armor when you play this card, it becomes 0-cost.",
+    "sourceName": "屏障修复"
+  },
+  "tt12-saturate": {
+    "name": "Saturation Strike",
+    "source": "造成7点法伤，如果消灭敌人，额外释放一次",
+    "description": "Deal 7 Spell damage. If it kills an enemy, cast it one more time.",
+    "sourceName": "饱和打击"
+  },
+  "tt12-unstableray": {
+    "name": "Unstable Ray",
+    "source": "造成4-6点法伤",
+    "description": "Deal 4–6 Spell damage.",
+    "sourceName": "不稳定射线"
+  },
+  "tt12-infectray": {
+    "name": "Infection Ray",
+    "source": "造成4点法伤，附加一层随机诅咒",
+    "description": "Deal 4 Spell damage and apply 1 stack of a random Curse.",
+    "sourceName": "感染射线"
+  },
+  "tt12-basicdev": {
+    "name": "Basic R&D",
+    "source": "随机获取两张0费招式",
+    "description": "Gain two random 0-cost Techniques.",
+    "sourceName": "基础开发"
+  },
+  "tt12-firecracker": {
+    "name": "Illicit Fireworks",
+    "source": "对全体敌人造成1点固定伤害",
+    "description": "Deal 1 fixed damage to all enemies.",
+    "sourceName": "违禁烟火"
+  },
+  "tt12-magicfind": {
+    "name": "Magical Discovery",
+    "source": "发现1张1费招式，使其变为0费。",
+    "description": "Discover a 1-cost Technique and set its cost to 0.",
+    "sourceName": "魔法新发现"
+  },
+  "tt12-chargeray": {
+    "name": "Charge Ray",
+    "source": "造成5点法伤，本牌在你手牌中时每注能过1张卡牌，伤害+2",
+    "description": "Deal 5 Spell damage. While this card is in your hand, its damage increases by 2 whenever you Infuse a card.",
+    "sourceName": "充能射线"
+  },
+  "tt12-breakthrough": {
+    "name": "Breakthrough",
+    "source": "随机获取1张0费，一张1费，一张2费招式",
+    "description": "Gain a random 0-cost, 1-cost, and 2-cost Technique.",
+    "sourceName": "突破进展"
+  },
+  "tt12-raygun": {
+    "name": "Ray Gun",
+    "source": "主动技能：发现一张射线牌并直接释放",
+    "description": "Active Skill: Discover a Ray card and cast it immediately.",
+    "sourceName": "射线枪"
+  },
+  "tt12-freezeray": {
+    "name": "Freeze Ray",
+    "source": "造成4点法伤；若此前其未曾受到过伤害，对其附加冰冻",
+    "description": "Deal 4 Spell damage. If the target had never taken damage before this hit, apply Freeze.",
+    "sourceName": "冷冻射线"
+  },
+  "tt13-poor-meal": {
+    "name": "Bare-Bones Meal",
+    "source": "如果你的手牌数小于等于3，你的英雄技能变为0费。",
+    "description": "If you have 3 or fewer cards in hand, your Hero Skill costs 0.",
+    "sourceName": "穷鬼套餐"
+  },
+  "tt13-spring": {
+    "name": "Living Spring",
+    "source": "复原你的英雄技能并抽1张牌。",
+    "description": "Refresh your Hero Skill and draw 1 card.",
+    "sourceName": "源头活水"
+  },
+  "tt13-magazine": {
+    "name": "Extended Magazine",
+    "source": "主动技能：随机获取两张枪术招式。本局对战只能使用一次。",
+    "description": "Active Skill: Gain two random Gun Techniques. Usable once per battle.",
+    "sourceName": "扩容弹夹"
+  },
+  "tt13-snipe": {
+    "name": "Lethal Shot",
+    "source": "造成9点固定伤害，击杀敌人回复1点能量。",
+    "description": "Deal 9 fixed damage. If this kills the enemy, restore 1 Energy.",
+    "sourceName": "狙杀"
+  },
+  "tt13-guard": {
+    "name": "Self-Defense",
+    "source": "获得6点护甲，如果你本回合没有造成任何伤害，额外获得4点护甲。",
+    "description": "Gain 6 Armor. If you have dealt no damage this turn, gain 4 additional Armor.",
+    "sourceName": "护身"
+  },
+  "tt13-bitter-rain": {
+    "name": "Bitter Rain",
+    "source": "对一名敌人附加2层中毒，如果其已有诅咒，额外附加1项其他诅咒。",
+    "description": "Apply 2 stacks of Poison to one enemy. If it already has a Curse, apply 1 additional, different Curse.",
+    "sourceName": "苦雨"
+  },
+  "tt13-mind-control": {
+    "name": "Mind Control",
+    "source": "选择一名受伤的非BOSS敌人，使其变为己方随从。",
+    "description": "Choose an injured non-boss enemy and turn it into an allied minion.",
+    "sourceName": "精神控制"
+  },
+  "tt13-flame-staff": {
+    "name": "Flame Staff",
+    "source": "回合开始时，对所有敌人造成2点法术伤害。",
+    "description": "At the start of each turn, deal 2 Spell damage to all enemies.",
+    "sourceName": "火焰法杖"
+  },
+  "tt13-scale-armor": {
+    "name": "Reverse-Scale Armor",
+    "source": "每次受到伤害后，对随机敌人造成3点固定伤害，并有50%概率抽1张牌。",
+    "description": "Whenever you take damage, deal 3 fixed damage to a random enemy and have a 50% chance to draw 1 card.",
+    "sourceName": "逆鳞护甲"
+  },
+  "tt13-astrolabe": {
+    "name": "Dual-Phase Astrolabe",
+    "source": "在你本回合打出第一张武术招式后回复1点能量；下回合切换为法术，逐回合交替。",
+    "description": "Restore 1 Energy after you play your first Martial Art Technique this turn. Switch to Spells next turn and alternate each turn.",
+    "sourceName": "双相星盘"
+  },
+  "tt13-soul-contract": {
+    "name": "Soul Contract",
+    "source": "选择1名敌人并标记；其受到伤害后，对随机一名其他敌人造成2点真实伤害。",
+    "description": "Choose and mark 1 enemy. After that enemy takes damage, deal 2 true damage to one random other enemy.",
+    "sourceName": "灵魂契约"
+  },
+  "tt13-stellar-divination": {
+    "name": "Stellar Divination",
+    "source": "发现1张法术牌，并将其具有抽到时施放的2张复制洗入牌库。",
+    "description": "Discover a Spell and shuffle 2 copies of it into your deck. Each copy is cast when drawn.",
+    "sourceName": "星辰占卜"
+  },
+  "tt13-chaos-deck": {
+    "name": "Chaos Deck",
+    "source": "将牌库中的所有招式与装备变为稀有度高1级的同类型卡牌（最高传说），随机交换费用，然后弃掉所有手牌。",
+    "description": "Transform every Technique and Equipment card in your deck into a card of the same type and one rarity tier higher, up to Legendary. Randomly swap their costs, then discard your entire hand.",
+    "sourceName": "混乱套牌"
+  },
+  "tt13-mercy": {
+    "name": "Show Mercy",
+    "source": "攻（+3），无法致死（至少保留1点生命）。",
+    "description": "Attack (+3). Cannot kill; the target keeps at least 1 HP.",
+    "sourceName": "手下留情"
+  },
+  "cmtn125e1nk0": {
+    "name": "Mysterious Summoning",
+    "source": "发现一张传说卡。",
+    "description": "Discover a Legendary card.",
+    "sourceName": "神秘召唤"
+  },
+  "cmtn1wnhhym": {
+    "name": "Emergency Aid — Modified",
+    "source": "随机获得3张临时卡牌，回合开始时将其消耗。",
+    "description": "Gain 3 random temporary cards. Spend them at the start of the turn.",
+    "sourceName": "江湖救急-改"
+  },
+  "cmtn6ulm4boj": {
+    "name": "MacGuffin",
+    "sourceName": "米高芬",
+    "source": "攻击力4生命4，优先为主人承受伤害，自动攻击敌人",
+    "description": "Attack 4 / HP 4. Takes hits before its owner and automatically attacks enemies."
+  },
+  "cmtn79743r2n": {
+    "name": "Gate of Calamity",
+    "source": "回合开始时对所有敌方角色各施加一层随机诅咒，优先不重复。",
+    "description": "At the start of each turn, apply 1 stack of a random Curse to every enemy character. Prefer Curses the target does not already have.",
+    "sourceName": "末日浩劫之门"
+  },
+  "cmtn7err0a7": {
+    "name": "Gate of Heaven",
+    "source": "回合开始时随机获取一项祝福，对全体友方施放，优先不重复。（获得潜行，持续 1 回合。获得 1 点攻击力。法伤 +1。减伤 1。获得 5 点护甲。净化。从这些中随机）",
+    "description": "At the start of each turn, choose one random blessing and cast it on all allies, preferring blessings they do not have. Possible blessings: Stealth for 1 turn, +1 Attack, +1 Spell Damage, reduce damage taken by 1, gain 5 Armor, or Cleanse.",
+    "sourceName": "天国之门"
+  },
+  "tt7-ironcharge": {
+    "name": "Ready for War",
+    "source": "+12 甲，抽 2 张牌。",
+    "description": "Gain 12 Armor and draw 2 cards.",
+    "sourceName": "厉兵秣马"
+  },
+  "tt7-naturestaff": {
+    "name": "Staff of Nature",
+    "source": "主动技能：选择 1 张卡牌，下回合将其变为 0 费。",
+    "description": "Active Skill: Choose 1 card. Set its cost to 0 next turn.",
+    "sourceName": "自然法杖"
+  },
+  "tt7-talisman": {
+    "name": "Talisman",
+    "source": "对战开始时，额外抽 2 张牌。",
+    "description": "Draw 2 extra cards at the start of battle.",
+    "sourceName": "灵符"
+  },
+  "tt8-abyss-sovereign": {
+    "name": "Abyssal Sovereign · Daliwete",
+    "source": "旧日再临：抽牌直到有 6 张手牌；免疫诅咒，能量上限 +1，法伤 +1，所有可注能与必须注能的招式均视为已注能；召唤 4 名封印肢体。",
+    "description": "Return of the Old One: Draw until you have 6 cards in hand. Gain Curse immunity, +1 maximum Energy and +1 Spell Damage. All Techniques that allow or require Infuse count as already Infused. Summon 4 Sealed Limbs.",
+    "sourceName": "深渊主宰·妲莉薇特"
+  },
+  "tt8-curseimmune": {
+    "name": "Sealed Limb 1",
+    "source": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+    "description": "A sealed limb of the Bound Remnant. Has no effect when obtained and cannot be played. Collect all 5 Seal Cards to break the seal.",
+    "sourceName": "封印肢体1"
+  },
+  "tt8-energycap": {
+    "name": "Sealed Limb 2",
+    "source": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+    "description": "A sealed limb of the Bound Remnant. Has no effect when obtained and cannot be played. Collect all 5 Seal Cards to break the seal.",
+    "sourceName": "封印肢体2"
+  },
+  "tt8-healplus": {
+    "name": "Sealed Limb 4",
+    "source": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+    "description": "A sealed limb of the Bound Remnant. Has no effect when obtained and cannot be played. Collect all 5 Seal Cards to break the seal.",
+    "sourceName": "封印肢体4"
+  },
+  "tt8-nofocus": {
+    "name": "Sealed Limb 3",
+    "source": "受缚之残影的封印肢体。入手时无效果，无法打出；集齐 5 张封印之牌后破除封印。",
+    "description": "A sealed limb of the Bound Remnant. Has no effect when obtained and cannot be played. Collect all 5 Seal Cards to break the seal.",
+    "sourceName": "封印肢体3"
+  },
+  "foe-rager": {
+    "name": "Rager",
+    "sourceName": "暴怒者",
+    "source": "攻击 2 / 生命 5。第2层精英。一个友方角色死亡后，自身攻击力 +2。",
+    "description": "Attack 2 / HP 5. Floor 2 Elite. Gains 2 Attack when an ally dies."
+  },
+  "foe-deserter": {
+    "name": "Stranded Deserter",
+    "sourceName": "落难逃兵",
+    "source": "攻击 3 / 生命 7。第2层精英。每有一个友方角色死亡，自身失去 2 点生命。",
+    "description": "Attack 3 / HP 7. Floor 2 Elite. Loses 2 HP whenever an ally dies."
+  },
+  "foe-greedy_imp": {
+    "name": "Energy Scavenger",
+    "sourceName": "拾能囊虫",
+    "source": "攻击 4 / 生命 5。第2层精英。自身死亡后，为主人公回复 1 点能量。",
+    "description": "Attack 4 / HP 5. Floor 2 Elite. The player gains 1 Energy when this unit dies."
+  },
+  "foe-swaggerer": {
+    "name": "Swaggering Drifter",
+    "sourceName": "招摇过客",
+    "source": "攻击 2 / 生命 6。第3层精英。其它所有友方单位攻击力 +2。",
+    "description": "Attack 2 / HP 6. Floor 3 Elite. All other allies gain 2 Attack."
+  },
+  "foe-tin_mute": {
+    "name": "Armored Mute",
+    "sourceName": "覆板缄默者",
+    "source": "攻击 4 / 生命 9。第3层精英。每次受到的伤害不超过 4 点；破甲与真实伤害无视此限制。",
+    "description": "Attack 4 / HP 9. Floor 3 Elite. Takes at most 4 damage per hit. Armor Break and true damage bypass this limit."
+  },
+  "foe-heavy_hammer": {
+    "name": "Heavy Hammerman",
+    "sourceName": "笨重锤手",
+    "source": "攻击 8 / 生命 8。第3层精英。仅偶数回合可以攻击。",
+    "description": "Attack 8 / HP 8. Floor 3 Elite. Can attack only on even-numbered turns."
+  },
+  "foe-cultist": {
+    "name": "Seal Cultist",
+    "sourceName": "封识信徒",
+    "source": "攻击 6 / 生命 6。第4层精英。存活期间，主人公无法获得攻击强化与法术强化。",
+    "description": "Attack 6 / HP 6. Floor 4 Elite. While alive, prevents the player from gaining Attack and spell power."
+  },
+  "foe-fake_apothecary": {
+    "name": "Back-Alley Apothecary",
+    "sourceName": "黑诊配药人",
+    "source": "攻击 5 / 生命 10。第4层精英。每次被附加诅咒时回复 2 点生命（受禁疗限制）。",
+    "description": "Attack 5 / HP 10. Floor 4 Elite. Restores 2 HP whenever cursed, unless healing is blocked."
+  },
+  "foe-camo_sniper": {
+    "name": "Camouflaged Sniper",
+    "sourceName": "迷彩狙击手",
+    "source": "攻击 7 / 生命 4。第4层精英。第一回合具有潜行；其它友方角色均死亡时立即失去潜行。",
+    "description": "Attack 7 / HP 4. Floor 4 Elite. Starts with Stealth for the first turn. Loses Stealth immediately if all its allies die."
+  },
+  "ev26-recode-upgrade": {
+    "name": "Mutating Workbench",
+    "sourceName": "异变改装台",
+    "source": "选择 1 张最高为史诗稀有度的招式或装备，随机转换为同类型、高一级稀有度的卡牌。",
+    "description": "Choose 1 Technique or Equipment card of Epic rarity or lower. Replace it with a random card of the same type one rarity higher."
+  },
+  "ev26-traveling-merchant": {
+    "name": "Traveling Merchant",
+    "sourceName": "旅行商人",
+    "source": "支付 6 金币，购买 1 个普通卡包。也可直接离开。",
+    "description": "Pay 6 Gold to buy 1 Standard Pack, or leave."
+  },
+  "ev26-hero-path": {
+    "name": "Hero's Path",
+    "sourceName": "英雄之路",
+    "source": "获得 1 张暂时锁定的随机传说卡牌，赢得 3 场战斗后解锁。",
+    "description": "Gain 1 random locked Legendary card. Unlock it after winning 3 battles."
+  },
+  "ev26-gunslinger": {
+    "name": "Gunslinger's Duel",
+    "sourceName": "枪术对决",
+    "source": "与西部枪手掷骰比点数，平局重掷。胜利获得 1 个军用保险柜，失败受到 6 点伤害并获得 2 张枪术招式。也可直接离开。",
+    "description": "Roll against the gunslinger and reroll ties. Win to gain 1 Military Safe. Lose to take 6 damage and gain 2 Gun Techniques. You can leave instead."
+  },
+  "ev26-blood-box": {
+    "name": "Bloodbound Chest",
+    "sourceName": "鲜血魔匣",
+    "source": "受到 3 点伤害后，查看 3 张稀有或更高稀有度的卡牌，可消耗生命购买。也可直接离开。",
+    "description": "Take 3 damage to reveal 3 cards of Rare rarity or higher. Spend HP to buy them. You can leave instead."
+  },
+  "ev26-face-old-god": {
+    "name": "Face the Old God",
+    "sourceName": "直面古神",
+    "source": "捡起指南针，跳过祭坛仪式并获得 1 张本职业随机觉醒卡，或不作理会直接离开。",
+    "description": "Take the compass, skip the altar ritual, and gain 1 random Awakening card for your class, or ignore it and leave."
+  }
+}

@@ -5,6 +5,10 @@ import { Random } from '../core/random.js';
 import { hashSeed, nextRandom } from '../core/random-core.js';
 import { saveRunCheckpoint } from '../core/run-checkpoint.js';
 import { eventDiceOutcome } from '../core/event-dice-outcome.js';
+import englishEncounters from '../../data/locale/en/encounters.json';
+import { characterFor } from '../core/characters.js';
+import { displayCardName, localizedCardDescription } from '../cards/card-language.js';
+import { uiText } from '../ui/game-language.js';
 
 import { EVENT_SCENE_META } from './game.run.data.js';
 import { bindNodeEvent, nodeEventAt } from './node-reward-state.js';
@@ -139,7 +143,7 @@ async function triggerEventCard(card, current, fresh = false) {
   // 封顶：eventLog 随对局只增不减，而每次落盘都会全量 JSON.stringify——
   // 长局会让每次 persistSave 的同步序列化越来越慢。留 200 条足够回溯。
   if (game.eventLog.length > 200) game.eventLog = game.eventLog.slice(-200);
-  UI.log(`[[icon:dice]] 触发事件「<b>${esc(card.name)}</b>」`, 'sys');
+  UI.log(uiText(`[[icon:dice]] 触发事件「<b>${esc(card.name)}</b>」`, `[[icon:dice]] Encounter: <b>${esc(displayCardName(card))}</b>`), 'sys');
   // 主界面大字揭晓：展示事件卡卡面与描述，点击任意处后结算
   game.state = 'modal';
   setCardPageOpen(false);
@@ -165,7 +169,15 @@ async function triggerEventCard(card, current, fresh = false) {
   // 杀戮尖塔式事件页：整屏事件背景，右侧毛玻璃面板放标题、叙事与选项条
   const optionHTML = () => choices
     ? choices.map((o, i) => eventOptionHTML(o, i, game)).join('')
-    : `<button class="evt-opt ok" data-act="evtNext"><b>${card.id === 'cmtn7qttxqo4' ? '接受整备并离开' : '获取并离开'}</b></button>`;
+    : `<button class="evt-opt ok" data-act="evtNext"><b>${card.id === 'cmtn7qttxqo4'
+      ? uiText('接受整备并离开', 'Accept Supplies and Leave') : uiText('获取并离开', 'Take and Leave')}</b></button>`;
+  const englishEncounter = englishEncounters[card.id];
+  const characterId = characterFor(game.characterId || game.myClass)?.id;
+  const intro = uiText(
+    encounter.intro || narrative?.intro || (revised ? '查看下方行动选项。' : card.desc || '神秘事件发生了……'),
+    englishEncounter?.[characterId] || englishEncounter?.intro || encounter.intro || narrative?.intro ||
+      (revised ? 'Choose an action below.' : localizedCardDescription(card.desc, card.id, card) || 'A mysterious encounter…'),
+  );
   // 事件页渲染收敛为可重入闭包（迭代评审 09-20 C-P1 来源恢复协议）：背包盖开再关后经
   // bag-return-hook 重放本闭包恢复事件页——选项进度由外层 evtSettled 保全，不再吞结算；
   // 每次渲染都重新登记钩子（被消费后再次开背包仍有保护），结算时显式清空
@@ -178,10 +190,10 @@ async function triggerEventCard(card, current, fresh = false) {
     const revision = ++pageRevision;
     game.state = 'modal';
     eventNodeShell({
-      tone: 'event', asset: sceneMeta[2], icon: '[[icon:dice]]', title: card.name,
-      sub: esc(encounter.intro || (narrative && narrative.intro) || (revised ? '查看下方行动选项。' : card.desc || '神秘事件发生了……')),
+      tone: 'event', asset: sceneMeta[2], icon: '[[icon:dice]]', title: displayCardName(card),
+      sub: esc(intro),
       body: encounterOpeningHTML(card.id, { animate:fresh && pageRevision === 1 }) + optionHTML(),
-      foot:'<button class="ov-btn" data-act="evtReturn">返回地图</button><button class="ov-btn" data-act="evtBag">整理背包</button><p class="reward-notice" data-event-capacity role="status"></p>',
+      foot:`<button class="ov-btn" data-act="evtReturn">${uiText('返回地图', 'Back to Map')}</button><button class="ov-btn" data-act="evtBag">${uiText('整理背包', 'Organize Backpack')}</button><p class="reward-notice" data-event-capacity role="status"></p>`,
     });
     setBagReturnHook(commit => !evtSettled && current() ? commit(() => renderEventPage()) : false);
     const active = eventPageBinding(choices ? 'evtChoice' : 'evtNext', current);
@@ -808,9 +820,9 @@ function revisedEventChoices(card) {
       ], kind => finishEventRoll(() => chest(kind)), 6)),
     ],
     'tt6-airdrop': () => [
-      select('木材','获得 1 张木材', () => reward(byId('tt-wood'))),
-      select('口粮','获得 1 张口粮', () => reward(byId('tt-rations'))),
-      roll('随机药水','获得 1 瓶随机药水', draw('airdrop-potion', potionPool())),
+      select('木材','在领取页收下 1 张木材', () => reward(byId('tt-wood'))),
+      select('口粮','在领取页收下 1 张口粮', () => reward(byId('tt-rations'))),
+      roll('随机药水','投骰后到领取页收下 1 瓶随机药水', draw('airdrop-potion', potionPool())),
       select('回复生命','回复 6 点生命', idle(() => eventCommands.heal(6))),
     ],
     cmtn7qttxqo4: () => [

@@ -9,6 +9,7 @@
  * UI 走参数注入（与 game.menu 控制器同契约，terminal-settlement.test 依赖
  * mock UI 通道；勿改回顶层 window.SDT 解引用——facade-snapshot-drift 守卫）。
  */
+import { gameLanguage, translateGameText, uiText } from './game-language.js';
 import { esc } from '../core/shared.js';
 
 /** 终局安全提交编排的注入契约（与 game.menu 控制器同源）。
@@ -37,10 +38,13 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
     // 2026-10-03 老板（SYS-10 存档失败提示人话化）：失败页固定补两件事——进度保留在哪、重试为什么安全
     //（不重复扣牌/发奖由 journal 收据幂等保证，tests/terminal-persistence.test.js 三失败点矩阵钉死）；
     // 刷新兜底是因为待恢复事务会由恢复流程自动续完，普通失败则对局档原样保留。
-    UI.showOverlay(presentation ? (token.ephemeral ? '结算已完成' : '结算已保存') : '[[icon:cross]] 终局结算未保存', `<section data-terminal-settlement data-terminal-kind="${command === 'run.death' ? 'death' : 'abandon'}"><p class="ov-note">${esc(message || '基地与对局尚未完成结算，原对局仍保留。')}</p>` +
-      (presentation ? '<p class="ov-note">本次结算已经完成，重试只会重新显示结果，不会再次扣牌或发奖。</p>' :
-        '<p class="ov-note">你的对局进度和能抢运的卡牌都还保留在本档位里，不会丢失；下面重试不会重复扣牌、也不会重复发奖。若暂时重试不成，退出游戏再进入也能继续。</p>') +
-      `<button class="ov-btn ok" data-terminal-retry data-act="${retryAct}">${presentation ? '重试查看结算' : '重试结算'}</button>` +
+    const fallback = uiText('基地与对局尚未完成结算，原对局仍保留。', 'Settlement was not saved. Your expedition is still available.');
+    const detail = translateGameText(message) || fallback;
+    const statusMessage = gameLanguage() === 'en' && /\p{Script=Han}/u.test(detail) ? fallback : detail;
+    UI.showOverlay(presentation ? (token.ephemeral ? uiText('结算已完成', 'Settlement Complete') : uiText('结算已保存', 'Settlement Saved')) : uiText('[[icon:cross]] 终局结算未保存', '[[icon:cross]] Settlement Not Saved'), `<section data-terminal-settlement data-terminal-kind="${command === 'run.death' ? 'death' : 'abandon'}"><p class="ov-note">${esc(statusMessage)}</p>` +
+      (presentation ? `<p class="ov-note">${uiText('本次结算已经完成，重试只会重新显示结果，不会再次扣牌或发奖。', 'Settlement is complete. Retrying will reopen the results without removing cards or granting rewards again.')}</p>` :
+        `<p class="ov-note">${uiText('你的对局进度和能抢运的卡牌都还保留在本档位里，不会丢失；下面重试不会重复扣牌、也不会重复发奖。若暂时重试不成，退出游戏再进入也能继续。', 'Your expedition progress and recoverable cards are still in this save slot. Retrying will not remove cards or grant rewards twice. If it still fails, you can quit and reopen the game to continue.')}</p>`) +
+      `<button class="ov-btn ok" data-terminal-retry data-act="${retryAct}">${presentation ? uiText('重试查看结算', 'Reopen Results') : uiText('重试结算', 'Retry Settlement')}</button>` +
       '<p class="ov-note" data-terminal-retry-status role="status" aria-live="polite"></p></section>');
     const button = /** @type {HTMLButtonElement} */ (UI.el?.ovBody?.querySelector('button[data-terminal-retry]'));
     const status = /** @type {HTMLElement} */ (UI.el?.ovBody?.querySelector('[data-terminal-retry-status]'));
@@ -53,9 +57,9 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
       if (button && button instanceof HTMLButtonElement) {
         button.disabled = true;
         button.setAttribute('aria-busy', 'true');
-        button.textContent = presentation ? '正在打开结果…' : '正在结算…';
+        button.textContent = presentation ? uiText('正在打开结果…', 'Opening results…') : uiText('正在结算…', 'Settling expedition…');
       }
-      if (status) status.textContent = presentation ? '正在重新显示结算，请稍候…' : '正在保存结算，请稍候…';
+      if (status) status.textContent = presentation ? uiText('正在重新显示结算，请稍候…', 'Reopening results…') : uiText('正在保存结算，请稍候…', 'Saving settlement…');
       if (presentation) {
         token.busy = true;
         token.promise = present(completedLevels);
@@ -71,11 +75,11 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
     completedLevels = levels;
     try {
       const result = await finish(levels);
-      if (result === false && resultCurrent()) showRetry('结算结果暂时无法显示，请重试查看。', true);
+      if (result === false && resultCurrent()) showRetry(uiText('结算结果暂时无法显示，请重试查看。', 'Could not display the results. Try opening them again.'), true);
       return result;
     } catch (error) {
       console.error('[terminal] 已完成结算的结果呈现失败：', error);
-      showRetry('结算结果暂时无法显示，请重试查看。', true);
+      showRetry(uiText('结算结果暂时无法显示，请重试查看。', 'Could not display the results. Try opening them again.'), true);
       return false;
     }
   };
@@ -85,7 +89,7 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
     token.promise = (async () => {
       try {
         if (!UI.el?.ovBody?.querySelector('[data-terminal-settlement]')) {
-          UI.showOverlay('正在结算', `<section data-terminal-settlement data-terminal-kind="${command === 'run.death' ? 'death' : 'abandon'}"><p class="ov-note" role="status" aria-live="polite">正在保存结算，请稍候…</p></section>`);
+          UI.showOverlay(uiText('正在结算', 'Settling Expedition'), `<section data-terminal-settlement data-terminal-kind="${command === 'run.death' ? 'death' : 'abandon'}"><p class="ov-note" role="status" aria-live="polite">${uiText('正在保存结算，请稍候…', 'Saving settlement…')}</p></section>`);
           UI.refresh(game);
         }
         if (token.ephemeral) {
@@ -95,7 +99,7 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
           return present(projected?.levelsGained);
         }
         // 2026-10-03 老板（SYS-10）：「终局安全提交服务不可用」是实现术语，玩家读不懂——改说人话，进度说明由失败页固定行交代。
-        if (!terminalCommands) { showRetry('结算通道暂时没有就绪，稍等片刻再点重试即可'); return false; }
+        if (!terminalCommands) { showRetry(uiText('结算通道暂时没有就绪，稍等片刻再点重试即可', 'Settlement is temporarily unavailable. Wait a moment and retry.')); return false; }
         if (!token.attempt) {
           const created = await terminalCommands.createAttempt({ ...(slotId !== undefined ? { slotId } : {}), command, cards: token.cards, ...extraPayload,
             ...(token.reprepare ? { previousAttempt: token.reprepare } : {}) });
@@ -118,7 +122,7 @@ export function runTerminalSettlement({ token, current, finishCurrent = current,
       } catch (error) {
         // 2026-10-03 老板（SYS-10）：意外异常不再把原始 message 直透玩家（注入实测英文 QuotaExceededError 裸露面板），人话兜底+控制台留痕。
         console.error('[terminal] 终局结算意外失败：', error);
-        showRetry('结算时遇到意外问题，你的进度没有丢失，请点重试');
+        showRetry(uiText('结算时遇到意外问题，你的进度没有丢失，请点重试', 'Something went wrong during settlement. Your progress is safe. Please retry.'));
         return false;
       }
     })();

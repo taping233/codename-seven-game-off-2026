@@ -97,7 +97,7 @@ body.cardlib-open #cardZoom{
   position:relative;
 }
 & .cz-note.has::after {
-  content:'存档';
+  content:var(--game-copy-save, '存档');
   position:absolute;
   right:16px;
   bottom:12px;

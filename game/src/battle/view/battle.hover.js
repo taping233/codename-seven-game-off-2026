@@ -1,3 +1,5 @@
+import { uiText } from '../../ui/game-language.js';
+import { battleText } from './battle-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 /* 由 battle.view.js 拆出（2026-09-22 六文件重构批5）：指向悬停效果预览（layers 与 aim 共用，故独立成片）。
  * 逐字搬迁；本片不 import 壳（壳→片单向）；viewApi 反取已改 battle.core 具名直引。 */
@@ -34,7 +36,7 @@ import { commands, getSnapshot, Combat, getPreviewContext } from '../core/battle
         ? commands.getCardPlayAvailability(previewUid, idx, false, handRuleContext)
         : commands.getCardPlayAvailability(previewUid, idx);
       if (availability.status === 'rejected') context = {
-        ...context, legal: false, illegalReason: availability.reason?.message || '当前无法打出这张牌',
+        ...context, legal: false, illegalReason: availability.reason?.message || uiText("当前无法打出这张牌", "This card cannot be played right now"),
       };
     }
     let result;
@@ -48,42 +50,50 @@ import { commands, getSnapshot, Combat, getPreviewContext } from '../core/battle
         damage: null,
         knownEffects: [],
         unknownEffects: [],
-        reasons: ['伤害数值超出可预览范围'],
+        reasons: [uiText("伤害数值超出可预览范围", "Damage exceeds the preview range")],
       };
     }
+    const cost = uiText(`费${result.cost}`, `${result.cost} Energy`);
+    const unknown = result.unknownEffects.map(battleText);
     let main, sub;
     if (result.legal && !result.damage && result.knownEffects?.length) {
-      main = '[[icon:question]] 卡牌效果';
-      sub = [`费${result.cost}`, `基础效果：${result.knownEffects.join('；')}`, ...result.unknownEffects].join(' · ');
+      main = uiText("[[icon:question]] 卡牌效果", "[[icon:question]] Card Effects");
+      const known = result.knownEffects.map(battleText).join(uiText('；', '; '));
+      sub = [cost, uiText(`基础效果：${known}`, `Known Effects: ${known}`), ...unknown].join(' · ');
     } else if (!result.legal || !result.damage) {
-      main = result.legal ? '[[icon:question]] 伤害预览：无法精算' : '[[icon:cross]] 当前无法打出';
-      const ruleHint = cardRuleHint(useCard, snapshot.mode);
-      sub = [`费${result.cost}`, result.reasons.join(' · ') || '当前效果超出可证明范围', ruleHint].filter(Boolean).join(' · ');
+      main = result.legal ? uiText("[[icon:question]] 伤害预览：无法精算", "[[icon:question]] Damage Preview: Estimate Unavailable") : uiText("[[icon:cross]] 当前无法打出", "[[icon:cross]] Cannot Play Right Now");
+      const ruleHint = battleText(cardRuleHint(useCard, snapshot.mode));
+      sub = [cost, result.reasons.map(battleText).join(' · ') || uiText("当前效果超出可证明范围", "The current effect cannot be predicted"), ruleHint].filter(Boolean).join(' · ');
     } else {
       const d = result.damage;
       const segments = d.hits.length > 1
-        ? `（${d.hits.map((hit, i) => `${i + 1}段→${esc(snapshot.foes[d.targetIndexesByHit?.[i] ?? idx]?.name || '目标')} -${hit}`).join('；')}）`
+        ? d.hits.map((hit, i) => {
+          const target = esc(battleText(snapshot.foes[d.targetIndexesByHit?.[i] ?? idx]?.name || uiText('目标', 'Target')));
+          return uiText(`${i + 1}段→${target} -${hit}`, `Hit ${i + 1} → ${target} −${hit}`);
+        }).join(uiText('；', '; '))
         : '';
-      const defeated = (d.defeatedTargetIndexes || []).map(index => snapshot.foes[index]?.name).filter(Boolean);
+      const defeated = (d.defeatedTargetIndexes || []).map(index => snapshot.foes[index]?.name).filter(Boolean).map(battleText);
+      const defeatedNames = [...new Set(defeated)].map(esc).join(uiText('、', ', '));
       const killSummary = defeated.length
-        ? `，预计击败 ${defeated.length} 名：${[...new Set(defeated)].map(esc).join('、')}`
+        ? uiText(`，预计击败 ${defeated.length} 名：${defeatedNames}`, ` · Expected defeats: ${defeated.length} (${defeatedNames})`)
         : '';
-      main = `[[icon:${defeated.length ? 'skull' : 'bolt'}]] 直接伤害：<b>${d.total}</b> 点${Combat.TYPE_NAME[d.type]} ${segments}${killSummary}`;
-      const details = [`费${result.cost}`];
-      if (d.blockedBy === 'aegis') details.push('元素庇幕完全减免');
-      if (d.blockedBy === 'protected') details.push('存活护卫者庇护，伤害偏转');
-      if (d.shieldBefore !== d.shieldAfter) details.push(`护盾 ${d.shieldBefore}→${d.shieldAfter}`);
-      if (d.armorBefore !== d.armorAfter) details.push(`护甲 ${d.armorBefore}→${d.armorAfter}`);
-      if (d.dodgeBefore !== d.dodgeAfter) details.push(`闪避 ${d.dodgeBefore}→${d.dodgeAfter}`);
-      if (new Set(d.targetIndexesByHit || [idx]).size > 1) details.push('目标倒下后按战场顺序转向首个存活敌人');
-      details.push(...d.notes);
-      if (result.unknownEffects.length) details.push(...result.unknownEffects);
-      sub = [...new Set(details)].join(' · ') || '无伤害修正';
+      const damageType = battleText(Combat.TYPE_NAME[d.type]);
+      const direct = uiText(`直接伤害：<b>${d.total}</b> 点${damageType}`, `Direct Damage: <b>${d.total}</b> ${damageType}`);
+      main = `[[icon:${defeated.length ? 'skull' : 'bolt'}]] ${direct}${segments ? ` (${segments})` : ''}${killSummary}`;
+      const details = [cost];
+      if (d.blockedBy === 'aegis') details.push(uiText("元素庇幕完全减免", "Elemental Ward blocks all damage"));
+      if (d.blockedBy === 'protected') details.push(uiText("存活护卫者庇护，伤害偏转", "A surviving guard intercepts the damage"));
+      if (d.shieldBefore !== d.shieldAfter) details.push(`${uiText('护盾', 'Shield')} ${d.shieldBefore}→${d.shieldAfter}`);
+      if (d.armorBefore !== d.armorAfter) details.push(`${uiText('护甲', 'Armor')} ${d.armorBefore}→${d.armorAfter}`);
+      if (d.dodgeBefore !== d.dodgeAfter) details.push(`${uiText('闪避', 'Dodge')} ${d.dodgeBefore}→${d.dodgeAfter}`);
+      if (new Set(d.targetIndexesByHit || [idx]).size > 1) details.push(uiText("目标倒下后按战场顺序转向首个存活敌人", "After a target falls, redirect to the first surviving enemy in battlefield order"));
+      details.push(...d.notes.map(battleText), ...unknown);
+      sub = [...new Set(details)].join(' · ') || uiText("无伤害修正", "No damage modifiers");
     }
     const div = document.createElement('div');
     div.className = 'bt-fpreview';
     div.dataset.previewMode = interactionMode || 'drag';
-    const tip = !result.legal ? '先解决出牌条件' : interactionMode === 'click' ? '点击该敌人打出' : '松手打出';
+    const tip = !result.legal ? uiText("先解决出牌条件", "Meet the card’s play requirements first") : interactionMode === 'click' ? uiText("点击该敌人打出", "Select this enemy to play the card") : uiText("松手打出", "Release to play");
     div.innerHTML = `<b>${main}</b><span>${esc(sub)}</span><span class="bt-fpreview-tip">—— ${tip} ——</span>`;
     el.appendChild(div);
     if (result.legal && interactionMode !== 'click' && previousMode !== interactionMode) SDT.Sound.sfx('hover');
@@ -95,6 +105,7 @@ import { commands, getSnapshot, Combat, getPreviewContext } from '../core/battle
 
   let thoughtBubbleTimer = 0;
   function showThoughtBubble(reason, persist = false) {
+    reason = battleText(reason);
     const stage = /** @type {BattleElement} */ (document.querySelector('#overlay .battle-stage'));
     const speaker = stage && /** @type {BattleElement} */ (stage.querySelector('#btSelf'));
     if (!stage || !speaker || !reason) return;

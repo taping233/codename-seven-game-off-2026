@@ -1,4 +1,6 @@
 import { esc, escAttr } from '../core/shared.js';
+import { translateGameText, uiText } from './game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 import '../../css/run-presentation.css';
 
 const openings = {
@@ -24,15 +26,16 @@ export function claimEncounterOpening(game, kind) {
 export function encounterOpeningHTML(id, { animate = false } = {}) {
   const spec = openings[id];
   if (!spec) return '';
-  return `<section class="encounter-opening encounter-${escAttr(spec.kind)}${animate ? ' is-entering' : ''}" aria-label="遭遇提示">
+  return `<section class="encounter-opening encounter-${escAttr(spec.kind)}${animate ? ' is-entering' : ''}" aria-label="${uiText('遭遇提示', 'Encounter Briefing')}">
     <span class="encounter-emblem" aria-hidden="true"><i></i><i></i><i></i></span>
-    <div><b>${esc(spec.title)}</b><p>${esc(spec.line)}</p></div>
+    <div><b>${esc(translateGameText(spec.title))}</b><p>${esc(translateGameText(spec.line))}</p></div>
   </section>`;
 }
 
 export function commissionGoodsHTML(slots, stock) {
-  return `<div class="commission-goods" aria-label="接应凭据兑付清单">${slots.map(index => {
+  return `<div class="commission-goods" aria-label="${uiText('接应凭据兑付清单', 'Voucher Goods')}">${slots.map(index => {
     const slot = stock[index];
-    return `<article class="commission-good"><span>第 ${index + 1} 格</span><b>${esc(slot.mystery ? '神秘货箱' : slot.card.name)}</b><div><del>待付款</del><strong>免费</strong></div></article>`;
-  }).join('')}</div><p class="commission-receipt-note">运输员代付 · 商品仍在货架，进入商店后领取</p>`;
+    const name = slot.mystery ? uiText('神秘货箱', 'Mystery Crate') : displayCardName(slot.card);
+    return `<article class="commission-good"><span>${uiText(`第 ${index + 1} 格`, `Slot ${index + 1}`)}</span><b>${esc(name)}</b><div><del>${uiText('待付款', 'Payment Due')}</del><strong>${uiText('免费', 'Free')}</strong></div></article>`;
+  }).join('')}</div><p class="commission-receipt-note">${uiText('运输员代付 · 商品仍在货架，进入商店后领取', 'Paid by the courier. Claim your goods from the shop shelves.')}</p>`;
 }
