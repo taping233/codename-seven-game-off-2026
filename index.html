@@ -26,7 +26,7 @@
 <!-- EXP: <link rel="stylesheet" href="css/cover-remaining.css" /> -->
 <link rel="preload" as="image" href="./assets/scenes/transitions-1021/layer-passage.webp" fetchpriority="low" />
 <link rel="preload" as="image" href="./assets/scenes/transitions-1021/loading.webp" fetchpriority="low" />
-  <script type="module" crossorigin src="./assets/js/index-DkEkpzFy.js"></script>
+  <script type="module" crossorigin src="./assets/js/index-GfA5z1W_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/js/vendor-runtime-Bplpvbef.js">
   <link rel="modulepreload" crossorigin href="./assets/js/game-card-catalog-DQItyWti.js">
   <link rel="stylesheet" crossorigin href="./assets/index-D9kU4ia_.css">
@@ -362,6 +362,9 @@
     var barTone = null;
     var guardTimer = null;
     var started = Date.now();
+    var startupLanguage = navigator.language;
+    try { startupLanguage = localStorage.getItem('sdt-language') || startupLanguage; } catch {}
+    function startupText(zh, en) { return /^en(?:-|$)/i.test(startupLanguage) ? en : zh; }
     function removeBar() {
       if (bar && bar.isConnected) bar.remove();
       bar = null;
@@ -397,7 +400,7 @@
       if (closable) {
         var close = document.createElement('button');
         close.textContent = '×';
-        close.setAttribute('aria-label', '收起启动提示');
+        close.setAttribute('aria-label', startupText('收起启动提示', 'Dismiss Startup Notice'));
         close.style.cssText = 'flex:0 0 40px;min-height:40px;padding:0;background:transparent;border:1px solid currentColor;border-radius:0;color:inherit;font:inherit;cursor:pointer';
         close.addEventListener('click', dismiss);
         el.appendChild(close);
@@ -408,7 +411,7 @@
     function onResourceError(e) {
       if (e && e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
         stopTimer();                       // 已证实失败，不再用计时或就绪覆盖它
-        showBar('资源加载失败——请刷新页面重试', 'fail', true);
+        showBar(startupText('资源加载失败——请刷新页面重试', 'Could not load the game resources. Refresh to try again.'), 'fail', true);
       }
     }
     window.addEventListener('error', onResourceError, true);
@@ -424,9 +427,9 @@
       }
       var elapsed = Date.now() - started;
       if (elapsed >= 12000) {
-        showBar('加载耗时较长——仍在等待启动完成；可继续稍候，或刷新页面重试', 'slow', true);
+        showBar(startupText('加载耗时较长——仍在等待启动完成；可继续稍候，或刷新页面重试', 'The game is taking longer to start. Keep waiting or refresh to try again.'), 'slow', true);
       } else if (elapsed >= 3000) {
-        showBar('资源加载中……首次启动需要预热美术素材，请稍候', 'wait', false);
+        showBar(startupText('资源加载中……首次启动需要预热美术素材，请稍候', 'Loading game resources. The first launch may take a moment.'), 'wait', false);
       }
     }, 400);
   })();
