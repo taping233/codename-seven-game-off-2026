@@ -32,6 +32,12 @@ export function localizedCardDescription(value, id, card, battleValues, context)
       return `Current phase: ${type}. ${refund} Next phase: ${translateGameText(phase[4])}.\n${english}`;
     }
     const amounts = [...resolved.matchAll(/(\d+(?:[-~～–—]\d+)?)\s*(?:点(攻击|法术)伤害|(′)(?!′))/g)];
+    const attackFormula = /\(Attack [+−] \d+\)(?= attack damage)/g;
+    if (amounts.length && amounts.length === english.match(attackFormula)?.length
+        && amounts.every(([, , kind]) => kind === '攻击')) {
+      let index = 0;
+      return english.replace(attackFormula, () => amounts[index++][1]);
+    }
     const damage = amounts.map(([, amount, kind]) => `${amount.replace(/[~～]/g, '–')} ${kind === '攻击' ? 'attack' : 'spell'} damage`);
     if (damage.length) return `${english}\nCurrent damage: ${damage.join(', ')}.`;
   }

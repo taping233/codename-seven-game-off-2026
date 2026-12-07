@@ -112,7 +112,7 @@ export function rewardClaimHTML({ index, cardName = '卡牌', state = 'pending',
   const explicitMode = claimMode === 'one' || claimMode === 'all';
   const mode = choice ? 'one' : 'all';
   if (state !== 'pending') return explicitMode
-    ? `<span class="reward-unit-state reward-state-${mode} is-${state}" role="status"><span class="reward-claim-mark" aria-hidden="true">${state === 'received' ? '✓' : '×'}</span><span>${state === 'received' ? choice ? '已入背包' : '已收下' : '已放弃'}</span></span>`
+    ? `<span class="reward-unit-state reward-state-${mode} is-${state}" role="status"><span class="reward-claim-mark" aria-hidden="true">${state === 'received' ? '✓' : '×'}</span><span>${state === 'received' ? choice ? uiText('已入背包', 'In Backpack') : uiText('已收下', 'Claimed') : uiText('已放弃', 'Forfeited')}</span></span>`
     : `<span class="reward-unit-state">${state === 'received' ? choice ? uiText('已选择', 'Selected') : uiText('已收下', 'Claimed') : uiText('已放弃', 'Forfeited')}</span>`;
   const action = fits ? choice ? actions.pick || 'chestPick' : actions.take || 'chestTake1' : actions.organize || 'chestMakeRoom';
   const label = fits ? translateGameText(actionLabel) || (choice ? uiText('选择', 'Choose') : uiText('收下', 'Claim')) : uiText('整理背包', 'Organize Backpack');

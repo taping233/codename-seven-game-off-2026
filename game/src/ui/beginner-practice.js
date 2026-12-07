@@ -83,10 +83,10 @@ const nodeActions = [
   ['chestCoins', 'loot-coins', '领取金币', '收下的金币可在本局购买补给。'],
   ['chestOverviewCoins', 'loot-coins', '领取金币', '收下的金币可在本局购买补给。'],
   ['chestMakeRoom', 'loot-room', '整理背包', '剩余空间不足，整理背包后可以继续领取。'],
-  ['chestFinish', 'loot-continue', '继续探索', '本次收获已处理，点击继续返回探索流程。'],
-  ['chestContinue', 'loot-continue', '继续探索', '本次收获已处理，点击继续返回探索流程。'],
+  ['chestContinue', 'loot-continue', '回到地图', '点击「继续探索」返回地图，再从右下角路线栏选下一站。'],
+  ['chestReturn', 'loot-return', '回到地图', '可以先返回地图。只要不离开这个地点，就能点脚下的节点回来领取。'],
   ['pickupGo', 'loot-continue', '处理地点收获', '检查收获和背包容量，再按界面提示继续。'],
-  ['goDoor', 'map-door', '通过层间门', '核对目的地，确认后换层。层间门也能返回上一层。'],
+  ['goDoor', 'map-door', '通过层间门', '看清按钮上的楼层再确认。换层后，在地图右下角选择下一站。'],
   ['fireHeal', 'map-heal', '在火堆恢复生命', '生命未满时可回复，休整后继续探索。'],
   ['fireRestore', 'map-restore', '复原卡牌', '火堆可把部分消耗牌复原到背包，供后续战斗使用。'],
   ['restoreOne', 'map-restore-pick', '选择要复原的卡牌', '优先复原后续战斗能用的卡牌。'],
@@ -103,7 +103,7 @@ const nodeActions = [
 ];
 
 const layerGoal = [
-  '先搜刮和战斗，生命不足就找火堆。准备好后沿路前往通向第二层的门。',
+  '想去第二层，沿推荐路线找到层间门。生命不足时可以先到火堆休整。',
   '按需要到补给站补牌，再穿门去第三层。想提前撤离时，在普通背包里留 3 张卡牌供献祭。',
   '想带着收获回基地，就沿路找紧急撤离点。想挑战首脑，就从层间门继续深入。',
   '留着道具供祭坛使用。激活祭坛后挑战首脑，胜利再前往终局撤离点。',
@@ -119,6 +119,10 @@ export function resolveRunGuideStep({ game, document: doc }) {
     if (extraction) return extraction;
     if (!game.runActive) return departureStep(panel);
     if (game.battleActive) return battleStep(panel);
+    const retryLoot = onAction(panel, 'chestRetrySave') || onAction(panel, 'chestFinish');
+    if (retryLoot) return step('loot-retry', '重试保存战利品', '先重试保存，再按奖励页的提示继续。', retryLoot);
+    const makeRoom = visible(panel, '[data-act="chestOpenBag"].is-primary');
+    if (makeRoom) return step('loot-room', '整理背包', '剩余空间不足，整理背包后可以继续领取。', makeRoom);
     if (game.layerIdx === 3) {
       const exit = onAction(panel, 'payExit');
       if (exit) {
@@ -168,16 +172,24 @@ export function resolveRunGuideStep({ game, document: doc }) {
   const map = visible(doc, 'canvas#game');
   if (!map) return null;
   const enter = visible(doc, '.lg-node-go[data-action="enter"], [data-route-enter]');
+  const next = visible(doc, '[data-map-next][data-map-recommended]') || visible(doc, '[data-map-next]');
   if (entrySupplyGate(game)) {
     if (enter) return step('entry-enter', '领取入城补给', '点击地点面板的领取按钮，打开补给卡列表。', enter, 'right');
-    return step('entry-open', '选择入城补给', '点击地图上脚下的「入城补给」，打开地点预览。', map, 'right');
+    return step('entry-open', '选择入城补给',
+      next ? '选择「入城补给」，打开地点预览。' : '点击地图上脚下的「入城补给」，打开地点预览。', next || map, 'right');
   }
-  if (enter) return step('map-enter', '确认地点', '查看地点详情，再点「进入该地点」。', enter);
+  if (enter) return step('map-enter', '确认地点', '先核对地点名称，再点面板里的按钮确认。想换路时，直接选另一处地点。', enter);
+  const blocked = visible(doc, '.lg-node-preview, .expedition-map-preview');
+  if (blocked && next) {
+    return step('map-blocked', '换一处可达地点', '这里暂不可前往。右下角列出了可以去的地点，高亮的一项是推荐路线。', next, 'right');
+  }
   const goal = game.layerIdx === 3 && game.bossKilled
     ? '首脑已击败。沿连线前往终局撤离点。' : layerGoal[game.layerIdx];
-  const routeHint = guideText('点击有连线的相邻地点。');
+  const routeHint = guideText(next
+    ? '从右下角选择地点，再在预览中确认。高亮的一项是推荐路线。'
+    : '选择与脚下有连线的地点，再在预览中确认。可拖动地图查看周边。');
   const hint = goal ? [routeHint, guideText(goal)].join(gameLanguage() === 'en' ? ' ' : '') : routeHint;
-  return step('map-route', '选择相邻地点', hint, map, 'right');
+  return step('map-route', '选择相邻地点', hint, next || map, 'right');
 }
 
 

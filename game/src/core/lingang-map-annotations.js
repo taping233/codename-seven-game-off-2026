@@ -1,4 +1,5 @@
 import '../../css/lingang-map-annotations.css';
+import { uiText } from '../ui/game-language.js';
 
 const views = new WeakMap();
 const gap = 5;
@@ -66,7 +67,7 @@ export function createLingangAnnotationLayout() {
     if (previous && previous.width === width && previous.height === height && previous.overview === overview &&
         previous.candidates.length === candidates.length && previous.candidates.every((old, i) => {
           const node = candidates[i];
-          return old.li === node.li && old.idx === node.idx && old.name === node.name && old.key === node.key &&
+          return old.li === node.li && old.idx === node.idx && old.name === node.name && old.key === node.key && old.direct === node.direct &&
             old.x === node.x && old.y === node.y && old.priority === node.priority && old.opacity === node.opacity;
         })) return previous.layout;
     const measured = candidates.map(node => {
@@ -118,13 +119,11 @@ export function showLingangNodeClusters(viewport, game, clusters) {
       element = doc.createElement('details');
       const button = doc.createElement('summary');
       button.textContent = `+${members.length}`;
-      button.setAttribute('aria-label', `查看 ${members.length} 个相邻地点`);
       const list = doc.createElement('ul');
       for (const node of members) {
         const item = doc.createElement('li');
         const choice = doc.createElement('button');
         choice.type = 'button';
-        choice.textContent = node.name;
         choice.addEventListener('click', () => {
           element.open = false;
           viewport.dispatchEvent(new CustomEvent('sdt:map-action', {
@@ -144,6 +143,13 @@ export function showLingangNodeClusters(viewport, game, clusters) {
       view.entries.set(key, element);
       view.root.append(element);
     }
+    const summary = element.querySelector('summary');
+    const label = uiText(`查看 ${members.length} 个相邻地点`, `View ${members.length} nearby locations`);
+    if (summary.getAttribute('aria-label') !== label) summary.setAttribute('aria-label', label);
+    element.querySelectorAll('li button').forEach((choice, index) => {
+      const name = members[index].name;
+      if (choice.textContent !== name) choice.textContent = name;
+    });
     element.style.left = `${(rect.x + rect.width / 2) / viewW * 100}%`;
     element.style.top = `${(rect.y + rect.height / 2) / viewH * 100}%`;
     const opacity = Math.max(...members.map(node => node.opacity ?? 1));

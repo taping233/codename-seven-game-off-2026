@@ -1,4 +1,5 @@
 import { explorationRewardHTML } from '../ui/exploration-loot-view.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import { initRewardInteraction } from '../ui/reward-interaction.js';
 import { beginRoomSave } from '../ui/room-footer.js';
 import { createRoomActions } from '../ui/room-actions.js';
@@ -483,8 +484,8 @@ import { createChestFrameSets } from './chest-opening-art.js';
   function renderEmptyCompletionFailure() {
     const game = G, binding = saveBinding;
     UI.showOverlay('[[icon:archive]] 收获', rewardSceneHTML({
-      title:'奖励已处理', cards:'<p class="reward-empty">这里没有奖励</p>',
-      warning:`<p class="reward-notice" role="status">${esc(returnNotice)}</p>`,
+      title:translateGameText('奖励已处理'), cards:`<p class="reward-empty">${uiText('这里没有奖励', 'No rewards here.')}</p>`,
+      warning:`<p class="reward-notice" role="status">${esc(translateGameText(returnNotice))}</p>`,
       actions:rewardExitHTML('chestFinish', '重试保存并继续'),
     }), 'chest');
     if (!ownsRewardSession(game, binding)) return;
@@ -531,8 +532,8 @@ import { createChestFrameSets } from './chest-opening-art.js';
       const fits = G.canReceiveCard ? G.canReceiveCard(card) : true;
       const category = isChoice(i) ? 'choice' : choice ? 'bonus' : 'loot';
       const action = rewardClaimHTML({ index:i, cardName:card.name, state:rewardCardState(taken, lost, i), choice:isChoice(i), fits, disabled:cur.leaveConfirm, claimMode:cur.claimMode, bonus:category === 'bonus' });
-      const heading = choice && cur.cards.length > choiceCount && i === 0 ? `<header class="reward-group-heading reward-choice-heading" data-reward-group="choice"><strong>候选</strong></header>`
-        : choice && i === choiceCount ? `<header class="reward-group-heading reward-bonus-heading" data-reward-group="bonus"><strong>附赠</strong><span>${bonusPending || '已领取'}</span></header>` : '';
+      const heading = choice && cur.cards.length > choiceCount && i === 0 ? `<header class="reward-group-heading reward-choice-heading" data-reward-group="choice"><strong>${uiText('候选', 'Choices')}</strong></header>`
+        : choice && i === choiceCount ? `<header class="reward-group-heading reward-bonus-heading" data-reward-group="bonus"><strong>${uiText('附赠', 'Bonus')}</strong><span>${bonusPending || uiText('已领取', 'Claimed')}</span></header>` : '';
       return heading + rewardCardUnitHTML({ card, face:SDT.Cards.cardHTML(card), index:i, readAction:'chestSelect', action,
         className:`${selected === i && !got && !dropped ? 'is-pending-target' : ''}${got ? ' got' : dropped ? ' dropped' : ''}`,
         rarity:rewardRarity(card), category, listItem:!choice });
@@ -560,27 +561,27 @@ import { createChestFrameSets } from './chest-opening-art.js';
     const noneFit = rest.length > 0 && !rest.some(card => !G.canReceiveCard || G.canReceiveCard(card));
     const informationalNotice = notice && !bulkCapacityNotice
       && !cur.cards.some(card => notice === `「${card.name}」当前放不下，整理背包后可重试`);
-    const capacityNote = actualFailure || informationalNotice ? compactNotice(notice) : '';
+    const capacityNote = actualFailure || informationalNotice ? translateGameText(compactNotice(notice)) : '';
     const finished = rest.length === 0;
     const leaveConfirmation = cur.leaveConfirm
-      ? `<div class="reward-leave-confirm"><p>永久放弃剩余 ${rest.length} 张卡牌？离开后无法找回。</p><button type="button" class="reward-secondary" data-act="chestStay" data-cancel="true">继续领取</button><button type="button" class="reward-secondary danger" data-act="chestLeave">确认放弃</button></div>`
+      ? `<div class="reward-leave-confirm"><p>${uiText(`永久放弃剩余 ${rest.length} 张卡牌？离开后无法找回。`, `Leave ${rest.length} unclaimed card${rest.length === 1 ? '' : 's'} behind? You cannot recover them after leaving.`)}</p><button type="button" class="reward-secondary" data-act="chestStay" data-cancel="true">${translateGameText('继续领取')}</button><button type="button" class="reward-secondary danger" data-act="chestLeave">${uiText('确认放弃', 'Leave Rewards Behind')}</button></div>`
       : '';
     const ops = cur.leaveConfirm ? '' : finished ? rewardExitHTML('chestContinue', '继续探索') : rewardExitHTML('chestReturn', '返回地图');
     const bulk = !finished && !isPick && !cur.leaveConfirm && rest.length > 1 && (!noneFit || (!overviewMode && cur.coins && !cur.coinsReceived))
-      ? '<button type="button" class="reward-secondary" data-act="chestTake">全部收下</button>' : '';
-    const coins = !overviewMode && cur.coins ? `<article class="reward-unit reward-coin-unit${cur.coinsReceived ? ' got' : ''}" aria-label="金币奖励"><div class="reward-coin-art" aria-hidden="true">[[icon:coin]]</div><div class="reward-coin-amount">×${cur.coins}</div>${cur.coinsReceived ? '<span class="reward-unit-state">已收下</span>' : `<button type="button" class="reward-claim" data-act="chestCoins"${cur.leaveConfirm ? ' disabled' : ''}>收下</button>`}</article>` : '';
-    const footer = `<span class="reward-capacity">[[icon:bag]] ${G.bagCapacityText?.() || `${G.usedSlots()}/${G.bagCap()} 格`}</span>${returnNotice ? '<button type="button" class="reward-bag" data-act="chestRetrySave">重试保存</button>' : ''}${!finished ? `<button type="button" class="reward-bag${noneFit ? ' is-primary' : ''}" data-act="chestOpenBag">整理背包</button>` : ''}${!finished && !cur.leaveConfirm ? `<details class="reward-secondary-options"><summary>其他操作</summary><button type="button" class="reward-bag danger" data-act="chestSkip" data-cancel="false">放弃剩余卡牌</button></details>` : ''}${capacityNote && !finished && !cur.leaveConfirm ? `<span class="reward-capacity-note" role="status">${esc(capacityNote)}</span>` : ''}${leaveConfirmation}`;
+      ? `<button type="button" class="reward-secondary" data-act="chestTake">${uiText('全部收下', 'Claim All')}</button>` : '';
+    const coins = !overviewMode && cur.coins ? `<article class="reward-unit reward-coin-unit${cur.coinsReceived ? ' got' : ''}" aria-label="${uiText('金币奖励', 'Gold Reward')}"><div class="reward-coin-art" aria-hidden="true">[[icon:coin]]</div><div class="reward-coin-amount">×${cur.coins}</div>${cur.coinsReceived ? `<span class="reward-unit-state">${uiText('已收下', 'Claimed')}</span>` : `<button type="button" class="reward-claim" data-act="chestCoins"${cur.leaveConfirm ? ' disabled' : ''}>${uiText('收下', 'Claim')}</button>`}</article>` : '';
+    const footer = `<span class="reward-capacity">[[icon:bag]] ${G.bagCapacityText?.() || `${G.usedSlots()}/${G.bagCap()} 格`}</span>${returnNotice ? `<button type="button" class="reward-bag" data-act="chestRetrySave">${translateGameText('重试保存')}</button>` : ''}${!finished ? `<button type="button" class="reward-bag${noneFit ? ' is-primary' : ''}" data-act="chestOpenBag">${uiText('整理背包', 'Organize Backpack')}</button>` : ''}${!finished && !cur.leaveConfirm ? `<details class="reward-secondary-options"><summary>${uiText('其他操作', 'More Actions')}</summary><button type="button" class="reward-bag danger" data-act="chestSkip" data-cancel="false">${uiText('放弃剩余卡牌', 'Forfeit Remaining Cards')}</button></details>` : ''}${capacityNote && !finished && !cur.leaveConfirm ? `<span class="reward-capacity-note" role="status">${esc(capacityNote)}</span>` : ''}${leaveConfirmation}`;
     const extraCount = Math.max(0, cur.cards.length - (cur.choiceCount ?? cur.cards.length))
       + (cur.claimMode !== 'one' && cur.eggHit ? 1 : 0);
     const countLabel = [isPick && extraCount ? `附赠 ${extraCount} 张` : '', cur.coinsReceived && cur.coins ? `金币 +${cur.coins}` : ''].filter(Boolean).join(' · ');
     const picker = explorationRewardHTML({ receipt:finished && (!cur.coins || cur.coinsReceived), manifest:{ received:progress.takenCount, pending:rest.length, forfeited:progress.lostCount, choice:isPick, bonusPending, coins:cur.coins, coinsReceived:cur.coinsReceived },
-      title:overviewMode ? rewardPickerTitle({ finished, isPick, choice, count:cur.cards.length, randomSingle:cur.kind === 'small' && !cur.isClass && K.cards === 1 && !K.pickFrom }) : cur.title || (cur.battleSummary ? '战斗胜利' : isPick ? '选择收获' : '搜刮完成'),
-      source:`${cur.source || (cur.isClass ? '职业补给' : K.name)}${queue.length > 1 ? ` · ${idx}/${queue.length}` : ''}`,
+      title:translateGameText(overviewMode ? rewardPickerTitle({ finished, isPick, choice, count:cur.cards.length, randomSingle:cur.kind === 'small' && !cur.isClass && K.cards === 1 && !K.pickFrom }) : cur.title || (cur.battleSummary ? '战斗胜利' : isPick ? '选择收获' : '搜刮完成')),
+      source:`${translateGameText(cur.source || (cur.isClass ? '职业补给' : K.name))}${queue.length > 1 ? ` · ${idx}/${queue.length}` : ''}`,
       countLabel,
       claimMode:cur.claimMode,
       progress:{ total:cur.cards.length, pending:rest.length, received:progress.takenCount, choiceCount, choicePending:isPick, choiceName:chosenCard?.name || '', bonusPending },
-      cards:cardsHTML || (coins ? '' : '<p class="reward-empty">这里没有奖励</p>'),
-      actions:`${ops}${bulk}`, coins, footer, warning:returnNotice ? `<p class="reward-notice" role="status">${esc(returnNotice)}</p>` : !finished && !cur.leaveConfirm ? '<p class="reward-notice">整理背包后仍可领取。前往下一地点后，未领取的奖励将丢失。</p>' : '', count:cur.cards.length + (coins ? 1 : 0),
+      cards:cardsHTML || (coins ? '' : `<p class="reward-empty">${uiText('这里没有奖励', 'No rewards here.')}</p>`),
+      actions:`${ops}${bulk}`, coins, footer, warning:returnNotice ? `<p class="reward-notice" role="status">${esc(translateGameText(returnNotice))}</p>` : !finished && !cur.leaveConfirm ? `<p class="reward-notice">${uiText('整理背包后仍可领取。前往下一地点后，未领取的奖励将丢失。', 'You can claim these rewards after organizing your backpack. Leaving this site forfeits unclaimed rewards.')}</p>` : '', count:cur.cards.length + (coins ? 1 : 0),
       className:`reward-v14${overviewMode ? '' : ' reward-standalone-picker'}${taken.size || lost.size ? ' no-anim' : ''}`,
     });
     const body = picker;
@@ -591,7 +592,10 @@ import { createChestFrameSets } from './chest-opening-art.js';
       rememberRewardPosition();
       if (!patchRewardScene(currentBody, SDT.Icons.rich(body))) currentBody.innerHTML = SDT.Icons.rich(body);
     } else {
-      UI.showOverlay(`[[icon:archive]] ${cur.battleSummary ? '搜刮！战斗胜利 · ' : '收获 · '}${cur.isClass ? '职业·' : ''}${K.name} · 第 ${idx} / ${queue.length}`, body, 'chest');
+      const context = cur.battleSummary ? uiText('搜刮！战斗胜利', 'Battle Victory Loot') : uiText('收获', 'Loot');
+      const chestName = `${cur.isClass ? uiText('职业·', 'Class ') : ''}${translateGameText(K.name)}`;
+      const position = uiText(`第 ${idx} / ${queue.length}`, `${idx} of ${queue.length}`);
+      UI.showOverlay(`[[icon:archive]] ${context} · ${chestName} · ${position}`, body, 'chest');
     }
     if (!ownsRewardSession(game, binding) || cur !== box) return;
     restoreRewardPosition();

@@ -51,7 +51,7 @@ const PANEL_DESIGNS = [
   { width: 680, height: 158 },
   { width: 672, height: 157 },
 ];
-const floorPositionText = floor => uiText(`当前位置：第${floor}层`, `Current Location: Floor ${floor}`);
+const floorPositionText = floor => uiText(`当前位置：第${floor}层`, `Floor ${floor}`);
 
 /** @param {Element} element @param {string} name @param {string} value */
 function updateAttribute(element, name, value) {

@@ -58,7 +58,7 @@ async function ensureBattleReady() {
   return battlePromise;
 }
 
-async function startBattle(game, foes, options) {
+async function startBattle(game, foes, options = undefined) {
   const currentContext = captureBattleContext(game);
   // 离开前发起的节点战斗不再复活；已结束地点上的显式命令仍沿原条件。
   const endedAtRequest = nodeContentEndedAt(game);
@@ -69,7 +69,9 @@ async function startBattle(game, foes, options) {
   try {
     const battle = await ensureBattleReady();
     if (!isCurrent()) return false;
-    return battle.start(game, foes, options);
+    // Defer encounter rolls until loading succeeds so a retry or return to the map preserves the RNG stream.
+    const entry = typeof foes === 'function' ? foes() : { foes, options };
+    return battle.start(game, entry.foes, entry.options);
   } catch (error) {
     if (!isCurrent()) return false;
     recordDiagnostic('battle-loader', error);

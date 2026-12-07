@@ -13,6 +13,8 @@ The project had a playable foundation before the jam. Most development of this V
 
 Generative AI assisted code development and illustration. Local-only reference artwork was replaced or omitted, and several third-party sound cues were replaced with project audio.
 
+**December 7 playability fix.** Map routes reappear after battle rewards close, and the action guide explains how to choose a destination and confirm it. Encounters that fail to load offer a retry or a return to the map. Map and reward controls show the selected language, and English card text now makes damage calculations clearer.
+
 ## Run locally
 
 Use Node.js 22 and npm.

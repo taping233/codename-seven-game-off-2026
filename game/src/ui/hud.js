@@ -7,6 +7,7 @@ import { refreshRunTopBar, runTopBarPlayerView } from './run-top-bar.js';
 import { updateMapHealthHud } from './map-health-hud.js';
 import { storeGet } from '../core/storage.js';
 import { renderExpeditionPanel } from '../run/expedition.view.js';
+import { renderMapNavigation } from './map-navigation.js';
 /* ESM 垫片：window.SDT 命名空间的模块内引用（由 main.js 的加载顺序保证已存在） */
 /** window.SDT 门面的 hud 消费切面：仅声明本文件触达的成员（整体形状由 main.js 装配保证）。
  * @typedef {object} SdtHudSurface
@@ -61,6 +62,7 @@ export const hudMethods = {
     renderExpeditionPanel($('routePanel'), game, /** @type {(name: string) => string} */ (name => SDT.Icons.img(name)));
     // 格子结算链回到 idle，才真正退出房间页；战斗→搜刮点等中间切页不会闪回地图。
     if (game.state === 'idle' && this._roomActive) this.endRoom();
+    renderMapNavigation($('viewport'), game);
     const layer = game.curLayer ? game.curLayer() : null;
     // 顶部居中环层横幅：仅在换层时触碰 DOM
     if (this._lastBannerLayer !== layer) {

@@ -30,6 +30,7 @@ import { createLingangRoadBrush, drawLingangRoadSurface, drawLingangRoadRoute,
   lingangRoadPalette } from './lingang-road-art.js';
 import { createTravelMotion } from '../run/map-travel-motion.js';
 import { getExpeditionPreview, findMapTravelPath, getMapTravelPresentation, mapTravelCurve, mapTravelPoint } from '../run/expedition.view.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 const SDT = window.SDT;
 
   const NODE_R = 22;         // 普通战术结点半径（世界像素）
@@ -312,6 +313,7 @@ const SDT = window.SDT;
     const routePulse = revealRing ? .5 - .5 * Math.cos((game.time || 0) * Math.PI * 2 / 1.8) : null;
     const reachSignals = [];
     const annotations = [];
+    const travelLabel = uiText('可前往', 'Travel');
     const glowSig=`${game.layerIdx},${game.trackPos}:${[...g.legalKeys].join(';')}`;
     // 呼吸窗口只在活跃对局的站立态武装：被动重绘（resize 重烘焙/测试极简 mock）不触发，
     // 也不占用渲染调度器的定时器口径（renderer-resource-lifecycle 断言空闲零计时器）。
@@ -359,16 +361,16 @@ const SDT = window.SDT;
           street:game.layerIdx===2 && lingang.regionIds[n.li]?.[n.idx] == null,
         });
         if (present && (current || selected || direct || type !== 'blank')) {
-          const name = entryPending ? '入城补给' : mapNodeInfo(game,n,status)[0];
-          annotations.push({ li:n.li, idx:n.idx, key, x:screen.x, y:screen.y,
-            name: direct ? unexplored && !selected ? '可前往' : `可前往 · ${name}` : name,
+          const name = translateGameText(entryPending ? '入城补给' : mapNodeInfo(game,n,status)[0]);
+          annotations.push({ li:n.li, idx:n.idx, key, x:screen.x, y:screen.y, direct,
+            name: direct ? unexplored && !selected ? travelLabel : `${travelLabel} · ${name}` : name,
             priority:current ? 5 : selected ? 4 : direct ? 3 : door ? 2 : legal ? 1 : 0,
             opacity:ctx.globalAlpha * ease.smooth(clamp01((nodeEntry - .26) / .74)) });
         }
         ctx.restore();
         continue;
       }
-      const name=entryPending?'入城补给':mapNodeInfo(game,n,status)[0];
+      const name=translateGameText(entryPending?'入城补给':mapNodeInfo(game,n,status)[0]);
       const state=current?'current':selected?'selected':routed?'route':legal?'legal':game.visited?.[key]?'visited':'known';
       const labelBounds=drawMapNodeBadge(ctx,type,name,state,{
         completed:completed ?? isConsumedMapNode(game,n),reachable:legal,
@@ -404,14 +406,13 @@ const SDT = window.SDT;
     ctx.textAlign = 'center';
     const { labels, clusters } = annotationLayout(ctx, candidates, width, height,
       cam.frameMode === 'overview' || cam.zoom < .48);
-    for (const { key, name, rect, priority, opacity } of labels) {
+    for (const { key, name, rect, priority, opacity, direct } of labels) {
       const { x, y, width:w, height:h } = rect;
       const night = game.layerIdx === 3;
-      const next = name.startsWith('可前往');
       ctx.globalAlpha = opacity * (priority >= 2 ? 1 : .89);
-      ctx.fillStyle = next ? '#201b17' : night ? '#1b1732' : '#fbf2dc';
+      ctx.fillStyle = direct ? '#201b17' : night ? '#1b1732' : '#fbf2dc';
       ctx.beginPath(); ctx.roundRect(x, y, w, h, 4); ctx.fill();
-      ctx.fillStyle = next ? '#ffdf79' : night ? '#ffeac2' : '#563f22';
+      ctx.fillStyle = direct ? '#ffdf79' : night ? '#ffeac2' : '#563f22';
       ctx.fillText(name, x + w / 2, y + h / 2 + .5, w - 12);
       const first = cam.screenToWorld(x, y), last = cam.screenToWorld(x + w, y + h);
       renderedLabelBounds.set(key, { left:first.x, top:first.y, right:last.x, bottom:last.y });

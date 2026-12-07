@@ -26,6 +26,8 @@ export function lingangMapPreview(game, node, routeTo = target => findMapTravelP
     actionLabel = status.label === '待休整' ? '继续休整' : '继续领取';
   } else if (current && door) {
     actionLabel = '查看层间门';
+  } else if (!current && !door && endedLabel) {
+    actionLabel = uiText('返回此地', 'Revisit');
   }
   if (!canEnter) {
     actionLabel = '暂不可前往';

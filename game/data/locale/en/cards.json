@@ -50,31 +50,31 @@
   "tt2-swiftarrow": {
     "name": "Swift Arrow",
     "source": "攻（-1），抽 1 张牌。",
-    "description": "Deal damage equal to your Attack + 1. Draw 1 card.",
+    "description": "Deal (Attack − 1) attack damage. Draw 1 card.",
     "sourceName": "迅疾箭"
   },
   "tt2-comboarrow": {
     "name": "Combo Arrow",
     "source": "攻（-1）；如果你打出的上一张牌是武术牌，本牌变为0费。",
-    "description": "Deal damage equal to your Attack + 1. Costs 0 if your previous card was a Martial Art.",
+    "description": "Deal (Attack − 1) attack damage. Costs 0 if your previous card was a Martial Art.",
     "sourceName": "连击箭"
   },
   "tt2-piercearrow": {
     "name": "Armor-Piercing Arrow",
     "source": "造成（你的攻击力 - 1）点攻击伤害；对目标附加破甲，持续 2 回合。",
-    "description": "Deal damage equal to your Attack + 1. Pierce Armor.",
+    "description": "Deal (Attack − 1) attack damage. Apply Armor Break for 2 turns.",
     "sourceName": "破甲箭"
   },
   "tt2-forestarrow": {
     "name": "Echo Arrow",
     "source": "攻（-1），+3 甲。",
-    "description": "Deal damage equal to your Attack + 1. Gain 3 Armor.",
+    "description": "Deal (Attack − 1) attack damage. Gain 3 Armor.",
     "sourceName": "回音箭"
   },
   "tt2-bloodblade": {
     "name": "Bloodblade",
     "source": "攻（+2），回复等量生命。",
-    "description": "Deal damage equal to your Attack + 1 with lifesteal.",
+    "description": "Deal (Attack + 2) attack damage. Heal for the damage dealt, including overkill.",
     "sourceName": "嗜血刃"
   },
   "tt2-block": {
@@ -98,13 +98,13 @@
   "tt3-blood-arrow": {
     "name": "Blood Arrow",
     "source": "攻（-1），附加流血。",
-    "description": "Deal damage equal to your Attack + 1 and apply Bleed.",
+    "description": "Deal (Attack − 1) attack damage. Apply 1 stack of Bleed.",
     "sourceName": "血箭"
   },
   "tt3-fatal-pierce": {
     "name": "Fatal Pierce",
     "source": "攻（+1）；若对方处于流血状态，伤害 +2 并附加破甲，持续 1 回合。",
-    "description": "Deal damage equal to your Attack + 2. If the target has Bleed, deal 1 extra damage and Pierce Armor.",
+    "description": "Deal (Attack + 1) attack damage. If the target has Bleed, deal 2 more damage and apply Armor Break for 1 turn.",
     "sourceName": "致命穿刺"
   },
   "tt-copper": {
@@ -398,7 +398,7 @@
   "wu-invisible-kill": {
     "name": "Vanishing Strike",
     "source": "造成（你的攻击力 - 1）点攻击伤害；若击杀目标，你获得 1 回合潜行。",
-    "description": "Deal damage equal to your Attack − 1. If this kills the target, gain Stealth for 1 turn.",
+    "description": "Deal (Attack − 1) attack damage. If this kills the target, gain Stealth for 1 turn.",
     "sourceName": "千里不留行"
   },
   "wu-listen-wind": {
@@ -410,7 +410,7 @@
   "wu-unspent-sword-intent": {
     "name": "Lingering Sword Intent",
     "source": "造成（你的攻击力 + 3）点攻击伤害；本回合每有 1 名敌人死亡，本牌费用减少 1 点。",
-    "description": "Deal damage equal to your Attack + 3. This costs 1 less per enemy killed this turn.",
+    "description": "Deal (Attack + 3) attack damage. This costs 1 less per enemy killed this turn.",
     "sourceName": "剑意未销"
   },
   "wu-yellow-sand-cloak": {
@@ -470,7 +470,7 @@
   "cc-cursed-blade": {
     "name": "Cursed Blade",
     "source": "攻（+3），附加手牌中的招式所具有的全部诅咒效果。",
-    "description": "Deal damage equal to your Attack + 3. Apply all curses found on Techniques in your hand.",
+    "description": "Deal (Attack + 3) attack damage. Apply all curses found on Techniques in your hand.",
     "sourceName": "诅咒之刃"
   },
   "cc-double-boom": {
@@ -494,7 +494,7 @@
   "cc-last-stand": {
     "name": "Last Stand",
     "source": "攻（+3）；若本牌为最后一张手牌，效果触发 2 次。",
-    "description": "Deal damage equal to your Attack + 3. Trigger twice if this is the last card in your hand.",
+    "description": "Deal (Attack + 3) attack damage. Trigger twice if this is the last card in your hand.",
     "sourceName": "破釜沉舟"
   },
   "cc-lava-blast": {
@@ -581,13 +581,13 @@
   "tt3-fly-arrowhawk": {
     "name": "Leaping Cleave",
     "source": "攻（+3），触发的流血伤害翻倍。",
-    "description": "Deal attack damage equal to your Attack + 3. Any Bleed damage triggered by this attack is doubled.",
+    "description": "Deal (Attack + 3) attack damage. Any Bleed damage triggered by this attack is doubled.",
     "sourceName": "飞身劈"
   },
   "tt3-frost-slash": {
     "name": "Frostmoon Slash",
     "source": "攻（+2），附加冰冻与禁疗，持续1回合。",
-    "description": "Deal attack damage equal to your Attack + 2. Apply Freeze and Heal Block for 1 turn.",
+    "description": "Deal (Attack + 2) attack damage. Apply Freeze and Heal Block for 1 turn.",
     "sourceName": "霜月斩"
   },
   "tt3-noon-duel": {
@@ -599,7 +599,7 @@
   "tt3-armor-rush": {
     "name": "Armorbreaker Rush",
     "source": "攻（+4），附加 2 层流血。",
-    "description": "Deal attack damage equal to your Attack + 4. Apply 2 stacks of Bleed.",
+    "description": "Deal (Attack + 4) attack damage. Apply 2 stacks of Bleed.",
     "sourceName": "破甲急袭"
   },
   "tt3-double-shot": {
@@ -617,19 +617,19 @@
   "tt3-purify-arrow": {
     "name": "Cleansing Arrow",
     "source": "攻（-1），净化自身。",
-    "description": "Deal attack damage equal to your Attack - 1 and cleanse yourself.",
+    "description": "Deal (Attack − 1) attack damage. Cleanse yourself.",
     "sourceName": "净化箭"
   },
   "tt3-arrow-rain": {
     "name": "Arrow Rain",
     "source": "攻（-1），目标为敌方全体。",
-    "description": "Deal attack damage equal to your Attack - 1 to all enemies.",
+    "description": "Deal (Attack − 1) attack damage to all enemies.",
     "sourceName": "箭雨"
   },
   "tt3-wave-slash": {
     "name": "Wavebreaker Slash",
     "source": "攻（+3），下回合无法抽牌。",
-    "description": "Deal attack damage equal to your Attack + 3. You cannot draw cards next turn.",
+    "description": "Deal (Attack + 3) attack damage. You cannot draw cards next turn.",
     "sourceName": "破浪斩"
   },
   "tt3-qi-wave": {
@@ -647,7 +647,7 @@
   "tt3-life-arrow": {
     "name": "Life Arrow",
     "source": "攻（-1），获得 1 张随机卡牌。",
-    "description": "Deal attack damage equal to your Attack - 1. Gain 1 random card.",
+    "description": "Deal (Attack − 1) attack damage. Gain 1 random card.",
     "sourceName": "生命箭"
   },
   "tt3-dig-treasure": {
@@ -659,13 +659,13 @@
   "tt3-reshot": {
     "name": "Heavy Slash",
     "source": "攻（+2）。",
-    "description": "Deal attack damage equal to your Attack + 2.",
+    "description": "Deal (Attack + 2) attack damage.",
     "sourceName": "重斩"
   },
   "tt3-venom-arrow": {
     "name": "Venom Arrow",
     "source": "攻（-1），附加 1层中毒。",
-    "description": "Deal attack damage equal to your Attack - 1. Apply 1 stack of Poison.",
+    "description": "Deal (Attack − 1) attack damage. Apply 1 stack of Poison.",
     "sourceName": "毒箭"
   },
   "tt3-toxin": {
@@ -677,7 +677,7 @@
   "tt3-frostfall": {
     "name": "Demonbane Slash",
     "source": "攻+5，选择手牌中 1 张武术卡直接释放。",
-    "description": "Deal attack damage equal to your Attack + 5. Choose 1 Martial Art in your hand and immediately cast it.",
+    "description": "Deal (Attack + 5) attack damage. Choose 1 Martial Art in your hand and immediately cast it.",
     "sourceName": "剑荡妖邪"
   },
   "tt3wu-shike": {
@@ -731,7 +731,7 @@
   "tt3-skewer": {
     "name": "Skewer",
     "source": "攻（+2），附加破甲，持续 1 回合。",
-    "description": "Deal attack damage equal to your Attack + 2. Apply Armor Break for 1 turn.",
+    "description": "Deal (Attack + 2) attack damage. Apply Armor Break for 1 turn.",
     "sourceName": "穿刺"
   },
   "tt3-holy-shield": {
@@ -875,7 +875,7 @@
   "tt3-flux-slash": {
     "name": "Gleaming Slash",
     "source": "攻（-1），附加 2 层流血；将流光照影洗入牌库。",
-    "description": "Deal attack damage equal to your Attack - 1. Apply 2 stacks of Bleed. Shuffle Gleaming Reflection into your deck.",
+    "description": "Deal (Attack − 1) attack damage. Apply 2 stacks of Bleed. Shuffle Gleaming Reflection into your deck.",
     "sourceName": "流光斩"
   },
   "tt3-immortal-blade": {
@@ -1061,7 +1061,7 @@
   "tt7-throwblade": {
     "name": "Flying Blade Ambush",
     "source": "攻（-3），附加流血，抽 1 张牌。",
-    "description": "Deal damage equal to your Attack − 3, apply Bleed and draw 1 card.",
+    "description": "Deal (Attack − 3) attack damage. Apply Bleed and draw 1 card.",
     "sourceName": "飞刃偷袭"
   },
   "tt7-goldencicada": {
@@ -1073,13 +1073,13 @@
   "tt7-sneak": {
     "name": "Ambush",
     "source": "攻（-1）。",
-    "description": "Deal damage equal to your Attack − 1.",
+    "description": "Deal (Attack − 1) attack damage.",
     "sourceName": "偷袭"
   },
   "tt7-ghostblade": {
     "name": "Phantom Blade",
     "source": "攻（+1），破除隐身时伤害 +2，并抽 2 张牌。",
-    "description": "Deal damage equal to your Attack + 1. If this breaks Stealth, deal 2 extra damage and draw 2 cards.",
+    "description": "Deal (Attack + 1) attack damage. If this breaks Stealth, deal 2 extra damage and draw 2 cards.",
     "sourceName": "鬼魅之刃"
   },
   "tt7-thundergrudge": {
@@ -1091,7 +1091,7 @@
   "tt7-meteorrain": {
     "name": "Meteor Shower",
     "source": "攻（-1）；触发 2 次。",
-    "description": "Deal damage equal to your Attack − 1 twice.",
+    "description": "Deal (Attack − 1) attack damage twice.",
     "sourceName": "流星箭雨"
   },
   "tt7-stealth": {
@@ -1133,7 +1133,7 @@
   "tt7-whirlwind": {
     "name": "Whirlwind Slash",
     "source": "攻（+1），目标为敌方全体。",
-    "description": "Deal damage equal to your Attack + 1 to all enemies.",
+    "description": "Deal (Attack + 1) attack damage to all enemies.",
     "sourceName": "旋风斩"
   },
   "tt7-demonbreaker": {
@@ -1145,7 +1145,7 @@
   "tt7-fullstrike": {
     "name": "All-Out Strike",
     "source": "攻（+5），抽 1 张牌。",
-    "description": "Deal damage equal to your Attack + 5. Draw 1 card.",
+    "description": "Deal (Attack + 5) attack damage. Draw 1 card.",
     "sourceName": "全力一击"
   },
   "tt7-ironphalanx": {
@@ -1157,7 +1157,7 @@
   "tt7-bloodpoison": {
     "name": "Twin Darts of Blood and Venom",
     "source": "选择两个目标（可以重复）：攻（+1），附加流血；攻（+1），附加中毒。",
-    "description": "Choose two targets. You may choose the same target twice. Deal damage equal to your Attack + 1 and apply Bleed to the first. Deal damage equal to your Attack + 1 and apply Poison to the second.",
+    "description": "Choose two targets. You may choose the same target twice. Deal (Attack + 1) attack damage and apply Bleed to the first. Deal (Attack + 1) attack damage and apply Poison to the second.",
     "sourceName": "血毒双镖"
   },
   "tt7-silence": {
@@ -1367,7 +1367,7 @@
   "tt8-dragonblade": {
     "name": "Azure Dragon Crescent Slash",
     "source": "攻+6，附加破甲与 1 层流血。",
-    "description": "Deal damage equal to your Attack + 6. Apply Armor Break and 1 stack of Bleed.",
+    "description": "Deal (Attack + 6) attack damage. Apply Armor Break and 1 stack of Bleed.",
     "sourceName": "青龙偃月斩"
   },
   "foe-infantry": {

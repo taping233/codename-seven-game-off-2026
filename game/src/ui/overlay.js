@@ -279,6 +279,7 @@ export const overlayMethods = {
       // showOverlay 每次都会完整重建内容，因此关闭动画完成后可以安全清空。
       this.el.ovBody.replaceChildren();
       this._hasBattleStage = false;
+      document.dispatchEvent(new CustomEvent('sdt-overlay-hidden'));
       // 关闭不透明页面后，Canvas 从低频巡检态立即醒来补一帧，避免最多 250ms 的回图延迟。
       SDT.RenderScheduler?.invalidate?.();
       let returnFocus = this._overlayReturnFocus;

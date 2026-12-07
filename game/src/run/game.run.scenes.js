@@ -519,12 +519,33 @@ export function openBlankSafePage() {
 }
 
 // 战斗格 → 遭遇战（encounter 已在场景前组建好传入，保证场景与战斗一致）
-export function openBattleCell(def, encounter) {
+export async function openBattleCell(def, encounter) {
+  const current = captureBattleContext(game);
+  const source = captureOverlayPage(UI);
+  const canRecover = () => game.state === 'idle' && current() && source.current() && !game.battleActive && !nodeContentEndedAt(game);
   game.state = 'modal';
-  const list = encounter || buildEncounter(game.layerIdx);
-  return startBattle(game, list, { isBoss: false, layer: game.layerIdx, name: list[0].name,
-    risk: list.risk, strategy: list.strategy, encounterId:list.encounterId, encounterKind:list.encounterKind,
-    rewardKind:list.rewardKind, fallbackReason:list.fallbackReason });
+  let list = encounter;
+  const result = await startBattle(game, () => {
+    list ||= buildEncounter(game.layerIdx);
+    return { foes:list, options:{ isBoss:false, layer:game.layerIdx, name:list[0].name,
+      risk:list.risk, strategy:list.strategy, encounterId:list.encounterId, encounterKind:list.encounterKind,
+      rewardKind:list.rewardKind, fallbackReason:list.fallbackReason } };
+  });
+  if (result !== false || !canRecover()) return result;
+
+  game.state = 'modal';
+  nodeShell({ tone:'safe', icon:'[[icon:cross]]', showExit:false,
+    title:uiText('战斗未能加载', 'Battle Could Not Load'),
+    sub:uiText('可以重试当前遭遇。若仍加载失败，先返回地图，再刷新并继续存档。',
+      'Retry this encounter. If it still fails, return to the map, then reload and continue your saved run.'),
+    body:nodeOpt('battleEntryRetry', uiText('重试战斗', 'Retry Battle'), '', 'ok'),
+    foot:`<button class="ov-btn" type="button" data-act="battleEntryBack" data-cancel="default">${uiText('返回地图', 'Back to Map')}</button>`,
+  });
+  const page = captureOverlayPage(UI);
+  const canChoose = () => page.current() && current() && game.state === 'modal' && !game.battleActive && !nodeContentEndedAt(game);
+  UI.act('battleEntryRetry', () => canChoose() ? enterNode('battle', () => openBattleCell(def, list)) : false);
+  UI.act('battleEntryBack', () => canChoose() ? finishInstant() : false);
+  return false;
 }
 
 // 搜刮点 / 事件卡搜刮容器：处理完回待机并存档（场景演出后由本函数自行收尾）

@@ -1,6 +1,7 @@
 import { gameplayInputAllowed } from './screen-owner.js';
 import { getExpeditionPreview } from '../run/expedition.view.js';
 import { isLayerPassageActive, showLayerPassage } from './map-passage.js';
+import { mapNavigationOptions, renderMapNavigation } from './map-navigation.js';
 
 /** Sidebar/HUD controls share the map commands without owning map state. */
 export function createGameMapControls({ readState, UI, window, document, renderScheduler,
@@ -47,15 +48,25 @@ export function createGameMapControls({ readState, UI, window, document, renderS
       const node = game.nodes.find(node => node.li === target.li && node.idx === target.idx);
       if (node && (node.idx === game.trackPos || !Object.keys(game.seen || {}).length ||
           game.seen?.[`${node.li},${node.idx}`])) showTarget(node);
+    } else if (action === 'route-location') {
+      if (target?.li !== game.layerIdx) return;
+      if (!mapNavigationOptions(game).options.some(option => option.index === target.idx)) return;
+      const node = game.nodes.find(node => node.li === target.li && node.idx === target.idx);
+      if (!node) return;
+      cam.focus(node.x, node.y);
+      showTarget(node);
     } else if (action === 'enter') confirmTarget(target);
     else if (action === 'menu') openLeaveMenu?.();
   }
   function bindControls() {
     if (bound) return;
     bound = true;
-    document.getElementById('viewport')?.addEventListener('sdt:map-action', event => {
+    const viewport = document.getElementById('viewport');
+    viewport?.addEventListener('sdt:map-action', event => {
       mapAction(/** @type {CustomEvent<string|{action:string,target?:{li:number,idx:number},run?:unknown}>} */ (event).detail);
     });
+    // Wait for the closing room to release the map before showing routes again.
+    document.addEventListener('sdt-overlay-hidden', () => renderMapNavigation(viewport, readState().game));
     // 底栏背包按钮已删（2026-09-19）；全局浮动背包键已删（2026-10-15 老板：背包页自带左上退出键）
     // 背包入口=B 快捷键与各流程动作（resBag/chestOpenBag/entrySupplyBag 直调 bagSlots.showBackpack）
     document.getElementById('sidebar')?.addEventListener('click', e => {

@@ -184,7 +184,10 @@ export function openFireRest(after = finishSavedInstant, { storyboard = false } 
         healUsed:used('healUsed'), restoreUsed:used('restoreUsed'), hpFull:game.hp >= game.maxHp,
         hpGain:record?.hpGain || 0, restoredCount:restored.length }, { receipt, storyboard,
         notice:saveFailed ? '<div class="campfire-save"><p role="status">休整效果已生效，进度未保存，请重试保存后离开。</p><button type="button" data-act="fireRetrySave">重试保存</button></div>' : continueFailed ? '<div class="campfire-save"><p role="status">休整进度已保存，继续流程尚未完成，请重试继续。</p></div>' : '' }),
-      foot:roomFooterHTML({ tag:'div', back:complete() ? '' : '<button type="button" data-act="fireBag">整理背包</button>', actions:`<button type="button" class="room-proceed" data-act="fireDone" data-cancel="default">${saveFailed ? '重试保存并返回地图' : continueFailed ? '重试继续' : complete() ? '继续探索' : '返回地图'}</button>` }),
+      foot:roomFooterHTML({ tag:'div',
+        back:complete() ? '' : `<button type="button" data-act="fireBag">${uiText('整理背包', 'Organize Backpack')}</button>`,
+        actions:`<button type="button" class="room-proceed" data-act="fireDone" data-cancel="default">${translateGameText(saveFailed ? '重试保存并返回地图' : continueFailed ? '重试继续' : complete() ? '继续探索' : '返回地图')}</button>`,
+      }),
     });
     initFireRestPreview(UI.el.ovBody);
     const active = nodeActionBinding(game, UI, 'fireDone');
@@ -341,10 +344,12 @@ export async function openEntrySupply() {
     const position = presentation || (retained ? captureOverlayReturnState(previousBody.firstElementChild) : null);
     const reward = rewardSceneHTML({ className:`pg reward-v14 entry-reward-scene entry-supply-strips${complete ? ' reward-complete' : ''}`, title:'随行补给', source:'', rule:'', count:supply.cardIds.length - supply.taken.length,
       cards:cards().map((card, i) => card ? rewardCardUnitHTML({card,face:SDT.Cards.cardHTML(card),index:i,readAction:'clsEntryCard',className:supply.taken.includes(i)?'got':'',action:rewardClaimHTML({index:i,cardName:card.name,state:supply.taken.includes(i)?'received':'pending',actions:claimActions})}) : '<p class="reward-empty">该职业补给暂不可用</p>').join(''),
-      actions:`${complete ? rewardExitHTML('clsEntryContinue') : supply.cardIds.length - supply.taken.length > 1 ? '<button type="button" class="reward-secondary" data-act="entrySupplyTakeAll">全部收下</button>' : ''}${complete ? '' : `<div class="entry-supply-status" role="status" aria-live="polite"><b>${supply.taken.length} / ${supply.cardIds.length}</b></div>`}`,
-      footer:`<button class="reward-bag" data-act="entrySupplyBag">整理背包</button>${saveFailed ? '<button type="button" class="reward-bag" data-act="entrySupplyRetrySave">重试保存</button><p class="entry-save-warning" role="status">补给进度尚未保存成功，请重试保存；暂勿刷新页面。</p>' : ''}${complete || !claimNotice ? '' : `<span class="reward-notice" role="status">${claimNotice}</span>`}`,
+      actions:`${complete ? rewardExitHTML('clsEntryContinue') : supply.cardIds.length - supply.taken.length > 1 ? `<button type="button" class="reward-secondary" data-act="entrySupplyTakeAll">${uiText('全部收下', 'Claim All')}</button>` : ''}${complete ? '' : `<div class="entry-supply-status" role="status" aria-live="polite"><b>${supply.taken.length} / ${supply.cardIds.length}</b></div>`}`,
+      footer:`<button class="reward-bag" data-act="entrySupplyBag">${uiText('整理背包', 'Organize Backpack')}</button>${saveFailed ? '<button type="button" class="reward-bag" data-act="entrySupplyRetrySave">重试保存</button><p class="entry-save-warning" role="status">补给进度尚未保存成功，请重试保存；暂勿刷新页面。</p>' : ''}${complete || !claimNotice ? '' : `<span class="reward-notice" role="status">${claimNotice}</span>`}`,
     });
-    const html = eventSceneHTML({ tone:'entry', title:'随行补给', sub:'收下两张职业卡后继续探索。', body:reward, showExit:false });
+    const html = eventSceneHTML({ tone:'entry', title:uiText('随行补给', 'Entry Supplies'),
+      sub:uiText('收下两张职业卡后继续探索。', 'Claim both class cards to continue exploring.'),
+      body:reward, showExit:false });
     if (!retained || !patchRewardScene(previousBody, SDT.Icons.rich(html))) UI.showOverlay('', html, 'page');
     const active = nodeActionBinding(game, UI, complete ? 'clsEntryContinue' : 'entrySupplyBag');
     const page = captureOverlayPage(UI), surface = page.root;
@@ -412,16 +417,20 @@ export function openDoorModal(door, cellDef) {
   game.state = 'modal';
   game.discoveredPairs.add(door.pair);
   const target = game.layerData[door.toLayer] || { name: `第${door.toLayer + 1}层` };
+  const targetEnglish = game.layerData[door.toLayer]?.nameEn || `Floor ${door.toLayer + 1}`;
   const shopOpen = () => cellDef?.type === 'shop' && !nodeContentEndedAt(game) && !game.visited?.[`${game.layerIdx},${game.trackPos}`];
   // 2026-09-09 需求 #13：只能在第三层（紧急撤离点）与第四层（终局撤离点）撤离——
   // 环间门不再提供撤离选项，只能向深处走
   nodeShell({
-    tone: 'door', icon: '[[icon:door]]', title: '层间门',
-    sub: door.reverse ? '通过层间门返回上一层。' : '通过层间门进入下一层。换层前可以整理背包。',
+    tone: 'door', icon: '[[icon:door]]', title: translateGameText('层间门'),
+    sub: door.reverse ? uiText('通过层间门返回上一层。', 'Use the gate to return to the previous floor.')
+      : uiText('通过层间门进入下一层。换层前可以整理背包。', 'Use the gate to enter the next floor. You can organize your backpack first.'),
     body:
-      nodeOpt('goDoor', `${door.reverse ? '返回' : '进入'}${target.name}`, '', 'ok', 'data-cancel="false"') +
-      (shopOpen() ? nodeOpt('doorShop', '查看补给站', '向层间门旁的商队补充卡牌。') : ''),
-    foot:'<button class="ov-btn" data-act="doorBag">整理背包</button><button class="ov-btn" data-act="doorBack" data-cancel="true">返回地图</button>',
+      nodeOpt('goDoor', uiText(`${door.reverse ? '返回' : '进入'}${target.name}`,
+        `${door.reverse ? 'Return to' : 'Enter'} ${targetEnglish}`), '', 'ok', 'data-cancel="false"') +
+      (shopOpen() ? nodeOpt('doorShop', uiText('查看补给站', 'Visit Supply Shop'),
+        uiText('向层间门旁的商队补充卡牌。', 'Pick up cards from the traders by the gate.')) : ''),
+    foot:`<button class="ov-btn" data-act="doorBag">${uiText('整理背包', 'Organize Backpack')}</button><button class="ov-btn" data-act="doorBack" data-cancel="true">${uiText('返回地图', 'Back to Map')}</button>`,
   });
   const active = altarPageBinding('goDoor');
   let entering = false;

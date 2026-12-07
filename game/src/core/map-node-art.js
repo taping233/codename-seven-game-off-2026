@@ -3,6 +3,7 @@ import { prepareMapBrushArt } from './map-brush-art.js';
 // Presentation only; no topology, fog, route or persistent state writes.
 import { drawTacticalIcon } from './renderer.icons.js';
 import { mapImageReady } from './map-image-ready.js';
+import { translateGameText } from '../ui/game-language.js';
 const art = {
   altar: { url:new URL('../../assets/scenes/map-nodes/tribal-1116/altar.webp',import.meta.url).href, size:[1254,1254], bounds:[199,104,1052,1173] },
   blank: { url:new URL('../../assets/scenes/map-nodes/blank-symbol-foreground-1013-v1.webp',import.meta.url).href, bounds:[86,77,435,443] },
@@ -155,13 +156,14 @@ function mapTextWidth(ctx,text,widths) {
 }
 function drawMapContentStatus(ctx,status,top,scale,textWidths) {
   if(!status?.label || status.label==='未完成' || status.id==='completed')return null;
+  const label=translateGameText(status.label);
   const ink=CONTENT_STATUS_INK[status.id]||CONTENT_STATUS_INK.incomplete;
   ctx.save();ctx.translate(0,top);ctx.scale(scale,scale);
   ctx.font=NODE_STATUS_FONT;ctx.textAlign='center';ctx.textBaseline='middle';
-  const width=Math.ceil(mapTextWidth(ctx,status.label,textWidths))+20,height=24;
+  const width=Math.ceil(mapTextWidth(ctx,label,textWidths))+20,height=24;
   ctx.fillStyle=ink.background;ctx.fillRect(-width/2,0,width,height);
   ctx.strokeStyle=ink.line;ctx.lineWidth=.8;ctx.strokeRect(-width/2+.4,.4,width-.8,height-.8);
-  ctx.fillStyle=ink.ink;ctx.fillText(status.label,0,height/2+.5);
+  ctx.fillStyle=ink.ink;ctx.fillText(label,0,height/2+.5);
   ctx.restore();
   return {left:-width*scale/2,right:width*scale/2,top,bottom:top+height*scale};
 }

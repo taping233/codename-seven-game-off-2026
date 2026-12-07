@@ -1,0 +1,28 @@
+.map-route-nav {
+  position: absolute;
+  z-index: 13;
+  right: 2%;
+  bottom: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .35rem;
+  max-width: 90%;
+  color: #f5e7bc;
+  font-size: 22px;
+}
+
+.map-route-nav[hidden] { display: none; }
+
+.map-route-nav > span, .map-route-nav button {
+  padding: .45em .75em;
+  background: #21243a;
+  color: inherit;
+  border: 1px solid #c1a56c;
+}
+
+.map-route-nav button { min-height: 48px; cursor: pointer; font: inherit; }
+.map-route-nav button[data-map-recommended] { background: #f3dfae; color: #302539; }
+.map-route-nav button:hover { border-color: #fff4d7; }
+.map-route-nav button:focus-visible { outline: 2px solid #fff4d7; outline-offset: 2px; }

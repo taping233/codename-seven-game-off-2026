@@ -128,5 +128,16 @@
   "点击地图上脚下的「入城补给」，打开地点预览。": "Select Entry Supplies at your current position to preview the site.",
   "查看地点详情，再点「进入该地点」。": "Review the site details, then choose Enter Site.",
   "从右下角路线栏选择地点。拖动地图可查看周边。": "Choose a site from the route list at the bottom right. Drag the map to look around.",
-  "点击有连线的相邻地点。": "Select a neighboring site connected to your current one."
+  "点击有连线的相邻地点。": "Select a neighboring site connected to your current one.",
+  "点击「继续探索」返回地图，再从右下角路线栏选下一站。": "Select Continue Exploring to return to the map, then choose your next stop from Map Routes.",
+  "可以先返回地图。只要不离开这个地点，就能点脚下的节点回来领取。": "You can return to the map and select the site you’re standing on to claim the rest. The loot stays here until you travel elsewhere.",
+  "看清按钮上的楼层再确认。换层后，在地图右下角选择下一站。": "Check which floor the button leads to. After crossing the gate, use Map Routes to choose your next stop.",
+  "想去第二层，沿推荐路线找到层间门。生命不足时可以先到火堆休整。": "Follow the recommended route to the Floor 2 gate. If health is low, rest at a campfire first.",
+  "重试保存战利品": "Retry Saving Loot",
+  "先重试保存，再按奖励页的提示继续。": "Retry saving before continuing from the reward screen.",
+  "先核对地点名称，再点面板里的按钮确认。想换路时，直接选另一处地点。": "Check the site name, then use the button in its preview to confirm. To change course, select a different site.",
+  "换一处可达地点": "Choose a Reachable Site",
+  "这里暂不可前往。右下角列出了可以去的地点，高亮的一项是推荐路线。": "You can’t travel here yet. Choose a reachable site from Map Routes at the bottom right. The highlighted one is recommended.",
+  "从右下角选择地点，再在预览中确认。高亮的一项是推荐路线。": "Choose a site from Map Routes at the bottom right, then confirm it in the preview. The highlighted site is recommended.",
+  "选择与脚下有连线的地点，再在预览中确认。可拖动地图查看周边。": "Select a site connected to your current one, then confirm it in the preview. Drag the map to look around."
 }

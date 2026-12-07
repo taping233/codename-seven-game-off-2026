@@ -156,7 +156,7 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
     clear();
   });
   // Observe only semantic changes. Combat animations, FPS text and canvas frames do not drive the guide.
-  const relevant = '#ovBody, .battle-stage, .sts-hand, .bt-foe, #btSelf, .bt-card, .lg-node-preview, .lg-node-go, .lingang-game-ui, .expedition-map-preview, .page-visual-handoff, .page-loading, .lingang-map-entry-prelude, #cardZoom';
+  const relevant = '#ovBody, .battle-stage, .sts-hand, .bt-foe, #btSelf, .bt-card, .shop-detail, .lg-node-preview, .lg-node-go, .map-route-nav, [data-map-next], .lingang-game-ui, .expedition-map-preview, .page-visual-handoff, .page-loading, .lingang-map-entry-prelude, #cardZoom';
   const observer = new view.MutationObserver(records => {
     if (records.some(record => {
       if (record.target === doc.documentElement || record.target === doc.body || record.target === overlay) return true;
@@ -167,12 +167,13 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
     })) schedule();
   });
   observer.observe(viewport, {subtree:true, childList:true, attributes:true,
-    attributeFilter:['hidden','disabled','aria-pressed','data-phase','data-state','data-hand-state','data-battle-entry','data-visual-pending','class']});
+    attributeFilter:['hidden','inert','disabled','aria-pressed','data-phase','data-state','data-hand-state','data-battle-entry','data-map-recommended','data-visual-pending','class']});
   // The map-entry and page-reveal covers are direct children of body, outside the viewport.
   observer.observe(doc.body, {childList:true, attributes:true, attributeFilter:['data-state','class']});
   observer.observe(doc.documentElement, {attributes:true, attributeFilter:['lang']});
   doc.addEventListener('sdt-overlay-mode', schedule);
   doc.addEventListener('sdt-overlay-close', schedule);
+  doc.addEventListener('sdt-overlay-hidden', schedule);
   doc.addEventListener(guidePreferenceEvent, preferenceChanged);
   doc.addEventListener('click', handleInput, true);
   doc.addEventListener('keyup', schedule);
@@ -183,6 +184,7 @@ export function installRunGuide({ game, getActiveSlot, getReachableNodes = () =>
     view.cancelAnimationFrame(frame);
     doc.removeEventListener('sdt-overlay-mode', schedule);
     doc.removeEventListener('sdt-overlay-close', schedule);
+    doc.removeEventListener('sdt-overlay-hidden', schedule);
     doc.removeEventListener(guidePreferenceEvent, preferenceChanged);
     doc.removeEventListener('click', handleInput, true);
     doc.removeEventListener('keyup', schedule);

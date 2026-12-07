@@ -38,7 +38,6 @@ function baseAffairsHTML(base, pendingRewards) {
   const restore = (base.data.pocket || []).reduce((sum, item) => sum + item.count, 0);
   if (restore) rows.push(`<button type="button" class="base-home-affair" data-act="hubTab" data-tab="stash" data-view="pocket"><span class="base-home-affair-icon">${baseHomeIconV10('stash')}</span><span class="base-home-affair-copy"><b>${uiText('待复原', 'Awaiting Recovery')} <em>${restore}</em></b></span><span class="base-home-affair-arrow planar-forward-arrow" aria-hidden="true"></span></button>`);
   if (!base.data.ammoTaught && !restore) rows.push(`<button type="button" class="base-home-affair base-home-first-objective" data-act="deploy"><span class="base-home-affair-copy"><b>${uiText('首次目标 · 带回资源', 'First objective · Bring back resources')}</b></span><span class="base-home-affair-arrow planar-forward-arrow" aria-hidden="true"></span></button>`);
-  if (!base.data.ammoTaught && !restore) rows.push(`<button type="button" class="base-home-affair base-home-first-objective" data-act="deploy"><span class="base-home-affair-copy"><b>首次目标 · 带回资源</b></span><span class="base-home-affair-arrow planar-forward-arrow" aria-hidden="true"></span></button>`);
   const facilities = [
     { id:'stash', ready:base.canUpgradeStash?.() },
     { id:'bag', ready:base.canUpgradeBag?.() },
