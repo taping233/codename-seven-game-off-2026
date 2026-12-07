@@ -10,6 +10,8 @@ export function applyTitleLanguage(document, uiText) {
     ['#btnTitleExit', 'title', '退出游戏', 'Exit Game'],
     ['#btnTitleMute', 'aria-label', '静音', 'Mute'],
     ['#ovCloseX', 'aria-label', '关闭', 'Close'],
+    ['#btnLocate', 'title', '镜头回到当前位置（F）', 'Focus Current Location (F)'],
+    ['#miniMap', 'aria-label', '已探明区域简图', 'Map of Explored Areas'],
     ['#sugText', 'placeholder', '例如：这个按钮太小，容易误触……', 'For example: this button is small and easy to hit by accident…'],
   ];
   for (const [selector, attribute, chinese, english] of attributes) {

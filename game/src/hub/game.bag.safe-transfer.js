@@ -4,6 +4,8 @@ import { deriveBagRenderState } from '../core/bag-render-derivation.js';
 import { createOperationNotice } from '../ui/operation-notice.js';
 import { rewardSceneHTML } from '../ui/reward-scene-view.js';
 import { discoveryActionsHTML, bindDiscoverySelection } from '../ui/discovery-selection.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import { esc, escAttr } from '../core/shared.js';
 import { setBagReturnHook } from './bag-return-hook.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
@@ -56,19 +58,19 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
   function direct(name, toSafe, uids = null) {
     const list = toSafe ? listFor(name, uids) : game.ownedCards.filter(entry => entry.safe && !entry.stored && !entry.pouchOf
       && entry.card.name === name && (!uids || uids.includes(entry.uid)));
-    if (toSafe && name === shaName) return { list, reason:'「初始攻击」固定携带，不能移入安全格。' };
-    if (!list.length) return { list, reason:'这些卡牌已不在原位置，请返回背包重新选择。' };
+    if (toSafe && name === shaName) return { list, reason:uiText('「初始攻击」固定携带，不能移入安全格。', 'Basic Attack starter cards cannot move to Safe Slots.') };
+    if (!list.length) return { list, reason:uiText('这些卡牌已不在原位置，请返回背包重新选择。', 'These cards moved. Select them again in the Backpack.') };
     const delta = stackTransferSlotDelta(game.ownedCards, name, toSafe, list.length, stackCapOf(list[0].card));
     const used = toSafe ? safeUsed() : usedSlots(), limit = toSafe ? safeCap() : bagCap();
     if (!toSafe) {
       const { bag } = projectSafeTransfer(game, [], list, baseCap());
       if (bag.capacityOk) return { list, reason:'' };
       if (bag.ordinarySlots > bag.baseCap) {
-        return { list, reason:'背包基础格不足：资源扩展格只能存放资源，请先腾出基础格。' };
+        return { list, reason:uiText('背包基础格不足：资源扩展格只能存放资源，请先腾出基础格。', 'Free standard Backpack slots. Bonus resource slots can only hold resources.') };
       }
-      return { list, reason:`背包放不下：移动整叠还需 ${delta} 格，当前 ${used}/${limit} 格。请先腾出空间。` };
+      return { list, reason:uiText(`背包放不下：移动整叠还需 ${delta} 格，当前 ${used}/${limit} 格。请先腾出空间。`, `The stack needs ${delta} Backpack slots (${used}/${limit} used). Free space first.`) };
     }
-    return { list, reason:used + delta > limit ? `${toSafe ? '安全格' : '背包'}放不下：移动整叠还需 ${delta} 格，当前 ${used}/${limit} 格。请先腾出空间。` : '' };
+    return { list, reason:used + delta > limit ? uiText(`${toSafe ? '安全格' : '背包'}放不下：移动整叠还需 ${delta} 格，当前 ${used}/${limit} 格。请先腾出空间。`, `The stack needs ${delta} ${toSafe ? 'Safe Slots' : 'Backpack slots'} (${used}/${limit} used). Free space first.`) : '' };
   }
   const swaps = incoming => safeEntryStacks(game.ownedCards).map(stack => planSafeCardSwap(game, incoming,
     stack, baseCap(), safeCap())).filter(Boolean);
@@ -76,7 +78,7 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
     const plan = direct(name, toSafe), choices = toSafe && name !== shaName && plan.reason ? swaps(plan.list) : [];
     const blocked = plan.reason && !choices.length;
     notice.set(blocked ? plan.reason : '', 'warn');
-    return `<button class="ov-btn" data-act="${action}"${blocked ? ` disabled aria-disabled="true" title="${escAttr(plan.reason)}"` : ''}>${choices.length ? '换入安全格' : toSafe ? '移入安全格' : '移回背包'} · ${plan.list.length} 张</button>${notice.html({ keepEmpty:true })}`;
+    return `<button class="ov-btn" data-act="${action}"${blocked ? ` disabled aria-disabled="true" title="${escAttr(plan.reason)}"` : ''}>${choices.length ? uiText('换入安全格', 'Swap into Safe Slots') : toSafe ? uiText('移入安全格', 'Move to Safe Slots') : uiText('移回背包', 'Move to Backpack')} · ${plan.list.length}${uiText(' 张', plan.list.length === 1 ? ' card' : ' cards')}</button>${notice.html({ keepEmpty:true })}`;
   }
   function moveCards(incoming, outgoing, toSafe) {
     if (outgoing) outgoing.forEach(entry => { entry.safe = false; });
@@ -86,10 +88,10 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
     notice.clear();
     sound(options.toSafe ? 'safeStore' : 'safeRetrieve');
     if (outgoing) {
-      receipt(`「${incoming[0].card.name}」×${incoming.length} 已换入安全格。「${outgoing[0].card.name}」×${outgoing.length} 已移回背包。`);
+      receipt(uiText(`「${incoming[0].card.name}」×${incoming.length} 已换入安全格。「${outgoing[0].card.name}」×${outgoing.length} 已移回背包。`, `${displayCardName(incoming[0].card)} ×${incoming.length} moved to Safe Slots. ${displayCardName(outgoing[0].card)} ×${outgoing.length} moved to the Backpack.`));
     }
-    UI.log(outgoing ? `已交换安全格：${esc(incoming[0].card.name)} ×${incoming.length}换入，${esc(outgoing[0].card.name)} ×${outgoing.length}回背包`
-      : `「${esc(incoming[0].card.name)}」×${incoming.length} ${options.toSafe ? '已移入安全格' : '已移回背包'}`, 'sys');
+    UI.log(outgoing ? uiText(`已交换安全格：${esc(incoming[0].card.name)} ×${incoming.length}换入，${esc(outgoing[0].card.name)} ×${outgoing.length}回背包`, `Swapped ${esc(displayCardName(incoming[0].card))} ×${incoming.length} into Safe Slots and ${esc(displayCardName(outgoing[0].card))} ×${outgoing.length} into the Backpack.`)
+      : uiText(`「${esc(incoming[0].card.name)}」×${incoming.length} ${options.toSafe ? '已移入安全格' : '已移回背包'}`, `${esc(displayCardName(incoming[0].card))} ×${incoming.length} moved to ${options.toSafe ? 'Safe Slots' : 'the Backpack'}.`), 'sys');
   }
   function persistMove(incoming, outgoing, options, { current, onSuccess = () => {} }) {
     const sameRun = captureContext(), cards = game.ownedCards;
@@ -119,7 +121,7 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
                 game.cardOrder = previousOrder.value;
               } else delete game.cardOrder;
             }
-            if (current()) warn('保存未成功；卡牌已回到原位置，请重试。');
+            if (current()) warn(uiText('保存未成功；卡牌已回到原位置，请重试。', 'Could not save. The cards were returned to their original locations. Try again.'));
           }
           return false;
         }
@@ -181,9 +183,9 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
       if (!current() || moving()) return false;
       const chosen = offered[Number(data.i)], live = listFor(name, options.uids);
       if (!chosen || live.length !== expected.length || !expected.every(({ entry, uid, card }) => live.includes(entry) && entry.uid === uid && entry.card === card)
-          || !chosen.identity.every(({ entry, uid, card }) => entry.uid === uid && entry.card === card)) return warn('背包已变化，请返回重新选择；卡牌未移动。');
+          || !chosen.identity.every(({ entry, uid, card }) => entry.uid === uid && entry.card === card)) return warn(uiText('背包已变化，请返回重新选择；卡牌未移动。', 'The Backpack changed. Go back and select the cards again.'));
       const plan = planSafeCardSwap(game, expected.map(item => item.entry), chosen.outgoing, baseCap(), safeCap());
-      if (!plan) return warn('卡牌或容量已变化，无法交换；卡牌未移动。');
+      if (!plan) return warn(uiText('卡牌或容量已变化，无法交换；卡牌未移动。', 'Cards or capacity changed. No cards were moved.'));
       return persistMove(plan.incoming, plan.outgoing, { ...options, beforeMove:null }, {
         current, onSuccess:() => {
           if (selection !== token) return;
@@ -202,10 +204,11 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
     function mount() {
       const selectedIndex = root?.querySelector('[data-act="safeSwapPick"][data-discovery-selected="true"]')?.getAttribute('data-i');
       releaseSelection();
-      UI.showOverlay('换入安全格', rewardSceneHTML({
-        title:'选择换回背包的一叠', source:`换入：${name} ×${incoming.length}`,
-        cards:choices.map((plan, i) => `<article class="reward-unit"><button type="button" class="reward-card" data-act="safeSwapPick" data-i="${i}" aria-label="换出${escAttr(plan.outgoing[0].card.name)} ×${plan.outgoing.length}并换入${escAttr(name)}">${cardHTML(plan.outgoing[0].card)}</button><span>${esc(plan.outgoing[0].card.name)} ×${plan.outgoing.length}</span></article>`).join(''),
-        actions:discoveryActionsHTML({ cancelAct:'safeSwapCancel', confirmAct:'safeSwapConfirm', confirmLabel:'确认交换' }),
+      UI.showOverlay(uiText('换入安全格', 'Swap into Safe Slots'), rewardSceneHTML({
+        title:uiText('选择换回背包的一叠', 'Choose a Stack to Return to the Backpack'),
+        source:uiText(`换入：${name} ×${incoming.length}`, `Move in: ${displayCardName(incoming[0].card)} ×${incoming.length}`),
+        cards:choices.map((plan, i) => `<article class="reward-unit"><button type="button" class="reward-card" data-act="safeSwapPick" data-i="${i}" aria-label="${escAttr(uiText(`换出${plan.outgoing[0].card.name} ×${plan.outgoing.length}并换入${name}`, `Swap out ${displayCardName(plan.outgoing[0].card)} ×${plan.outgoing.length} for ${translateGameText(name)}`))}">${cardHTML(plan.outgoing[0].card)}</button><span>${esc(displayCardName(plan.outgoing[0].card))} ×${plan.outgoing.length}</span></article>`).join(''),
+        actions:discoveryActionsHTML({ cancelAct:'safeSwapCancel', confirmAct:'safeSwapConfirm', confirmLabel:uiText('确认交换', 'Confirm Swap') }),
         footer:notice.html({ keepEmpty:true }), count:choices.length, className:'reward-v14 reward-standalone-picker',
       }), 'chest');
       sourcePage = captureOverlayPage(UI);
@@ -229,7 +232,7 @@ export function createSafeTransfer({ UI, game, shaName, bagCap, safeCap, usedSlo
     if (!plan.reason) return finish(plan.list, null, options);
     if (!toSafe || name === shaName || repaint === false) return warn(plan.reason);
     const choices = swaps(plan.list);
-    if (!choices.length) return warn(`${plan.reason}换出一格仍放不下，请先整理。`);
+    if (!choices.length) return warn(`${plan.reason}${uiText('换出一格仍放不下，请先整理。', ' A single swap will not free enough space. Reorganize your cards first.')}`);
     return choose(name, plan.list, choices, options);
   }
   return { button, move };

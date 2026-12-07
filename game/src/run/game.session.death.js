@@ -64,8 +64,15 @@ function battleReviewHTML(token) {
   if (!review) return `<section class="settlement-review" aria-label="${uiText('本次结束原因', 'Cause of Defeat')}"><b>${uiText('结束原因', 'Cause of Defeat')}</b><p>${esc(displayEndReason(token.endReason))}</p><small>${uiText('本次没有战斗摘要，不推算敌人状态或承伤来源。', 'No battle summary was recorded. Enemy status and damage sources are unavailable.')}</small></section>`;
   const sources = new Map();
   review.hits.forEach(hit => sources.set(hit.source,(sources.get(hit.source) || 0) + hit.damage));
-  const damage = [...sources].sort((a,b) => b[1]-a[1]).map(([name,n]) => `${esc(translateGameText(name))} ${n}`).join(uiText('、', ', '));
-  return `<section class="settlement-review" aria-label="${uiText('战斗复盘', 'Battle Review')}"><b>${uiText(`战斗复盘 · 最后第 ${review.round} 回合`, `Battle Review · Final Turn ${review.round}`)}</b><p>${review.isBoss ? uiText('首脑剩余：', 'Remaining Boss: ') : uiText('敌方剩余：', 'Remaining Enemies: ')}${review.foes.length ? review.foes.map(foe => `${esc(translateGameText(foe.name))} ${Math.max(0,foe.hp)}/${foe.maxHp}${uiText(' 生命', ' HP')}`).join(uiText('、', ', ')) : uiText('无存活敌人', 'No surviving enemies')}</p>${uiDisclosure({label:uiText('承伤来源与记录范围', 'Damage Sources and Coverage'),className:'settlement-damage-details',content:`<p>${uiText('已归因承伤：', 'Recorded Damage: ')}${damage || uiText('未记录到已覆盖来源的生命伤害', 'No HP damage recorded from tracked sources.')}</p><small>${esc(uiText(review.coverage, 'Tracks direct attacks and end-of-turn Poison. Other card or backlash damage is not attributed.'))}</small>`})}</section>`;
+  const damage = [...sources].sort((a,b) => b[1]-a[1]).map(([name,n]) => {
+    const label = name === '未命名来源' ? uiText(name, 'Unknown Source') : translateGameText(name);
+    return `${esc(label)} ${n}`;
+  }).join(uiText('、', ', '));
+  const remaining = review.foes.map(foe => {
+    const name = foe.name === '敌人' ? uiText(foe.name, 'Enemy') : translateGameText(foe.name);
+    return `${esc(name)} ${Math.max(0,foe.hp)}/${foe.maxHp}${uiText(' 生命', ' HP')}`;
+  }).join(uiText('、', ', '));
+  return `<section class="settlement-review" aria-label="${uiText('战斗复盘', 'Battle Review')}"><b>${uiText(`战斗复盘 · 最后第 ${review.round} 回合`, `Battle Review · Final Turn ${review.round}`)}</b><p>${review.isBoss ? uiText('首脑剩余：', 'Remaining Boss: ') : uiText('敌方剩余：', 'Remaining Enemies: ')}${remaining || uiText('无存活敌人', 'No surviving enemies')}</p>${uiDisclosure({label:uiText('承伤来源与记录范围', 'Damage Sources and Coverage'),className:'settlement-damage-details',content:`<p>${uiText('已归因承伤：', 'Recorded Damage: ')}${damage || uiText('未记录到已覆盖来源的生命伤害', 'No HP damage recorded from tracked sources.')}</p><small>${esc(uiText(review.coverage, 'Tracks direct attacks and end-of-turn Poison. Other card or backlash damage is not attributed.'))}</small>`})}</section>`;
 }
 
 // 2026-10-03 老板（SYS-11）：死亡局也产「真实回执」——字段与 extraction.commands 的

@@ -1,4 +1,6 @@
 import { esc } from '../core/shared.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import { completeRunCheckpoint } from '../core/run-checkpoint.js';
 import { bagSlotUsage, containerRuleOf, containerAccepts, previewCardRewards, resourceContainerBonus, stackTransferSlotDelta } from '../core/card-capacity.js';
 import { containerStoreHTML, captureContainerView, restoreContainerFocus } from './game.container-store.view.js';
@@ -14,7 +16,7 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
   const moving = () => isBagOperationPending(game);
   // Use the same receipt projection as the command; this query never moves cards.
   function containerTransferReason(stack, take, count, capacity, getBagProjection) {
-    if (!take) return count + stack.count > capacity ? `剩余 ${Math.max(0, capacity - count)} 张空间，放不下整叠` : '';
+    if (!take) return count + stack.count > capacity ? uiText(`剩余 ${Math.max(0, capacity - count)} 张空间，放不下整叠`, `Only ${Math.max(0, capacity - count)} spaces remain. The stack does not fit.`) : '';
     const entries = Array.from({ length:stack.count }, () => ({ card:stack.card }));
     const bag = getBagProjection();
     const projected = previewCardRewards(entries.map(entry => entry.card), {
@@ -22,11 +24,11 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
     });
     if (!projected.cant) return '';
     const delta = stackTransferSlotDelta(game.ownedCards, stack.card.name, false, stack.count, game.stackCapOf(stack.card));
-    return `背包空间不足，整叠需 ${delta} 格`;
+    return uiText(`背包空间不足，整叠需 ${delta} 格`, `Not enough Backpack space. The stack requires ${delta} slots.`);
   }
 
   function openContainer(kind) {
-    if (moving()) { UI.log('锦囊或珍珠盒正在保存，请稍候再打开。', 'warn'); return false; }
+    if (moving()) { UI.log(uiText('锦囊或珍珠盒正在保存，请稍候再打开。', 'Wait for the container to finish saving before opening it.'), 'warn'); return false; }
     const isPouch = kind === 'pouch', title = isPouch ? '法师锦囊' : '珍珠盒';
     const icon = isPouch ? 'spell-pouch' : 'pearl-box';
     const notice = createOperationNotice();
@@ -67,8 +69,8 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
         count: game.ownedCards.filter(stored).length, cap:isPouch ? pouchRule?.slots || 0 : pearlCapacity, stored:storedList, available,
         type: isPouch ? pouchRule?.accepts || '法术' : '资源', cardHTML:readCards().cardHTML,
         reason:(stack, take, count, cap) => containerTransferReason(stack, take, count, cap, getBagProjection),
-        help: isPouch ? '战斗中使用锦囊可选择并施放其中 1 张法术。空锦囊无效果。'
-          : `${boxes.length} 个珍珠盒可存 ${pearlCapacity} 张资源卡。珍珠盒放入安全格后，符合带出条件的盒内卡牌也可带回基地。`,
+        help: isPouch ? uiText('战斗中使用锦囊可选择并施放其中 1 张法术。空锦囊无效果。', 'Use the pouch in combat to cast one stored Spell. An empty pouch has no effect.')
+          : uiText(`${boxes.length} 个珍珠盒可存 ${pearlCapacity} 张资源卡。珍珠盒放入安全格后，符合带出条件的盒内卡牌也可带回基地。`, `${boxes.length} Pearl Boxes can hold ${pearlCapacity} Resource cards. Boxes in Safe Slots can bring eligible contents back to base.`),
         notice:notice.html({ keepEmpty:true }),
       });
       if (root?.isConnected && UI.el.ovBody?.firstElementChild === root && !UI.el.overlay.hidden
@@ -77,7 +79,7 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
         template.innerHTML = rich(html);
         syncViewChildren(root, template.content.firstElementChild);
       } else {
-        UI.showOverlay(title, html, 'bag');
+        UI.showOverlay(translateGameText(title), html, 'bag');
         root = UI.el.ovBody?.firstElementChild;
       }
       restoreContainerFocus(root, viewState, `${kind}Back`);
@@ -108,11 +110,11 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
           if (result.ok === false) {
             let message;
             if (take && result.code === 'bag-full') {
-              message = isPouch ? `[[icon:bag]] 背包放不下：本次整叠还需 ${result.delta} 格，请先腾出空间；珍珠盒额外格仅收资源卡`
-                : `[[icon:bag]] 背包放不下：本次整叠还需 ${result.delta} 格（现 ${result.used}/${result.limit} 格），先腾出空间`;
+              message = isPouch ? uiText(`[[icon:bag]] 背包放不下：本次整叠还需 ${result.delta} 格，请先腾出空间；珍珠盒额外格仅收资源卡`, `[[icon:bag]] Free ${result.delta} Backpack slots for this stack. Pearl Box bonus slots only hold Resource cards.`)
+                : uiText(`[[icon:bag]] 背包放不下：本次整叠还需 ${result.delta} 格（现 ${result.used}/${result.limit} 格），先腾出空间`, `[[icon:bag]] Free ${result.delta} Backpack slots for this stack (${result.used}/${result.limit} used).`);
             } else if (!take && result.code === 'container-full') {
-              message = isPouch ? `[[icon:spell-pouch]] 锦囊装不下整叠：已有 ${result.storedCount}/${result.capacity} 张，本次 ${result.count} 张`
-                : `[[icon:pearl-box]] 珍珠盒放不下了（${result.storedCount}/${result.capacity} 张）——先取出一些`;
+              message = isPouch ? uiText(`[[icon:spell-pouch]] 锦囊装不下整叠：已有 ${result.storedCount}/${result.capacity} 张，本次 ${result.count} 张`, `[[icon:spell-pouch]] The Spell Pouch cannot fit ${result.count} cards (${result.storedCount}/${result.capacity} stored).`)
+                : uiText(`[[icon:pearl-box]] 珍珠盒放不下了（${result.storedCount}/${result.capacity} 张）——先取出一些`, `[[icon:pearl-box]] Remove cards from the Pearl Box first (${result.storedCount}/${result.capacity} stored).`);
             }
             if (message) {
               notice.set(message.replace(/\[\[icon:[^\]]+\]\]\s*/g, ''), 'warn');
@@ -123,7 +125,7 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
           }
           const actionRoot = root;
           const actionCurrent = captureBagView(), initialView = captureContainerView(root);
-          notice.set('正在保存存取结果，请稍候。');
+          notice.set(uiText('正在保存存取结果，请稍候。', 'Saving transfer…'));
           const complete = saved => {
             try {
               const ownsInventory = operation.current();
@@ -138,14 +140,17 @@ export function createBagContainerPages({ UI, game, readCards, sound, baseCap, c
                   }
                 });
                 if (showCurrent) {
-                  notice.set('保存未成功；卡牌已回到原位置，请重试。', 'warn');
-                  UI.log('存取保存未成功；卡牌已回到原位置，请重试。', 'warn');
+                  notice.set(uiText('保存未成功；卡牌已回到原位置，请重试。', 'Could not save. The cards were returned to their original location. Try again.'), 'warn');
+                  UI.log(uiText('存取保存未成功；卡牌已回到原位置，请重试。', 'Could not save the transfer. The cards were returned to their original location. Try again.'), 'warn');
                   sound('deny');
                 }
                 return false;
               }
               if (showCurrent) {
-                const message = `【${result.card.name}】×${result.count}${take ? `已从${title}取出，回到背包` : `已存入${title}`}。`;
+                const name = displayCardName(result.card);
+                const containerName = translateGameText(title);
+                const message = uiText(`【${result.card.name}】×${result.count}${take ? `已从${title}取出，回到背包` : `已存入${title}`}。`,
+                  `${name} ×${result.count} ${take ? `returned to the Backpack from ${containerName}` : `stored in ${containerName}`}.`);
                 notice.set(message);
                 UI.log(`[[icon:${take ? 'bag' : icon}]] ${esc(message)}`, 'ok');
                 if (!isPouch && !take) sound('gain');

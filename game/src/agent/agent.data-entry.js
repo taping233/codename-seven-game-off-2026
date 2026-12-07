@@ -1,6 +1,7 @@
 import { captureBattleContext } from '../battle/battle-loader.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
 import { beginPageEntryCancellation, releasePageEntryCancellation } from '../ui/page-entry-cancellation.js';
+import { uiText } from '../ui/game-language.js';
 
 /** @type {typeof import('./agent.data.js') | null} */
 let pageModule = null;
@@ -59,7 +60,7 @@ export function openDataPage(options) {
     // keep the caller's domain guard, without comparing against the old root.
     return module.openDataPage(options);
   }).catch(error => {
-    if (isCurrent()) UI.log(`[[icon:cross]] 对局数据加载失败，请重试：${String(error?.message || error)}`, 'warn');
+    if (isCurrent()) UI.log(uiText(`[[icon:cross]] 对局数据加载失败，请重试：${String(error?.message || error)}`, '[[icon:cross]] Could not open Run Data. Try again.'), 'warn');
     return false;
   }), cancelled]).finally(() => {
     if (cancelPending === cancel) cancelPending = null;

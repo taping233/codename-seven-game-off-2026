@@ -5,6 +5,7 @@ import { battleText } from './battle-language.js';
  * 逐字搬迁；本片不 import 壳（壳→片单向）；viewApi 反取已改 battle.core 具名直引。 */
 const SDT = window.SDT;
 import { esc } from '../../core/shared.js';
+import { battleEnemyName } from '../../core/enemy-portrait-presentation.js';
 import { isFiniteResultError } from '../../core/finite-result.js';
 import { cardRuleHint, previewAction } from './battle.preview.js';
 import { commands, getSnapshot, Combat, getPreviewContext } from '../core/battle.core.js';
@@ -68,11 +69,12 @@ import { commands, getSnapshot, Combat, getPreviewContext } from '../core/battle
       const d = result.damage;
       const segments = d.hits.length > 1
         ? d.hits.map((hit, i) => {
-          const target = esc(battleText(snapshot.foes[d.targetIndexesByHit?.[i] ?? idx]?.name || uiText('目标', 'Target')));
+          const hitTarget = snapshot.foes[d.targetIndexesByHit?.[i] ?? idx];
+          const target = esc(hitTarget ? battleText(battleEnemyName(hitTarget)) : uiText('目标', 'Target'));
           return uiText(`${i + 1}段→${target} -${hit}`, `Hit ${i + 1} → ${target} −${hit}`);
         }).join(uiText('；', '; '))
         : '';
-      const defeated = (d.defeatedTargetIndexes || []).map(index => snapshot.foes[index]?.name).filter(Boolean).map(battleText);
+      const defeated = (d.defeatedTargetIndexes || []).map(index => snapshot.foes[index]).filter(Boolean).map(foe => battleText(battleEnemyName(foe)));
       const defeatedNames = [...new Set(defeated)].map(esc).join(uiText('、', ', '));
       const killSummary = defeated.length
         ? uiText(`，预计击败 ${defeated.length} 名：${defeatedNames}`, ` · Expected defeats: ${defeated.length} (${defeatedNames})`)

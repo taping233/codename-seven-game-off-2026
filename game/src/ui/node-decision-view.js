@@ -85,10 +85,10 @@ export function altarRewardHTML({ capacity, restorable, restorableText = restora
 }
 
 export function entrySupplyIntroHTML({ count, character, capacity }) {
-  return `<section class="ui-design-system ui-node-decision" aria-label="入城补给数量与容量">
-    ${uiDecisionFacts([['待领补给', `${count} 张`], ['背包', capacity]])}
-    <p class="ui-decision-note">${character ? `${esc(character)}的职业卡` : '随行职业卡'}，全部领取后才能继续探索。</p>
-    <button type="button" class="ui-action ui-action-primary" data-act="clsEntryReveal">查看职业补给 <span aria-hidden="true">→</span></button>
-    ${uiDisclosure({ label:'领取说明', content:'<p>放不下的补给保留在入口，可整理背包后继续领取。</p>' })}
+  return `<section class="ui-design-system ui-node-decision" aria-label="${uiText('入城补给数量与容量', 'Entry Supplies and Capacity')}">
+    ${uiDecisionFacts([[uiText('待领补给', 'Supplies to Claim'), uiText(`${count} 张`, String(count))], [uiText('背包', 'Backpack'), capacity]])}
+    <p class="ui-decision-note">${uiText(`${character ? `${esc(character)}的职业卡` : '随行职业卡'}，全部领取后才能继续探索。`, 'Claim all starting class cards to continue exploring.')}</p>
+    <button type="button" class="ui-action ui-action-primary" data-act="clsEntryReveal">${uiText('查看职业补给', 'Review Class Supplies')} <span aria-hidden="true">→</span></button>
+    ${uiDisclosure({ label:uiText('领取说明', 'Claiming Supplies'), content:uiText('<p>放不下的补给保留在入口，可整理背包后继续领取。</p>', '<p>Supplies stay at the entrance until claimed. Organize your backpack to make room.</p>') })}
   </section>`;
 }

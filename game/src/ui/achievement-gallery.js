@@ -24,6 +24,11 @@ const ENGLISH_BACK_NAMES = {
   vault: 'Storehouse Woodgrain', boss: 'Godslayer Obsidian', altar: 'Core Star Trail', pet: 'Faithful Pawprint',
 };
 
+export const displayCardBackName = back => uiText(back.name, ENGLISH_BACK_NAMES[back.id] || translateGameText(back.name));
+const achievementTranslation = id => Object.hasOwn(englishAchievements, id) ? englishAchievements[id] : undefined;
+export const displayAchievementName = entry => uiText(entry.name, achievementTranslation(entry.id)?.name ?? entry.name);
+export const displayAchievementDescription = entry => uiText(entry.desc, achievementTranslation(entry.id)?.desc ?? entry.desc);
+
 const categoryName = category => uiText(category.name, category.english);
 const medalCount = count => uiText(`${count} 枚奖章`, `${count} ${count === 1 ? 'medal' : 'medals'}`);
 
@@ -39,11 +44,10 @@ export function achievementGalleryHTML({ achievements, base, slot, isUnlocked, b
   const claimed = entries.filter(entry => entry.claimed).length;
   const percentage = entries.length ? Math.round(done / entries.length * 100) : 0;
   const cardNames = new Map(cards.map(card => [card.id, card.name ? displayCardName(card) : '']));
-  const backNames = new Map(backs.map(back => [back.id, uiText(back.name, ENGLISH_BACK_NAMES[back.id] || translateGameText(back.name))]));
+  const backNames = new Map(backs.map(back => [back.id, displayCardBackName(back)]));
   const tiles = entries.map(entry => {
-    const translation = Object.hasOwn(englishAchievements, entry.id) ? englishAchievements[entry.id] : undefined;
-    const name = uiText(entry.name, translation?.name ?? entry.name);
-    const description = uiText(entry.desc, translation?.desc ?? entry.desc);
+    const name = displayAchievementName(entry);
+    const description = displayAchievementDescription(entry);
     const search = uiText(`${entry.name} ${entry.desc}`, `${name} ${description} ${entry.name} ${entry.desc}`);
     const rewards = [
       entry.reward?.wood ? `${uiText('木材', 'Wood')} ×${entry.reward.wood}` : '',

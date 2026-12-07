@@ -282,7 +282,7 @@ if (import.meta.hot) import.meta.hot.dispose(unsubscribeRuleWarning);
       wrap.innerHTML = SDT.Cards.cardHTML(e.card, 'sm');
       const label = document.createElement('span');
       label.className = 'bt-start-equip-label';
-      label.textContent = e.card.name;
+      label.textContent = displayCardName(e.card);
       wrap.appendChild(label);
       return wrap.outerHTML;
     }).join('');

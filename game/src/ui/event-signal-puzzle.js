@@ -44,7 +44,7 @@ function screenHTML(state) {
         </button>`).join('')}
         <span class="signal-puzzle-pulse" aria-hidden="true" style="--signal-start-y:${firstY / 220 * 100}%;--signal-end-y:${secondY / 220 * 100}%"></span>
       </div>
-      <div class="signal-puzzle-bottom"><span class="signal-puzzle-status" role="status" aria-live="polite"></span><button type="button" class="signal-puzzle-close">收起</button></div>
+      <div class="signal-puzzle-bottom"><span class="signal-puzzle-status" role="status" aria-live="polite"></span><button type="button" class="signal-puzzle-close">${uiText('收起', 'Close')}</button></div>
     </div>`;
 }
 

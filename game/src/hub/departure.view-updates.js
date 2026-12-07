@@ -1,6 +1,8 @@
 // Keep the staging page and its card nodes mounted during local selection changes.
 import { bindCardNavigation, pulseNumber } from './hub.presentation.js';
 import { departureStackKey } from './base-departure.commands.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 const mountedViews = new WeakMap();
 const bagFaces = new WeakMap();
 function stackPresentation(stack, key = departureStackKey(stack)) {
@@ -54,7 +56,7 @@ export function bindDepartureFilters(root, stash, { filters = {}, rarities = [],
     const card = byName.get(node.dataset.stackKey || node.dataset.name) || {};
     return { node, rarity: rarityOf(card) || '', type: card.type || '', cost: card.cost == null ? 'none' : String(card.cost) };
   });
-  const fillOptions = (select, values, label, format = value => value) => {
+  const fillOptions = (select, values, label, format = translateGameText) => {
     const choices = [{ value: '', label }, ...[...new Set(values.filter(Boolean))].map(value => ({ value, label: format(value) }))];
     select.replaceChildren(...choices.map(choice => {
       const option = root.ownerDocument.createElement('option');
@@ -63,10 +65,10 @@ export function bindDepartureFilters(root, stash, { filters = {}, rarities = [],
       return option;
     }));
   };
-  fillOptions(selects.rarity, [...rarities, ...entries.map(entry => entry.rarity)], '不限稀有度');
-  fillOptions(selects.type, [...types, ...entries.map(entry => entry.type)], '不限类型');
+  fillOptions(selects.rarity, [...rarities, ...entries.map(entry => entry.rarity)], uiText('不限稀有度', 'All Rarities'));
+  fillOptions(selects.type, [...types, ...entries.map(entry => entry.type)], uiText('不限类型', 'All Types'));
   const costs = [...new Set(entries.map(entry => entry.cost))].sort((a, b) => a === 'none' ? 1 : b === 'none' ? -1 : Number(a) - Number(b));
-  fillOptions(selects.cost, costs, '不限费用', value => value === 'none' ? '无费用' : `${value}费`);
+  fillOptions(selects.cost, costs, uiText('不限费用', 'All Costs'), value => value === 'none' ? uiText('无费用', 'No Cost') : uiText(`${value}费`, `${value} Energy`));
   Object.entries(selects).forEach(([key, select]) => { select.value = filters[key] || ''; });
   const count = root.querySelector('#depFilterCount');
   const empty = root.querySelector('#depNoResults');
@@ -82,7 +84,7 @@ export function bindDepartureFilters(root, stash, { filters = {}, rarities = [],
       if (entry.node.hidden !== hidden) entry.node.hidden = hidden;
       if (!hidden) visible++;
     }
-    setText(count, `显示 ${visible}/${entries.length}`);
+    setText(count, uiText(`显示 ${visible}/${entries.length}`, `Showing ${visible}/${entries.length}`));
     const hideEmpty = visible > 0 || !active;
     if (empty && empty.hidden !== hideEmpty) empty.hidden = hideEmpty;
     if (reset && reset.disabled === active) reset.disabled = !active;
@@ -127,14 +129,14 @@ function reconcileCells(bag, cells, capacity, renderCell, renderCard, rich, sele
         node = template.content.firstElementChild;
         bagFaces.set(node, { html, face:node.firstElementChild, count:node.getElementsByClassName('dep-n')[0] });
       } else {
-        const name = cell.card.name;
+        const name = displayCardName(cell.card);
         const removable = !selectionLocked && cell.selectableCount > 0 && cell.sources?.[0]?.stackKey;
-        const fixedLabel = cell.fixedCount ? `含固定初始牌 ${cell.fixedCount} 张；` : '';
-        const actionLabel = removable ? '点击查看，拖回仓库移除 1 张自选卡' : '点击查看详情';
+        const fixedLabel = cell.fixedCount ? uiText(`含固定初始牌 ${cell.fixedCount} 张；`, `Includes ${cell.fixedCount} starter cards. `) : '';
+        const actionLabel = removable ? uiText('点击查看，拖回仓库移除 1 张自选卡', 'Click to inspect. Drag to the Warehouse to remove one selected card.') : uiText('点击查看详情', 'Click to Inspect');
         setAttribute(node, 'class', `bag-cell ${cell.fixed ? 'fixed' : 'filled'}`);
         setAttribute(node, 'draggable', removable ? 'true' : null);
         setAttribute(node, 'data-remove-key', removable || null);
-        setAttribute(node, 'aria-label', `${name} ×${cell.count}，${fixedLabel}${actionLabel}`);
+        setAttribute(node, 'aria-label', `${name} ×${cell.count}${uiText('，', ', ')}${fixedLabel}${actionLabel}`);
         setAttribute(node, 'title', `${name} ×${cell.count} · ${fixedLabel}${actionLabel}`);
         setText(saved.count, `×${cell.count}`);
       }
@@ -150,27 +152,27 @@ export function updateDepartureView(root, { stash, picks, availability = undefin
   if (!current) return false;
   const { view: { rows, bag, slots: count, summary, footer, status, pets }, byKey } = current;
   for (const { node:card, own:owned, picked:pickedCount } of rows) {
-    const name = card.dataset.name;
-    const key = card.dataset.stackKey || name;
+    const key = card.dataset.stackKey || card.dataset.name;
     const stack = byKey.get(key);
     if (!stack) continue;
+    const name = displayCardName(stack.card);
     const selected = picks[key] || 0;
     const remaining = Math.max(0, stack.count - selected);
     const addState = availability?.get(key);
     const canAdd = addState ? addState.canAdd : remaining > 0;
-    const reason = addState?.reason || '仓库中没有更多此卡';
+    const reason = addState?.reason || uiText('仓库中没有更多此卡', 'No more copies in the Warehouse.');
     if (card.classList.contains('picked') !== (selected > 0)) card.classList.toggle('picked', selected > 0);
     if (card.classList.contains('drained') !== (remaining <= 0)) card.classList.toggle('drained', remaining <= 0);
     card.classList.toggle('unavailable', !canAdd);
     setAttribute(card, 'data-can-add', String(canAdd));
     setAttribute(card, 'draggable', canAdd ? 'true' : null);
     setAttribute(card, 'aria-pressed', selected > 0 ? 'true' : 'false');
-    setAttribute(card, 'aria-label', canAdd ? `带入${name}，还可带 ${remaining} 张` : `${name}，${reason}，点击查看详情`);
-    setAttribute(card, 'title', canAdd ? `${name} · 还可带 ${remaining}` : `${name} · ${reason} · 点击查看详情`);
+    setAttribute(card, 'aria-label', canAdd ? uiText(`带入${name}，还可带 ${remaining} 张`, `Bring ${name}, ${remaining} more available`) : uiText(`${name}，${reason}，点击查看详情`, `${name}. ${reason} Click to inspect.`));
+    setAttribute(card, 'title', canAdd ? uiText(`${name} · 还可带 ${remaining}`, `${name} · ${remaining} more available`) : `${name} · ${reason} · ${uiText('点击查看详情', 'Click to Inspect')}`);
     setText(owned, String(remaining), true);
     if (pickedCount) {
       setText(pickedCount, String(selected), true);
-      setAttribute(pickedCount, 'title', `已选带入 ${selected} 张`);
+      setAttribute(pickedCount, 'title', uiText(`已选带入 ${selected} 张`, `${selected} selected`));
     }
   }
   reconcileCells(bag, cells, capacity, renderCell, renderCard, rich, selectionLocked);

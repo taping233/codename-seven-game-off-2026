@@ -541,7 +541,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       if (face) {
         setHandAttribute(face, 'role', 'button'); setHandAttribute(face, 'tabindex', 0);
         setHandAttribute(face, 'aria-disabled', st.blockedReason ? 'true' : 'false');
-        setHandAttribute(face, 'aria-label', `${rec.__name}。${st.ruleHint} ${st.tip}`);
+        setHandAttribute(face, 'aria-label', `${rec.__name}${uiText('。', '. ')}${st.ruleHint} ${st.tip}`);
         setHandAttribute(face, 'aria-pressed', st.infusingNow
           ? st.pickedN === g.uids.length ? 'true' : st.pickedN ? 'mixed' : 'false'
           : selection ? selection.selection.picked.includes(st.uid) ? 'true' : 'false' : clickSelectedUid === st.uid ? 'true' : 'false');
@@ -913,9 +913,10 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
       rec.slot.classList.toggle('dead', !!a.dead);
       rec.slot.dataset.allyI = i;
       setSection(rec.parts.fig, rec.sig, 'fig', allyFigure(a.name));
-      rec.slot.setAttribute('aria-label', uiText(`${a.name}，你的随从`, `${a.name}, your ally`));
+      const allyName = battleText(a.name);
+      rec.slot.setAttribute('aria-label', uiText(`${allyName}，你的随从`, `${allyName}, your ally`));
       rec.parts.fig.setAttribute('role', 'img');
-      rec.parts.fig.setAttribute('aria-label', a.name);
+      rec.parts.fig.setAttribute('aria-label', allyName);
       // 无攻血场面物件（封印肢体，同天国之门口径）：不显示血条与攻击力
       rec.parts.vitals.hidden = !!a.statless;
       rec.parts.stats.parentElement.hidden = !!a.statless;
@@ -925,7 +926,7 @@ import { updateHandAcquisitionFeedback } from './battle.effect-feedback.js';
         setUnitHP(rec.parts, rec.sig, a.hp, a.maxHp, rec.sig.init ? undefined : instantBars);
         setSection(rec.parts.stats, rec.sig, 'stats', uiText(`[[icon:swords]] 攻 ${finiteNumber(a.atk) ?? '—'}`, `[[icon:swords]] ATK ${finiteNumber(a.atk) ?? '—'}`));
       }
-      setSection(rec.parts.head, rec.sig, 'head', esc(a.name));
+      setSection(rec.parts.head, rec.sig, 'head', esc(allyName));
       setStatusSection(rec.parts.chips, rec.sig, curseChips(a.status || {}, {compact:true}));
       rec.sig.init = true;
       ordered.push(rec);

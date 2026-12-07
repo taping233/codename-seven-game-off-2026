@@ -4,6 +4,7 @@ import { nodeActionBinding, nodeEventAt } from './node-reward-state.js';
 import { createPageSurfaceLifetime } from '../ui/page-surface-lifetime.js';
 import { beginPageEntryCancellation, cancelPendingPageEntries, releasePageEntryCancellation } from '../ui/page-entry-cancellation.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
+import { uiText } from '../ui/game-language.js';
 
 // The eager reward/close path remains available before the event deck loads.
 // Closing now awaits the actual persisted checkpoint before releasing its page.
@@ -139,7 +140,7 @@ export function createLazyEventEntry({ game, UI, nodeShell, lifecycle, load, cre
     setBagReturnHook(null);
     nodeShell({ tone:'event', icon:'[[icon:notes]]', title:'正在进入事件',
       sub:'正在准备事件内容，候选与节点进度保持不变。',
-      foot:'<button class="ov-btn" data-act="eventEntryCancel" data-cancel="true">返回地图</button>' });
+      foot:`<button class="ov-btn" data-act="eventEntryCancel" data-cancel="true">${uiText('返回地图', 'Back to Map')}</button>` });
     const page = captureOverlayPage(UI), { root, overlay } = page;
     let timer, surfaceLifetime, finish, active = true;
     const cancelled = new Promise(resolve => { finish = resolve; });
@@ -175,8 +176,8 @@ export function createLazyEventEntry({ game, UI, nodeShell, lifecycle, load, cre
       cleanup();
       nodeShell({ tone:'event', icon:'[[icon:notes]]', title:'事件载入未完成',
         sub:'节点与已保存的候选均已保留。可以重试，或先返回地图。',
-        foot:'<button class="ov-btn ok" data-act="eventEntryRetry">重试载入</button>'
-          + '<button class="ov-btn" data-act="eventEntryCancel" data-cancel="true">返回地图</button>' });
+        foot:`<button class="ov-btn ok" data-act="eventEntryRetry">${uiText('重试载入', 'Retry Loading')}</button>
+          <button class="ov-btn" data-act="eventEntryCancel" data-cancel="true">${uiText('返回地图', 'Back to Map')}</button>` });
       const retryCurrent = lifecycle.eventPageBinding('eventEntryRetry', current);
       UI.act('eventEntryRetry', () => { if (retryCurrent()) return runEventDeck(); });
       const leave = () => {

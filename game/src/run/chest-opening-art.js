@@ -1,4 +1,5 @@
 import { escAttr } from '../core/shared.js';
+import { uiText } from '../ui/game-language.js';
 import '../../css/chest-opening.css';
 
 const SAFE_FRAMES = [
@@ -53,12 +54,12 @@ export function createChestFrameSets() {
 }
 
 export function safeOpeningHTML({ kind, src, animated, effect = SAFE_BURST, effectFrames = false }) {
-  return `<button type="button" class="pick-search safe-opening" data-eps-search data-act="chestReveal" data-chest-kind="${escAttr(kind)}" data-chest-phase="charging"${effectFrames ? ' data-chest-fx="frames"' : ''} title="点击立即揭晓">
+  return `<button type="button" class="pick-search safe-opening" data-eps-search data-act="chestReveal" data-chest-kind="${escAttr(kind)}" data-chest-phase="charging"${effectFrames ? ' data-chest-fx="frames"' : ''} title="${uiText('点击立即揭晓', 'Click to reveal now')}">
     <span class="safe-stage" aria-hidden="true">
       ${effectFrames ? '' : `<img class="safe-glow" src="${SAFE_BURST}" alt="" draggable="false">`}
       <img class="chest-prop ps-chest" data-chest-animated="${animated}" data-chest-frame="0" src="${escAttr(src)}" alt="" draggable="false">
       <img class="safe-burst" src="${escAttr(effect)}" alt="" draggable="false">
     </span>
-    <span class="safe-caption">封存物资</span><span class="ps-tip">正在解除锁定 · 点击跳过</span>
+    <span class="safe-caption">${uiText('封存物资', 'Sealed Supplies')}</span><span class="ps-tip">${uiText('正在解除锁定 · 点击跳过', 'Unlocking · Click to Skip')}</span>
   </button>`;
 }

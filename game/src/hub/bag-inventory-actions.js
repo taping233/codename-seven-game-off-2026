@@ -1,5 +1,7 @@
 import { discardInventoryCard, craftInventoryToken } from './bag-inventory-commands.js';
 import { esc } from '../core/shared.js';
+import { displayCardName } from '../cards/card-language.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import { completeRunCheckpoint } from '../core/run-checkpoint.js';
 import { isBagOperationPending, runBagOperation } from './bag-operation.js';
 
@@ -16,7 +18,7 @@ export function createBagInventoryActions({ UI, game, readCards, newUid, baseCap
         if (operation.current()) {
           const visible = currentView(), restored = rollback();
           if (visible) {
-            const message = restored ? failure : '保存未成功，背包已变化，请重新选择。';
+            const message = restored ? failure : uiText('保存未成功，背包已变化，请重新选择。', 'Could not save. Your backpack changed. Select the card again.');
             setReceipt(message, 'warn');
             UI.log(message, 'warn');
           }
@@ -38,8 +40,8 @@ export function createBagInventoryActions({ UI, game, readCards, newUid, baseCap
     return runBagOperation(game, { UI, isCurrent:() => sameRun() && game.runActive && !game.battleActive }, () => {
       const result = discardInventoryCard(game, { name, fromSafe, uid, current:sameRun }, readCards().SHA);
       if (result.ok === false) {
-        if (result.code === 'protected') UI.log('[[icon:lock]] 初始牌「初始攻击」不可丢弃', 'warn');
-        if (result.code === 'container-not-empty') UI.log('[[icon:bag]] 请先取出容器内所存卡牌，再丢弃最后一个容器', 'warn');
+        if (result.code === 'protected') UI.log(uiText('[[icon:lock]] 初始牌「初始攻击」不可丢弃', '[[icon:lock]] Basic Attack starter cards cannot be discarded.'), 'warn');
+        if (result.code === 'container-not-empty') UI.log(uiText('[[icon:bag]] 请先取出容器内所存卡牌，再丢弃最后一个容器', '[[icon:bag]] Empty the container before discarding your last copy.'), 'warn');
         return false;
       }
       return persist(result, { sameRun, cards,
@@ -47,10 +49,10 @@ export function createBagInventoryActions({ UI, game, readCards, newUid, baseCap
           if (!cards.includes(result.entry)) cards.splice(Math.min(result.index, cards.length), 0, result.entry);
           return true;
         },
-        failure:'丢弃未能保存，卡牌已放回原位置，请重试。',
+        failure:uiText('丢弃未能保存，卡牌已放回原位置，请重试。', 'Could not save. The discarded card was restored. Try again.'),
         success:() => {
-          setReceipt(`已丢弃：${result.card.name} ×1`);
-          UI.log(`[[icon:trash]] 已丢弃【<b>${esc(result.card.name)}</b>】×1（无法取回）`, 'warn');
+          setReceipt(uiText(`已丢弃：${result.card.name} ×1`, `Discarded: ${displayCardName(result.card)} ×1`));
+          UI.log(uiText(`[[icon:trash]] 已丢弃【<b>${esc(result.card.name)}</b>】×1（无法取回）`, `[[icon:trash]] Discarded <b>${esc(displayCardName(result.card))}</b> ×1 permanently.`), 'warn');
         },
       });
     });
@@ -60,8 +62,8 @@ export function createBagInventoryActions({ UI, game, readCards, newUid, baseCap
     if (!ready()) return Promise.resolve(false);
     rememberBagPosition(name);
     const current = captureBagView();
-    return UI.confirmAction({ title:'丢弃卡牌？',
-      message:`丢弃「${name}」1 张后无法取回。`, confirmLabel:'确认丢弃',
+    return UI.confirmAction({ title:uiText('丢弃卡牌？', 'Discard card?'),
+      message:uiText(`丢弃「${name}」1 张后无法取回。`, `Discard one copy of ${translateGameText(name)} permanently.`), confirmLabel:uiText('确认丢弃', 'Discard'),
       onConfirm:async () => {
         if (!current()) return false;
         const saved = await discardOwnedCard(name, fromSafe);
@@ -96,7 +98,7 @@ export function createBagInventoryActions({ UI, game, readCards, newUid, baseCap
           if (result.fragmentsSpent) game.fragments = (game.fragments || 0) + result.fragmentsSpent;
           return true;
         },
-        failure:'合成未能保存，材料与碎片已恢复，请重试。',
+        failure:uiText('合成未能保存，材料与碎片已恢复，请重试。', 'Could not save. Materials and fragments were restored. Try again.'),
         success:() => {
           closeZoom();
           setReceipt(result.message.replace(/<[^>]*>|\[\[icon:[^\]]+\]\]/g, ''));

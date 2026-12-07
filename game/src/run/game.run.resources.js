@@ -7,6 +7,8 @@ import { showRewardCardFeedback } from '../ui/reward-card-feedback.js';
 import { claimResourceReward, resourceRewardAt, nodeActionBinding, nodeContentEndedAt } from './node-reward-state.js';
 import { patchRewardScene, captureRewardActionFocus, restoreRewardActionFocus, rewardClaimHTML, rewardExitHTML, rewardCardUnitHTML } from '../ui/reward-scene-view.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
+import { uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 
 export function createRunResourceController({
   game, UI, dom, getCards, rich, saveGame, captureRunContext, grantEventCard,
@@ -64,7 +66,8 @@ async function openResourcePick(done, commit = render => render()) {
     saved = await saveRunCheckpoint(saveGame);
     if (!active()) return false;
     UI.refresh(game);
-    UI.log(`[[icon:gem]] 物资格：带走了【<b>${esc(cards[i].name)}</b>】`, 'loot');
+    UI.log(uiText(`[[icon:gem]] 物资格：带走了【<b>${esc(cards[i].name)}</b>】`,
+      `[[icon:gem]] Supply Drop: Claimed <b>${esc(displayCardName(cards[i]))}</b>.`), 'loot');
     render();
     showRewardCardFeedback(UI.el?.ovBody, [cards[i]], { mode:'page', token:record, sceneSelector:'.resource-reward-scene',
       isCurrent:() => current() && game.nodeRewards?.[key] === record });
@@ -76,16 +79,16 @@ async function openResourcePick(done, commit = render => render()) {
   const finished = choiceTaken && !bonusPending;
   const body = explorationRewardHTML({ receipt:finished, manifest:{ received:Number(choiceTaken) + Number(bonusTaken), pending:(choiceTaken ? 0 : record.cardIds.length) + Number(bonusPending), forfeited:choiceTaken ? record.cardIds.length - 1 : 0, choice:true, bonusPending:Number(bonusPending) }, className:`reward-v14 resource-reward-scene${finished ? ' no-anim' : ''}`, title:finished ? '物资已领取' : '选择一份物资', source:'物资投放点', count:cards.length,
     cards:cards.map((card, i) => {
-      if (!card) return '<p>该物资暂不可用</p>';
+      if (!card) return `<p>${uiText('该物资暂不可用', 'This supply is temporarily unavailable.')}</p>`;
       const fits = game.canReceiveCard?.(card) !== false;
       const { reward, index, bonus } = rewardAt(i);
       const resolved = reward.taken !== null;
       const taken = reward.taken === index;
-      const action = resolved ? `<span class="reward-unit-state">${taken ? '已入背包' : '已永久放弃'}</span>`
-        : rewardClaimHTML({ index:i, cardName:card.name, choice:!bonus, fits, label:bonus ? '领取附赠卡包' : '', actions:claimActions }) + (!fits ? '<span class="reward-capacity-note">当前放不下</span>' : '');
+      const action = resolved ? `<span class="reward-unit-state">${taken ? uiText('已入背包', 'In Backpack') : uiText('已永久放弃', 'Forfeited')}</span>`
+        : rewardClaimHTML({ index:i, cardName:card.name, choice:!bonus, fits, label:bonus ? '领取附赠卡包' : '', actions:claimActions }) + (!fits ? `<span class="reward-capacity-note">${uiText('当前放不下', 'No room in backpack')}</span>` : '');
       return rewardCardUnitHTML({card,face:getCards().cardHTML(card),index:i,readAction:'resRead',action,className:resolved ? taken ? 'got' : 'dropped' : ''});
     }).join(''),
-    actions:rewardExitHTML('resSkip', finished ? '继续探索' : '返回地图'), footer:`<button class="reward-bag" data-act="resBag" data-card-receive-anchor="bag">整理背包</button>${!saved ? '<button class="reward-bag" data-act="resRetrySave">重试保存</button>' : ''}<span class="reward-notice" role="status">${!saved ? '物资进度尚未保存成功，请重试保存；暂勿刷新页面。' : finished ? '' : '物资候选选一份，附赠卡包可单独领取。前往下一节点后未领取内容作废'}</span>`,
+    actions:rewardExitHTML('resSkip', finished ? '继续探索' : '返回地图'), footer:`<button class="reward-bag" data-act="resBag" data-card-receive-anchor="bag">${uiText('整理背包', 'Organize Backpack')}</button>${!saved ? `<button class="reward-bag" data-act="resRetrySave">${uiText('重试保存', 'Retry Save')}</button>` : ''}<span class="reward-notice" role="status">${!saved ? uiText('物资进度尚未保存成功，请重试保存；暂勿刷新页面。', 'Supply progress has not been saved. Retry saving before refreshing.') : finished ? '' : uiText('物资候选选一份，附赠卡包可单独领取。前往下一节点后未领取内容作废', 'Choose one supply. You can claim a bonus pack separately. Moving to the next location forfeits unclaimed rewards.')}</span>`,
   });
   const currentBody = UI.el?.ovBody;
   const focus = captureRewardActionFocus(currentBody, { trackActiveElement:true });

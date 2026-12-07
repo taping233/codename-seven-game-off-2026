@@ -124,7 +124,7 @@ export function rewardClaimHTML({ index, cardName = '卡牌', state = 'pending',
 
 // Cancel returns to the owning reward surface; it never means forfeiting rewards.
 export function rewardReturnHTML({ action, organize = false, className = '', arrow = false }) {
-  return `<button type="button"${className ? ` class="${escAttr(className)}"` : ''} data-${organize ? 'organize' : 'act'}="${escAttr(action)}" data-cancel="true">${arrow ? '<span aria-hidden="true">←</span> ' : ''}返回奖励</button>`;
+  return `<button type="button"${className ? ` class="${escAttr(className)}"` : ''} data-${organize ? 'organize' : 'act'}="${escAttr(action)}" data-cancel="true">${arrow ? '<span aria-hidden="true">←</span> ' : ''}${uiText('返回奖励', 'Back to Rewards')}</button>`;
 }
 
 // Shared acquisition tile: the face owns its name/rules; one button owns receipt.

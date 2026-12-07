@@ -1,4 +1,5 @@
 import { uiText, translateGameText } from '../../ui/game-language.js';
+import { battleEnemyName } from '../../core/enemy-portrait-presentation.js';
 import { battleText } from './battle-language.js';
 /** @typedef {import("./battle.dom.types.js").BattleElement} BattleElement */
 /* 指向施法：鼠标起拖，单体过线停靠、群体跟随；松空转点击确认，取消回手牌布局。
@@ -395,8 +396,8 @@ import { BATTLE_PHASES } from '../runtime/battle.state.js';
       const foe = snapshot.foes[idx];
       const cardTargetsEnemy = enemyCardUid != null && commands.getCardPlayAvailability(enemyCardUid, idx).status !== 'rejected';
       const targetable = !!(isTargetableEnemy(foe, idx, snapshot.pendingTarget?.excludedTargetIndex) && (cardTargetsEnemy || pendingItemSide === 'enemy' || snapshot.slamPending || snapshot.dartPending));
-      const name = foe?.name || '敌人';
-      setTargetable(el, targetable, uiText(`${name}，按 Enter 确认目标`, `${translateGameText(name)}, press Enter to confirm target`));
+      const name = foe ? translateGameText(battleEnemyName(foe)) : uiText('敌人', 'Enemy');
+      setTargetable(el, targetable, uiText(`${name}，按 Enter 确认目标`, `${name}, press Enter to confirm target`));
       if (targetable) firstFoe ??= el;
     });
 

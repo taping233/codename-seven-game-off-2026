@@ -15,6 +15,8 @@ Generative AI assisted code development and illustration. Local-only reference a
 
 **December 7 playability fix.** Map routes reappear after battle rewards close, and the action guide explains how to choose a destination and confirm it. Encounters that fail to load offer a retry or a return to the map. Map and reward controls show the selected language, and English card text now makes damage calculations clearer.
 
+**December 7 English UI follow-up.** English now covers more controls and status messages in base facilities, storage, collection, loadout preparation, inventory, combat, and expedition rewards. This update addresses reports of mixed-language prompts during play.
+
 ## Run locally
 
 Use Node.js 22 and npm.

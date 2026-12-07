@@ -7,6 +7,7 @@ import { navigationState, baseNavigationChange as navigationChange, baseNavigati
 import { syncViewChildren, syncViewElement } from '../ui/view-children-sync.js';
 import { lockRoomButtons } from '../ui/room-footer.js';
 import { isAvailableControl } from '../ui/action-dispatch.js';
+import { uiText } from '../ui/game-language.js';
 
 const hubControlHolds = new WeakMap();
 const cardNavigationBindings = new WeakSet();
@@ -50,8 +51,8 @@ export function createHubOperationScope({ isCurrent = () => true, notice = () =>
     catch (error) { console.warn('基地操作页面归属读取未完成', error); return false; }
   };
   const presentationFailure = (error, attempt, message = attempt.committed
-    ? '操作已保存，界面更新未完成，请重新打开查看。'
-    : '当前操作结果尚未确认，请查看结果后再操作。') => {
+    ? uiText('操作已保存，界面更新未完成，请重新打开查看。', 'The action saved, but the view could not update. Reopen it to check.')
+    : uiText('当前操作结果尚未确认，请查看结果后再操作。', 'The action result is unclear. Check the result before trying again.')) => {
     console.warn('基地操作处理未完成', error);
     if ((active && active !== attempt) || !current()) return;
     for (const publish of [notice, log]) {
@@ -86,16 +87,16 @@ export function createHubOperationScope({ isCurrent = () => true, notice = () =>
         return attempt.committed;
       } finally {
         try { release(); }
-        catch (error) { presentationFailure(error, attempt, '操作控件恢复未完成，请重新打开查看。'); }
+        catch (error) { presentationFailure(error, attempt, uiText('操作控件恢复未完成，请重新打开查看。', 'Could not restore the controls. Reopen the view.')); }
         if (active === attempt) active = null;
         try { onSettled(); }
-        catch (error) { presentationFailure(error, attempt, '界面更新未完成，请重新打开查看。'); }
+        catch (error) { presentationFailure(error, attempt, uiText('界面更新未完成，请重新打开查看。', 'Could not update the interface. Reopen the view.')); }
         try {
           if (!active && current() && focused && focusControls?.includes(focused) && doc.activeElement === doc.body
               && focused.isConnected && isAvailableControl(focused)) {
             /** @type {HTMLElement} */ (focused).focus({ preventScroll:true });
           }
-        } catch (error) { presentationFailure(error, attempt, '操作焦点恢复未完成，请重新打开查看。'); }
+        } catch (error) { presentationFailure(error, attempt, uiText('操作焦点恢复未完成，请重新打开查看。', 'Could not restore focus. Reopen the view.')); }
       }
     },
   };
@@ -114,7 +115,7 @@ export function createHubOperationScope({ isCurrent = () => true, notice = () =>
  */
 export async function runHubOperation({ run, isCurrent = () => true,
   isSuccess = result => result === true || /** @type {{ok?:boolean} | null | undefined} */ (result)?.ok === true,
-  notice = () => {}, pending = '正在保存…', success = '', failure = '操作未保存，请重试。',
+  notice = () => {}, pending = uiText('正在保存…', 'Saving…'), success = '', failure = uiText('操作未保存，请重试。', 'Could not save the action. Try again.'),
   onSuccess = () => {}, refresh = () => {}, refreshOnFailure = false, scope, throwCommandErrors = false }) {
   const markSaved = scope?.captureCommit();
   const presentationError = error => {

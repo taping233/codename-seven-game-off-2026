@@ -1,5 +1,6 @@
 import { esc } from '../core/shared.js';
 import { completeSurfaceMotion } from './motion-completion.js';
+import { translateGameText, uiText } from './game-language.js';
 
 // Session-only presentation. Rewards have already been settled by the sender.
 export function installExpeditionFeedback({ isCurrentCell }) {
@@ -39,9 +40,11 @@ export function installExpeditionFeedback({ isCurrentCell }) {
     panel.setAttribute('role', 'status');
     panel.setAttribute('aria-live', 'polite');
     const cards = Array.isArray(detail.cards) ? detail.cards : [];
-    const summary = `生命 +${Number(detail.hpGain) || 0} · ${detail.hp}/${detail.maxHp} · 复原 ${cards.length} 张`;
-    panel.innerHTML = `<header><b>${esc(detail.title || '探索反馈')}</b><button type="button" aria-label="关闭探索反馈">×</button></header>
-      <p>${esc(summary)}</p>${detail.reason ? `<small>${esc(detail.reason)}</small>` : ''}
+    const hpGain = Number(detail.hpGain) || 0;
+    const summary = uiText(`生命 +${hpGain} · ${detail.hp}/${detail.maxHp} · 复原 ${cards.length} 张`,
+      `HP +${hpGain} · ${detail.hp}/${detail.maxHp} · Restored ${cards.length} card${cards.length === 1 ? '' : 's'}`);
+    panel.innerHTML = `<header><b>${esc(translateGameText(detail.title || '探索反馈'))}</b><button type="button" aria-label="${uiText('关闭探索反馈', 'Dismiss Expedition Feedback')}">×</button></header>
+      <p>${esc(summary)}</p>${detail.reason ? `<small>${esc(translateGameText(detail.reason))}</small>` : ''}
       `;
     /** @type {NodeListOf<HTMLButtonElement>} */ (panel.querySelectorAll('button')).forEach(button => button.addEventListener('click', () => dismiss()));
     document.getElementById('viewport')?.append(panel);

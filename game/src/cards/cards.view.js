@@ -173,15 +173,17 @@ function descLenCls(description) {
 const drawN = readDisplayNumber(c.draw || 0, 'unary'), infN = readDisplayNumber(c.infuse || 0, 'unary');
   const healN = readDisplayNumber(c.heal || 0, 'unary'), armN = readDisplayNumber(c.armor || 0, 'unary');
   const kwArr = [];
-  if (drawN !== null && drawN > 0) kwArr.push(`<span class="kw-draw" title="从本场牌库抽 ${drawN} 张牌">${SDT.Icons.img('draw-card')}抽 ${drawN}</span>`);
+  if (drawN !== null && drawN > 0) kwArr.push(`<span class="kw-draw" title="${uiText(`从本场牌库抽 ${drawN} 张牌`, `Draw ${drawN} from the battle deck`)}">${SDT.Icons.img('draw-card')}${uiText('抽', 'Draw')} ${drawN}</span>`);
   if (infN !== null && infN > 0) {
     const alt = SDT.Cards.infuseAlt(c);
-    kwArr.push(`<span class="kw-infuse${alt ? ' alt' : ''}" title="${escAttr(alt
+    const hint = alt
       ? `注能(${infN})：打出时需先选择 ${infN} 张手牌消耗。该卡注能前后效果不同——${alt}`
-      : `注能(${infN})：打出时需先选择 ${infN} 张手牌消耗才能发动`)}">${SDT.Icons.img('infuse')}注能 ${infN}</span>`);
+      : `注能(${infN})：打出时需先选择 ${infN} 张手牌消耗才能发动`;
+    const enHint = `Infuse (${infN}): Consume ${infN} cards from your hand${alt ? ' to apply the infused effect described on the card.' : ' to activate this card.'}`;
+    kwArr.push(`<span class="kw-infuse${alt ? ' alt' : ''}" title="${escAttr(uiText(hint, enHint))}">${SDT.Icons.img('infuse')}${uiText('注能', 'Infuse')} ${infN}</span>`);
   }
-  if (healN !== null && healN > 0) kwArr.push(`<span class="kw-heal" title="回复 ${healN} 点生命（禁疗时无效）">${SDT.Icons.img('heart')}回 ${healN}</span>`);
-  if (armN !== null && armN > 0) kwArr.push(`<span class="kw-armor" title="获得 ${armN} 点护甲">${SDT.Icons.img('plate')}甲 ${armN}</span>`);
+  if (healN !== null && healN > 0) kwArr.push(`<span class="kw-heal" title="${uiText(`回复 ${healN} 点生命（禁疗时无效）`, `Restore ${healN} HP unless Healing Block is active`)}">${SDT.Icons.img('heart')}${uiText('回', 'Heal')} ${healN}</span>`);
+  if (armN !== null && armN > 0) kwArr.push(`<span class="kw-armor" title="${uiText(`获得 ${armN} 点护甲`, `Gain ${armN} Armor`)}">${SDT.Icons.img('plate')}${uiText('甲', 'Armor')} ${armN}</span>`);
   const kwHTML = kwArr.length ? `<div class="hsc-kw">${kwArr.join('')}</div>` : '';
   // 卡面插画按卡牌语义映射到统一位图家族。
   // opts.low：低倍率场景（卡牌库网格/悬停预览）取 448 宽缩略图，见 art.js cardIcon。
@@ -192,14 +194,24 @@ const drawN = readDisplayNumber(c.draw || 0, 'unary'), infN = readDisplayNumber(
   const ruleDensity = ruleLength > 90 ? 'very-dense' : ruleLength > 55 ? 'dense' : ruleLength > 30 ? 'long' : 'normal';
   const frame = cardFramePresentation(ro, c.cls);
   const costHTML = hideCost ? '' : currentCost === null
-    ? '<div class="hsc-cost" title="费用数值不可用">?</div>' : costMod
-    ? `<div class="hsc-cost cost-mod ${costMod.down ? 'mod-down' : 'mod-up'}" title="费用变化：按 ${costMod.v} 费打出（原 ${costMod.base} 费）">${costMod.v}</div>`
+    ? `<div class="hsc-cost" title="${uiText('费用数值不可用', 'Cost unavailable')}">?</div>` : costMod
+    ? `<div class="hsc-cost cost-mod ${costMod.down ? 'mod-down' : 'mod-up'}" title="${uiText(`费用变化：按 ${costMod.v} 费打出（原 ${costMod.base} 费）`, `Costs ${costMod.v} Energy (originally ${costMod.base})`)}">${costMod.v}</div>`
     : (c.cost != null ? `<div class="hsc-cost">${currentCost}</div>` : '');
   const state = c._presentation || {};
   const transforming = state.transforming || !!c.rules?.battle?.handTransform || c.id === 'tt7-imitate';
   const stateClass = `${state.temporary ? ' is-temporary' : ''}${transforming || state.transformed ? ' is-transforming' : ''}`;
-  const stateLabels = [state.temporary ? '临时' : '', transforming ? '随动变形' : state.transformed ? '已变形' : ''].filter(Boolean);
-  const stateTitle = [state.temporary ? '本场临时牌，按来源规则到期消散或消耗' : '', transforming ? `随操作改变卡名与卡面${state.originName ? `；来源：${state.originName}` : ''}` : state.transformed ? `由「${state.originName || '原卡'}」变化而来` : ''].filter(Boolean).join('；');
+  const stateLabels = [state.temporary ? uiText('临时', 'Temporary') : '', transforming ? uiText('随动变形', 'Adaptive') : state.transformed ? uiText('已变形', 'Transformed') : ''].filter(Boolean);
+  const originName = translateGameText(state.originName);
+  const transformHint = transforming ? uiText(`随操作改变卡名与卡面${state.originName ? `；来源：${state.originName}` : ''}`,
+    `Changes its name and appearance based on your actions.${originName ? ` Original card: ${originName}.` : ''}`)
+    : state.transformed ? uiText(`由「${state.originName || '原卡'}」变化而来`, `Transformed from ${originName || 'the original card'}.`) : '';
+  const stateTitle = [state.temporary ? uiText('本场临时牌，按来源规则到期消散或消耗', 'Temporary battle card. Its source determines when it expires or is consumed.') : '', transformHint].filter(Boolean).join(uiText('；', ' '));
+  const damageTitle = showDmg ? uiText(dmgUp ? `${mark.tip}（含法伤加成 +${bonus}）`
+    : c.dmgType === 'spell' ? `${mark.tip} · 受法伤加成` : mark.tip, ({
+    attack:'Attack damage equals your Attack plus the shown modifier, to a minimum of 0. It can trigger Bleed.',
+    spell: dmgUp ? `Spell damage includes your +${bonus} Spell Power bonus.` : 'Spell damage increases with Spell Power.',
+    fixed:'Fixed damage ignores damage bonuses.', true:'True damage bypasses defenses.',
+  })[c.dmgType] || 'Fixed damage ignores damage bonuses.') : '';
   return `<div class="hs-card tp${ti} ${rvCls}${CF_SLUGS[c.cls] ? ' ' + CF_SLUGS[c.cls] : ''}${cls ? ' ' + cls : ''}${stateClass}" data-card-layout="split" data-card-id="${escAttr(c.id || '')}" data-rarity="${escAttr(ro)}" data-frame="${frame.key}" data-has-description="${!!description}" data-rule-density="${ruleDensity}">
     ${stateLabels.length ? `<i class="hsc-state-aura" aria-hidden="true"></i><span class="hsc-state-label" title="${escAttr(stateTitle)}">${stateLabels.join(' · ')}</span>` : ''}
     ${isPrism ? '<i class="hsc-prism-halo" aria-hidden="true"></i>' : ''}
@@ -215,10 +227,8 @@ const drawN = readDisplayNumber(c.draw || 0, 'unary'), infN = readDisplayNumber(
     <div class="hsc-desc${descLenCls(description)}"${ruleDensity === 'dense' || ruleDensity === 'very-dense' ? ` tabindex="0" aria-label="${uiText('完整卡牌规则，可滚动阅读', 'Full card rules, scroll to read')}"` : ''}>${description ? `<span>${richResolvedDescription(description)}</span>` : ''}</div>
     ${kwHTML}</div></div>
     <img class="hsc-frame" src="${escAttr(frame.src)}" width="${frame.width}" height="${frame.height}" alt="" aria-hidden="true" decoding="async"${opts?.defer ? ' loading="lazy"' : ''}>
-    ${showDmg ? `<div class="hsc-dmg${dmgUp ? ' dmg-up' : ''}" title="${escAttr(dmgUp
-      ? `${mark.tip}（含法伤加成 +${bonus}）`
-      : (c.dmgType === 'spell' ? `${mark.tip} · 受法伤加成` : mark.tip))}">${mark.icon}<b>${mark.text}</b>${c.dmgType === 'spell' ? '<i data-term="spellPower">法伤</i>' : ''}</div>` : ''}
+    ${showDmg ? `<div class="hsc-dmg${dmgUp ? ' dmg-up' : ''}" title="${escAttr(damageTitle)}">${mark.icon}<b>${mark.text}</b>${c.dmgType === 'spell' ? `<i data-term="spellPower">${uiText('法伤', 'Spell')}</i>` : ''}</div>` : ''}
     ${ghostDmg ? `<div class="hsc-dmg ghost">${SDT.Icons.img('swords')}<b>0</b></div>` : ''}
-    ${showVal ? `<div class="hsc-val" title="币值 ${val}${SDT.Cards.isSellable(c) ? ' · 可出售' : ' · 不可出售'}"><i>[[icon:coin]]</i><b>${val}</b></div>` : ''}
+    ${showVal ? `<div class="hsc-val" title="${uiText(`币值 ${val}`, `Value ${val}`)}${SDT.Cards.isSellable(c) ? uiText(' · 可出售', ' · Sellable') : uiText(' · 不可出售', ' · Cannot be sold')}"><i>[[icon:coin]]</i><b>${val}</b></div>` : ''}
   </div>`;
 }

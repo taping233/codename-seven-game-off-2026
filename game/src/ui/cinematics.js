@@ -5,6 +5,8 @@
  */
 import { esc } from '../core/shared.js';
 import { rewardRarity, hasRareReveal } from './rarity-reveal.js';
+import { translateGameText, uiText } from './game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 /* ESM 垫片：window.SDT 命名空间的模块内引用（由 main.js 的加载顺序保证已存在） */
 /** window.SDT 门面的 cinematics 消费切面：仅声明本文件触达的成员（整体形状由 main.js 装配保证）。
  * @typedef {object} SdtCinematicsSurface
@@ -58,10 +60,10 @@ export const cinematicsMethods = {
     const el = document.createElement('div');
     el.id = 'legendGet';
     el.innerHTML = `<div class="lg-beam" aria-hidden="true"></div>
-      <span class="lg-kicker">LEGENDARY · 传说</span>
+      <span class="lg-kicker">${uiText('LEGENDARY · 传说', 'Legendary')}</span>
       <div class="lg-card">${SDT.Cards.cardHTML(card, 'lg')}</div>
-      <b class="lg-name">${card.name}</b>
-      <span class="lg-hint">收起</span>`;
+      <b class="lg-name">${esc(displayCardName(card))}</b>
+      <span class="lg-hint">${uiText('收起', 'Close')}</span>`;
     const close = () => { el.classList.add('lg-out'); setTimeout(() => el.remove(), 420); };
     el.addEventListener('click', close, { once: true });
     document.body.appendChild(el);
@@ -108,13 +110,18 @@ export const cinematicsMethods = {
       el.dataset.combat = combat ? 'true' : 'false';
       el.dataset.rarity = rarity || '';
       el.dataset.rareReveal = String(hasRareReveal(rarity));
-      if (combat) { el.setAttribute('role', 'status'); el.setAttribute('aria-label', `获得${rarity || ''}卡牌：${next.card.name}`); }
+      const name = displayCardName(next.card);
+      const rarityLabel = translateGameText(rarity || '');
+      if (combat) {
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-label', uiText(`获得${rarity || ''}卡牌：${name}`, `Card acquired: ${name}`));
+      }
       el.innerHTML = `<div class="lg-beam${legendary ? '' : ' lg-beam-plain'}" aria-hidden="true"></div>
-        <span class="lg-kicker">${combat ? `${esc(rarity || '')}获得` : hasRareReveal(rarity) ? `${esc(rarity)} · 获得卡牌` : 'REWARD · 获得卡牌'}</span>
+        <span class="lg-kicker">${esc(combat || hasRareReveal(rarity) ? uiText(combat ? `${rarityLabel}获得` : `${rarityLabel} · 获得卡牌`, rarityLabel || 'Card Acquired') : uiText('REWARD · 获得卡牌', 'Card Acquired'))}</span>
         <div class="lg-card">${SDT.Cards.cardHTML(next.card, 'lg')}</div>
-        ${combat ? '' : `<b class="lg-name">${esc(next.card.name)}</b>`}
-        ${next.reason ? `<span class="lg-reason">${esc(next.reason)}</span>` : ''}
-        <span class="lg-hint">收起</span>`;
+        ${combat ? '' : `<b class="lg-name">${esc(name)}</b>`}
+        ${next.reason ? `<span class="lg-reason">${esc(translateGameText(next.reason))}</span>` : ''}
+        <span class="lg-hint">${uiText('收起', 'Close')}</span>`;
       let closed = false;
       const close = () => {
         if (closed || !el.isConnected) return;

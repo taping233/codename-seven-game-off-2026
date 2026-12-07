@@ -37,6 +37,7 @@ import { invokeUiAction } from '../ui/action-dispatch.js';
 import { syncViewChildren } from '../ui/view-children-sync.js';
 import { eventSceneHTML } from '../ui/node-scene-view.js';
 import { translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName, localizedCardDescription } from '../cards/card-language.js';
 import '../../css/entry-events.css';
 import '../../css/expedition-transitions.css';
 /* ESM 垫片：window.SDT 命名空间的模块内引用（由 main.js 的加载顺序保证已存在） */
@@ -735,25 +736,30 @@ export function openPocketRestore(picks, done, opts = {}, transaction = null) {
         const debit = planPocketRestore(p);
         const quantityReason = debit.ok === false ? (debit.reason === 'inexact-count-debit' ? '消耗区数量无法准确扣减' : '当前消耗区数量无法复原')
           : record && (p.count < 1 || !p.card.id) ? '当前消耗区状态或数量不满足复原条件' : '';
-        const capacityReason = game.canReceiveCard(p.card) ? '' : `背包放不下：${game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} 格`}`;
-        const reason = left <= 0 ? '复原次数已用完' : capacityReason || quantityReason;
+        const capacity = game.bagCapacityText?.() || uiText(`${usedSlots()}/${bagCap()} 格`, `${usedSlots()}/${bagCap()} slots`);
+        const capacityReason = game.canReceiveCard(p.card) ? '' : uiText(`背包放不下：${capacity}`, `Backpack is full (${capacity})`);
+        const reason = left <= 0 ? uiText('复原次数已用完', 'No restores left') : capacityReason || translateGameText(quantityReason);
+        const name = displayCardName(p.card);
+        const rules = localizedCardDescription(p.card.desc || '', p.card.id, p.card);
+        const label = uiText(`${name}，消耗区剩余 ${p.count} 张，复原 1 张回背包${reason ? `，${reason}` : ''}`,
+          `Restore one ${name} to the backpack (${p.count} in the Spent Pile)${reason ? `. ${reason}` : ''}`);
         return `
           <button type="button" class="bt-card fire-restore-card${reason ? ' off' : ''}" data-view-key="${escAttr(JSON.stringify([p.card.id || p.card.name, p.variantKey || p.card.variantKey || '', index]))}" data-act="restoreOne" data-cancel="false" data-i="${index}" data-name="${escAttr(p.card.name)}" ${reason ? 'disabled aria-disabled="true"' : ''}
-            aria-label="${escAttr(`${p.card.name}，消耗区剩余 ${p.count} 张，复原 1 张回背包${reason ? `，${reason}` : ''}`)}" aria-description="${escAttr(p.card.desc || '')}"
-            title="${escAttr(reason || p.card.desc || p.card.name)}">
+            aria-label="${escAttr(label)}" aria-description="${escAttr(rules)}"
+            title="${escAttr(reason || rules || name)}">
             <span class="pocket-restore-art" aria-hidden="true">${SDT.Cards.cardHTML(p.card, 'sm')}</span>
-            <span class="pocket-restore-caption"><b>${esc(p.card.name)}</b><span>${reason ? esc(reason) : `复原 1 张 · 剩余 ${p.count} 张`}</span></span>
+            <span class="pocket-restore-caption"><b>${esc(name)}</b><span>${esc(reason || uiText(`复原 1 张 · 剩余 ${p.count} 张`, `Restore 1 · ${p.count} Left`))}</span></span>
           </button>`;
       }).join('')
-      : `<p class="ov-empty">（消耗区里没有可复原的卡牌${blockedN ? `——另有 ${blockedSummary.display} 张道具/装备不可在此复原` : ''}）</p>`;
+      : `<p class="ov-empty">${uiText(`（消耗区里没有可复原的卡牌${blockedN ? `——另有 ${blockedSummary.display} 张道具/装备不可在此复原` : ''}）`, 'There are no eligible cards to restore from the Spent Pile.')}</p>`;
     const html = `<section class="battle-decision pocket-restore" data-decision-kind="pocket-restore">
-      <header class="battle-decision-head"><h3>${icon} ${title}</h3><span>消耗区 · ${list.length} 种可复原卡牌</span></header>
+      <header class="battle-decision-head"><h3>${icon} ${translateGameText(title)}</h3><span>${uiText(`消耗区 · ${list.length} 种可复原卡牌`, `Spent Pile · ${list.length} eligible card types`)}</span></header>
       <div class="battle-decision-summary">
-        <p class="ov-note" role="status" aria-live="polite" aria-atomic="true">还可复原 <b>${left}</b> 张（最多 ${picks} 张）</p>
-        <p class="ov-note">${opts.sub != null ? opts.sub : '<span class="eps-fate">复原=撤离全额带回，否则每张仅 1/3 幸存</span>'}${blockedN ? ` · 道具/装备共 ${blockedSummary.display} 张不可复原` : ''}</p>
+        <p class="ov-note" role="status" aria-live="polite" aria-atomic="true">${uiText(`还可复原 <b>${left}</b> 张（最多 ${picks} 张）`, `<b>${left}</b> of ${picks} restores left`)}</p>
+        <p class="ov-note">${opts.sub != null ? translateGameText(opts.sub) : `<span class="eps-fate">${uiText('复原=撤离全额带回，否则每张仅 1/3 幸存', 'Restored cards return with you on extraction. Each card left here has a one-in-three chance to survive.')}</span>`}${blockedN ? uiText(` · 道具/装备共 ${blockedSummary.display} 张不可复原`, ` · ${blockedSummary.display} Item or Equipment cards cannot be restored.`) : ''}</p>
       </div>
       <div class="battle-decision-content pocket-restore-content"><div class="bt-hand fire-restore-hand">${cardsHTML}</div></div>
-      <footer class="battle-decision-actions"><div class="ov-btns">${record ? `<button type="button" class="ov-btn ok" data-act="restoreReturn" data-cancel="default">返回地图 · 保留 ${left} 次复原</button><button type="button" class="ov-btn" data-act="restoreBag">整理背包</button><button type="button" class="ov-btn fire-done-btn" data-act="fireDone">结束复原${left ? ' · 放弃剩余次数' : ''}</button>` : '<button type="button" class="ov-btn ok fire-done-btn" data-act="fireDone" data-cancel="default" aria-label="继续探索，结束复原并返回地图"><svg class="ic svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 继续探索</button>'}</div></footer>
+      <footer class="battle-decision-actions"><div class="ov-btns">${record ? `<button type="button" class="ov-btn ok" data-act="restoreReturn" data-cancel="default">${uiText(`返回地图 · 保留 ${left} 次复原`, `Back to Map · Keep ${left} Restore${left === 1 ? '' : 's'}`)}</button><button type="button" class="ov-btn" data-act="restoreBag">${uiText('整理背包', 'Organize Backpack')}</button><button type="button" class="ov-btn fire-done-btn" data-act="fireDone">${uiText(left ? '结束复原 · 放弃剩余次数' : '结束复原', left ? 'Finish and Forfeit Unused Restores' : 'Finish Restoring')}</button>` : `<button type="button" class="ov-btn ok fire-done-btn" data-act="fireDone" data-cancel="default" aria-label="${uiText('继续探索，结束复原并返回地图', 'Finish Restoring and Return to the Map')}"><svg class="ic svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> ${uiText('继续探索', 'Continue Exploring')}</button>`}</div></footer>
       </section>`;
     if (surface?.isConnected && UI.el?.ovBody?.firstElementChild === surface && !UI.el?.overlay?.hidden
         && !UI.el?.overlay?.classList.contains('closing')) {

@@ -304,8 +304,8 @@ function renderDepartureCard(card) {
     const petStrip = B.PETS.filter(p => ownedPets.includes(p.id)).map(p => {
       const on = carriedPet?.id === p.id;
       return `<button class="pet-chip${on ? ' on' : ''}" data-act="depPet" data-id="${p.id}"
-          title="${escAttr(p.desc)}">
-        [[icon:${p.icon}]] <b>${esc(p.name)}</b><span class="pet-chip-lv">Lv.${B.petLevel(p.id)}</span>
+          title="${escAttr(translateGameText(p.desc))}">
+        [[icon:${p.icon}]] <b>${esc(translateGameText(p.name))}</b><span class="pet-chip-lv">Lv.${B.petLevel(p.id)}</span>
       </button>`;
     }).join('');
     const bagCells = Array.from({ length:Math.max(preview.capacity, preview.cells.length) }, (_, i) => renderCell(preview.cells[i])).join('');
@@ -370,7 +370,8 @@ function renderDepartureCard(card) {
       if (!current() || before !== signature()) return;
       const plan = previewRecommendedDeparture({ ...departureOptions(), previewDeployment });
       deployRecommendation = { ...plan, signature: signature() };
-      setDeployHint(plan.added.length ? `推荐补充：${plan.added.map(esc).join('、')}各 1 张。预览占 ${plan.summary.slots}/${plan.summary.capacity} 格；点击「应用预览」后仍可调整，当前未扣仓。`
+      setDeployHint(plan.added.length ? uiText(`推荐补充：${plan.added.map(esc).join('、')}各 1 张。预览占 ${plan.summary.slots}/${plan.summary.capacity} 格；点击「应用预览」后仍可调整，当前未扣仓。`,
+        `Recommended, one copy each: ${plan.added.map(name => esc(translateGameText(name))).join(', ')}. Preview uses ${plan.summary.slots}/${plan.summary.capacity} slots. You can still adjust after applying.`)
         : uiText('当前库存或剩余容量没有可补充的推荐；已选卡牌保持不变。建议留 3 格接收战利品与入城职业卡。', 'No recommendations fit your inventory and free space. Leave three slots for loot and the class card granted on entry.'));
       renderDepartPrep();
     });
@@ -497,9 +498,10 @@ function renderDepartureCard(card) {
           scope:petScope, throwCommandErrors:true,
           run:() => B.setPet(d.id), isCurrent:current,
           notice:noticePet,
-          pending:uiText('正在保存伙伴选择…', 'Saving companion selection…'), success:() => `已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`,
+          pending:uiText('正在保存伙伴选择…', 'Saving companion selection…'),
+          success:() => uiText(`已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`, `Equipped ${translateGameText(pet.name)} · ${B.safeCap()} safe slots`),
           failure:uiText('伙伴选择未保存，请重试。', 'Could not save the selected companion. Try again.'),
-          onSuccess:() => { Sfx.tick(); UI.log(`[[icon:paw]] 本局携带伙伴<b>「${esc(pet.name)}」</b>：${esc(pet.desc)}`, 'ok'); },
+          onSuccess:() => { Sfx.tick(); UI.log(uiText(`[[icon:paw]] 本局携带伙伴<b>「${esc(pet.name)}」</b>：${esc(pet.desc)}`, `[[icon:paw]] Equipped <b>${esc(translateGameText(pet.name))}</b>. ${esc(translateGameText(pet.desc))}`), 'ok'); },
           refresh:renderDepartPrep,
         });
     }, { controls:stage.querySelectorAll('[data-act="depPet"], [data-act="confirmDeploy"]') }));

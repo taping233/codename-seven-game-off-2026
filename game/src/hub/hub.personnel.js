@@ -44,7 +44,7 @@ export async function upgradePetFromPersonnel({ base, id, notice = message => ui
       scope, throwCommandErrors:true,
       run: () => pet ? base.upgradePet(id) : false,
       isCurrent, notice, pending: uiText('正在保存伙伴培养…', 'Saving companion training…'),
-      success: () => `${pet.name} Lv.${beforeLevel} → Lv.${base.petLevel(id)} · 安全格 ${beforeSafe} → ${petSafeSlots(pet, base.petLevel(id))} · 口粮 −${cost}`,
+      success: () => uiText(`${pet.name} Lv.${beforeLevel} → Lv.${base.petLevel(id)} · 安全格 ${beforeSafe} → ${petSafeSlots(pet, base.petLevel(id))} · 口粮 −${cost}`, `${translateGameText(pet.name)} Lv.${beforeLevel} → Lv.${base.petLevel(id)} · Safe Slots ${beforeSafe} → ${petSafeSlots(pet, base.petLevel(id))} · Rations −${cost}`),
       failure: () => !pet ? uiText('伙伴资料已更新，请重新选择伙伴后重试。', 'The companion record changed. Select the companion again and retry.')
         : beforeLevel >= base.PET_LEVEL_MAX ? uiText('伙伴已达培养上限。', 'This companion is already at maximum level.')
         : base.data.rations < cost ? uiText(`还需 ${cost - base.data.rations} 口粮，补充后可培养。`, `Need ${cost - base.data.rations} more rations to train.`)
@@ -52,7 +52,7 @@ export async function upgradePetFromPersonnel({ base, id, notice = message => ui
       onSuccess: () => {
         checkPersonnelUnlocks(meta, ui, isCurrent, uiText('伙伴培养已保存，成就检查未完成，可重新进入基地重试。', 'Training was saved. Reenter the base to retry checking achievements.'));
         sound.ding();
-        ui.log(`[[icon:paw]] <b>「${esc(translateGameText(pet.name))}」</b> Lv.${beforeLevel} → <b>Lv.${base.petLevel(id)}</b>：携带时安全格 ${beforeSafe} → <b>${petSafeSlots(pet, base.petLevel(id))}</b> 格（口粮 −${cost}）`, 'ok');
+        ui.log(uiText(`[[icon:paw]] <b>「${esc(translateGameText(pet.name))}」</b> Lv.${beforeLevel} → <b>Lv.${base.petLevel(id)}</b>：携带时安全格 ${beforeSafe} → <b>${petSafeSlots(pet, base.petLevel(id))}</b> 格（口粮 −${cost}）`, `[[icon:paw]] <b>${esc(translateGameText(pet.name))}</b> Lv.${beforeLevel} → <b>Lv.${base.petLevel(id)}</b>: Safe Slots ${beforeSafe} → <b>${petSafeSlots(pet, base.petLevel(id))}</b> (Rations −${cost})`), 'ok');
       },
       refresh,
     });
@@ -76,7 +76,7 @@ function petsHTML(base) {
   const carried = base.carriedPet()?.id === selected.id;
   const eggs = base.data.stash.filter(stack => stack.card.id === base.PET_EGG_ID).reduce((n, stack) => n + stack.count, 0);
   const hatchReady = eggs > 0 && base.data.coins >= base.HATCH_COST && owned.length < pets.length;
-  const missing = [eggs ? '' : uiText('缺少 1 枚宠物蛋', 'One companion egg required'), base.data.coins >= base.HATCH_COST ? '' : `还需 ${base.HATCH_COST - base.data.coins} ${uiText('储备币', 'Reserve Coins')}`].filter(Boolean).join(' · ');
+  const missing = [eggs ? '' : uiText('缺少 1 枚宠物蛋', 'One companion egg required'), base.data.coins >= base.HATCH_COST ? '' : uiText(`还需 ${base.HATCH_COST - base.data.coins} 储备币`, `Need ${base.HATCH_COST - base.data.coins} more Reserve Coins`)].filter(Boolean).join(' · ');
   if (browse.hatch) {
     const egg = window.SDT.Cards?.all?.()?.find(card => card.id === base.PET_EGG_ID);
     return `<section class="companion-hatch-scene hatch-workshop" data-hatch-state="${owned.length >= pets.length ? 'complete' : hatchReady ? 'ready' : 'blocked'}" aria-label="${uiText('伙伴孵化台', 'Companion Hatchery')}">
@@ -173,7 +173,7 @@ export function personnelHTML(view) {
   else if (browse.section === 'pool') content = '';
   else if (memory) content = characterMemoryReaderHTML(memory, browse.memoryIndex);
   else content = `${characterIntroHTML(story?.intro)}<section class="person-growth-summary"><h4>${uiText('出征加成', 'Expedition Bonus')}</h4><div class="person-perk-value"><div class="person-perk-step"><small>${uiText('当前', 'Current')}</small><strong>${esc(displayPerk(meta.perkText(stats.lv)))}</strong></div>${stats.maxed ? '' : `<span class="person-perk-arrow" aria-hidden="true">→</span><div class="person-perk-step"><small>${uiText('下一级', 'Next Level')}</small><strong>${esc(displayPerk(meta.perkText(stats.lv + 1)))}</strong></div>`}</div></section><section class="person-growth-progress"><div class="person-progress-heading"><h4>${uiText('熟练度', 'Mastery')}</h4><span>${stats.maxed ? uiText('熟练度已满', 'Mastery Maxed') : `${stats.xp} / ${stats.need} XP`}</span></div><div class="person-progress-track" role="progressbar" aria-label="${uiText('人物熟练度', 'Character Mastery')}" aria-valuemin="0" aria-valuemax="${stats.maxed ? 100 : stats.need}" aria-valuenow="${stats.maxed ? 100 : stats.xp}"><i style="width:${pct}%"></i></div></section>`;
-  const personIndex = `<nav class="pv12-agent-strip" aria-label="${uiText('人物切换', 'Choose a Character')}">${roster.map(entry => `<button class="pv12-agent-choice${entry.character.id === character.id ? ' on' : ''}" data-act="hubPersonView" data-character="${entry.character.id}" aria-label="${uiText('查看', 'View ')}${escAttr(displayCharacterName(entry.character))}" aria-pressed="${entry.character.id === character.id}"><span class="pv12-agent-avatar">${art.classAvatarArt(entry.character.id)}</span><b>${esc(displayCharacterName(entry.character))}</b></button>`).join('')}</nav>`;
+  const personIndex = `<nav class="pv12-agent-strip" aria-label="${uiText('人物切换', 'Choose a Character')}">${roster.map(entry => `<button class="pv12-agent-choice${entry.character.id === character.id ? ' on' : ''}" data-act="hubPersonView" data-character="${entry.character.id}" aria-label="${uiText('查看', 'View ')}${escAttr(displayCharacterName(entry.character))}" aria-pressed="${entry.character.id === character.id}"><span class="pv12-agent-avatar" aria-hidden="true">${art.classAvatarArt(entry.character.id)}</span><b>${esc(displayCharacterName(entry.character))}</b></button>`).join('')}</nav>`;
   const sectionIndex = `<nav class="pv12-sections" aria-label="${uiText('角色操作', 'Character Tabs')}">${[['profile', uiText('培养', 'Training')], ['pool', uiText('招式', 'Techniques')], ['appearance', uiText('外观', 'Appearance')]].map(([id,label]) => `<button data-act="personSection" data-section="${id}" class="${browse.section === id ? 'on' : ''}" aria-pressed="${browse.section === id}">${label}</button>`).join('')}</nav>`;
   return `<div class="personnel-v2 personnel-v12" data-section="${browse.section}">
     ${header}
@@ -238,18 +238,18 @@ export function bindPersonnel({ ui, refresh, sound, notice = message => ui.log(m
     return runHubOperation({
         scope:hatchScope, throwCommandErrors:true, isSuccess:result => result?.ok === true,
         run: () => base.hatchPet(), isCurrent: current, notice,
-        pending: '正在保存伙伴孵化…',
+        pending: uiText('正在保存伙伴孵化…', 'Saving companion hatch…'),
         success: result => result.ok === true ? uiText(`孵化成功：${result.pet.name}`, `Hatched ${translateGameText(result.pet.name)}`) : '',
         failure: result => ({
-          noegg: '仓库中没有宠物蛋，获得后可重新孵化。',
-          poor: `储备币不足 ${base.HATCH_COST}，补充后可重新孵化。`,
-          all: '所有伙伴已相遇。',
-          save: '孵化未保存，宠物蛋与储备币均未消耗，请重试。',
-        })[result?.ok === false ? result.why : ''] || '孵化未保存，请重试。',
+          noegg: uiText('仓库中没有宠物蛋，获得后可重新孵化。', 'The warehouse has no companion eggs. Find one to hatch a companion.'),
+          poor: uiText(`储备币不足 ${base.HATCH_COST}，补充后可重新孵化。`, `Hatching requires ${base.HATCH_COST} Reserve Coins.`),
+          all: uiText('所有伙伴已相遇。', 'All companions have been acquired.'),
+          save: uiText('孵化未保存，宠物蛋与储备币均未消耗，请重试。', 'Could not save the hatch. The egg and Reserve Coins were kept. Try again.'),
+        })[result?.ok === false ? result.why : ''] || uiText('孵化未保存，请重试。', 'Could not save the hatch. Try again.'),
         onSuccess: result => {
           if (result.ok !== true) return;
           browse.pet = result.pet.id; browse.hatch = false;
-          checkPersonnelUnlocks(window.SDT.Meta, ui, current, '伙伴已保存，成就检查未完成，可重新进入基地重试。');
+          checkPersonnelUnlocks(window.SDT.Meta, ui, current, uiText('伙伴已保存，成就检查未完成，可重新进入基地重试。', 'Companion saved. Reenter the base to retry checking achievements.'));
           sound.ding();
           ui.log(uiText(`孵化成功：${esc(result.pet.name)}`, `Hatched ${esc(translateGameText(result.pet.name))}`), 'ok');
         },

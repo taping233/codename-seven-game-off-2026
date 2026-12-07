@@ -1,4 +1,4 @@
-import { uiText } from './game-language.js';
+import { gameLanguage, uiText } from './game-language.js';
 import { beginRuntimeStage, captureRuntimeStageContext, withRuntimeStageContext } from '../core/runtime-trace-stages.local.js';
 import { beginPageEntryCancellation, cancelPendingPageEntries, releasePageEntryCancellation } from './page-entry-cancellation.js';
 import { captureBattleContext, invalidateBattleContext } from '../battle/battle-loader.js';
@@ -390,7 +390,10 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
     // 详见 ui.js hideOverlay——曾致撤离后卡巢穴图、可无限重刷 BOSS 奖励
     if (game.battleActive) return;
     const saved = await saveSession();
-    if (!saved.ok) { UI.log(saved.message || '[[icon:cross]] 进度尚未保存，请重试', 'warn'); return false; }
+    if (!saved.ok) {
+      UI.log(gameLanguage() === 'en' ? '[[icon:cross]] Progress was not saved. Try again.' : saved.message || '[[icon:cross]] 进度尚未保存，请重试', 'warn');
+      return false;
+    }
     UI.hideOverlay({ immediate: true });
     showTitle();
   }
@@ -402,7 +405,10 @@ export function createGameMenuController(deps, { pageFactory = null, loadPages =
     const work = (async () => {
       const saved = await saveSession();
       if (!contextCurrent()) return false;
-      if (!saved.ok) { UI.log(saved.message || '[[icon:cross]] 进度尚未保存，请重试', 'warn'); return false; }
+      if (!saved.ok) {
+        UI.log(gameLanguage() === 'en' ? '[[icon:cross]] Progress was not saved. Try again.' : saved.message || '[[icon:cross]] 进度尚未保存，请重试', 'warn');
+        return false;
+      }
       if (window.sdtDesktop && window.sdtDesktop.isDesktop) {
         window.sdtDesktop.quit();
         return true;

@@ -183,32 +183,32 @@ export function renderExpeditionPanel(panel, game, iconHTML) {
     const disabled = game.state !== 'idle';
     const keyLabel = (action, fallback) => window.SDT?.Input?.bindingLabel?.(action) ?? fallback;
     const bagKey=keyLabel('backpack','B'), focusKey=keyLabel('camFocus','F'), overviewKey=keyLabel('camOverview','G');
-    const toolbarKey = `${used}:${cap}:${safe}:${safeCap}:${pocket}:${disabled}:${bagKey}:${focusKey}:${overviewKey}`;
+    const toolbarKey = `${gameLanguage()}:${used}:${cap}:${safe}:${safeCap}:${pocket}:${disabled}:${bagKey}:${focusKey}:${overviewKey}`;
     const capacityState = used >= cap ? 'full' : used / Math.max(1, cap) >= .75 ? 'tight' : used ? 'ready' : 'empty';
     const capacityFill = Math.max(0, Math.min(100, used / Math.max(1, cap) * 100));
     if (summary.dataset.toolbarKey !== toolbarKey) {
       summary.dataset.toolbarKey = toolbarKey;
-      summary.innerHTML = `<nav class="expedition-toolbar" aria-label="远征工具">
-        <div class="expedition-tool-group" role="group" aria-label="携行物资">
-          <button type="button" data-expedition-tool="bag" data-capacity-state="${capacityState}" aria-label="背包：占格 ${used}/${cap}，${capacityState === 'full' ? '已满' : `余 ${Math.max(0, cap - used)} 格`}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('bag')}<span class="expedition-tool-copy"><span>背包</span><strong>${used}<small>/${cap}</small></strong><span class="expedition-bag-capacity" aria-hidden="true"><i style="width:${capacityFill}%"></i></span></span><kbd>${esc(bagKey)}</kbd></button>
-          <button type="button" data-expedition-tool="safe" aria-label="安全格：保护物资 ${safe}/${safeCap}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('safe')}<span class="expedition-tool-copy"><span>安全格</span><strong>${safe}<small>/${safeCap}</small></strong></span></button>
-          <button type="button" data-expedition-tool="pocket" aria-label="消耗区：已消耗卡牌 ${pocket}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('pocket')}<span class="expedition-tool-copy"><span>消耗区</span><strong>${pocket}</strong></span></button>
+      summary.innerHTML = `<nav class="expedition-toolbar" aria-label="${uiText('远征工具', 'Expedition Tools')}">
+        <div class="expedition-tool-group" role="group" aria-label="${uiText('携行物资', 'Carried Supplies')}">
+          <button type="button" data-expedition-tool="bag" data-capacity-state="${capacityState}" aria-label="${uiText(`背包：占格 ${used}/${cap}，${capacityState === 'full' ? '已满' : `余 ${Math.max(0, cap - used)} 格`}`, `Backpack: ${used}/${cap} slots`)}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('bag')}<span class="expedition-tool-copy"><span>${uiText('背包', 'Backpack')}</span><strong>${used}<small>/${cap}</small></strong><span class="expedition-bag-capacity" aria-hidden="true"><i style="width:${capacityFill}%"></i></span></span><kbd>${esc(bagKey)}</kbd></button>
+          <button type="button" data-expedition-tool="safe" aria-label="${uiText(`安全格：保护物资 ${safe}/${safeCap}`, `Safe Slots: ${safe}/${safeCap}`)}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('safe')}<span class="expedition-tool-copy"><span>${uiText('安全格', 'Safe Slots')}</span><strong>${safe}<small>/${safeCap}</small></strong></span></button>
+          <button type="button" data-expedition-tool="pocket" aria-label="${uiText(`消耗区：已消耗卡牌 ${pocket}`, `Spent Pile: ${pocket} cards`)}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('pocket')}<span class="expedition-tool-copy"><span>${uiText('消耗区', 'Spent Pile')}</span><strong>${pocket}</strong></span></button>
         </div>
-        <div class="expedition-tool-group expedition-view-tools" role="group" aria-label="地图视野">
-          <button type="button" class="map-view-tool" data-expedition-tool="focus" title="回到当前位置与相邻路线 · ${esc(focusKey)}" aria-label="定位：当前位置与相邻路线" ${disabled ? 'disabled' : ''}>${expeditionToolArt('focus')}<span class="expedition-tool-copy">定位</span><kbd>${esc(focusKey)}</kbd></button>
-          <button type="button" class="map-view-tool" data-expedition-tool="overview" title="查看整层路线，未探明地点仅显示剪影 · ${esc(overviewKey)}" aria-label="全景：整层路线，未知地点保留迷雾" ${disabled ? 'disabled' : ''}>${expeditionToolArt('overview')}<span class="expedition-tool-copy">全景</span><kbd>${esc(overviewKey)}</kbd></button>
+        <div class="expedition-tool-group expedition-view-tools" role="group" aria-label="${uiText('地图视野', 'Map View')}">
+          <button type="button" class="map-view-tool" data-expedition-tool="focus" title="${uiText('回到当前位置与相邻路线', 'Show current and neighboring locations')} · ${esc(focusKey)}" aria-label="${uiText('定位：当前位置与相邻路线', 'Focus current location and nearby routes')}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('focus')}<span class="expedition-tool-copy">${uiText('定位', 'Focus')}</span><kbd>${esc(focusKey)}</kbd></button>
+          <button type="button" class="map-view-tool" data-expedition-tool="overview" title="${uiText('查看整层路线，未探明地点仅显示剪影', 'Show this floor with unvisited locations hidden')} · ${esc(overviewKey)}" aria-label="${uiText('全景：整层路线，未知地点保留迷雾', 'Floor overview with unvisited locations hidden')}" ${disabled ? 'disabled' : ''}>${expeditionToolArt('overview')}<span class="expedition-tool-copy">${uiText('全景', 'Overview')}</span><kbd>${esc(overviewKey)}</kbd></button>
         </div>
       </nav>`;
     }
 
   }
   const chapter = doc.getElementById('expeditionChapter');
-  const chapterKey = `${game.layerIdx}:${game.trackPos}:${Object.keys(game.seen || {}).length}`;
+  const chapterKey = `${gameLanguage()}:${game.layerIdx}:${game.trackPos}:${Object.keys(game.seen || {}).length}`;
   if (chapter && chapter.dataset.viewKey !== chapterKey) {
     chapter.dataset.viewKey = chapterKey;
     const names = (game.layerData || []).map((layer, i) => layer.name || `第 ${i + 1} 层`);
     const currentName = names[game.layerIdx] || `第 ${game.layerIdx + 1} 层`;
-    chapter.innerHTML = `<b class="chapter-name">${esc(currentName.replace(/^第\s*\d+\s*层\s*[·・/—-]?\s*/, ''))}</b><small class="chapter-phase">第 ${game.layerIdx + 1} 层 <span>/ ${names.length}</span></small>`;
+    chapter.innerHTML = `<b class="chapter-name">${esc(translateGameText(currentName.replace(/^第\s*\d+\s*层\s*[·・/—-]?\s*/, '')))}</b><small class="chapter-phase">${uiText(`第 ${game.layerIdx + 1} 层`, `Floor ${game.layerIdx + 1}`)} <span>/ ${names.length}</span></small>`;
   }
   if (!sidebar) return;
   let strip = sidebar.querySelector('.expedition-map-preview');

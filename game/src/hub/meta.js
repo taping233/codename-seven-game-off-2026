@@ -150,13 +150,14 @@ import { LEVEL_MAX, addXpToProgress, xpForNext } from './meta-progression.js';
   const pendingColl = () => COLL_MILESTONES.filter(m => !isCollClaimed(m.id) && collMsReached(m));
 
   // 里程碑奖励文案（收藏室页 + 领奖播报共用）
-  function collRewardText(m) {
+  /** @param {typeof COLL_MILESTONES[number]} m @param {(label: string, english: string) => string} displayLabel */
+  function collRewardText(m, displayLabel = label => label) {
     const parts = [];
-    if (m.reward.wood) parts.push(`[[icon:wood]] 木材 ×${m.reward.wood}`);
-    if (m.reward.rations) parts.push(`[[icon:bread]] 口粮 ×${m.reward.rations}`);
-    if (m.reward.keys) parts.push(`[[icon:key]] 钥匙 ×${m.reward.keys}`);
-    if (m.reward.legend) parts.push(`[[icon:medal]] 传说卡 ×${m.reward.legend}`);
-    if (m.reward.egg) parts.push(`[[icon:pet-egg]] 宠物蛋 ×${m.reward.egg}`);
+    if (m.reward.wood) parts.push(`[[icon:wood]] ${displayLabel('木材', 'Wood')} ×${m.reward.wood}`);
+    if (m.reward.rations) parts.push(`[[icon:bread]] ${displayLabel('口粮', 'Rations')} ×${m.reward.rations}`);
+    if (m.reward.keys) parts.push(`[[icon:key]] ${displayLabel('钥匙', 'Keys')} ×${m.reward.keys}`);
+    if (m.reward.legend) parts.push(`[[icon:medal]] ${displayLabel('传说卡', 'Legendary Card')} ×${m.reward.legend}`);
+    if (m.reward.egg) parts.push(`[[icon:pet-egg]] ${displayLabel('宠物蛋', 'Companion Egg')} ×${m.reward.egg}`);
     return parts.join(' · ');
   }
 

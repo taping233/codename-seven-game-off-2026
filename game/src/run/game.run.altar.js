@@ -183,7 +183,7 @@ export function openFireRest(after = finishSavedInstant, { storyboard = false } 
         hp:game.hp, maxHp:game.maxHp, restorable, restorableText:pocketSummary.display, hasRestorable:pool.length > 0, fits, restoreReason, capacity:game.bagCapacityText?.() || `${usedSlots()}/${bagCap()} 格`,
         healUsed:used('healUsed'), restoreUsed:used('restoreUsed'), hpFull:game.hp >= game.maxHp,
         hpGain:record?.hpGain || 0, restoredCount:restored.length }, { receipt, storyboard,
-        notice:saveFailed ? '<div class="campfire-save"><p role="status">休整效果已生效，进度未保存，请重试保存后离开。</p><button type="button" data-act="fireRetrySave">重试保存</button></div>' : continueFailed ? '<div class="campfire-save"><p role="status">休整进度已保存，继续流程尚未完成，请重试继续。</p></div>' : '' }),
+        notice:saveFailed ? `<div class="campfire-save"><p role="status">${uiText("休整效果已生效，进度未保存，请重试保存后离开。", "Rest is complete. Retry saving before leaving.")}</p><button type="button" data-act="fireRetrySave">${uiText("重试保存", "Retry Save")}</button></div>` : continueFailed ? `<div class="campfire-save"><p role="status">${uiText("休整进度已保存，继续流程尚未完成，请重试继续。", "Rest progress is saved. Retry to continue.")}</p></div>` : '' }),
       foot:roomFooterHTML({ tag:'div',
         back:complete() ? '' : `<button type="button" data-act="fireBag">${uiText('整理背包', 'Organize Backpack')}</button>`,
         actions:`<button type="button" class="room-proceed" data-act="fireDone" data-cancel="default">${translateGameText(saveFailed ? '重试保存并返回地图' : continueFailed ? '重试继续' : complete() ? '继续探索' : '返回地图')}</button>`,
@@ -343,9 +343,9 @@ export async function openEntrySupply() {
     const focus = captureRewardActionFocus(retained ? previousBody : null, { trackActiveElement:true });
     const position = presentation || (retained ? captureOverlayReturnState(previousBody.firstElementChild) : null);
     const reward = rewardSceneHTML({ className:`pg reward-v14 entry-reward-scene entry-supply-strips${complete ? ' reward-complete' : ''}`, title:'随行补给', source:'', rule:'', count:supply.cardIds.length - supply.taken.length,
-      cards:cards().map((card, i) => card ? rewardCardUnitHTML({card,face:SDT.Cards.cardHTML(card),index:i,readAction:'clsEntryCard',className:supply.taken.includes(i)?'got':'',action:rewardClaimHTML({index:i,cardName:card.name,state:supply.taken.includes(i)?'received':'pending',actions:claimActions})}) : '<p class="reward-empty">该职业补给暂不可用</p>').join(''),
+      cards:cards().map((card, i) => card ? rewardCardUnitHTML({card,face:SDT.Cards.cardHTML(card),index:i,readAction:'clsEntryCard',className:supply.taken.includes(i)?'got':'',action:rewardClaimHTML({index:i,cardName:card.name,state:supply.taken.includes(i)?'received':'pending',actions:claimActions})}) : `<p class="reward-empty">${uiText("该职业补给暂不可用", "These class supplies are unavailable.")}</p>`).join(''),
       actions:`${complete ? rewardExitHTML('clsEntryContinue') : supply.cardIds.length - supply.taken.length > 1 ? `<button type="button" class="reward-secondary" data-act="entrySupplyTakeAll">${uiText('全部收下', 'Claim All')}</button>` : ''}${complete ? '' : `<div class="entry-supply-status" role="status" aria-live="polite"><b>${supply.taken.length} / ${supply.cardIds.length}</b></div>`}`,
-      footer:`<button class="reward-bag" data-act="entrySupplyBag">${uiText('整理背包', 'Organize Backpack')}</button>${saveFailed ? '<button type="button" class="reward-bag" data-act="entrySupplyRetrySave">重试保存</button><p class="entry-save-warning" role="status">补给进度尚未保存成功，请重试保存；暂勿刷新页面。</p>' : ''}${complete || !claimNotice ? '' : `<span class="reward-notice" role="status">${claimNotice}</span>`}`,
+      footer:`<button class="reward-bag" data-act="entrySupplyBag">${uiText('整理背包', 'Organize Backpack')}</button>${saveFailed ? `<button type="button" class="reward-bag" data-act="entrySupplyRetrySave">${uiText("重试保存", "Retry Save")}</button><p class="entry-save-warning" role="status">${uiText("补给进度尚未保存成功，请重试保存；暂勿刷新页面。", "Supply progress has not been saved. Retry saving before refreshing.")}</p>` : ''}${complete || !claimNotice ? '' : `<span class="reward-notice" role="status">${claimNotice}</span>`}`,
     });
     const html = eventSceneHTML({ tone:'entry', title:uiText('随行补给', 'Entry Supplies'),
       sub:uiText('收下两张职业卡后继续探索。', 'Claim both class cards to continue exploring.'),
@@ -672,7 +672,7 @@ export function openBossGate() {
   if (!game.altarActivated && !game.altarSkipped) {
     nodeShell({ tone:'battle', asset:'scene-battle-bg', icon:'[[icon:skull]]', title:'祭坛未激活',
       sub:bossAltarRequirement(game),
-      foot:'<button class="ov-btn" data-act="bossGateLockedBack" data-cancel="true">返回地图</button>',
+      foot:`<button class="ov-btn" data-act="bossGateLockedBack" data-cancel="true">${uiText("返回地图", "Back to Map")}</button>`,
     });
     const active = altarPageBinding('bossGateLockedBack');
     UI.act('bossGateLockedBack', () => {
@@ -684,10 +684,10 @@ export function openBossGate() {
   }
   const rules = MAP.rules;
   nodeShell({ tone:'battle', asset:'scene-battle-bg', icon:'[[icon:skull]]', title:'首脑迎战',
-    sub:`首脑战使用独立牌库：开战前整理并选择 ${rules.bossDeckSize} 张招式、装备或能力卡，不足时全部编入；另加入 ${rules.starterSha} 张初始攻击。背包其余卡牌不会消失。`,
-    body:encounterOpeningHTML('boss', { animate:claimEncounterOpening(game, 'boss') }) + nodeOpt('bossGateFight','继续迎战',`起手抽 ${rules.battleStartDraw} 张，每回合抽 ${rules.battleTurnDraw} 张，手牌上限 ${rules.battleHandMax} 张。请先检查随身卡牌。`, 'ok') +
-      '<p class="reward-notice">先看敌方意图，高伤回合先用护盾、护甲或格挡减伤；对方有防护或元素庇幕时，如有破甲牌，可施加破甲再集中攻击。</p>',
-    foot:'<button class="ov-btn" data-act="bossGateBag">整理背包</button><button class="ov-btn" data-act="bossGateBack" data-cancel="default">返回地图</button>',
+    sub:uiText(`首脑战使用独立牌库：开战前整理并选择 ${rules.bossDeckSize} 张招式、装备或能力卡，不足时全部编入；另加入 ${rules.starterSha} 张初始攻击。背包其余卡牌不会消失。`, `The boss battle uses a separate deck. Choose up to ${rules.bossDeckSize} Technique, Equipment, or Ability cards. You also get ${rules.starterSha} Basic Attacks. The rest of your cards stay in your backpack.`),
+    body:encounterOpeningHTML('boss', { animate:claimEncounterOpening(game, 'boss') }) + nodeOpt('bossGateFight','继续迎战',uiText(`起手抽 ${rules.battleStartDraw} 张，每回合抽 ${rules.battleTurnDraw} 张，手牌上限 ${rules.battleHandMax} 张。请先检查随身卡牌。`, `Draw ${rules.battleStartDraw} cards to start and ${rules.battleTurnDraw} each turn. Your hand holds up to ${rules.battleHandMax} cards. Check your loadout before starting.`), 'ok') +
+      `<p class="reward-notice">${uiText("先看敌方意图，高伤回合先用护盾、护甲或格挡减伤；对方有防护或元素庇幕时，如有破甲牌，可施加破甲再集中攻击。", "Check enemy intents. Guard against heavy attacks with shields, armor, or block. Use Armor Break against protected targets before committing your attacks.")}</p>`,
+    foot:`<button class="ov-btn" data-act="bossGateBag">${uiText("整理背包", "Organize Backpack")}</button><button class="ov-btn" data-act="bossGateBack" data-cancel="default">${uiText("返回地图", "Back to Map")}</button>`,
   });
   const active = altarPageBinding('bossGateFight');
   let entering = false;

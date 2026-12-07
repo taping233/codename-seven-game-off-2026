@@ -1,24 +1,31 @@
 import { FISHING_REWARD_LIMIT, fishingRewardsLeft, rollFishingReward } from './courtyard-fishing-rules.js';
 import { advanceFishingReel, createFishingReel, REEL_ZONE_WIDTH } from './courtyard-fishing-reel.js';
 import { createFishingWater } from './courtyard-fishing-water.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 
 const BITE_WINDOW = 2.4;
-const labels = {
-  idle:'抛竿', waiting:'提竿', bite:'提竿', reel:'按住收线', landed:'正在起鱼',
-  saving:'正在保存', retry:'重试领取', caught:'再抛一竿', escaped:'重新抛竿',
+const claimFailureEnglish = {
+  '这张卡不在钓鱼奖励池中': 'This card is unavailable as a fishing reward.',
+  '本轮钓鱼奖励已领完': 'All fishing rewards have been claimed.',
+  '仓库已满，腾出一格后可领取': 'The warehouse is full. Free a slot to claim this reward.',
 };
+const labels = () => ({
+  idle:uiText('抛竿', 'Cast'), waiting:uiText('提竿', 'Set Hook'), bite:uiText('提竿', 'Set Hook'), reel:uiText('按住收线', 'Hold to Reel'), landed:uiText('正在起鱼', 'Landing Catch'),
+  saving:uiText('正在保存', 'Saving'), retry:uiText('重试领取', 'Retry Claim'), caught:uiText('再抛一竿', 'Cast Again'), escaped:uiText('重新抛竿', 'Cast Again'),
+});
 
 export function courtyardFishingHTML() {
   return `<canvas class="courtyard-fishing-water" aria-hidden="true"></canvas>
-  <section class="courtyard-fishing" aria-label="钓鱼">
-    <div class="courtyard-fishing-heading"><strong>钓鱼</strong><span data-fishing-quota></span></div>
+  <section class="courtyard-fishing" aria-label="${uiText('钓鱼', 'Fishing')}">
+    <div class="courtyard-fishing-heading"><strong>${uiText('钓鱼', 'Fishing')}</strong><span data-fishing-quota></span></div>
     <p data-fishing-status role="status"></p>
     <div class="courtyard-fishing-reel" hidden>
       <div class="courtyard-fishing-track" aria-hidden="true"><i></i><b></b></div>
-      <div class="courtyard-fishing-progress"><span>收线进度</span><progress max="100" aria-label="收线进度"></progress></div>
+      <div class="courtyard-fishing-progress"><span>${uiText('收线进度', 'Reeling Progress')}</span><progress max="100" aria-label="${uiText('收线进度', 'Reeling Progress')}"></progress></div>
     </div>
     <div class="courtyard-fishing-card" hidden></div>
-    <button type="button" data-fishing-action disabled>抛竿</button>
+    <button type="button" data-fishing-action disabled>${uiText('抛竿', 'Cast')}</button>
   </section>`;
 }
 
@@ -50,9 +57,9 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
     reelPanel.hidden = phase !== 'reel';
     cardView.hidden = phase !== 'caught' || !cardView.hasChildNodes();
     panel.removeAttribute('data-reel-ready');
-    quota.textContent = `剩余奖励 ${remaining} / ${FISHING_REWARD_LIMIT}`;
-    status.textContent = message || (remaining ? '抛竿后，等浮漂下沉再提竿。' : '本轮已领完，战斗结束后刷新。');
-    button.textContent = labels[phase];
+    quota.textContent = uiText(`剩余奖励 ${remaining} / ${FISHING_REWARD_LIMIT}`, `Rewards left: ${remaining} / ${FISHING_REWARD_LIMIT}`);
+    status.textContent = message || (remaining ? uiText('抛竿后，等浮漂下沉再提竿。', 'Cast, then wait for the bobber to sink before setting the hook.') : uiText('本轮已领完，战斗结束后刷新。', 'All rewards claimed. They refresh after a battle.'));
+    button.textContent = labels()[phase];
     button.disabled = phase === 'landed' || phase === 'saving' || remaining === 0;
   }
 
@@ -69,7 +76,7 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
   }
 
   async function claim() {
-    show('saving', '正在把钓获的卡牌收入仓库。');
+    show('saving', uiText('正在把钓获的卡牌收入仓库。', 'Saving the caught card to the warehouse.'));
     let result;
     try {
       result = await base.claimFishingReward(reward);
@@ -77,10 +84,11 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
       result = { ok:false, msg:'钓鱼奖励保存失败，请重试' };
     }
     if (!current()) return;
-    if (!result.ok) show('retry', result.msg);
+    if (!result.ok) show('retry', uiText(result.msg, claimFailureEnglish[result.msg] || 'Could not save the fishing reward. Try again.'));
     else {
       const last = fishingRewardsLeft(base.data) === 0;
-      const message = `钓到${reward.rarity}卡「${reward.name}」，已入库。${last ? '战斗结束后刷新。' : ''}`;
+      const message = uiText(`钓到${reward.rarity}卡「${reward.name}」，已入库。${last ? '战斗结束后刷新。' : ''}`,
+        `Caught ${displayCardName(reward)} (${translateGameText(reward.rarity)}). Sent to the warehouse.${last ? ' Rewards refresh after a battle.' : ''}`);
       cardView.innerHTML = cards.cardHTML?.(reward, 'sm') || '';
       reward = null;
       show('caught', message);
@@ -104,10 +112,10 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
     const reduced = reducedMotion();
 
     if (phase === 'waiting' && elapsed >= waitSeconds) {
-      show('bite', '鱼咬钩了！现在提竿。');
+      show('bite', uiText('鱼咬钩了！现在提竿。', 'A fish is biting! Set the hook now.'));
       elapsed = 0;
     } else if (phase === 'bite' && elapsed >= BITE_WINDOW) {
-      miss('提竿太晚，鱼跑了。');
+      miss(uiText('提竿太晚，鱼跑了。', 'The fish escaped. You set the hook too late.'));
       elapsed = 0;
     } else if (phase === 'reel') {
       const result = advanceFishingReel(reel, dt, pointer !== null || key !== null);
@@ -115,11 +123,11 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
       if (result === 'caught') {
         release();
         reward = rollFishingReward(cards);
-        if (reward) show('landed', '鱼已上钩，正在起鱼！');
-        else miss('当前没有可钓获的卡牌。');
+        if (reward) show('landed', uiText('鱼已上钩，正在起鱼！', 'Fish hooked! Landing your catch.'));
+        else miss(uiText('当前没有可钓获的卡牌。', 'No cards are available to catch.'));
         elapsed = 0;
       } else if (result === 'escaped') {
-        miss('鱼挣脱了。按住让亮区右移，松开让它左移。');
+        miss(uiText('鱼挣脱了。按住让亮区右移，松开让它左移。', 'The fish escaped. Hold to move the highlighted zone right and release to move it left.'));
         elapsed = 0;
       }
     } else if (phase === 'landed' && elapsed >= (reduced ? 0.25 : 0.95)) {
@@ -139,22 +147,22 @@ export function mountCourtyardFishing(host, { base, cards, isCurrent }) {
   function act() {
     if (!current()) return;
     if (phase === 'retry') return claim();
-    if (phase === 'waiting') return miss('提竿太早，鱼还没咬钩。');
+    if (phase === 'waiting') return miss(uiText('提竿太早，鱼还没咬钩。', 'Too early. Wait for a fish to bite.'));
     if (phase === 'bite') {
-      if (performance.now() - started >= BITE_WINDOW * 1000) return miss('提竿太晚，鱼跑了。');
+      if (performance.now() - started >= BITE_WINDOW * 1000) return miss(uiText('提竿太晚，鱼跑了。', 'The fish escaped. You set the hook too late.'));
       reel = createFishingReel();
-      show('reel', '按住让亮区右移，松开让它左移。用亮区跟住鱼。');
+      show('reel', uiText('按住让亮区右移，松开让它左移。用亮区跟住鱼。', 'Hold to move the highlighted zone right. Release to move it left. Keep the fish inside the zone.'));
       paintReel(true);
       return;
     }
     if (!['idle', 'caught', 'escaped'].includes(phase) || !fishingRewardsLeft(base.data)) return;
     if (!base.stashRoom()) {
-      status.textContent = '仓库已满，腾出一格后可钓鱼。';
+      status.textContent = uiText('仓库已满，腾出一格后可钓鱼。', 'The warehouse is full. Free a slot to fish.');
       return;
     }
     cardView.replaceChildren();
     waitSeconds = 1.9 + Math.random() * 1.35;
-    show('waiting', '鱼影正在接近，等浮漂下沉。');
+    show('waiting', uiText('鱼影正在接近，等浮漂下沉。', 'A fish is approaching. Wait for the bobber to sink.'));
     if (!frame) {
       lastFrame = undefined;
       frame = requestAnimationFrame(animate);

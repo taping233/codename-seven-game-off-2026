@@ -5,6 +5,8 @@ import { setBagReturnHook } from '../hub/bag-return-hook.js';
 import { syncViewChildren } from './view-children-sync.js';
 import { captureOverlayPage } from './overlay-page.js';
 import { lockRoomButtons } from './room-footer.js';
+import { translateGameText, uiText } from './game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 
 // Organization actions commit independently. The reward is granted only by its owner.
 export function openRewardCapacityOrganizer({ UI, card, readStacks, canReceive, capacity,
@@ -56,18 +58,21 @@ export function openRewardCapacityOrganizer({ UI, card, readStacks, canReceive, 
     const safeStates = stacks.map(safeAvailability);
     const canStore = safeStates.some(state => state.ok);
     const template = root.ownerDocument.createElement('template');
-    template.innerHTML = `<header><h3>待领取：${esc(card.name)}</h3><p>${esc(capacity())}</p></header>
-      <p>整理操作立即生效，返回奖励不会撤销。</p>
-      <p class="reward-organizer-receipt" role="status">${esc(receipt || (fits ? '已有位置，可以领取' : canStore ? '先移入安全格，或丢弃不需要的卡牌' : '安全格暂放不下这些整叠；可打开完整背包整理，或丢弃不需要的卡牌'))}</p>
+    const hint = fits ? uiText('已有位置，可以领取', 'There is room to claim the card.') : canStore
+      ? uiText('先移入安全格，或丢弃不需要的卡牌', 'Move cards into safe slots or discard cards you do not need.')
+      : uiText('安全格暂放不下这些整叠；可打开完整背包整理，或丢弃不需要的卡牌', 'These stacks do not fit in safe slots. Open the full backpack or discard cards to make room.');
+    template.innerHTML = `<header><h3>${uiText('待领取：', 'To Claim: ')}${esc(displayCardName(card))}</h3><p>${esc(capacity())}</p></header>
+      <p>${uiText('整理操作立即生效，返回奖励不会撤销。', 'Changes take effect immediately and persist when you return to rewards.')}</p>
+      <p class="reward-organizer-receipt" role="status">${esc(translateGameText(receipt) || hint)}</p>
       <div class="reward-organizer-list">${stacks.map((stack, i) => `<article data-view-key="${escAttr(JSON.stringify([stack.card.id || stack.card.name, stack.card.variantKey || '', stack.uids[0]]))}">
-        <strong>${esc(stack.card.name)} ×${stack.count}</strong>
+        <strong>${esc(displayCardName(stack.card))} ×${stack.count}</strong>
         <div>${pending === stack.uids[0]
-          ? `<span>丢弃 1 张，无法取回</span><button type="button" data-organize="keep">保留</button><button type="button" data-organize="confirm" data-index="${i}">确认丢弃</button>`
-          : `<button type="button" data-organize="safe" data-index="${i}"${safeStates[i].ok ? '' : ' disabled'} title="${esc(safeStates[i].reason)}">移入安全格</button>${safeStates[i].ok ? '' : `<small class="reward-safe-reason">${esc(safeStates[i].reason)}</small>`}<button type="button" data-organize="discard" data-index="${i}">丢弃1张</button>`}</div>
-      </article>`).join('') || '<p>没有可直接腾位的卡牌，可打开完整背包整理道具。</p>'}</div>
+          ? `<span>${uiText('丢弃 1 张，无法取回', 'Discard one card permanently.')}</span><button type="button" data-organize="keep">${uiText('保留', 'Keep')}</button><button type="button" data-organize="confirm" data-index="${i}">${uiText('确认丢弃', 'Confirm Discard')}</button>`
+          : `<button type="button" data-organize="safe" data-index="${i}"${safeStates[i].ok ? '' : ' disabled'} title="${escAttr(translateGameText(safeStates[i].reason))}">${uiText('移入安全格', 'Move to Safe Slot')}</button>${safeStates[i].ok ? '' : `<small class="reward-safe-reason">${esc(translateGameText(safeStates[i].reason))}</small>`}<button type="button" data-organize="discard" data-index="${i}">${uiText('丢弃1张', 'Discard 1')}</button>`}</div>
+      </article>`).join('') || `<p>${uiText('没有可直接腾位的卡牌，可打开完整背包整理道具。', 'No cards can be moved from this view. Open the full backpack to organize items.')}</p>`}</div>
       <footer>${rewardReturnHTML({ action:"return", organize:true })}
-      <button type="button" data-organize="bag">完整背包</button>
-      <button type="button" class="ok" data-organize="claim"${fits ? '' : ' disabled'}>${fits ? '收下此牌' : '还需腾出位置'}</button></footer>`;
+      <button type="button" data-organize="bag">${uiText('完整背包', 'Full Backpack')}</button>
+      <button type="button" class="ok" data-organize="claim"${fits ? '' : ' disabled'}>${fits ? uiText('收下此牌', 'Claim This Card') : uiText('还需腾出位置', 'Make More Room')}</button></footer>`;
     syncViewChildren(root, template.content);
     const list = /** @type {HTMLElement} */ (root.querySelector('.reward-organizer-list'));
     list.scrollTop = scrollTop; list.scrollLeft = scrollLeft;
@@ -97,7 +102,10 @@ export function openRewardCapacityOrganizer({ UI, card, readStacks, canReceive, 
       return perform(() => action === 'safe' ? moveToSafe(fresh) : discardOne(fresh), {
         mutation:true,
         focus:returnFocus,
-        success:() => `${action === 'safe' ? '已移入安全格' : '已丢弃'}：${fresh.card.name} ×${action === 'safe' ? fresh.count : 1}${canReceive() ? '' : '；还需腾出位置'}`,
+        success:() => {
+          const verb = action === 'safe' ? uiText('已移入安全格', 'Moved to Safe Slots') : uiText('已丢弃', 'Discarded');
+          return `${verb}${uiText('：', ': ')}${displayCardName(fresh.card)} ×${action === 'safe' ? fresh.count : 1}${canReceive() ? '' : uiText('；还需腾出位置', '. More room is needed.')}`;
+        },
         failure:action === 'safe' ? '未能移入安全格，请重试' : '未能丢弃，请重试',
       });
     };
@@ -119,7 +127,7 @@ export function openRewardCapacityOrganizer({ UI, card, readStacks, canReceive, 
   }
   function mount() {
     releaseOwner();
-    UI.showOverlay('腾出位置', '<section class="reward-capacity-organizer"></section>', 'chest');
+    UI.showOverlay(uiText('腾出位置', 'Make Room'), '<section class="reward-capacity-organizer"></section>', 'chest');
     sourcePage = captureOverlayPage(UI);
     root = /** @type {HTMLElement} */ (UI.el.ovBody.querySelector('.reward-capacity-organizer'));
     releaseOwner = registerScreenOwner({ root, priority:30, isCurrent:live,

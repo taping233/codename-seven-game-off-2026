@@ -483,8 +483,8 @@ function openEventRecode(upgrade = false, revised = false) {
           label:selected.has(entry.uid) ? '取消选择' : '选择', disabled:!selected.has(entry.uid) && selected.size >= need,
           actions:{ take:'eventRecodePick' } }),
       })).join(''),
-      actions:`${rewardExitHTML('eventRecodeLeave', '放弃转换')}<button type="button" class="ov-btn ok" data-act="eventRecodeGo" ${selected.size !== need ? 'disabled' : ''}>启动重编</button>`,
-      footer:`<span class="reward-notice" role="status" aria-live="polite">已选 ${selected.size}/${need} 张</span><button type="button" class="reward-bag" data-act="eventRecodeBag">查看背包</button>`,
+      actions:`${rewardExitHTML('eventRecodeLeave', '放弃转换')}<button type="button" class="ov-btn ok" data-act="eventRecodeGo" ${selected.size !== need ? 'disabled' : ''}>${uiText('启动重编', 'Start Conversion')}</button>`,
+      footer:`<span class="reward-notice" role="status" aria-live="polite">${uiText(`已选 ${selected.size}/${need} 张`, `Selected ${selected.size}/${need}`)}</span><button type="button" class="reward-bag" data-act="eventRecodeBag">${uiText('查看背包', 'View Backpack')}</button>`,
     });
     if (!previousPage || UI.el.overlay.hidden || !patchRewardScene(previousBody, richHTML(html))) UI.showOverlay('', html, 'page');
     const page = UI.el.ovBody.firstElementChild;
@@ -650,8 +650,8 @@ function openEventGamble() {
         action:`<span class="reward-capacity-note">奖品 ${Math.min(index + 1, 3)}${state.won.includes(Math.min(index, 2)) ? ' · 已抽中' : ''}</span>` +
           rewardClaimHTML({ index, cardName:card.name, label:'查看奖品', actions:{ take:'eventGambleRead' } }),
       })).join(''),
-      actions:`${rewardExitHTML('eventGambleLeave', state.won.length ? '领取奖品并离开' : '放弃并离开')}<button type="button" class="ov-btn ok" data-act="eventGambleTry" ${(game.coins || 0) < 3 || state.attempts >= 5 || state.won.length === 3 ? 'disabled' : ''}>[[icon:coin]] 投入 3 币</button>`,
-      footer:`<span class="reward-capacity">[[icon:coin]] 持有 ${game.coins || 0} 币</span><button type="button" class="reward-bag" data-act="eventGambleBag">查看背包</button>`,
+      actions:`${rewardExitHTML('eventGambleLeave', state.won.length ? '领取奖品并离开' : '放弃并离开')}<button type="button" class="ov-btn ok" data-act="eventGambleTry" ${(game.coins || 0) < 3 || state.attempts >= 5 || state.won.length === 3 ? 'disabled' : ''}>[[icon:coin]] ${uiText('投入 3 币', 'Spend 3 Gold')}</button>`,
+      footer:`<span class="reward-capacity">[[icon:coin]] ${uiText(`持有 ${game.coins || 0} 币`, `${game.coins || 0} Gold`)}</span><button type="button" class="reward-bag" data-act="eventGambleBag">${uiText('查看背包', 'View Backpack')}</button>`,
       warning:notice ? `<p class="reward-notice" role="status" aria-live="polite">${esc(notice)}</p>` : '',
     });
     if (!previousPage || UI.el.overlay.hidden || !patchRewardScene(previousBody, richHTML(html))) UI.showOverlay('', html, 'page');

@@ -1,5 +1,6 @@
 import { configureRunTopBar } from './run-top-bar.js';
 import { runTitleScreenHandoff } from './game.menu.js';
+import { uiText } from './game-language.js';
 /** Early title interactions and browser lifecycle recovery stay usable if boot fails. */
 export function createGameTitleController({ readState, readSound, UI, document, window,
   startNewGame, openSettings, openCardLibrary, showTitle, openLeaveMenu,
@@ -15,7 +16,7 @@ export function createGameTitleController({ readState, readSound, UI, document, 
     document.getElementById('btnCardLib').addEventListener('click', openCardLibrary);
     document.getElementById('mBack').addEventListener('click', () => {
       void runTitleScreenHandoff(UI,{from:document.getElementById('exitScr'),to:title,commit:showTitle})
-        .catch(error => UI.log?.(`返回标题未完成，请重试：${String(error?.message || error)}`, 'warn'));
+        .catch(error => UI.log?.(uiText(`返回标题未完成，请重试：${String(error?.message || error)}`, 'Could not return to the title screen. Try again.'), 'warn'));
     });
     // 预加载选档页存档卡背景图，避免首次打开时解码卡顿
     const slotBg = new Image();

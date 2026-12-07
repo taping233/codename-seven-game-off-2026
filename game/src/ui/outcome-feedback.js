@@ -3,6 +3,8 @@ import { completeSurfaceMotion } from './motion-completion.js';
 import { motionReduced, motionTiming } from './motion-presets.js';
 import { createPageSurfaceLifetime } from './page-surface-lifetime.js';
 import { lockRoomButtons } from './room-footer.js';
+import { translateGameText, uiText } from './game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 import '../../css/fire-rest-feedback.css';
 
 const active = new WeakMap();
@@ -25,7 +27,7 @@ const ownsScene = (root, scene) => !!scene?.isConnected && (!root || root.contai
 // Only presents effects already accepted by the owning command. Never pays, heals or saves.
 /** @param {HTMLElement|null|undefined} root @param {OutcomeOptions} options @returns {Promise<boolean> & {started:boolean}} */
 export function playOutcomeFeedback(root, { kind, hpBefore = 0, hpAfter = 0, maxHp = 1,
-  cards = [], cardHTML = card => esc(card.name), isCurrent = () => true,
+  cards = [], cardHTML = card => esc(displayCardName(card)), isCurrent = () => true,
   blocking = false, surface = null, duration,
   destination = '背包', cost = '', source = '', activate = false, extra = '', sourceCard = null }) {
   const scene = /** @type {HTMLElement} */ (sceneFor(root, surface));
@@ -42,12 +44,16 @@ export function playOutcomeFeedback(root, { kind, hpBefore = 0, hpAfter = 0, max
   const ratio = hp => Math.max(0, Math.min(1, hp / Math.max(1, maxHp)));
   stage.style.setProperty('--fire-hp-before', String(ratio(hpBefore)));
   stage.style.setProperty('--fire-hp-after', String(ratio(hpAfter)));
-  const renderCard = card => { try { return cardHTML(card); } catch { return `<span>${esc(card.name)}</span>`; } };
-  const cardList = cards.slice(0, 3).map((card, i) => `<div class="fire-rest-reveal-card" style="--i:${i}"><div aria-hidden="true">${renderCard(card)}</div><span>${esc(card.name)}</span></div>`).join('');
-  const heading = healing ? '生命恢复' : sacrificing ? '献祭充能' : kind === 'activate' ? '祭坛苏醒' : '卡牌复原';
-  const summary = healing ? `+${Math.max(0, hpAfter - hpBefore)}` : kind === 'activate' ? '已激活' : `${cards.length} 张`;
+  const renderCard = card => { try { return cardHTML(card); } catch { return `<span>${esc(displayCardName(card))}</span>`; } };
+  const cardList = cards.slice(0, 3).map((card, i) => `<div class="fire-rest-reveal-card" style="--i:${i}"><div aria-hidden="true">${renderCard(card)}</div><span>${esc(displayCardName(card))}</span></div>`).join('');
+  const heading = healing ? uiText('生命恢复', 'Health Restored') : sacrificing ? uiText('献祭充能', 'Offering Made')
+    : kind === 'activate' ? uiText('祭坛苏醒', 'Altar Awakened') : uiText('卡牌复原', 'Cards Restored');
+  const summary = healing ? `+${Math.max(0, hpAfter - hpBefore)}` : kind === 'activate' ? uiText('已激活', 'Activated')
+    : uiText(`${cards.length} 张`, `${cards.length} card${cards.length === 1 ? '' : 's'}`);
+  const target = translateGameText(destination);
   const detail = healing ? `${hpBefore} → ${hpAfter} / ${maxHp}` : sacrificing
-    ? (activate ? `${destination}已激活` : `${destination}充能完成`) : kind === 'activate' ? '献礼已收下' : `已回到${destination}`;
+    ? (activate ? uiText(`${destination}已激活`, `${target} activated`) : uiText(`${destination}充能完成`, `${target} charged`))
+    : kind === 'activate' ? uiText('献礼已收下', 'Offering accepted') : uiText(`已回到${destination}`, `Sent to ${target}`);
   stage.innerHTML = `<div class="outcome-art" aria-hidden="true"><img src="${outcomeArt[kind]}" alt="" decoding="async" draggable="false"></div>${cost ? `<div class="outcome-cost">${esc(cost)}</div>` : ''}`
     + (sourceCard ? `<div class="outcome-source-payment" aria-hidden="true">${renderCard(sourceCard)}</div>` : '')
     + (healing || kind === 'activate' ? '' : `<div class="fire-rest-reveal">${cardList}</div>`)

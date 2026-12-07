@@ -1,4 +1,4 @@
-import { uiText } from '../ui/game-language.js';
+import { uiText, translateGameText } from '../ui/game-language.js';
 import { createLegacyBagUse } from './bag-legacy-use.js';
 import { readCardInstanceUid } from '../ui/card-instance-dom-identity.js';
 import { createBagContainerPages } from './bag-container-pages.js';
@@ -112,7 +112,7 @@ function bindSupplyPager(model) {
     if (action === 'jump') {
       const text = input.value.trim();
       if (!/^\d+$/.test(text)) {
-        input.setAttribute('aria-invalid', 'true'); status.textContent = '请输入十进制物资页号'; return false;
+        input.setAttribute('aria-invalid', 'true'); status.textContent = uiText('请输入十进制物资页号', 'Enter a whole-number supply page'); return false;
       }
       page = BigInt(text) - 1n;
     } else if (action === 'first') page = 0n;
@@ -235,7 +235,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
         } }).then(returned => {
         if (returned !== false) return true;
         if (bagReturnOwner !== owner || bagRunCurrent !== current || !current()) return false;
-        if (sameBag()) setBagReceipt('来源页面暂未恢复，请再次点击返回；背包与待领进度已保留。', 'warn');
+        if (sameBag()) setBagReceipt(uiText('来源页面暂未恢复，请再次点击返回；背包与待领进度已保留。', 'The previous screen could not reopen. Try Back again. Your backpack and reward progress were kept.'), 'warn');
         return false;
       }).finally(() => {
         releaseInput();
@@ -377,7 +377,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     };
     if (pocket) {
       UI.showCardZoom(entry.card, { ...browse, presentation: 'inventory', from: source, returnFocus: focus,
-        footer: `<div class="camp-detail"><p>已消耗 ${esc(entry.count)} 张 · ${['道具', '装备'].includes(entry.card.type) ? '火堆不可复原；能源结晶可按顺序复原' : '可在火堆或使用复原道具取回'}。</p></div>` });
+        footer: `<div class="camp-detail"><p>${uiText(`已消耗 ${esc(entry.count)} 张`, `Spent: ${esc(entry.count)}`)} · ${['道具', '装备'].includes(entry.card.type) ? uiText('火堆不可复原；能源结晶可按顺序复原。', 'Campfires cannot recover this card. Energy Crystals can recover it in order.') : uiText('可在火堆或使用复原道具取回。', 'Recover at a Campfire or with a recovery item.')}</p></div>` });
       zoom = /** @type {import('../ui/ui.dom.types.js').CardZoomElement} */ (document.getElementById('cardZoom'));
       browseCurrent = captureBagView();
       projectBagOperation(game, UI);
@@ -391,25 +391,25 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     const closeZoom = closeBagZoom;
     const btns = [];
     if (usable) btns.push(bagUseButton(card, st.uids[0]));
-    if (card.id === 'tt2-pearlbox') btns.push('<button class="ov-btn ok" data-act="pearlStoreZoom">[[icon:pearl-box]] 打开珍珠盒</button>');
-    if (card.id === 'tt7-stratagem' && !safeFlag) btns.push('<button class="ov-btn ok" data-act="pouchStoreZoom">[[icon:spell-pouch]] 打开锦囊（存放法术 ×3）</button>');
+    if (card.id === 'tt2-pearlbox') btns.push(`<button class="ov-btn ok" data-act="pearlStoreZoom">[[icon:pearl-box]] ${uiText('打开珍珠盒', 'Open Pearl Box')}</button>`);
+    if (card.id === 'tt7-stratagem' && !safeFlag) btns.push(`<button class="ov-btn ok" data-act="pouchStoreZoom">[[icon:spell-pouch]] ${uiText('打开锦囊（存放法术 ×3）', 'Open Mage’s Pouch (holds 3 Spells)')}</button>`);
     if (safeFlag) btns.push(safeTransferButton(card.name, false, 'zoomMoveToBag'));
     else if (!isSha) btns.push(safeTransferButton(card.name, true, 'zoomMoveToSafe'));
-    if (!isSha) btns.push('<button class="ov-btn danger" data-act="detailDiscard">丢弃 1 张</button>');
+    if (!isSha) btns.push(`<button class="ov-btn danger" data-act="detailDiscard">${uiText('丢弃 1 张', 'Discard 1')}</button>`);
     const zoneLabel = safeFlag ? uiText('安全格', 'Safe Slots') : uiText('随身背包', 'Backpack');
     const material = SDT.Base.materialInfo?.(card);
     const locks = game.ownedCards.filter(owned => st.uids.includes(owned.uid) && owned.heroRoadBattles > 0)
-      .map(owned => `还需赢 ${owned.heroRoadBattles} 场`);
-    const lockHint = locks.length ? `英雄之路锁定 ${locks.length} 张 · ${locks.join('、')}` : '';
-    const hint = safeFlag ? '撤离失败也能带回基地。'
-      : material ? '不计入散装物资估值；带回后在仓库使用，计入基地库存。'
-      : card.type === '道具' ? mapBagUseHint(card) || '治疗、复原与通行证B/C可在背包使用；其余道具依效果在战斗使用。'
+      .map(owned => uiText(`还需赢 ${owned.heroRoadBattles} 场`, `${owned.heroRoadBattles} wins remaining`));
+    const lockHint = locks.length ? uiText(`英雄之路锁定 ${locks.length} 张 · ${locks.join('、')}`, `Hero's Journey locks ${locks.length} · ${locks.join(', ')}`) : '';
+    const hint = safeFlag ? uiText('撤离失败也能带回基地。', 'Returns to base even if extraction fails.')
+      : material ? uiText('不计入散装物资估值；带回后在仓库使用，计入基地库存。', 'Separate from loose supplies. Use this card in the Warehouse after extraction to add it to base stock.')
+      : card.type === '道具' ? translateGameText(mapBagUseHint(card)) || uiText('治疗、复原与通行证B/C可在背包使用；其余道具依效果在战斗使用。', 'Healing, recovery and B/C passes work from the Backpack. Other items are used in combat as their effects allow.')
       : '';
     UI.showCardZoom(card, {
       ...browse,
       presentation: 'inventory',
       from: source, returnFocus: focus,
-      footer: `<div class="camp-detail camp-card-actions"><div class="inspect-meta"><span class="inspect-count">${uiText('持有', 'Owned')} <b>×${esc(st.count)}</b> 张</span><span class="inspect-collection-state">${zoneLabel}</span></div>${lockHint ? `<p class="inspect-collection-hint">${esc(lockHint)}</p>` : ''}${hint ? `<p class="inspect-collection-hint">${esc(hint)}</p>` : ''}${btns.length ? `<div class="ov-btns">${btns.join('')}</div>` : ''}${bagNotice.html({ className:'bag-receipt', keepEmpty:true })}</div>`,
+      footer: `<div class="camp-detail camp-card-actions"><div class="inspect-meta"><span class="inspect-count">${uiText('持有', 'Owned')} <b>×${esc(st.count)}</b>${uiText(' 张', '')}</span><span class="inspect-collection-state">${zoneLabel}</span></div>${lockHint ? `<p class="inspect-collection-hint">${esc(lockHint)}</p>` : ''}${hint ? `<p class="inspect-collection-hint">${esc(hint)}</p>` : ''}${btns.length ? `<div class="ov-btns">${btns.join('')}</div>` : ''}${bagNotice.html({ className:'bag-receipt', keepEmpty:true })}</div>`,
     });
     zoom = /** @type {import('../ui/ui.dom.types.js').CardZoomElement} */ (document.getElementById('cardZoom'));
     const detailAct = (action, handler, mutation = true) => bagAct(action, data => {
@@ -458,7 +458,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     if (game.state !== 'idle' && game.state !== 'modal') {
       // 不再静默返回：状态卡死（如移动链中断停在 moving）时玩家点击无任何反馈，
       // 表现为「背包打不开」。给出提示便于定位；moveBy 看门狗会在数秒内自愈回 idle。
-      if (!refreshOnly) UI.log(`[[icon:hourglass]] 当前动作进行中（${game.state}），稍候再打开背包`, 'warn');
+      if (!refreshOnly) UI.log(uiText(`[[icon:hourglass]] 当前动作进行中（${game.state}），稍候再打开背包`, '[[icon:hourglass]] Wait for the current action before opening the Backpack.'), 'warn');
       return;
     }
     if (!bagVisible) {
@@ -492,7 +492,7 @@ const { openPouchStore, openPearlStore } = createBagContainerPages({ UI, game, r
     const markup = bagV2PageHTML({
       bagZone, bagFilter, bagSortKey,
       cap, baseCap, pearlStoredN, capacityText, total, safeUsedN, sCap, pkN, pkCountText:pocketSummary.display,
-      petName: SDT.Base.carriedPet?.()?.name || '随行伙伴', receiptHTML: bagNotice.html({ className:'bag-receipt', keepEmpty:true }),
+      petName: translateGameText(SDT.Base.carriedPet?.()?.name) || uiText('随行伙伴', 'Companion'), receiptHTML: bagNotice.html({ className:'bag-receipt', keepEmpty:true }),
       used, coins: game.coins, fragments: game.fragments || 0, bagCardN, safeCardN, supplyN,
       tiles: bagZoneTiles(renderState, supplyWindow), supplyWindow,
     });

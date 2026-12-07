@@ -1,4 +1,6 @@
 import { esc } from '../core/shared.js';
+import { uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 import { eventChoiceRewardAt, nodeActionBinding } from './node-reward-state.js';
 import { setBagReturnHook } from '../hub/bag-return-hook.js';
 import { bagSlots } from '../hub/game.bag.bridge.js';
@@ -57,7 +59,7 @@ export function createEventCardChoiceController({
     game.state = 'modal';
     nodeShell({ tone:'event', asset:PRESENTATIONS[record.eventId].asset, icon:'[[icon:cards]]', title:'已领取，尚未保存',
       sub:'卡牌已在当前背包中，选择已完成。重试只保存进度，不会再次发牌。',
-      body:'<p class="reward-notice" role="status">保存未成功，请在刷新或关闭游戏前重试。</p><button type="button" class="ov-btn ok" data-act="eventCardSaveRetry">重试保存并返回地图</button>' });
+      body:`<p class="reward-notice" role="status">${uiText("保存未成功，请在刷新或关闭游戏前重试。", "Could not save. Retry before refreshing or closing the game.")}</p><button type="button" class="ov-btn ok" data-act="eventCardSaveRetry">${uiText("重试保存并返回地图", "Retry Save and Return to Map")}</button>` });
     const pageSnapshot = captureOverlayPage(UI), page = pageSnapshot.root;
     const binding = nodeActionBinding(game, UI, 'eventCardSaveRetry');
     const active = () => current() && token === viewSequence && binding() && game.nodeRewards?.[key] === record
@@ -96,13 +98,13 @@ export function createEventCardChoiceController({
     const claimActions = { pick:'eventCardPick', take:'eventCardPick', organize:'eventCardPick' };
     const claimHTML = (index, zoom = false, canFit = fits(cards[index])) => {
       const cost = blood ? BLOOD_PRICES[cards[index].rarity] : 0;
-      if (blood && record.bought.includes(index)) return '<span class="reward-capacity-note">已购买</span>';
-      if (blood && !cost) return '<span class="reward-capacity-note">暂不可购买</span>';
-      if (blood && game.hp <= cost) return `<span class="reward-capacity-note">需 ${cost} 生命 · 生命不足</span>`;
+      if (blood && record.bought.includes(index)) return `<span class="reward-capacity-note">${uiText("已购买", "Purchased")}</span>`;
+      if (blood && !cost) return `<span class="reward-capacity-note">${uiText("暂不可购买", "Unavailable")}</span>`;
+      if (blood && game.hp <= cost) return `<span class="reward-capacity-note">${uiText(`需 ${cost} 生命 · 生命不足`, `Requires ${cost} HP. Not enough HP.`)}</span>`;
       const html = rewardClaimHTML({ index, cardName:cards[index].name, choice:!blood, fits:canFit, zoom,
-        ...(blood ? { label:`消耗 ${cost} 生命购买` } : {}), actions:claimActions });
+        ...(blood ? { label:uiText(`消耗 ${cost} 生命购买`, `Buy for ${cost} HP`) } : {}), actions:claimActions });
       const claim = zoom ? html.replace('data-cancel="false"', `data-cancel="false" data-choice-view="${viewToken}"`) : html;
-      return blood && !canFit ? `<span class="reward-capacity-note">消耗 ${cost} 生命</span>${claim}` : claim;
+      return blood && !canFit ? `<span class="reward-capacity-note">${uiText(`消耗 ${cost} 生命`, `Costs ${cost} HP`)}</span>${claim}` : claim;
     };
     const previousBody = UI.el?.ovBody, previousPage = previousBody?.querySelector('.event-reward-scene');
     const presentation = previousPage ? captureOverlayReturnState(previousPage) : presentationStates.get(record);
@@ -113,14 +115,14 @@ export function createEventCardChoiceController({
       title:blood ? '购买法匣卡牌' : '选择 1 张', source:spec.title,
       rule:record.eventId === 'ev19-potions' && !buyAll ? '选择 1 瓶随机药水。' : spec.sub, count:cards.length,
       cards:cards.map((card, index) => card ? rewardCardUnitHTML({ card, face:SDT.Cards.cardHTML(card), index, readAction:'eventCardRead',
-        action:claimHTML(index, false, cardFits[index]) + (!cardFits[index] ? '<span class="reward-capacity-note">当前放不下</span>' : '') })
-        : '<p class="reward-notice">这张候选卡暂时不可用，奖励已保留。</p>').join(''),
+        action:claimHTML(index, false, cardFits[index]) + (!cardFits[index] ? `<span class="reward-capacity-note">${uiText("当前放不下", "No room in backpack")}</span>` : '') })
+        : `<p class="reward-notice">${uiText("这张候选卡暂时不可用，奖励已保留。", "This option is unavailable. The reward was kept.")}</p>`).join(''),
       actions:rewardExitHTML('eventCardReturn', '返回地图') + (buyAll
         ? `<button type="button" class="ov-btn ok" data-act="eventCardBuyAll" ${game.coins >= 6 ? '' : 'disabled'}>[[icon:coin]] 支付 6 币全部买下</button>` : ''),
       footer:`<span class="reward-capacity">[[icon:bag]] ${esc(capacity)}</span>
-        <button type="button" class="reward-bag" data-act="eventCardBag">整理背包</button>
-        <span class="reward-notice">当前节点可整理后继续选择；前往下一节点后未领候选作废。${blood ? '' : '单独领取后其余放弃。'}${record.paidCoins ? '已付转运费不退。' : ''}</span>`,
-      warning:`<p class="reward-notice" data-event-capacity role="status" aria-live="polite">${esc(notice || (noFit ? '当前候选都放不下，请先整理背包，返回后可继续选择。' : ''))}</p>`,
+        <button type="button" class="reward-bag" data-act="eventCardBag">${uiText("整理背包", "Organize Backpack")}</button>
+        <span class="reward-notice">${uiText("当前节点可整理后继续选择；前往下一节点后未领候选作废。", "Make room here and return to choose. Moving to the next location forfeits unclaimed cards. ")}${blood ? '' : uiText("单独领取后其余放弃。", "Claiming one forfeits the other choices. ")}${record.paidCoins ? uiText("已付转运费不退。", "Paid fees are nonrefundable.") : ''}</span>`,
+      warning:`<p class="reward-notice" data-event-capacity role="status" aria-live="polite">${esc(notice || (noFit ? uiText("当前候选都放不下，请先整理背包，返回后可继续选择。", "None of these cards fit. Make room in your backpack, then return to choose.") : ''))}</p>`,
     });
     if (!previousPage || UI.el?.overlay?.hidden || !patchRewardScene(previousBody, SDT.Icons.rich(html))) UI.showOverlay('', html, 'page');
     setBagReturnHook(commit => {
@@ -200,7 +202,7 @@ export function createEventCardChoiceController({
       } else granted = commands.claimChoice({ record, key, index, card, current:choiceCurrent });
       if (!granted) {
         const message = UI.el?.ovBody?.querySelector('[data-event-capacity]');
-        const notice = `「${card.name}」当前放不下，请整理背包后重试；本次候选已保留。`;
+        const notice = uiText(`「${card.name}」当前放不下，请整理背包后重试；本次候选已保留。`, `${displayCardName(card)} does not fit. Your choices are saved while you make room.`);
         if (message) message.textContent = notice;
         else render(record, current, notice, index);
         return false;

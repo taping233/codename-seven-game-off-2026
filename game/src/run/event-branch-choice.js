@@ -1,4 +1,5 @@
 import { esc } from '../core/shared.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
 import { containerRuleOf } from '../core/card-capacity.js';
 import { canReplaceBagCard } from '../hub/game.bag.rules.js';
 import { recodeSourceSnapshot, recodeSourceMatches } from './event-recode-candidates.js';
@@ -60,7 +61,7 @@ export function createEventBranchChoiceController({
           closeBranchZoom();
           setBagReturnHook(null);
           game.state = 'modal';
-          UI.showOverlay(titleOf(kind), `<section class="event-branch-retry"><p class="reward-notice" role="status">${saved
+          UI.showOverlay(translateGameText(titleOf(kind)), `<section class="event-branch-retry"><p class="reward-notice" role="status">${saved
             ? '事件进度已保存，结果页面尚未恢复。重试只继续显示，不会再次扣费或发牌。'
             : '事件选择与当前结算结果已保留，进度尚未保存，请重试。'}</p><button type="button" class="ov-btn ok" data-act="eventBranchRetry">${saved ? '继续显示结果' : '保存并继续'}</button></section>`, 'page');
           UI.act('eventBranchRetry', () => retryCurrent() ? run() : false);
@@ -96,17 +97,17 @@ export function createEventBranchChoiceController({
       game.state = 'modal';
       const html = rewardSceneHTML({ className:'reward-v14 event-branch-reward reward-standalone-picker',
         title:'选择 1 张', source:titleOf(kind), count:cards.length,
-        rule:record.source ? `以「${esc(record.source.name)}」换取一张同类型、同稀有度的卡牌${price ? '，确认时支付 3 币' : ''}。原卡在确认前保留。`
+        rule:record.source ? uiText(`以「${esc(record.source.name)}」换取一张同类型、同稀有度的卡牌${price ? '，确认时支付 3 币' : ''}。原卡在确认前保留。`, `Exchange ${esc(translateGameText(record.source.name))} for a card of the same type and rarity${price ? ` for ${price} Gold` : ''}. You keep the original until you confirm.`)
           : price ? '这张招式售价 2 币，可以先查看；确认购买时才扣币。' : `从以下 ${cards.length} 张卡中选择 1 张。`,
         cards:cards.map((card, index) => {
-          if (!card) return '<p class="reward-notice">该候选暂不可用，选择已保留。</p>';
+          if (!card) return `<p class="reward-notice">${uiText("该候选暂不可用，选择已保留。", "This option is unavailable. Your choice was kept.")}</p>`;
           const fitsCard = fits(card);
           return rewardCardUnitHTML({ card, face:catalog.cardHTML(card), index, readAction:'eventBranchRead',
-            action:claimHTML(index, fitsCard) + (!fitsCard ? '<span class="reward-capacity-note">当前放不下</span>' : '') });
+            action:claimHTML(index, fitsCard) + (!fitsCard ? `<span class="reward-capacity-note">${uiText("当前放不下", "No room in backpack")}</span>` : '') });
         }).join(''),
         actions:rewardExitHTML('eventExit', '返回地图'),
-        footer:`<span class="reward-capacity">[[icon:bag]] ${esc(game.bagCapacityText?.() || `${game.usedSlots()}/${game.bagCap()} 格`)}</span><button type="button" class="reward-bag" data-act="eventBranchBag">整理背包</button><button type="button" class="reward-bag danger" data-act="eventBranchLeave">放弃并离开</button>`,
-        warning:`<p class="reward-notice" role="status" aria-live="polite">${esc(notice || (!sourceValid ? '原卡已变化，请放弃本次更换。' : price > (game.coins || 0) ? `需要 ${price} 币，当前货币不足，尚未扣费。` : ''))}</p>`,
+        footer:`<span class="reward-capacity">[[icon:bag]] ${esc(game.bagCapacityText?.() || `${game.usedSlots()}/${game.bagCap()} 格`)}</span><button type="button" class="reward-bag" data-act="eventBranchBag">${uiText("整理背包", "Organize Backpack")}</button><button type="button" class="reward-bag danger" data-act="eventBranchLeave">${uiText("放弃并离开", "Leave Without Claiming")}</button>`,
+        warning:`<p class="reward-notice" role="status" aria-live="polite">${esc(notice || (!sourceValid ? uiText("原卡已变化，请放弃本次更换。", "The original card has changed. Leave this exchange.") : price > (game.coins || 0) ? uiText(`需要 ${price} 币，当前货币不足，尚未扣费。`, `Requires ${price} Gold. You do not have enough and have not been charged.`) : ''))}</p>`,
       });
       if (!previousPage || UI.el?.overlay?.hidden || !patchRewardScene(previousBody, SDT.Icons.rich(html))) UI.showOverlay('', html, 'page');
       setBagReturnHook(commit => {
@@ -226,7 +227,7 @@ export function createEventBranchChoiceController({
           cards:eligible.map((entry, index) => rewardCardUnitHTML({ card:entry.card, face:getCards().cardHTML(entry.card), index,
             readAction:'eventBranchSourceRead', action:claimHTML(index, !availableEntries.has(entry)) })).join(''),
           actions:rewardExitHTML('eventExit', '返回地图'),
-          footer:'<span class="reward-notice">选择原卡后投骰；原卡与货币在确认更换前保留。</span><button type="button" class="reward-bag danger" data-act="eventBranchCancel">放弃并离开</button>',
+          footer:`<span class="reward-notice">${uiText("选择原卡后投骰；原卡与货币在确认更换前保留。", "Choose a card and roll for options. You keep the original card and your gold until you confirm.")}</span><button type="button" class="reward-bag danger" data-act="eventBranchCancel">${uiText("放弃并离开", "Leave Without Claiming")}</button>`,
         });
         if (!previousPage || UI.el?.overlay?.hidden || !patchRewardScene(previousBody, SDT.Icons.rich(html))) UI.showOverlay('', html, 'page');
         setBagReturnHook(commit => {

@@ -1,3 +1,5 @@
+import { displayCardName } from '../cards/card-language.js';
+import { uiText } from '../ui/game-language.js';
 import { discoveryActionsHTML, bindDiscoverySelection } from '../ui/discovery-selection.js';
 import { isBattleOnlyBagCard, isLegacyDiscoveryToken, isLegacyRestorePreviewCard } from './bag-use-compatibility.js';
 import { esc, escAttr } from '../core/shared.js';
@@ -34,13 +36,13 @@ export function mapBagUseHint(card) {
   if (!mapSide.length || mapSide.length === operations.length) return '';
   const discovery = mapSide.find(operation => operation.op === 'discover');
   const summaries = (discovery ? [discovery] : mapSide).map(operation => {
-    if (operation.op === 'heal') return '回复生命';
-    if (operation.op === 'restoreConsumed') return '复原消耗区卡牌';
-    if (operation.op === 'acquire') return operation.pool.kind === 'legendary' ? '获得传说卡' : '获得本职业能力卡';
-    if (operation.op === 'discover') return operation.pool.kind === 'legendary' ? '发现传说卡' : '发现本职业能力卡';
+    if (operation.op === 'heal') return uiText('回复生命', 'restore HP');
+    if (operation.op === 'restoreConsumed') return uiText('复原消耗区卡牌', 'recover spent cards');
+    if (operation.op === 'acquire') return operation.pool.kind === 'legendary' ? uiText('获得传说卡', 'gain a Legendary card') : uiText('获得本职业能力卡', 'gain a class Ability card');
+    if (operation.op === 'discover') return operation.pool.kind === 'legendary' ? uiText('发现传说卡', 'discover a Legendary card') : uiText('发现本职业能力卡', 'discover a class Ability card');
     return '';
   });
-  return summaries.every(Boolean) ? `地图使用：${[...new Set(summaries)].join('、')}。` : '';
+  return summaries.every(Boolean) ? uiText(`地图使用：${[...new Set(summaries)].join('、')}。`, `Use on the map to ${[...new Set(summaries)].join(', ')}.`) : '';
 }
 
 // Preview the same per-card receipt rules as execution, after consuming the item.
@@ -55,9 +57,9 @@ export function bagUseStatus(card, uid, { game, usedSlots, bagCap, baseCap = bag
   const ownedIndex = () => renderState ? (renderState.ownedIndexByUid.get(uid) ?? -1)
     : game.ownedCards.findIndex(o => o.uid === uid);
   const battles = game.ownedCards[ownedIndex()]?.heroRoadBattles;
-  if (battles > 0) return { label:'英雄之路锁定', badge:'已锁定', reason:`赢得 ${battles} 场战斗后解锁` };
-  if (isBattleOnlyBagCard(card)) return { label:'仅战斗中使用', badge:'战斗使用', reason:'神秘药水仅能在战斗中使用' };
-  if (bagUseLocation(card) === 'battle') return { label:'仅战斗中使用', badge:'战斗使用', reason:'该道具的效果需要在战斗中使用' };
+  if (battles > 0) return { label:uiText('英雄之路锁定', 'Locked by Hero’s Path'), badge:uiText('已锁定', 'Locked'), reason:uiText(`赢得 ${battles} 场战斗后解锁`, `Win ${battles} more battles to unlock`) };
+  if (isBattleOnlyBagCard(card)) return { label:uiText('仅战斗中使用', 'Combat Only'), badge:uiText('战斗使用', 'Use in Combat'), reason:uiText('神秘药水仅能在战斗中使用', 'Use Mysterious Potion in combat') };
+  if (bagUseLocation(card) === 'battle') return { label:uiText('仅战斗中使用', 'Combat Only'), badge:uiText('战斗使用', 'Use in Combat'), reason:uiText('该道具的效果需要在战斗中使用', 'This item works in combat') };
   const operations = card.rules?.bag?.use;
   const structured = Array.isArray(operations) && operations.length > 0;
   const legacyRestore = !structured && isLegacyRestorePreviewCard(card);
@@ -75,7 +77,7 @@ export function bagUseStatus(card, uid, { game, usedSlots, bagCap, baseCap = bag
       return { label:'地图效果当前均无法生效', badge:'暂不可用', reason:failures.map(status => status.reason.replace('；卡牌未消耗', '')).join('；') + '；卡牌未消耗' };
     }
   }
-  return { label:'使用这张道具', badge:bagUseLocation(card) === 'map' ? '可用' : '查看用法', reason:'' };
+  return { label:uiText('使用这张道具', 'Use Item'), badge:bagUseLocation(card) === 'map' ? uiText('可用', 'Available') : uiText('查看用法', 'View Usage'), reason:'' };
 }
 
 // Remove every source in one private projection before admitting the replacement batch.
@@ -131,14 +133,15 @@ export function openBagDiscovery(card, ownedIndex, {
   if (source.heroRoadBattles > 0) return false;
   const sameContext = captureContext();
   const ownsInventory = () => sameContext() && !game.battleActive && game.ownedCards === entries;
-  if (!['legendary', 'classAbility'].includes(poolKind)) { UI.log('发现卡池暂不可用；卡牌未消耗', 'warn'); return true; }
+  if (!['legendary', 'classAbility'].includes(poolKind)) { UI.log(uiText('发现卡池暂不可用；卡牌未消耗', 'Discovery is unavailable. Your card was kept.'), 'warn'); return true; }
   const legendary = poolKind === 'legendary';
   const rewardLabel = legendary ? '传说卡' : '本职业能力卡';
-  const defaultNotice = '确认后才消耗通行证；取消可保留候选。';
-  const candidateSaveNotice = '候选尚未保存，通行证与原候选已保留；确认或重新打开时可重试，请勿刷新。';
+  const discoveryTitle = uiText(`发现${rewardLabel}`, legendary ? 'Discover a Legendary Card' : 'Discover a Class Ability');
+  const defaultNotice = uiText('确认后才消耗通行证；取消可保留候选。', 'Confirm to spend the pass. Cancel to keep your choices for later.');
+  const candidateSaveNotice = uiText('候选尚未保存，通行证与原候选已保留；确认或重新打开时可重试，请勿刷新。', 'Could not save the choices. Your pass and choices were kept. Confirm or reopen to retry before refreshing.');
   const pool = (legendary ? SDT.Cards.all().filter(candidate => candidate.rarity === '传说' && SDT.Cards.isRandomObtainable(candidate))
     : SDT.Cards.classPool(game.myClass).filter(candidate => candidate.type === '能力卡')).filter(candidate => candidate.id);
-  if (!pool.length) { UI.log(`没有可获得的${rewardLabel}；卡牌未消耗`, 'warn'); return true; }
+  if (!pool.length) { UI.log(uiText(`没有可获得的${rewardLabel}；卡牌未消耗`, 'There are no eligible cards in this pool. Your card was kept.'), 'warn'); return true; }
   let candidateLease = null;
   if (!source.bagDiscover) {
     candidateLease = claimBagOperation(game, { UI, isCurrent:() => ownsInventory() && entries.includes(source) && source.card === card });
@@ -161,7 +164,7 @@ export function openBagDiscovery(card, ownedIndex, {
   if ((pending?.poolKind || 'legendary') !== poolKind || pending?.version !== 1 || !candidates.length || candidates.length > 3 || candidates.some(candidate => !candidate)
     || new Set(ids).size !== ids.length) {
     candidateLease?.release();
-    UI.log('发现候选暂不可用；通行证与原候选已保留', 'warn'); return true;
+    UI.log(uiText('发现候选暂不可用；通行证与原候选已保留', 'Discovery choices are unavailable. Your pass and choices were kept.'), 'warn'); return true;
   }
   let candidateSave = bagDiscoverySaves.get(source);
   if (candidateSave?.pending !== pending) {
@@ -204,10 +207,10 @@ export function openBagDiscovery(card, ownedIndex, {
     });
   }
   function render(notice = '') {
-    UI.showOverlay(`发现${rewardLabel}`, rewardSceneHTML({
-      title:`发现${rewardLabel}`, countLabel:`${candidates.length} 选 1`, count:candidates.length,
+    UI.showOverlay(discoveryTitle, rewardSceneHTML({
+      title:discoveryTitle, countLabel:uiText(`${candidates.length} 选 1`, `Choose 1 of ${candidates.length}`), count:candidates.length,
       className:'reward-v14 reward-standalone-picker bag-discover',
-      cards:candidates.map((candidate, i) => `<div class="reward-unit"><button type="button" class="bt-card reward-card" data-act="bagDiscoverPick" data-i="${i}" data-cancel="false" aria-label="选择${escAttr(candidate.name)}">${SDT.Cards.cardHTML(candidate, 'sm')}</button></div>`).join(''),
+      cards:candidates.map((candidate, i) => `<div class="reward-unit"><button type="button" class="bt-card reward-card" data-act="bagDiscoverPick" data-i="${i}" data-cancel="false" aria-label="${escAttr(uiText(`选择${candidate.name}`, `Select ${displayCardName(candidate)}`))}">${SDT.Cards.cardHTML(candidate, 'sm')}</button></div>`).join(''),
       actions:discoveryActionsHTML({ confirmAct:'bagDiscoverConfirm', cancelAct:'bagDiscoverCancel' }),
       warning:`<p class="reward-notice" role="status">${esc(notice || defaultNotice)}</p>`,
     }), 'discover');
@@ -227,11 +230,11 @@ export function openBagDiscovery(card, ownedIndex, {
         }
         const confirm = view.querySelector('[data-act="bagDiscoverConfirm"]');
         const cancel = view.querySelector('[data-act="bagDiscoverCancel"]');
-        if (confirm) confirm.textContent = '重试返回';
-        if (cancel) cancel.textContent = '返回背包';
-        showNotice(`已获得${rewardLabel}【${claimed.name}】并保存；返回背包未完成，请重试返回。`);
-      } else showNotice(candidateSave.saved ? '返回背包未完成；通行证与候选已保留，请重试返回。'
-        : `${candidateSaveNotice} 返回背包未完成，请重试返回。`);
+        if (confirm) confirm.textContent = uiText('重试返回', 'Retry Return');
+        if (cancel) cancel.textContent = uiText('返回背包', 'Back to Backpack');
+        showNotice(uiText(`已获得${rewardLabel}【${claimed.name}】并保存；返回背包未完成，请重试返回。`, `Saved ${displayCardName(claimed)}. Try returning to the Backpack again.`));
+      } else showNotice(candidateSave.saved ? uiText('返回背包未完成；通行证与候选已保留，请重试返回。', 'Try returning to the Backpack again. Your pass and choices were kept.')
+        : `${candidateSaveNotice} ${uiText('返回背包未完成，请重试返回。', 'Try returning to the Backpack again.')}`);
       return false;
     };
     const submitChoice = async data => {
@@ -242,7 +245,7 @@ export function openBagDiscovery(card, ownedIndex, {
       if (!await saveCandidates() || !live() || !ownsView()) return false;
       return runBagOperation(game, { UI, isCurrent:ownsInventory }, async () => {
         if (!live() || !ownsView()) return false;
-        if (!canTake(got)) { showNotice('背包空间不足；请返回整理，通行证与候选已保留。'); return false; }
+        if (!canTake(got)) { showNotice(uiText('背包空间不足；请返回整理，通行证与候选已保留。', 'Free a Backpack slot first. Your pass and choices were kept.')); return false; }
         const sourceIndex = entries.indexOf(source);
         const reward = { uid:newUid(), card:{ ...got } };
         settled = true;
@@ -254,12 +257,12 @@ export function openBagDiscovery(card, ownedIndex, {
             if (rewardIndex >= 0) entries.splice(rewardIndex, 1);
             if (!entries.includes(source)) entries.splice(Math.min(sourceIndex, entries.length), 0, source);
             settled = false;
-            if (current() && ownsView()) showNotice('保存未成功；通行证与候选已保留，请重试。');
+            if (current() && ownsView()) showNotice(uiText('保存未成功；通行证与候选已保留，请重试。', 'Could not save. Your pass and choices were kept. Try again.'));
           }
           return false;
         }
         claimed = got;
-        const receipt = `使用【${card.name}】：获得${rewardLabel}【${got.name}】`;
+        const receipt = uiText(`使用【${card.name}】：获得${rewardLabel}【${got.name}】`, `Used ${displayCardName(card)} to gain ${displayCardName(got)}.`);
         if (!sameContext() || game.ownedCards !== entries || game.battleActive) return true;
         settled = false;
         setReceipt(receipt); UI.log(esc(receipt), 'loot');
@@ -283,7 +286,7 @@ export function openBagDiscovery(card, ownedIndex, {
     projectBagOperation(game, UI);
   }
   try {
-    render('正在保存通行证与发现候选…');
+    render(uiText('正在保存通行证与发现候选…', 'Saving the pass and discovery choices…'));
     void saveCandidates();
   } catch (error) {
     candidateLease?.release();
@@ -324,8 +327,8 @@ export function useStructuredBagRule(card, ownedIndex, ports) {
   }
   if (!mapSide.length) {
     if (current()) {
-      setReceipt(`道具卡【${card.name}】的效果需要在战斗中使用；卡牌未消耗。`);
-      UI.log(`道具卡【${esc(card.name)}】的效果需要在战斗中使用`, 'warn');
+      setReceipt(uiText(`道具卡【${card.name}】的效果需要在战斗中使用；卡牌未消耗。`, `Use ${displayCardName(card)} in combat. Your card was kept.`));
+      UI.log(uiText(`道具卡【${esc(card.name)}】的效果需要在战斗中使用`, `Use ${esc(displayCardName(card))} in combat.`), 'warn');
     }
     onComplete(false);
     return true;

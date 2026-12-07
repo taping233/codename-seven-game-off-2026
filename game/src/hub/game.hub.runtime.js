@@ -1,5 +1,8 @@
 import { characterFor } from '../core/characters.js';
 import { captureOverlayPage } from '../ui/overlay-page.js';
+import { displayCardBackName } from '../ui/achievement-gallery.js';
+import { gameLanguage, translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 const SDT = window.SDT;
 const UI = window.SDT.UI;
 import { esc } from '../core/shared.js';
@@ -93,7 +96,7 @@ preparationFeature = createHubPreparationAdapter({
     SDT.Art.hydrateSelectedSkins(SDT.Base.data.appearance?.selectedSkins);
     const openedBase = SDT.Base, openedSlot = openedBase.slot;
     Promise.resolve().then(() => SDT.Meta.checkUnlocks()).catch(() => {
-      if (SDT.Base === openedBase && openedBase.slot === openedSlot) UI.log('成就进度检查未完成，可重新进入基地重试。', 'warn');
+      if (SDT.Base === openedBase && openedBase.slot === openedSlot) UI.log(uiText('成就进度检查未完成，可重新进入基地重试。', 'Could not check achievement progress. Reenter the base to try again.'), 'warn');
     });
     return renderHub();
   }
@@ -112,10 +115,10 @@ preparationFeature = createHubPreparationAdapter({
 
   function hubBackTarget() {
     if (hubTab === 'classes') return personnelBackTarget();
-    if (hubTab === 'stash' && hubStashView === 'pocket') return { action:'warehouseMain', label:'返回仓库' };
+    if (hubTab === 'stash' && hubStashView === 'pocket') return { action:'warehouseMain', label:uiText('返回仓库', 'Back to Warehouse') };
     if (hubTab === 'ach' && hubCollectionView !== 'cards') {
-      if (hubCollectionView === 'classes') return { action:'rewardMain', label:'返回奖励' };
-      return { action:'archiveMain', label:'返回收藏室' };
+      if (hubCollectionView === 'classes') return { action:'rewardMain', label:uiText('返回奖励', 'Back to Rewards') };
+      return { action:'archiveMain', label:uiText('返回收藏室', 'Back to Collection') };
     }
     return null;
   }
@@ -147,7 +150,7 @@ preparationFeature = createHubPreparationAdapter({
       achievementTarget = undefined;
       const isCurrent = () => hubRenderRevision === renderRevision && SDT.Base === B
         && B.slot === slotId && B._selectionGeneration === generation;
-      return runPageLoading({ title:'成就陈列室', detail:'正在准备成就陈列室',
+      return runPageLoading({ title:uiText('成就陈列室', 'Achievement Gallery'), detail:uiText('正在准备成就陈列室', 'Preparing the Achievement Gallery'),
         open:() => isCurrent() && openBaseAchievementGallery({
           ui:UI, base:B, meta:M, cards:SDT.Cards, medalId, isCurrent,
           onBack:() => { hubCollectionView = achievementReturn; return renderHub(); },
@@ -275,17 +278,19 @@ preparationFeature = createHubPreparationAdapter({
       return runHubOperation({
         scope:hubScope, throwCommandErrors:true,
         run: () => selectSkin({ slotId, requestId: homeRequestId('skin'), expectedRevision: read.revision }, { characterId: d.character, skinId: d.skin }),
-        isCurrent:currentHub, notice, pending:'正在保存人物外观…',
-        success:result => result.ok && result.value.assetFallback ? '外观已保存，当前使用默认立绘。' : '人物外观已保存。',
-        failure:result => result && !result.ok ? result.message || '人物外观未保存，请重试。' : '人物外观未保存，请重试。',
+        isCurrent:currentHub, notice, pending:uiText('正在保存人物外观…', 'Saving character appearance…'),
+        success:result => result.ok && result.value.assetFallback ? uiText('外观已保存，当前使用默认立绘。', 'Appearance saved. The default portrait is in use.') : uiText('人物外观已保存。', 'Character appearance saved.'),
+        failure:result => (gameLanguage() !== 'en' && result && !result.ok ? result.message : '') || uiText('人物外观未保存，请重试。', 'Could not save character appearance. Try again.'),
         refresh:renderHub,
       });
     });
     hubWrite('selMode', (d) => {
       const previousMode = B.data.selMode;
       return runHubOperation({
-        scope:hubScope, throwCommandErrors:true, run:() => B.selectMode(d.mode), isCurrent:currentHub, notice, pending:'正在保存出征玩法…',
-        failure:result => result && result.ok === false && result.code === 'INVALID_MODE' ? '请选择现有出征玩法。' : '玩法未保存，请重试。',
+        scope:hubScope, throwCommandErrors:true, run:() => B.selectMode(d.mode), isCurrent:currentHub, notice, pending:uiText('正在保存出征玩法…', 'Saving expedition mode…'),
+        failure:result => result && result.ok === false && result.code === 'INVALID_MODE'
+          ? uiText('请选择现有出征玩法。', 'Choose a supported expedition mode.')
+          : uiText('玩法未保存，请重试。', 'Could not save the expedition mode. Try again.'),
         refreshOnFailure:true,
         refresh:() => { renderHub(); if (B.data.selMode !== previousMode) animateBaseModeChangeV12(document.getElementById('hubMain'), previousMode); },
       });
@@ -295,14 +300,15 @@ preparationFeature = createHubPreparationAdapter({
     hubWrite('upBag', () => {
       const before = B.bagCap(), wood = MAP.rules.bagUpgradeWood;
       return runHubOperation({
-        scope:hubScope, throwCommandErrors:true, run:() => B.upgradeBag(), isCurrent:currentHub, notice, pending:'正在保存背包扩建…',
-        success:() => `背包 ${before} → ${B.bagCap()} 格 · 木材 −${wood}`,
-        failure:() => before >= MAP.rules.bagMax ? '出征背包已达容量上限。'
-          : B.data.wood < wood ? `还需 ${wood - B.data.wood} 木材，补充后可扩建。` : '背包扩建未保存，请重试。',
+        scope:hubScope, throwCommandErrors:true, run:() => B.upgradeBag(), isCurrent:currentHub, notice, pending:uiText('正在保存背包扩建…', 'Saving backpack upgrade…'),
+        success:() => uiText(`背包 ${before} → ${B.bagCap()} 格 · 木材 −${wood}`, `Backpack: ${before} → ${B.bagCap()} slots · Wood −${wood}`),
+        failure:() => before >= MAP.rules.bagMax ? uiText('出征背包已达容量上限。', 'The expedition backpack is already at maximum capacity.')
+          : B.data.wood < wood ? uiText(`还需 ${wood - B.data.wood} 木材，补充后可扩建。`, `Need ${wood - B.data.wood} more Wood to upgrade.`)
+          : uiText('背包扩建未保存，请重试。', 'Could not save the backpack upgrade. Try again.'),
         onSuccess:() => {
           void Promise.resolve().then(() => M.checkUnlocks()).catch(() => {});
           Sfx.ding();
-          UI.log(`[[icon:bag]] 背包扩建完成：容量 <b>${B.bagCap()}</b> 格（- [[icon:wood]]×${wood}）`, 'ok');
+          UI.log(uiText(`[[icon:bag]] 背包扩建完成：容量 <b>${B.bagCap()}</b> 格（- [[icon:wood]]×${wood}）`, `[[icon:bag]] Backpack upgraded: <b>${B.bagCap()}</b> slots (Wood −${wood})`), 'ok');
         },
         refresh:renderHub,
       });
@@ -311,12 +317,12 @@ preparationFeature = createHubPreparationAdapter({
     hubWrite('selPet', (d) => {
       const pet = B.petById(d.id);
       return runHubOperation({
-        scope:hubScope, throwCommandErrors:true, run:() => B.setPet(d.id), isCurrent:currentHub, notice, pending:'正在保存携带伙伴…',
-        success:() => `已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`,
-        failure:'伙伴选择未保存，请重试。',
+        scope:hubScope, throwCommandErrors:true, run:() => B.setPet(d.id), isCurrent:currentHub, notice, pending:uiText('正在保存携带伙伴…', 'Saving active companion…'),
+        success:() => uiText(`已携带「${pet.name}」 · 安全格 ${B.safeCap()} 格`, `Equipped ${translateGameText(pet.name)} · ${B.safeCap()} safe slots`),
+        failure:uiText('伙伴选择未保存，请重试。', 'Could not save the active companion. Try again.'),
         onSuccess:() => {
           Sfx.ding();
-          UI.log(`[[icon:paw]] 已携带伙伴<b>「${esc(pet.name)}」</b>：${esc(pet.desc)} · 安全格 <b>${B.safeCap()}</b> 格`, 'ok');
+          UI.log(uiText(`[[icon:paw]] 已携带伙伴<b>「${esc(pet.name)}」</b>：${esc(pet.desc)} · 安全格 <b>${B.safeCap()}</b> 格`, `[[icon:paw]] Equipped <b>${esc(translateGameText(pet.name))}</b>: ${esc(translateGameText(pet.desc))} · <b>${B.safeCap()}</b> safe slots`), 'ok');
         },
         refresh:renderHub,
       });
@@ -324,17 +330,17 @@ preparationFeature = createHubPreparationAdapter({
     hubWrite('upStash', () => {
       const before = B.stashCap(), wood = MAP.rules.stashUpgradeWood;
       const runes = before >= (MAP.rules.stashRuneSlotFrom || 50) ? (MAP.rules.stashRuneSlotCost || 2) : 0;
-      const cost = `木材 −${wood}${runes ? ` · 符文 −${runes}` : ''}`;
+      const cost = `${uiText('木材', 'Wood')} −${wood}${runes ? ` · ${uiText('符文', 'Runes')} −${runes}` : ''}`;
       return runHubOperation({
-        scope:hubScope, throwCommandErrors:true, run:() => B.upgradeStash(), isCurrent:currentHub, notice, pending:'正在保存仓库扩建…',
-        success:() => `仓库 ${before} → ${B.stashCap()} 格 · ${cost}`,
-        failure:() => before >= MAP.rules.stashMax ? '基地仓库已达容量上限。'
-          : B.data.wood < wood ? `还需 ${wood - B.data.wood} 木材，补充后可扩建。`
-          : (B.data.runes?.length || 0) < runes ? `还需 ${runes - (B.data.runes?.length || 0)} 符文，补充后可扩建。`
-          : '仓库扩建未保存，请重试。',
+        scope:hubScope, throwCommandErrors:true, run:() => B.upgradeStash(), isCurrent:currentHub, notice, pending:uiText('正在保存仓库扩建…', 'Saving warehouse upgrade…'),
+        success:() => uiText(`仓库 ${before} → ${B.stashCap()} 格 · ${cost}`, `Warehouse: ${before} → ${B.stashCap()} slots · ${cost}`),
+        failure:() => before >= MAP.rules.stashMax ? uiText('基地仓库已达容量上限。', 'The warehouse is already at maximum capacity.')
+          : B.data.wood < wood ? uiText(`还需 ${wood - B.data.wood} 木材，补充后可扩建。`, `Need ${wood - B.data.wood} more Wood to upgrade.`)
+          : (B.data.runes?.length || 0) < runes ? uiText(`还需 ${runes - (B.data.runes?.length || 0)} 符文，补充后可扩建。`, `Need ${runes - (B.data.runes?.length || 0)} more Runes to upgrade.`)
+          : uiText('仓库扩建未保存，请重试。', 'Could not save the warehouse upgrade. Try again.'),
         onSuccess:() => {
           Sfx.ding();
-          UI.log(`[[icon:archive]] 仓库扩建完成：容量 <b>${B.stashCap()}</b> 格（${cost}）`, 'ok');
+          UI.log(uiText(`[[icon:archive]] 仓库扩建完成：容量 <b>${B.stashCap()}</b> 格（${cost}）`, `[[icon:archive]] Warehouse upgraded: <b>${B.stashCap()}</b> slots (${cost})`), 'ok');
         },
         refresh:renderHub,
       });
@@ -346,18 +352,18 @@ preparationFeature = createHubPreparationAdapter({
       const warn = message => { notice(message, 'warn'); UI.log(message, 'warn'); return false; };
       const candidates = d.stackKey ? B.data.pocket.filter(stack => stackKeyOf(stack) === d.stackKey)
         : d.name ? B.data.pocket.filter(stack => stack.card.name === d.name) : [B.data.pocket[+d.i]].filter(Boolean);
-      if (candidates.length !== 1) return warn('待复原库存已变化，请重新选择卡牌。');
+      if (candidates.length !== 1) return warn(uiText('待复原库存已变化，请重新选择卡牌。', 'Recoverable stock changed. Select a card again.'));
       const index = B.data.pocket.indexOf(candidates[0]);
       const stack = B.data.pocket[index];
       if (!stack) return;
-      if (d.count && Number(d.count) !== (stack.count || 1)) return warn('待复原数量已变化，请重新选择卡牌。');
+      if (d.count && Number(d.count) !== (stack.count || 1)) return warn(uiText('待复原数量已变化，请重新选择卡牌。', 'The recoverable quantity changed. Select the card again.'));
       const restoreCount = stack.count || 1, restoreCost = B.pocketKeyCost(stack);
       const restoredCards = Array.from({length:restoreCount},()=>({...stack.card}));
       const button = /** @type {HTMLButtonElement} */ (zoom.querySelector('[data-act="restoreCard"]'));
       const label = button?.textContent;
       const markSaved = hubScope.captureCommit();
       restoreSettled = () => { if (currentRestore()) zoom._refreshCardZoomBrowse?.(); };
-      if (button) button.textContent = '复原中…';
+      if (button) button.textContent = uiText('复原中…', 'Recovering…');
       zoom._refreshCardZoomBrowse?.();
       let r;
       try {
@@ -371,14 +377,14 @@ preparationFeature = createHubPreparationAdapter({
       }
       if (!currentHub()) return r === true || r === 'sha';
       const detailCurrent = currentRestore();
-      if (r === 'full') return warn(`仓库容量不足（${B.stashUsed()}/${B.stashCap()} 张），先卖出或扩建仓库。`);
-      if (r && /** @type {typeof r & {why?:string,cost?:number}} */ (r).why === 'nokey') return warn(`钥匙不足：复原需要 ${/** @type {typeof r & {cost?:number}} */ (r).cost} 把，现有 ${B.keyCount ? B.keyCount() : 0} 把。`);
-      if (r !== true && r !== 'sha') return warn('卡牌复原未保存，请重试。');
+      if (r === 'full') return warn(uiText(`仓库容量不足（${B.stashUsed()}/${B.stashCap()} 张），先卖出或扩建仓库。`, `Warehouse full (${B.stashUsed()}/${B.stashCap()}). Sell cards or upgrade the warehouse first.`));
+      if (r && /** @type {typeof r & {why?:string,cost?:number}} */ (r).why === 'nokey') return warn(uiText(`钥匙不足：复原需要 ${/** @type {typeof r & {cost?:number}} */ (r).cost} 把，现有 ${B.keyCount ? B.keyCount() : 0} 把。`, `Not enough keys: recovery needs ${/** @type {typeof r & {cost?:number}} */ (r).cost}; you have ${B.keyCount ? B.keyCount() : 0}.`));
+      if (r !== true && r !== 'sha') return warn(uiText('卡牌复原未保存，请重试。', 'Could not save card recovery. Try again.'));
       if (detailCurrent) zoom._closeCardZoom?.(true);
       if (r === true) {
-        notice(`复原${stack.card.name} ×${restoreCount} · 钥匙 −${restoreCost}`);
-        Sfx.ding(); UI.log(`[[icon:key]] 消耗 <b>${restoreCost}</b> 把钥匙，${restoreCount} 张卡牌已复原，回到卡牌仓库`, 'ok');
-      } else { notice('初始攻击已处理，每局自动携带'); UI.log('[[icon:cards]] 初始牌「初始攻击」无需入库——每局自动携带，已直接消耗', 'dim'); }
+        notice(uiText(`复原${stack.card.name} ×${restoreCount} · 钥匙 −${restoreCost}`, `Recovered ${displayCardName(stack.card)} ×${restoreCount} · Keys −${restoreCost}`));
+        Sfx.ding(); UI.log(uiText(`[[icon:key]] 消耗 <b>${restoreCost}</b> 把钥匙，${restoreCount} 张卡牌已复原，回到卡牌仓库`, `[[icon:key]] Used <b>${restoreCost}</b> keys. Recovered ${restoreCount} cards to the warehouse.`), 'ok');
+      } else { notice(uiText('初始攻击已处理，每局自动携带', 'Basic Attack is provided automatically on each expedition.')); UI.log(uiText('[[icon:cards]] 初始牌「初始攻击」无需入库——每局自动携带，已直接消耗', '[[icon:cards]] Basic Attack is provided automatically on each expedition. No warehouse slot was used.'), 'dim'); }
       const finishRestore = () => {
         if (!currentHub()) return;
         if (!refreshWarehouse?.(true)) renderHub();
@@ -388,9 +394,9 @@ preparationFeature = createHubPreparationAdapter({
         return true;
       }
       if (r === true) {
-        await afterOutcomeFeedback(UI.el?.ovBody,{kind:'restore',destination:'仓库',blocking:true,
-          cards:restoredCards,cost:`钥匙 −${restoreCost}`,
-          source:'基地复原',cardHTML:card=>SDT.Cards.cardHTML(card,'sm'),isCurrent:currentHub},finishRestore);
+        await afterOutcomeFeedback(UI.el?.ovBody,{kind:'restore',destination:uiText('仓库', 'Warehouse'),blocking:true,
+          cards:restoredCards,cost:uiText(`钥匙 −${restoreCost}`, `Keys −${restoreCost}`),
+          source:uiText('基地复原', 'Base Recovery'),cardHTML:card=>SDT.Cards.cardHTML(card,'sm'),isCurrent:currentHub},finishRestore);
         return true;
       }
       finishRestore();
@@ -404,27 +410,27 @@ preparationFeature = createHubPreparationAdapter({
       }
       return r;
     };
-    hubWrite('claimAch', d => claimReward('claimAch', d.id, () => M.claim(d.id), '成就奖励已入账'));
+    hubWrite('claimAch', d => claimReward('claimAch', d.id, () => M.claim(d.id), uiText('成就奖励已入账', 'Achievement reward added.')));
     hubWrite('selBack', (d) => {
       const B2 = SDT.Base;
       if (!B2.isBackUnlocked(d.id)) {
         const bd = (SDT.Cards.CARD_BACKS || []).find(b => b.id === d.id);
-        notice(`卡背尚未解锁：${bd ? bd.from : d.id}`, 'warn');
+        notice(uiText(`卡背尚未解锁：${bd ? bd.from : d.id}`, `Card back locked: ${bd ? displayCardBackName(bd) : d.id}`), 'warn');
         return false;
       }
       if (B2.backSel() === d.id) return;
       const bd = (SDT.Cards.CARD_BACKS || []).find(b => b.id === d.id);
       return runHubOperation({
-        scope:hubScope, throwCommandErrors:true, run:() => B2.setBack(d.id), isCurrent:currentHub, notice, pending:'正在保存卡背…',
-        success:`已装备卡背「${bd ? bd.name : d.id}」。`, failure:'卡背未保存，请重试。',
+        scope:hubScope, throwCommandErrors:true, run:() => B2.setBack(d.id), isCurrent:currentHub, notice, pending:uiText('正在保存卡背…', 'Saving card back…'),
+        success:uiText(`已装备卡背「${bd ? bd.name : d.id}」。`, `Equipped ${bd ? displayCardBackName(bd) : d.id}.`), failure:uiText('卡背未保存，请重试。', 'Could not save the card back. Try again.'),
         onSuccess:() => {
           Sfx.ding();
-          UI.log(`[[icon:card-back]] 已装备卡背【<b>${bd ? esc(bd.name) : esc(d.id)}</b>】——背包翻面与牌库堆即刻生效`, 'ok');
+          UI.log(uiText(`[[icon:card-back]] 已装备卡背【<b>${bd ? esc(bd.name) : esc(d.id)}</b>】——背包翻面与牌库堆即刻生效`, `[[icon:card-back]] Equipped <b>${esc(bd ? displayCardBackName(bd) : d.id)}</b> for the backpack and card piles.`), 'ok');
         },
         refresh:() => { if (!refreshArchiveBacks({ base:B2, meta:M, cards:SDT.Cards })) renderHub(); },
       });
     });
-    hubWrite('claimColl', d => claimReward('claimColl', d.id, () => M.claimColl(d.id), '收藏奖励已入账'));
+    hubWrite('claimColl', d => claimReward('claimColl', d.id, () => M.claimColl(d.id), uiText('收藏奖励已入账', 'Collection reward added.')));
     hubAct('campFacility', d => { selectFacility(d.id); renderHub(); });
     const refreshWarehouse = /** @type {(options: Parameters<typeof bindWarehouse>[0] & {cards?:unknown,meta?:unknown}) => ReturnType<typeof bindWarehouse>} */ (bindWarehouse)({ ui: hubUI, base: B, cards: SDT.Cards, meta: M, sound: Sfx, refresh: renderHub, notify: notice, openCard:openStashCardView,
       noticeHTML:() => hubNotice.html({ keepEmpty:true }),

@@ -3,6 +3,8 @@ import { animateBaseRefresh } from './base-motion-v4.js';
 import { esc, escAttr } from '../core/shared.js';
 import { cardBrowserHTML } from '../ui/card-browser.js';
 import { bindCardNavigation } from './hub.presentation.js';
+import { translateGameText, uiText } from '../ui/game-language.js';
+import { displayCardName } from '../cards/card-language.js';
 
 const browse = {slot:null,query:'',type:'',selectedId:''};
 const mountedViews = new WeakMap();
@@ -21,11 +23,14 @@ function ownedReader(base,cards) {
       stash ||= new Map((base.data.stash || []).map(stack => [stack.card.id,stack.card]));
       card = stash.get(id);
     }
-    const row = {id,card,name:card?.name || record.name || id};rows.set(id,row);return row;
+    const sourceName = card?.name || record.name || id;
+    const name = card ? displayCardName(card) : translateGameText(sourceName);
+    const row = {id,card,name,sourceName};rows.set(id,row);return row;
   };
 }
+const collectionCount = count => uiText(`已收藏 ${count} 张`, `${count} collected`);
 const synchronize = base => { if (browse.slot !== base.slot) Object.assign(browse,{slot:base.slot,query:'',type:'',selectedId:''}); };
-const detailHTML = (row, cards) => row ? `<div class="collection-v12-display">${row.card ? cards.cardHTML(row.card, 'sm') : '<span class="collection-legacy">暂无卡面</span>'}</div><div class="collection-v12-info"><h3>${esc(row.name)}</h3>${row.card ? `<dl><div><dt>类型</dt><dd>${esc(row.card.type || '卡牌')}</dd></div><div><dt>稀有度</dt><dd>${esc((cards.rarityOf?.(row.card) ?? row.card.rarity) || '—')}</dd></div></dl><button type="button" class="mini-btn base-command" data-act="collectionV12Zoom" data-id="${escAttr(row.id)}">查看详情 →</button>` : '<p>收藏记录已保留。</p>'}</div>` : '';
+const detailHTML = (row, cards) => row ? `<div class="collection-v12-display">${row.card ? cards.cardHTML(row.card, 'sm') : `<span class="collection-legacy">${uiText('暂无卡面', 'No card art available')}</span>`}</div><div class="collection-v12-info"><h3>${esc(row.name)}</h3>${row.card ? `<dl><div><dt>${uiText('类型', 'Type')}</dt><dd>${esc(translateGameText(row.card.type || '卡牌'))}</dd></div><div><dt>${uiText('稀有度', 'Rarity')}</dt><dd>${esc(translateGameText((cards.rarityOf?.(row.card) ?? row.card.rarity) || '—'))}</dd></div></dl><button type="button" class="mini-btn base-command" data-act="collectionV12Zoom" data-id="${escAttr(row.id)}">${uiText('查看详情', 'View Details')} →</button>` : `<p>${uiText('收藏记录已保留。', 'This collection record has been retained.')}</p>`}</div>` : '';
 
 export function collectionCardsHTML(base, cards) {
   synchronize(base);
@@ -36,15 +41,15 @@ export function collectionCardsHTML(base, cards) {
   const selected = owned.find(row => row.id === browse.selectedId) || owned[0];
   browse.selectedId = selected?.id || '';
   return collectionWorkspaceHTML('owned',{className:'collection-cards-v4 collection-v12',attrs:{'data-empty':!owned.length},
-    tools:`<div class="collection-browse-tools collection-toolbar"${owned.length ? '' : ' hidden'}><input data-collection-query aria-label="搜索收藏卡牌" placeholder="搜索收藏卡牌" value="${escAttr(browse.query)}"><select data-collection-type aria-label="按卡牌类型筛选"><option value="">全部类型</option>${types.map(value => `<option value="${escAttr(value)}"${value === browse.type ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select><span data-collection-count>已收藏 ${owned.length} 张</span></div>`,
+    tools:`<div class="collection-browse-tools collection-toolbar"${owned.length ? '' : ' hidden'}><input data-collection-query aria-label="${uiText('搜索收藏卡牌', 'Search Collected Cards')}" placeholder="${uiText('搜索收藏卡牌', 'Search Collected Cards')}" value="${escAttr(browse.query)}"><select data-collection-type aria-label="${uiText('按卡牌类型筛选', 'Filter by Card Type')}"><option value="">${uiText('全部类型', 'All Types')}</option>${types.map(value => `<option value="${escAttr(value)}"${value === browse.type ? ' selected' : ''}>${esc(translateGameText(value))}</option>`).join('')}</select><span data-collection-count>${collectionCount(owned.length)}</span></div>`,
     detail:`<section class="collection-v12-stage collection-detail" aria-live="polite">${detailHTML(selected,cards)}</section>`,
-    list:cardBrowserHTML('collection-owned','已收藏卡牌',owned.map(row => collectionItemHTML(row.id,row.name,{
-      className:'collection-card',artClass:'collection-card-art',selected:row.id === browse.selectedId,ariaLabel:`选择${row.name}`,
-      attrs:{'data-search':row.name,'data-type':row.card?.type || '', 'data-view-key':`collection-card/${row.id}`},
+    list:cardBrowserHTML('collection-owned',uiText('已收藏卡牌','Collected Cards'),owned.map(row => collectionItemHTML(row.id,row.name,{
+      className:'collection-card',artClass:'collection-card-art',selected:row.id === browse.selectedId,ariaLabel:uiText(`选择${row.name}`, `Select ${row.name}`),
+      attrs:{'data-search':row.name === row.sourceName ? row.name : `${row.name} ${row.sourceName}`,'data-type':row.card?.type || '', 'data-view-key':`collection-card/${row.id}`},
     })).join(''),{rows:1}),
     empty:owned.length
-      ? '<div class="collection-empty" hidden><h3>没有匹配的收藏卡牌</h3><button class="mini-btn base-command" data-act="collectionReset">重置筛选</button></div>'
-      : `<div class="collection-empty exhibition-empty"><div class="exhibition-case" aria-hidden="true">${cards.cardBackHTML?.('classic') || ''}</div><div class="exhibition-caption"><h3>尚未收藏卡牌</h3><p>可在后勤仓库收藏卡牌。</p></div></div>`,
+      ? `<div class="collection-empty" hidden><h3>${uiText('没有匹配的收藏卡牌', 'No matching cards')}</h3><button class="mini-btn base-command" data-act="collectionReset">${uiText('重置筛选', 'Reset Filters')}</button></div>`
+      : `<div class="collection-empty exhibition-empty"><div class="exhibition-case" aria-hidden="true">${cards.cardBackHTML?.('classic') || ''}</div><div class="exhibition-caption"><h3>${uiText('尚未收藏卡牌', 'No cards collected yet')}</h3><p>${uiText('可在后勤仓库收藏卡牌。', 'You can collect cards in the Logistics warehouse.')}</p></div></div>`,
   });
 }
 
@@ -70,7 +75,7 @@ export function bindCollectionCards({ root, base, cards, ui }) {
     results:({items,visible}) => {
       const count = content.querySelector('[data-collection-count]');
       const text = needle || browse.type
-        ? `匹配 ${visible.length} 张 · 已收藏 ${items.length} 张` : `已收藏 ${items.length} 张`;
+        ? uiText(`匹配 ${visible.length} 张`, `${visible.length} matching`) + ` · ${collectionCount(items.length)}` : collectionCount(items.length);
       if (count.textContent !== text) count.textContent = text;
       const empty = content.querySelector('.collection-empty');
       const hasResults = visible.length > 0;
@@ -80,7 +85,7 @@ export function bindCollectionCards({ root, base, cards, ui }) {
     },
     prepareArt:(items,operation) => {
       const read = operation || (initial ? id => initial.get(id) : ownedReader(base,cards));
-      return item => {const row = read(item.dataset.browserKey);return row?.card ? cards.cardHTML(row.card,'sm') : '<span class="collection-legacy">暂无卡面</span>';};
+      return item => {const row = read(item.dataset.browserKey);return row?.card ? cards.cardHTML(row.card,'sm') : `<span class="collection-legacy">${uiText('暂无卡面', 'No card art available')}</span>`;};
     },
     onPage:() => animateBaseRefresh(browser.querySelector('.card-browser-track')),
     controls:[['[data-collection-query]','query'],['[data-collection-type]','type']],
